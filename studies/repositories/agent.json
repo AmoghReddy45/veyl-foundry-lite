@@ -1,0 +1,60 @@
+{
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "files": {
+    "AGENT.md": "185696188eca3defd65763ecc69db4964de94c71bc239373d164acd584177917",
+    "agent.py": "0d111291045b20346045a47092b17adc21b9a2b740ffdb1c770035f201d59be6"
+  },
+  "flags": [
+    "exec",
+    "--ignore-user-config",
+    "--no-read-memories",
+    "--no-subagents",
+    "--disable",
+    "apps",
+    "--disable",
+    "shell_snapshot",
+    "--web-search",
+    "disabled",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--effort",
+    "medium",
+    "--reasoning-summary",
+    "none",
+    "--color",
+    "never",
+    "--json"
+  ],
+  "order": [
+    "click-1",
+    "marshmallow-1",
+    "jinja-1",
+    "markdown-1",
+    "rich-1",
+    "attrs-1",
+    "click-2",
+    "marshmallow-2",
+    "jinja-2",
+    "markdown-2",
+    "rich-2",
+    "attrs-2",
+    "click-3",
+    "marshmallow-3",
+    "jinja-3",
+    "markdown-3",
+    "rich-3",
+    "attrs-3"
+  ],
+  "primary": "c1b5bb40c9ad9bc3fba5fc04161c93442522af082d10484ac1b7bc0d87692454",
+  "prompts": {
+    "attrs": "a299ca49b8d17f765e01ec179fb1008f73552691c07b59a49e3a98e39a255bbb",
+    "click": "f4a392357e4c75bf931282e949c09d99ba7376dbff12eca53b0ab0249f920575",
+    "jinja": "4fa846b92192c95d68e90ffa8ea3dabc8fafa25e1f06ef7e35508df55c4811d5",
+    "markdown": "b1e6d9a531641198e1a46c147084ea28bcc5cddb90cf73a5863b09265ebe98b1",
+    "marshmallow": "784f37da756f089b1d16ce7ab63a3787594fb0e38b84c5972d5dd65393203584",
+    "rich": "89664a610b23325ea5ecb07b42fe593b1219c2d07ba6f6c8f6038b117a58bad6"
+  },
+  "timeout": 300
+}
