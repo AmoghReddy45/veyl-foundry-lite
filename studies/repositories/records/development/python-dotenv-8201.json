@@ -1,0 +1,86 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 155
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              true,
+              true,
+              true
+            ]
+          },
+          "diff": "--- a/src/dotenv/main.py\n+++ b/src/dotenv/main.py\n@@ -216,7 +216,7 @@\n     )\n \n     if quote:\n-        value_out = \"'{}'\".format(value_to_set.replace(\"'\", \"\\\\'\"))\n+        value_out = f'\"{value_to_set.replace(\"\\\\\", \"\\\\\\\\\").replace(\"\\\"\", \"\\\\\\\"\")}\"'\n     else:\n         value_out = value_to_set\n     if export:\n--- a/src/dotenv/parser.py\n+++ b/src/dotenv/parser.py\n@@ -23,7 +23,7 @@\n _unquoted_key = make_regex(r\"([^=\\#\\s]+)\")\n _equal_sign = make_regex(r\"(=[^\\S\\r\\n]*)\")\n _single_quoted_value = make_regex(r\"'((?:\\\\'|[^'])*)'\")\n-_double_quoted_value = make_regex(r'\"((?:\\\\\"|[^\"])*)\"')\n+_double_quoted_value = make_regex(r'\"((?:\\\\[\"\\\\]|[^\"])*)\"')\n _unquoted_value = make_regex(r\"([^\\r\\n]*)\")\n _comment = make_regex(r\"(?:[^\\S\\r\\n]*#[^\\r\\n]*)?\")\n _end_of_line = make_regex(r\"[^\\S\\r\\n]*(?:\\r\\n|\\n|\\r|$)\")\n",
+          "files": [
+            "src/dotenv/main.py",
+            "src/dotenv/parser.py"
+          ],
+          "status": "pass"
+        },
+        "stream": 1,
+        "tokens": 103
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 155
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              true,
+              true,
+              true
+            ]
+          },
+          "diff": "--- a/src/dotenv/main.py\n+++ b/src/dotenv/main.py\n@@ -216,7 +216,7 @@\n     )\n \n     if quote:\n-        value_out = \"'{}'\".format(value_to_set.replace(\"'\", \"\\\\'\"))\n+        value_out = f'\"{value_to_set.replace(\"\\\\\", \"\\\\\\\\\").replace(\"\\\"\", \"\\\\\\\"\")}\"'\n     else:\n         value_out = value_to_set\n     if export:\n--- a/src/dotenv/parser.py\n+++ b/src/dotenv/parser.py\n@@ -23,7 +23,7 @@\n _unquoted_key = make_regex(r\"([^=\\#\\s]+)\")\n _equal_sign = make_regex(r\"(=[^\\S\\r\\n]*)\")\n _single_quoted_value = make_regex(r\"'((?:\\\\'|[^'])*)'\")\n-_double_quoted_value = make_regex(r'\"((?:\\\\\"|[^\"])*)\"')\n+_double_quoted_value = make_regex(r'\"((?:\\\\[\"\\\\]|[^\"])*)\"')\n _unquoted_value = make_regex(r\"([^\\r\\n]*)\")\n _comment = make_regex(r\"(?:[^\\S\\r\\n]*#[^\\r\\n]*)?\")\n _end_of_line = make_regex(r\"[^\\S\\r\\n]*(?:\\r\\n|\\n|\\r|$)\")\n",
+          "files": [
+            "src/dotenv/main.py",
+            "src/dotenv/parser.py"
+          ],
+          "status": "pass"
+        },
+        "stream": 1,
+        "tokens": 103
+      }
+    ]
+  },
+  "job": "python-dotenv",
+  "seed": 8201,
+  "streams": [
+    {
+      "generated": 155,
+      "input": 1829,
+      "max_tokens": 4096,
+      "prefix": null,
+      "prompt": "8f890c690100b517c9030d2de242e54a636a34c9ab78fd062edd9626879e3a29",
+      "seconds": 6.644,
+      "seed": 8201,
+      "text": "@@ A 218 221\n    if quote:\n        value_out = f'\"{value_to_set.replace(\"\\\\\", \"\\\\\\\\\").replace(\"\\\"\", \"\\\\\\\"\")}\"'\n    else:\n        value_out = value_to_set\n@@ B 25 26\n_single_quoted_value = make_regex(r\"'((?:\\\\'|[^'])*)'\")\n_double_quoted_value = make_regex(r'\"((?:\\\\[\"\\\\]|[^\"])*)\"')\n@@ B 123 125\ndef parse_unquoted_value(reader: Reader) -> str:\n    (part,) = reader.read_regex(_unquoted_value)\n    return re.sub(r\"\\s+#.*\", \"\", part).rstrip()"
+    },
+    {
+      "generated": 103,
+      "input": 2037,
+      "max_tokens": 4096,
+      "prefix": null,
+      "prompt": "059ba9d1c517dd88959298d669a9576625e40959de6b37d1750929ff6c4eaa42",
+      "seconds": 5.367,
+      "seed": 108201,
+      "text": "@@ A 218 221\n    if quote:\n        value_out = f'\"{value_to_set.replace(\"\\\\\", \"\\\\\\\\\").replace(\"\\\"\", \"\\\\\\\"\")}\"'\n    else:\n        value_out = value_to_set\n@@ B 25 26\n_single_quoted_value = make_regex(r\"'((?:\\\\'|[^'])*)'\")\n_double_quoted_value = make_regex(r'\"((?:\\\\[\"\\\\]|[^\"])*)\"')\n@@ END"
+    }
+  ]
+}

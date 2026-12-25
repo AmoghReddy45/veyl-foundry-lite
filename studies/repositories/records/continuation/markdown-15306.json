@@ -1,0 +1,30 @@
+{
+  "added": [
+    {
+      "outcome": {
+        "detail": {
+          "result": "<p><a download href=\"book\">notes</a></p>"
+        },
+        "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -192,7 +192,7 @@\n                     elem.set('class', v)\n             else:\n                 # assign attribute `k` with `v`\n-                elem.set(self.sanitize_name(k), v)\n+                elem.set(self.sanitize_name(k), v if v != k else None)\n         # The text that we initially over-matched will be put back.\n         return remainder\n \n--- a/markdown/extensions/fenced_code.py\n+++ b/markdown/extensions/fenced_code.py\n@@ -184,7 +184,7 @@\n             elif k == 'hl_lines':\n                 configs[k] = parse_hl_lines(v)\n             elif k in self.bool_options:\n-                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n+                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True) if v != k else None\n             else:\n                 configs[k] = v\n         return id, classes, configs\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -163,8 +163,11 @@\n                         # Assume a text only `QName`\n                         v = v.text\n                     else:\n-                        v = _escape_attrib_html(v)\n-                    if k == v and format == 'html':\n+                        v = _escape_attrib_html(v) if v is not None else None\n+                    if v is None:\n+                        # bare attribute\n+                        write(f\" {k}\")\n+                    elif k == v and format == 'html':\n                         # handle boolean attributes\n                         write(f\" {v}\")\n                     else:\n--- a/markdown/treeprocessors.py\n+++ b/markdown/treeprocessors.py\n@@ -480,4 +480,5 @@\n                 elem.tail = self.unescape(elem.tail)\n             # Unescape attribute values\n             for key, value in elem.items():\n-                elem.set(key, self.unescape(value))\n+                if value is not None:\n+                    elem.set(key, self.unescape(value))\n",
+        "files": [
+          "markdown/extensions/attr_list.py",
+          "markdown/extensions/fenced_code.py",
+          "markdown/serializers.py",
+          "markdown/treeprocessors.py"
+        ],
+        "status": "pass"
+      },
+      "stream": {
+        "generated": 198,
+        "input": 3648,
+        "max_tokens": 2048,
+        "prefix": null,
+        "prompt": "f8e6fc25ade16cf49fa3ab50ec6e3415575a3d8e57ae7adc6699606e80d53755",
+        "seconds": 13.109,
+        "seed": 215306,
+        "text": "@@ A 195 195\n                elem.set(self.sanitize_name(k), v if v != k else None)\n@@ B 187 187\n                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True) if v != k else None\n@@ C 166 171\n                        v = _escape_attrib_html(v) if v is not None else None\n                    if v is None:\n                        # bare attribute\n                        write(f\" {k}\")\n                    elif k == v and format == 'html':\n                        # handle boolean attributes\n                        write(f\" {v}\")\n                    else:\n                        write(f' {k}=\"{v}\"')\n@@ D 482 483\n            for key, value in elem.items():\n                if value is not None:\n                    elem.set(key, self.unescape(value))\n@@ END"
+      }
+    }
+  ],
+  "prior": "e4e104a198c8551ca84ed47ac0f85bd79f34480a5a51fedd4aab76e0897f2b5f"
+}

@@ -1,0 +1,84 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 345
+      },
+      {
+        "outcome": {
+          "detail": {
+            "at": "serializers.py:60",
+            "error": "TypeError: cannot serialize None (type NoneType)"
+          },
+          "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -54,7 +54,7 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n \n \n _scanner = re.Scanner([\n--- a/markdown/extensions/fenced_code.py\n+++ b/markdown/extensions/fenced_code.py\n@@ -185,6 +185,8 @@\n                 configs[k] = parse_hl_lines(v)\n             elif k in self.bool_options:\n                 configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n+            elif v is None:\n+                configs[k] = k\n             else:\n                 configs[k] = v\n         return id, classes, configs\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -167,6 +167,8 @@\n                     if k == v and format == 'html':\n                         # handle boolean attributes\n                         write(f\" {v}\")\n+                    elif v is None:\n+                        write(f' {k}')\n                     else:\n                         write(f' {k}=\"{v}\"')\n             if namespace_uri:\n--- a/markdown/treeprocessors.py\n+++ b/markdown/treeprocessors.py\n@@ -480,4 +480,5 @@\n                 elem.tail = self.unescape(elem.tail)\n             # Unescape attribute values\n             for key, value in elem.items():\n-                elem.set(key, self.unescape(value))\n+                if value is not None:\n+                    elem.set(key, self.unescape(value))\n",
+          "files": [
+            "markdown/extensions/attr_list.py",
+            "markdown/extensions/fenced_code.py",
+            "markdown/serializers.py",
+            "markdown/treeprocessors.py"
+          ],
+          "status": "error"
+        },
+        "stream": 1,
+        "tokens": 347
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 345
+      },
+      {
+        "outcome": {
+          "detail": {
+            "at": "serializers.py:60",
+            "error": "TypeError: cannot serialize None (type NoneType)"
+          },
+          "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -54,7 +54,7 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n \n \n _scanner = re.Scanner([\n--- a/markdown/extensions/fenced_code.py\n+++ b/markdown/extensions/fenced_code.py\n@@ -185,6 +185,8 @@\n                 configs[k] = parse_hl_lines(v)\n             elif k in self.bool_options:\n                 configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n+            elif v is None:\n+                configs[k] = k\n             else:\n                 configs[k] = v\n         return id, classes, configs\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -167,6 +167,8 @@\n                     if k == v and format == 'html':\n                         # handle boolean attributes\n                         write(f\" {v}\")\n+                    elif v is None:\n+                        write(f' {k}')\n                     else:\n                         write(f' {k}=\"{v}\"')\n             if namespace_uri:\n--- a/markdown/treeprocessors.py\n+++ b/markdown/treeprocessors.py\n@@ -480,4 +480,5 @@\n                 elem.tail = self.unescape(elem.tail)\n             # Unescape attribute values\n             for key, value in elem.items():\n-                elem.set(key, self.unescape(value))\n+                if value is not None:\n+                    elem.set(key, self.unescape(value))\n",
+          "files": [
+            "markdown/extensions/attr_list.py",
+            "markdown/extensions/fenced_code.py",
+            "markdown/serializers.py",
+            "markdown/treeprocessors.py"
+          ],
+          "status": "error"
+        },
+        "stream": 1,
+        "tokens": 347
+      }
+    ]
+  },
+  "job": "markdown",
+  "seed": 15302,
+  "streams": [
+    {
+      "generated": 345,
+      "input": 3163,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "5c9612bc82231e6826550f1b3d65c34eda1e03da2fc84bc1f21e2e1832d16822",
+      "seconds": 16.641,
+      "seed": 15302,
+      "text": "@@ A 52 57\ndef _handle_word(s, t):\n    if t.startswith('.'):\n        return '.', t[1:]\n    if t.startswith('#'):\n        return 'id', t[1:]\n    return t, None\n@@ A 185 195\n        for k, v in attrs:\n            if k == '.':\n                # add to class\n                cls = elem.get('class')\n                if cls:\n                    elem.set('class', '{} {}'.format(cls, v))\n                else:\n                    elem.set('class', v)\n            else:\n                # assign attribute `k` with `v`\n                elem.set(self.sanitize_name(k), v)\n@@ B 186 189\n            elif k in self.bool_options:\n                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n            elif v is None:\n                configs[k] = k\n            else:\n                configs[k] = v\n@@ C 165 171\n                    else:\n                        v = _escape_attrib_html(v)\n                    if k == v and format == 'html':\n                        # handle boolean attributes\n                        write(f\" {v}\")\n                    elif v is None:\n                        write(f' {k}')\n                    else:\n                        write(f' {k}=\"{v}\"')\n@@ D 482 483\n            for key, value in elem.items():\n                if value is not None:\n                    elem.set(key, self.unescape(value))"
+    },
+    {
+      "generated": 347,
+      "input": 3561,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "d1208f62c547758f6908b2b8f18290d3555d433016be7e23a48e691a8a9c8f3f",
+      "seconds": 17.633,
+      "seed": 115302,
+      "text": "@@ A 52 57\ndef _handle_word(s, t):\n    if t.startswith('.'):\n        return '.', t[1:]\n    if t.startswith('#'):\n        return 'id', t[1:]\n    return t, None\n@@ A 185 195\n        for k, v in attrs:\n            if k == '.':\n                # add to class\n                cls = elem.get('class')\n                if cls:\n                    elem.set('class', '{} {}'.format(cls, v))\n                else:\n                    elem.set('class', v)\n            else:\n                # assign attribute `k` with `v`\n                elem.set(self.sanitize_name(k), v)\n@@ B 186 189\n            elif k in self.bool_options:\n                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n            elif v is None:\n                configs[k] = k\n            else:\n                configs[k] = v\n@@ C 165 171\n                    else:\n                        v = _escape_attrib_html(v)\n                    if k == v and format == 'html':\n                        # handle boolean attributes\n                        write(f\" {v}\")\n                    elif v is None:\n                        write(f' {k}')\n                    else:\n                        write(f' {k}=\"{v}\"')\n@@ D 482 483\n            for key, value in elem.items():\n                if value is not None:\n                    elem.set(key, self.unescape(value))\n@@ END"
+    }
+  ]
+}

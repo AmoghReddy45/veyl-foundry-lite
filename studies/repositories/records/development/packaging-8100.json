@@ -1,0 +1,62 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              "bad==",
+              true,
+              true,
+              "manual"
+            ]
+          },
+          "diff": "--- a/src/packaging/markers.py\n+++ b/src/packaging/markers.py\n@@ -75,6 +75,16 @@\n     :ref:`specification of dependency specifiers <pypug:dependency-specifiers>`.\n     \"\"\"\n \n+    def __init__(\n+        self,\n+        message: str | None = None,\n+        source: str | None = None,\n+        span: tuple[int, int] | None = None,\n+    ) -> None:\n+        super().__init__(message)\n+        self.message = message\n+        self.source = source\n+        self.span = span\n \n class UndefinedComparison(ValueError):\n     \"\"\"Raised when evaluating an unsupported marker comparison.\n@@ -546,7 +556,8 @@\n             #     ]\n             # ]\n         except ParserSyntaxError as e:\n-            raise InvalidMarker(str(e)) from e\n+            raise InvalidMarker(str(e), source=e.source, span=e.span) from e\n+\n \n     @classmethod\n     def _from_markers(cls, markers: MarkerList) -> Marker:\n--- a/src/packaging/requirements.py\n+++ b/src/packaging/requirements.py\n@@ -51,6 +51,17 @@\n     .. versionadded:: 16.1\n     \"\"\"\n \n+    def __init__(\n+        self,\n+        message: str | None = None,\n+        source: str | None = None,\n+        span: tuple[int, int] | None = None,\n+    ) -> None:\n+        super().__init__(message)\n+        self.message = message\n+        self.source = source\n+        self.span = span\n+\n \n class Requirement:\n     \"\"\"Represent a requirement for a project.\n@@ -114,7 +125,8 @@\n         try:\n             parsed = _parse_requirement(requirement_string)\n         except ParserSyntaxError as e:\n-            raise InvalidRequirement(str(e)) from e\n+            raise InvalidRequirement(str(e), source=e.source, span=e.span) from e\n+\n \n         self.name: str = parsed.name\n         \"\"\"The name of the requirement.\"\"\"\n",
+          "files": [
+            "src/packaging/markers.py",
+            "src/packaging/requirements.py"
+          ],
+          "status": "pass"
+        },
+        "stream": 0,
+        "tokens": 371
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              "bad==",
+              true,
+              true,
+              "manual"
+            ]
+          },
+          "diff": "--- a/src/packaging/markers.py\n+++ b/src/packaging/markers.py\n@@ -75,6 +75,16 @@\n     :ref:`specification of dependency specifiers <pypug:dependency-specifiers>`.\n     \"\"\"\n \n+    def __init__(\n+        self,\n+        message: str | None = None,\n+        source: str | None = None,\n+        span: tuple[int, int] | None = None,\n+    ) -> None:\n+        super().__init__(message)\n+        self.message = message\n+        self.source = source\n+        self.span = span\n \n class UndefinedComparison(ValueError):\n     \"\"\"Raised when evaluating an unsupported marker comparison.\n@@ -546,7 +556,8 @@\n             #     ]\n             # ]\n         except ParserSyntaxError as e:\n-            raise InvalidMarker(str(e)) from e\n+            raise InvalidMarker(str(e), source=e.source, span=e.span) from e\n+\n \n     @classmethod\n     def _from_markers(cls, markers: MarkerList) -> Marker:\n--- a/src/packaging/requirements.py\n+++ b/src/packaging/requirements.py\n@@ -51,6 +51,17 @@\n     .. versionadded:: 16.1\n     \"\"\"\n \n+    def __init__(\n+        self,\n+        message: str | None = None,\n+        source: str | None = None,\n+        span: tuple[int, int] | None = None,\n+    ) -> None:\n+        super().__init__(message)\n+        self.message = message\n+        self.source = source\n+        self.span = span\n+\n \n class Requirement:\n     \"\"\"Represent a requirement for a project.\n@@ -114,7 +125,8 @@\n         try:\n             parsed = _parse_requirement(requirement_string)\n         except ParserSyntaxError as e:\n-            raise InvalidRequirement(str(e)) from e\n+            raise InvalidRequirement(str(e), source=e.source, span=e.span) from e\n+\n \n         self.name: str = parsed.name\n         \"\"\"The name of the requirement.\"\"\"\n",
+          "files": [
+            "src/packaging/markers.py",
+            "src/packaging/requirements.py"
+          ],
+          "status": "pass"
+        },
+        "stream": 0,
+        "tokens": 371
+      }
+    ]
+  },
+  "job": "packaging",
+  "seed": 8100,
+  "streams": [
+    {
+      "generated": 371,
+      "input": 1097,
+      "max_tokens": 4096,
+      "prefix": null,
+      "prompt": "5d351b3083890e8939dc959c2f117a2b7a399253eb6576a045c5478487598106",
+      "seconds": 12.967,
+      "seed": 8100,
+      "text": "@@ A 71 78\nclass InvalidMarker(ValueError):\n    \"\"\"Raised when attempting to create a :class:`Marker` from invalid input.\n\n    This error indicates that the given marker string does not conform to the\n    :ref:`specification of dependency specifiers <pypug:dependency-specifiers>`.\n    \"\"\"\n\n    def __init__(\n        self,\n        message: str | None = None,\n        source: str | None = None,\n        span: tuple[int, int] | None = None,\n    ) -> None:\n        super().__init__(message)\n        self.message = message\n        self.source = source\n        self.span = span\n\n@@ A 548 549\n        except ParserSyntaxError as e:\n            raise InvalidMarker(str(e), source=e.source, span=e.span) from e\n\n@@ B 46 53\nclass InvalidRequirement(ValueError):\n    \"\"\"\n    Raised when attempting to create a :class:`Requirement` with a string that\n    does not conform to the specification. Users should refer to PEP 508.\n\n    .. versionadded:: 16.1\n    \"\"\"\n\n    def __init__(\n        self,\n        message: str | None = None,\n        source: str | None = None,\n        span: tuple[int, int] | None = None,\n    ) -> None:\n        super().__init__(message)\n        self.message = message\n        self.source = source\n        self.span = span\n\n@@ B 116 117\n        except ParserSyntaxError as e:\n            raise InvalidRequirement(str(e), source=e.source, span=e.span) from e\n\n@@ END"
+    }
+  ]
+}

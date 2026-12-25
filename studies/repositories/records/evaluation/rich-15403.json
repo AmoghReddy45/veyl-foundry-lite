@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 469
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              [
+                "a中",
+                "b"
+              ],
+              [
+                "a中",
+                "b"
+              ]
+            ]
+          },
+          "diff": "--- a/rich/_wrap.py\n+++ b/rich/_wrap.py\n@@ -27,7 +27,7 @@\n         if line_position + word_length > width:\n             if word_length > width:\n                 if fold:\n-                    chopped_words = chop_cells(word, max_size=width, position=0)\n+                    chopped_words = chop_cells(word, width)\n                     for last, line in loop_last(chopped_words):\n                         if start:\n                             append(start)\n--- a/rich/cells.py\n+++ b/rich/cells.py\n@@ -121,27 +121,37 @@\n \n # TODO: This is inefficient\n # TODO: This might not work with CWJ type characters\n-def chop_cells(text: str, max_size: int, position: int = 0) -> List[str]:\n-    \"\"\"Break text in to equal (cell) length strings, returning the characters in reverse\n-    order\"\"\"\n+def chop_cells(text: str, max_size: int) -> List[str]:\n+    \"\"\"Break text into strings that fit within the given cell width.\"\"\"\n     _get_character_cell_size = get_character_cell_size\n     characters = [\n         (character, _get_character_cell_size(character)) for character in text\n     ]\n-    total_size = position\n-    lines: List[List[str]] = [[]]\n-    append = lines[-1].append\n+    current_line: List[str] = []\n+    current_size = 0\n+    lines: List[str] = []\n \n-    for character, size in reversed(characters):\n-        if total_size + size > max_size:\n-            lines.append([character])\n-            append = lines[-1].append\n-            total_size = size\n+    for character, size in characters:\n+        if current_size + size > max_size:\n+            if current_line:\n+                lines.append(\"\".join(current_line))\n+                current_line = []\n+                current_size = 0\n+            if size > max_size:\n+                lines.append(character)\n+                current_line = []\n+                current_size = 0\n+            else:\n+                current_line.append(character)\n+                current_size = size\n         else:\n-            total_size += size\n-            append(character)\n+            current_line.append(character)\n+            current_size += size\n \n-    return [\"\".join(line) for line in lines]\n+    if current_line:\n+        lines.append(\"\".join(current_line))\n+\n+    return lines\n \n \n if __name__ == \"__main__\":  # pragma: no cover\n",
+          "files": [
+            "rich/_wrap.py",
+            "rich/cells.py"
+          ],
+          "status": "pass"
+        },
+        "stream": 1,
+        "tokens": 471
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 469
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              [
+                "a中",
+                "b"
+              ],
+              [
+                "a中",
+                "b"
+              ]
+            ]
+          },
+          "diff": "--- a/rich/_wrap.py\n+++ b/rich/_wrap.py\n@@ -27,7 +27,7 @@\n         if line_position + word_length > width:\n             if word_length > width:\n                 if fold:\n-                    chopped_words = chop_cells(word, max_size=width, position=0)\n+                    chopped_words = chop_cells(word, width)\n                     for last, line in loop_last(chopped_words):\n                         if start:\n                             append(start)\n--- a/rich/cells.py\n+++ b/rich/cells.py\n@@ -121,27 +121,37 @@\n \n # TODO: This is inefficient\n # TODO: This might not work with CWJ type characters\n-def chop_cells(text: str, max_size: int, position: int = 0) -> List[str]:\n-    \"\"\"Break text in to equal (cell) length strings, returning the characters in reverse\n-    order\"\"\"\n+def chop_cells(text: str, max_size: int) -> List[str]:\n+    \"\"\"Break text into strings that fit within the given cell width.\"\"\"\n     _get_character_cell_size = get_character_cell_size\n     characters = [\n         (character, _get_character_cell_size(character)) for character in text\n     ]\n-    total_size = position\n-    lines: List[List[str]] = [[]]\n-    append = lines[-1].append\n+    current_line: List[str] = []\n+    current_size = 0\n+    lines: List[str] = []\n \n-    for character, size in reversed(characters):\n-        if total_size + size > max_size:\n-            lines.append([character])\n-            append = lines[-1].append\n-            total_size = size\n+    for character, size in characters:\n+        if current_size + size > max_size:\n+            if current_line:\n+                lines.append(\"\".join(current_line))\n+                current_line = []\n+                current_size = 0\n+            if size > max_size:\n+                lines.append(character)\n+                current_line = []\n+                current_size = 0\n+            else:\n+                current_line.append(character)\n+                current_size = size\n         else:\n-            total_size += size\n-            append(character)\n+            current_line.append(character)\n+            current_size += size\n \n-    return [\"\".join(line) for line in lines]\n+    if current_line:\n+        lines.append(\"\".join(current_line))\n+\n+    return lines\n \n \n if __name__ == \"__main__\":  # pragma: no cover\n",
+          "files": [
+            "rich/_wrap.py",
+            "rich/cells.py"
+          ],
+          "status": "pass"
+        },
+        "stream": 1,
+        "tokens": 471
+      }
+    ]
+  },
+  "job": "rich",
+  "seed": 15403,
+  "streams": [
+    {
+      "generated": 469,
+      "input": 1664,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "d29bfb50a8dd252dae62949f14c36f8718e48ee2d4abece201e342a07f16bb4b",
+      "seconds": 18.867,
+      "seed": 15403,
+      "text": "@@ A 20 48\ndef divide_line(text: str, width: int, fold: bool = True) -> List[int]:\n    divides: List[int] = []\n    append = divides.append\n    line_position = 0\n    _cell_len = cell_len\n    for start, _end, word in words(text):\n        word_length = _cell_len(word.rstrip())\n        if line_position + word_length > width:\n            if word_length > width:\n                if fold:\n                    chopped_words = chop_cells(word, width)\n                    for last, line in loop_last(chopped_words):\n                        if start:\n                            append(start)\n\n                        if last:\n                            line_position = _cell_len(line)\n                        else:\n                            start += len(line)\n                else:\n                    if start:\n                        append(start)\n                    line_position = _cell_len(word)\n            elif line_position and start:\n                append(start)\n                line_position = _cell_len(word)\n        else:\n            line_position += _cell_len(word)\n    return divides\n\n@@ B 124 144\ndef chop_cells(text: str, max_size: int) -> List[str]:\n    \"\"\"Break text into strings that fit within the given cell width.\"\"\"\n    _get_character_cell_size = get_character_cell_size\n    characters = [\n        (character, _get_character_cell_size(character)) for character in text\n    ]\n    current_line: List[str] = []\n    current_size = 0\n    lines: List[str] = []\n\n    for character, size in characters:\n        if current_size + size > max_size:\n            if current_line:\n                lines.append(\"\".join(current_line))\n                current_line = []\n                current_size = 0\n            if size > max_size:\n                lines.append(character)\n                current_line = []\n                current_size = 0\n            else:\n                current_line.append(character)\n                current_size = size\n        else:\n            current_line.append(character)\n            current_size += size\n\n    if current_line:\n        lines.append(\"\".join(current_line))\n\n    return lines"
+    },
+    {
+      "generated": 471,
+      "input": 2186,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "0b4cdce70f973ff340d1ccf4dca4244ba67b9d253316d3c9fd32557f1e3cc1c6",
+      "seconds": 19.898,
+      "seed": 115403,
+      "text": "@@ A 20 48\ndef divide_line(text: str, width: int, fold: bool = True) -> List[int]:\n    divides: List[int] = []\n    append = divides.append\n    line_position = 0\n    _cell_len = cell_len\n    for start, _end, word in words(text):\n        word_length = _cell_len(word.rstrip())\n        if line_position + word_length > width:\n            if word_length > width:\n                if fold:\n                    chopped_words = chop_cells(word, width)\n                    for last, line in loop_last(chopped_words):\n                        if start:\n                            append(start)\n\n                        if last:\n                            line_position = _cell_len(line)\n                        else:\n                            start += len(line)\n                else:\n                    if start:\n                        append(start)\n                    line_position = _cell_len(word)\n            elif line_position and start:\n                append(start)\n                line_position = _cell_len(word)\n        else:\n            line_position += _cell_len(word)\n    return divides\n@@ B 124 144\ndef chop_cells(text: str, max_size: int) -> List[str]:\n    \"\"\"Break text into strings that fit within the given cell width.\"\"\"\n    _get_character_cell_size = get_character_cell_size\n    characters = [\n        (character, _get_character_cell_size(character)) for character in text\n    ]\n    current_line: List[str] = []\n    current_size = 0\n    lines: List[str] = []\n\n    for character, size in characters:\n        if current_size + size > max_size:\n            if current_line:\n                lines.append(\"\".join(current_line))\n                current_line = []\n                current_size = 0\n            if size > max_size:\n                lines.append(character)\n                current_line = []\n                current_size = 0\n            else:\n                current_line.append(character)\n                current_size = size\n        else:\n            current_line.append(character)\n            current_size += size\n\n    if current_line:\n        lines.append(\"\".join(current_line))\n\n    return lines\n@@ END"
+    }
+  ]
+}

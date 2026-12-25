@@ -1,0 +1,64 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 104
+      },
+      {
+        "outcome": {
+          "detail": "src/dotenv/parser.py line 26: unterminated string literal (detected at line 26) (_double_quoted_value = make_regex(r'\"((?:\\\\\\\\\"|\\\\'|[^\"]*)*)\"'))",
+          "status": "invalid"
+        },
+        "stream": 1,
+        "tokens": 106
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 104
+      },
+      {
+        "outcome": {
+          "detail": "src/dotenv/parser.py line 26: unterminated string literal (detected at line 26) (_double_quoted_value = make_regex(r'\"((?:\\\\\\\\\"|\\\\'|[^\"]*)*)\"'))",
+          "status": "invalid"
+        },
+        "stream": 1,
+        "tokens": 106
+      }
+    ]
+  },
+  "job": "python-dotenv",
+  "seed": 8200,
+  "streams": [
+    {
+      "generated": 104,
+      "input": 1829,
+      "max_tokens": 4096,
+      "prefix": null,
+      "prompt": "8f890c690100b517c9030d2de242e54a636a34c9ab78fd062edd9626879e3a29",
+      "seconds": 4.844,
+      "seed": 8200,
+      "text": "@@ A 218 221\n    if quote:\n        value_out = '\"{}\"'.format(value_to_set.replace('\"', '\\\\\"').replace(\"\\\\\", \"\\\\\\\\\"))\n    else:\n        value_out = value_to_set\n@@ B 25 26\n_single_quoted_value = make_regex(r\"'((?:\\\\'|[^'])*)'\")\n_double_quoted_value = make_regex(r'\"((?:\\\\\\\\\"|\\\\'|[^\"]*)*)\"')"
+    },
+    {
+      "generated": 106,
+      "input": 1986,
+      "max_tokens": 4096,
+      "prefix": null,
+      "prompt": "d2960f93b6668e4661ece49df2e1c3673849842f867c14b9977a16e9e850f6f8",
+      "seconds": 5.116,
+      "seed": 108200,
+      "text": "@@ A 218 221\n    if quote:\n        value_out = '\"{}\"'.format(value_to_set.replace('\"', '\\\\\"').replace(\"\\\\\", \"\\\\\\\\\"))\n    else:\n        value_out = value_to_set\n@@ B 25 26\n_single_quoted_value = make_regex(r\"'((?:\\\\'|[^'])*)'\")\n_double_quoted_value = make_regex(r'\"((?:\\\\\\\\\"|\\\\'|[^\"]*)*)\"')\n@@ END"
+    }
+  ]
+}

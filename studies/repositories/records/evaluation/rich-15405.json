@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 410
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              [
+                "a中",
+                "b"
+              ],
+              [
+                "a中",
+                "b"
+              ]
+            ]
+          },
+          "diff": "--- a/rich/_wrap.py\n+++ b/rich/_wrap.py\n@@ -27,11 +27,10 @@\n         if line_position + word_length > width:\n             if word_length > width:\n                 if fold:\n-                    chopped_words = chop_cells(word, max_size=width, position=0)\n+                    chopped_words = chop_cells(word, width)\n                     for last, line in loop_last(chopped_words):\n                         if start:\n                             append(start)\n-\n                         if last:\n                             line_position = _cell_len(line)\n                         else:\n@@ -48,6 +47,7 @@\n     return divides\n \n \n+\n if __name__ == \"__main__\":  # pragma: no cover\n     from .console import Console\n \n--- a/rich/cells.py\n+++ b/rich/cells.py\n@@ -119,20 +119,17 @@\n             start = pos\n \n \n-# TODO: This is inefficient\n-# TODO: This might not work with CWJ type characters\n-def chop_cells(text: str, max_size: int, position: int = 0) -> List[str]:\n-    \"\"\"Break text in to equal (cell) length strings, returning the characters in reverse\n-    order\"\"\"\n+def chop_cells(text: str, max_size: int) -> List[str]:\n+    \"\"\"Break text in to strings of equal (cell) length.\"\"\"\n     _get_character_cell_size = get_character_cell_size\n     characters = [\n         (character, _get_character_cell_size(character)) for character in text\n     ]\n-    total_size = position\n+    total_size = 0\n     lines: List[List[str]] = [[]]\n     append = lines[-1].append\n \n-    for character, size in reversed(characters):\n+    for character, size in characters:\n         if total_size + size > max_size:\n             lines.append([character])\n             append = lines[-1].append\n",
+          "files": [
+            "rich/_wrap.py",
+            "rich/cells.py"
+          ],
+          "status": "pass"
+        },
+        "stream": 1,
+        "tokens": 412
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 410
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              [
+                "a中",
+                "b"
+              ],
+              [
+                "a中",
+                "b"
+              ]
+            ]
+          },
+          "diff": "--- a/rich/_wrap.py\n+++ b/rich/_wrap.py\n@@ -27,11 +27,10 @@\n         if line_position + word_length > width:\n             if word_length > width:\n                 if fold:\n-                    chopped_words = chop_cells(word, max_size=width, position=0)\n+                    chopped_words = chop_cells(word, width)\n                     for last, line in loop_last(chopped_words):\n                         if start:\n                             append(start)\n-\n                         if last:\n                             line_position = _cell_len(line)\n                         else:\n@@ -48,6 +47,7 @@\n     return divides\n \n \n+\n if __name__ == \"__main__\":  # pragma: no cover\n     from .console import Console\n \n--- a/rich/cells.py\n+++ b/rich/cells.py\n@@ -119,20 +119,17 @@\n             start = pos\n \n \n-# TODO: This is inefficient\n-# TODO: This might not work with CWJ type characters\n-def chop_cells(text: str, max_size: int, position: int = 0) -> List[str]:\n-    \"\"\"Break text in to equal (cell) length strings, returning the characters in reverse\n-    order\"\"\"\n+def chop_cells(text: str, max_size: int) -> List[str]:\n+    \"\"\"Break text in to strings of equal (cell) length.\"\"\"\n     _get_character_cell_size = get_character_cell_size\n     characters = [\n         (character, _get_character_cell_size(character)) for character in text\n     ]\n-    total_size = position\n+    total_size = 0\n     lines: List[List[str]] = [[]]\n     append = lines[-1].append\n \n-    for character, size in reversed(characters):\n+    for character, size in characters:\n         if total_size + size > max_size:\n             lines.append([character])\n             append = lines[-1].append\n",
+          "files": [
+            "rich/_wrap.py",
+            "rich/cells.py"
+          ],
+          "status": "pass"
+        },
+        "stream": 1,
+        "tokens": 412
+      }
+    ]
+  },
+  "job": "rich",
+  "seed": 15405,
+  "streams": [
+    {
+      "generated": 410,
+      "input": 1664,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "d29bfb50a8dd252dae62949f14c36f8718e48ee2d4abece201e342a07f16bb4b",
+      "seconds": 17.035,
+      "seed": 15405,
+      "text": "@@ A 20 48\ndef divide_line(text: str, width: int, fold: bool = True) -> List[int]:\n    divides: List[int] = []\n    append = divides.append\n    line_position = 0\n    _cell_len = cell_len\n    for start, _end, word in words(text):\n        word_length = _cell_len(word.rstrip())\n        if line_position + word_length > width:\n            if word_length > width:\n                if fold:\n                    chopped_words = chop_cells(word, width)\n                    for last, line in loop_last(chopped_words):\n                        if start:\n                            append(start)\n                        if last:\n                            line_position = _cell_len(line)\n                        else:\n                            start += len(line)\n                else:\n                    if start:\n                        append(start)\n                    line_position = _cell_len(word)\n            elif line_position and start:\n                append(start)\n                line_position = _cell_len(word)\n        else:\n            line_position += _cell_len(word)\n    return divides\n\n@@ B 122 144\ndef chop_cells(text: str, max_size: int) -> List[str]:\n    \"\"\"Break text in to strings of equal (cell) length.\"\"\"\n    _get_character_cell_size = get_character_cell_size\n    characters = [\n        (character, _get_character_cell_size(character)) for character in text\n    ]\n    total_size = 0\n    lines: List[List[str]] = [[]]\n    append = lines[-1].append\n\n    for character, size in characters:\n        if total_size + size > max_size:\n            lines.append([character])\n            append = lines[-1].append\n            total_size = size\n        else:\n            total_size += size\n            append(character)\n\n    return [\"\".join(line) for line in lines]"
+    },
+    {
+      "generated": 412,
+      "input": 2127,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "c6a5edfdcc4bfb8b6674c9ab5fdb547eae6120a30fe6addc61c7c59c28e0e14a",
+      "seconds": 18.264,
+      "seed": 115405,
+      "text": "@@ A 20 48\ndef divide_line(text: str, width: int, fold: bool = True) -> List[int]:\n    divides: List[int] = []\n    append = divides.append\n    line_position = 0\n    _cell_len = cell_len\n    for start, _end, word in words(text):\n        word_length = _cell_len(word.rstrip())\n        if line_position + word_length > width:\n            if word_length > width:\n                if fold:\n                    chopped_words = chop_cells(word, width)\n                    for last, line in loop_last(chopped_words):\n                        if start:\n                            append(start)\n                        if last:\n                            line_position = _cell_len(line)\n                        else:\n                            start += len(line)\n                else:\n                    if start:\n                        append(start)\n                    line_position = _cell_len(word)\n            elif line_position and start:\n                append(start)\n                line_position = _cell_len(word)\n        else:\n            line_position += _cell_len(word)\n    return divides\n\n@@ B 122 144\ndef chop_cells(text: str, max_size: int) -> List[str]:\n    \"\"\"Break text in to strings of equal (cell) length.\"\"\"\n    _get_character_cell_size = get_character_cell_size\n    characters = [\n        (character, _get_character_cell_size(character)) for character in text\n    ]\n    total_size = 0\n    lines: List[List[str]] = [[]]\n    append = lines[-1].append\n\n    for character, size in characters:\n        if total_size + size > max_size:\n            lines.append([character])\n            append = lines[-1].append\n            total_size = size\n        else:\n            total_size += size\n            append(character)\n\n    return [\"\".join(line) for line in lines]\n@@ END"
+    }
+  ]
+}

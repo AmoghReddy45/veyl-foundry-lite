@@ -1,0 +1,80 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 233
+      },
+      {
+        "outcome": {
+          "detail": {
+            "at": "treeprocessors.py:470",
+            "error": "TypeError: expected string or bytes-like object, got 'NoneType'"
+          },
+          "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -54,7 +54,7 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n \n \n _scanner = re.Scanner([\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -167,6 +167,9 @@\n                     if k == v and format == 'html':\n                         # handle boolean attributes\n                         write(f\" {v}\")\n+                    elif v is None:\n+                        # bare attribute\n+                        write(f\" {k}\")\n                     else:\n                         write(f' {k}=\"{v}\"')\n             if namespace_uri:\n",
+          "files": [
+            "markdown/extensions/attr_list.py",
+            "markdown/serializers.py"
+          ],
+          "status": "error"
+        },
+        "stream": 1,
+        "tokens": 184
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 233
+      },
+      {
+        "outcome": {
+          "detail": {
+            "at": "treeprocessors.py:470",
+            "error": "TypeError: expected string or bytes-like object, got 'NoneType'"
+          },
+          "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -54,7 +54,7 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n \n \n _scanner = re.Scanner([\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -167,6 +167,9 @@\n                     if k == v and format == 'html':\n                         # handle boolean attributes\n                         write(f\" {v}\")\n+                    elif v is None:\n+                        # bare attribute\n+                        write(f\" {k}\")\n                     else:\n                         write(f' {k}=\"{v}\"')\n             if namespace_uri:\n",
+          "files": [
+            "markdown/extensions/attr_list.py",
+            "markdown/serializers.py"
+          ],
+          "status": "error"
+        },
+        "stream": 1,
+        "tokens": 184
+      }
+    ]
+  },
+  "job": "markdown",
+  "seed": 15300,
+  "streams": [
+    {
+      "generated": 233,
+      "input": 3163,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "5c9612bc82231e6826550f1b3d65c34eda1e03da2fc84bc1f21e2e1832d16822",
+      "seconds": 12.105,
+      "seed": 15300,
+      "text": "@@ A 52 57\ndef _handle_word(s, t):\n    if t.startswith('.'):\n        return '.', t[1:]\n    if t.startswith('#'):\n        return 'id', t[1:]\n    return t, None\n\n@@ A 193 195\n            else:\n                # assign attribute `k` with `v`\n                elem.set(self.sanitize_name(k), v)\n\n@@ B 186 189\n            elif k in self.bool_options:\n                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n            else:\n                configs[k] = v\n\n@@ C 165 171\n                    else:\n                        v = _escape_attrib_html(v)\n                    if k == v and format == 'html':\n                        # handle boolean attributes\n                        write(f\" {v}\")\n                    elif v is None:\n                        # bare attribute\n                        write(f\" {k}\")\n                    else:\n                        write(f' {k}=\"{v}\"')"
+    },
+    {
+      "generated": 184,
+      "input": 3449,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "00c91007c79051d98c6af698db967633678dfe4b1b4a50c5991999e3262b24d6",
+      "seconds": 10.601,
+      "seed": 115300,
+      "text": "@@ A 52 57\ndef _handle_word(s, t):\n    if t.startswith('.'):\n        return '.', t[1:]\n    if t.startswith('#'):\n        return 'id', t[1:]\n    return t, None\n@@ A 193 195\n            else:\n                # assign attribute `k` with `v`\n                elem.set(self.sanitize_name(k), v)\n@@ C 165 171\n                    else:\n                        v = _escape_attrib_html(v)\n                    if k == v and format == 'html':\n                        # handle boolean attributes\n                        write(f\" {v}\")\n                    elif v is None:\n                        # bare attribute\n                        write(f\" {k}\")\n                    else:\n                        write(f' {k}=\"{v}\"')\n@@ END"
+    }
+  ]
+}
