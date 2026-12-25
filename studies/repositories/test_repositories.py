@@ -212,3 +212,72 @@ class PrefixTests(unittest.TestCase):
     def test_extension_binds_parent(self):
         with self.assertRaisesRegex(ValueError, "continuation parent"):
             extend({"seed": 8}, {"prior": "different"}, 2048)
+
+
+class AgentTests(unittest.TestCase):
+    def test_cli_plan(self):
+        from agent import plan
+
+        design = plan()
+        self.assertEqual(design, read(HERE / "agent.json"))
+        self.assertEqual(len(set(design["order"])), 18)
+
+    def test_capture_insertion_deletion_and_scope(self):
+        import shutil
+
+        from agent import allowed, capture, inventory
+        from agent_audit import restore
+
+        with TemporaryDirectory() as d:
+            original = Path(d) / "base"
+            path = Path("src/click/core.py")
+            (original / path).parent.mkdir(parents=True)
+            (original / path).write_text("a=1\nb=2\nc=3\n")
+            tree = Path(d) / "edit"
+            shutil.copytree(original, tree)
+            before = inventory(tree)
+            (tree / path).write_text("b=2\nc=3\nd=4\n")
+            (tree / "visible_check.py").write_text("pass\n")
+            data = capture(before, tree, original, jobs["click"])
+            self.assertEqual(data["disallowed_changes"], 1)
+            self.assertEqual(
+                restore(original, {"job": "click", **data}),
+                {str(path): (tree / path).read_text()},
+            )
+            with self.assertRaises(ValueError):
+                restore(original, {"job": "click", **data, "diff": "fake"})
+            for f in [
+                "../src/click/core.py",
+                "src/click/../../x.py",
+                "/src/click/core.py",
+                "tests/test_options.py",
+                "src/click/core.pyi",
+            ]:
+                self.assertFalse(allowed(jobs["click"], f))
+            self.assertTrue(allowed(jobs["attrs"], "src/attrs/__init__.py"))
+
+    def test_disallowed_edit_cannot_qualify(self):
+        from agent_audit import gate
+
+        row = {
+            "job": "jinja",
+            "disallowed_changes": 1,
+            "diff": "...",
+            "changes": {"f": 1},
+        }
+        with self.assertRaises(ValueError):
+            gate({"one": row}, {"one": {"result": jobs["jinja"]["expected"]}})
+
+    def test_cli_capture_omits_transcript(self):
+        from agent import decode_events
+
+        with TemporaryDirectory() as d:
+            log = Path(d) / "events"
+            log.write_text(
+                '{"type":"item.completed","item":{"type":"command_execution","command":"not published"}}\n'
+                '{"type":"turn.completed","usage":{"input_tokens":31,"output_tokens":8}}\n'
+            )
+            self.assertEqual(
+                decode_events(log),
+                ({"command_execution": 1}, {"input_tokens": 31, "output_tokens": 8}),
+            )

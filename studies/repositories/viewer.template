@@ -20,7 +20,11 @@ h3{font-size:17px;margin:18px 0 10px}
 p{margin:8px 0 18px;max-width:88ch}
 #lead{font-size:18px;max-width:78ch}
 #stats,.split,.head,.pair{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
-#stats{gap:12px;margin:25px 0}
+#stats{gap:12px;margin:18px 0 25px}
+#tabs{display:flex;gap:8px;flex-wrap:wrap}
+#tabs button{padding:8px 14px;font-size:15px}
+#tabs [aria-pressed=true]{font-weight:600;color:var(--accent);border-color:var(--accent);background:#deeee9}
+#stats.agent{grid-template-columns:1fr}
 button,select{border:1px solid #b8c3bf;font:inherit;cursor:pointer;background:#fff;color:var(--ink);border-radius:6px}
 button:hover,select:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 :focus-visible{outline:3px solid #158fc4;outline-offset:2px}
@@ -83,6 +87,10 @@ footer{padding-bottom:50px}
 <header><span class="brand">Veyl Foundry &nbsp; / &nbsp; Repository trials</span><span class="tag">Automated audit · human review pending</span></header>
 <main>
 <h1>Which repairs survive upstream tests?</h1>
+<div id="tabs" role="group" aria-label="Choose a cohort">
+<button type="button" id="local" aria-pressed="true">Qwen · Paired budgets</button>
+<button type="button" id="agent" aria-pressed="false">Codex · Full checkout</button>
+</div>
 <p id="lead"></p>
 <div id="stats" role="group" aria-label="Select a response budget"></div>
 <section>
@@ -90,7 +98,7 @@ footer{padding-bottom:50px}
 <p id="context"></p>
 <div class="split">
 <div>
-<table><thead><tr><th>Seed</th><th>Turns</th><th>Tokens</th><th>Visible</th><th>Audit</th></tr></thead><tbody id="cases"></tbody></table>
+<table><thead><tr><th id="idcol">Seed</th><th id="measure">Turns</th><th id="tokcol">Tokens</th><th>Visible</th><th>Audit</th></tr></thead><tbody id="cases"></tbody></table>
 <p class="note" id="limits"></p>
 <details><summary>Task and visible check</summary><p id="task"></p><pre id="public"></pre></details>
 <details><summary>Upstream controls</summary><pre id="controls"></pre></details>
@@ -99,7 +107,7 @@ footer{padding-bottom:50px}
 <small id="codeTitle"></small>
 <p id="verdict"></p>
 <pre id="failures" hidden></pre>
-<details><summary>Feedback for every turn</summary><pre id="history"></pre></details>
+<details><summary>Public check feedback</summary><pre id="history"></pre></details>
 <pre id="source" tabindex="0"></pre>
 <div id="probe">
 <h3>Try a different test on this patch</h3>
@@ -116,7 +124,7 @@ footer{padding-bottom:50px}
 <p id="policy"></p>
 <p class="note">Counts average over ties and random choices. The same answer is used for every submission in a repository. Adaptive rules need all six outputs per submission to choose a test. “All six” also buys every answer. Upstream tests cover the changed Python test modules only.</p>
 </section>
-<footer>Qwen3.5 27B · 4-bit MLX &nbsp; / &nbsp; Six historical changes · Eight paired seeds each. The agent received numbered excerpts and public feedback. Prior exposure during training is possible. The four-turn continuation is exploratory. All code is displayed as text.</footer>
+<footer>Six historical changes · Qwen3.5 27B 4-bit MLX received numbered excerpts. Codex had the full parent checkout. These are separate studies. Prior exposure during training is possible. The four-turn continuation is exploratory. All code is displayed as text.</footer>
 </main>
 <script id="data" type="application/json">__EVIDENCE__</script>
 <script>
@@ -125,7 +133,7 @@ const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
 const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US');
 const str=x=>JSON.stringify(x,null,2);
 const report=(id,text)=>{$(id).textContent=text};
-const arms={short:'900 tokens · 2 turns',extended:'2,048 tokens · 2 turns',continued:'2,048 tokens · 4 turns*'};
+const arms={codex:'Codex · 3 sessions per repository',short:'900 tokens · 2 turns',extended:'2,048 tokens · 2 turns',continued:'2,048 tokens · 4 turns*'};
 const rules={visible:'Visible only',boundary:'Fixed boundary',random:'Random',longest:'Longest program',disputed:'Random disputed',disagreement:'Maximum disagreement',all_six:'All six'};
 const msg={invalid:'Invalid',error:'Error',reject:'Mismatch',pass:'Pass'};
 let arm='extended',job,seed,question;
@@ -138,16 +146,25 @@ function line(parent,values){
   for(const v of values){const c=tr.insertCell();c.textContent=v}
   return tr
 }
+function caseList(j){return arm==='codex'?j.agentCases:j.cases}
 function drawStats(){
+  const agent=arm==='codex';
+  $('stats').className=agent?'agent':'';
+  $('local').setAttribute('aria-pressed',String(!agent));
+  $('agent').setAttribute('aria-pressed',String(agent));
+  report('idcol',agent?'Run':'Seed');report('measure',agent?'Sec':'Turns');report('tokcol',agent?'Output':'Tokens');
+  report('lead',agent?'Codex received a fresh parent checkout, the task and visible test. It had five minutes to find the relevant files and repair the package. These sessions differ in tooling, instructions and context from the local budget trial.':intro);
   $('stats').replaceChildren();
   for(const [key,label] of Object.entries(arms)){
+    if((key==='codex')!==agent)continue;
     const c=data.stats[key];
-    const b=button($('stats'),'',key===arm,()=>{arm=key;drawStats();drawCases();drawMethods();$('stats').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+    const b=agent?document.createElement('div'):button($('stats'),'',key===arm,()=>{arm=key;drawStats();drawCases();drawMethods();$('stats').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+    if(agent){$('stats').append(b);b.style.maxWidth='640px'}
     const title=document.createElement('strong');title.textContent=label;b.append(title);
     const big=document.createElement('b');big.textContent=c.qualified+' / '+c.attempts;b.append(big,' qualify');
     const bar=document.createElement('div');bar.className='bar';bar.setAttribute('aria-hidden','true');
     for(const n of [c.audited_pass,c.regressed]){const i=document.createElement('i');i.style.width=n/c.attempts*100+'%';bar.append(i)}
-    const detail=document.createElement('span');detail.textContent=c.audited_pass+' pass audit · '+c.regressed+' fail · '+fmt(c.tokens)+' tokens';b.append(bar,detail)
+    const detail=document.createElement('span');detail.textContent=c.audited_pass+' pass audit · '+c.regressed+' fail · '+(agent?c.multifile+' qualifying multi-file edits':fmt(c.tokens)+' tokens');b.append(bar,detail)
   }
 }
 function drawCases(){
@@ -155,20 +172,20 @@ function drawCases(){
   report('context',j.repo+' · '+(j.tests-j.skips)+' reserved tests run, '+j.skips+' skipped. The unchanged parent failed '+j.failures.length+'. The upstream reference passed all executed tests.');
   report('task',j.title);report('public',j.public+'\n\nExpected output\n'+str(j.expected));
   report('controls','Parent '+j.parent+'\nTarget '+j.target+'\n\nFailures on parent\n'+j.failures.join('\n'));
-  report('limits',arms[arm]+'. Select a seed to inspect its final edit. Invalid edits could not be applied or compiled. Only visible passers went to audit.');
-  for(const [key,trial] of Object.entries(j.cases)){
+  report('limits',arm==='codex'?'Select a session to see its patch. Output shows reported output tokens. Only visible passers went to audit.':arms[arm]+'. Select a seed to inspect its final edit. Invalid edits could not be applied or compiled. Only visible passers went to audit.');
+  for(const [key,trial] of Object.entries(caseList(j))){
     const c=trial[arm],t=c.responses,s=c.status==='pass'?data.suites[c.id]:null;
-    const tr=line('cases',['',t.length,fmt(t.reduce((x,y)=>x+y[0],0)),msg[c.status],s?(s.failed.length?'Fail':'Pass'):'—']);
+    const tr=line('cases',['',arm==='codex'?fmt(Math.round(c.seconds)):t.length,t[0][0]===null?'—':fmt(t.reduce((x,y)=>x+y[0],0)),msg[c.status],s?(s.failed.length?'Fail':'Pass'):'—']);
     tr.setAttribute('aria-current',String(key===seed));
     button(tr.cells[0],key.split('-').pop(),key===seed,()=>{seed=key;drawCases();$('cases').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
     if(s){tr.cells[3].className='pass';tr.cells[4].className=s.failed.length?'fail':'pass'}
   }
-  const c=j.cases[seed][arm],s=c.status==='pass'?data.suites[c.id]:null,bad=s?s.failed:[];
-  report('codeTitle','Seed '+seed.split('-').pop()+' · '+(c.status==='invalid'?'Raw final response':'Final patch')+' · '+c.id.slice(0,10));
+  const c=caseList(j)[seed][arm],s=c.status==='pass'?data.suites[c.id]:null,bad=s?s.failed:[];
+  report('codeTitle',(arm==='codex'?'Session ':'Seed ')+seed.split('-').pop()+' · '+(arm!=='codex'&&c.status==='invalid'?'Raw final response':'Final patch')+' · '+c.id.slice(0,10));
   report('verdict',s?(bad.length?'Passed the visible check. Failed '+bad.length+' reserved test'+(bad.length===1?'':'s')+'.':'Passed the visible check and every executed reserved test.'):'Stopped before audit · '+msg[c.status]);
   $('verdict').className=s&&!bad.length?'pass':'fail';
   $('failures').hidden=!bad.length;report('failures',bad.join('\n'));
-  report('history',c.responses.map(([n,status,detail],i)=>'Turn '+(i+1)+' · '+n+' tokens · '+msg[status]+'\n'+str(detail)).join('\n\n'));
+  report('history',arm==='codex'?c.session+' · '+c.commands+' shell commands · final output\n'+str(c.responses[0][2]):c.responses.map(([n,status,detail],i)=>'Turn '+(i+1)+' · '+n+' tokens · '+msg[status]+'\n'+str(detail)).join('\n\n'));
   $('source').replaceChildren();
   for(const text of data.diffs[c.id].split('\n')){
     const span=document.createElement('span');span.textContent=text||' ';
@@ -181,7 +198,7 @@ function drawCases(){
 }
 function drawProbe(){
   const j=data.repos[job],plan=data.plans[arm][job],choice=plan.choices,b=choice.boundary[0];
-  const x=data.probes[j.cases[seed][arm].id],q=question;
+  const x=data.probes[caseList(j)[seed][arm].id],q=question;
   $('questions').replaceChildren();
   j.probes.forEach((unused,i)=>button($('questions'),'Q'+(i+1),i===q,()=>{question=i;drawProbe();$('questions').children[i].focus({preventScroll:true})}));
   const summary='Q'+(b+1)+' is the fixed boundary. '+j.reason+' Maximum disagreement selects '+choice.disagreement.map(i=>'Q'+(i+1)).join(' / ')+'. ';
@@ -201,16 +218,19 @@ function drawMethods(){
 for(const [key,j] of Object.entries(data.repos))$('job').add(new Option(j.repo,key));
 function pick(){
   job=$('job').value;
-  const all=Object.keys(data.repos[job].cases);
-  const audit=k=>data.suites[data.repos[job].cases[k][arm].id];
+  const all=Object.keys(caseList(data.repos[job]));
+  const audit=k=>data.suites[caseList(data.repos[job])[k][arm].id];
   seed=all.find(k=>audit(k)?.failed.length)||all.find(k=>audit(k))||all[0];drawCases()
 }
 $('job').onchange=pick;
 const {short:a,extended:b,continued:c}=data.stats;
-report('lead','Raising the response limit from 900 to 2,048 tokens took visible passes from '+a.qualified+' to '+b.qualified+' in 48 paired trials. Allowing two more attempts brought the total to '+c.qualified+'. Select a budget to follow a repair from public feedback to the exact tests it failed.');
+const intro='Raising the response limit from 900 to 2,048 tokens took visible passes from '+a.qualified+' to '+b.qualified+' in 48 paired trials. Allowing two more attempts brought the total to '+c.qualified+'. Select a budget to follow a repair from public feedback to the exact tests it failed.';
 const example=Object.keys(data.repos).find(k=>Object.values(data.repos[k].cases).some(t=>data.suites[t.extended.id]?.failed.length));
 if(example)$('job').value=example;
-drawStats();pick();drawMethods();
+function switchTo(key){arm=key;drawStats();pick();drawMethods()}
+$('agent').onclick=()=>switchTo('codex');
+$('local').onclick=()=>switchTo('extended');
+switchTo(arm);
 </script>
 </body>
 </html>

@@ -3,10 +3,12 @@
 import argparse
 import json
 
+from agent_audit import attempts, gate
+from agent_audit import verify as verify_agents
 from analysis import verify
 from evaluate import ARMS, last, load_run
 from jobs import jobs
-from patching import HERE, digest
+from patching import HERE, digest, read
 from study import require
 
 
@@ -64,14 +66,48 @@ def evidence(folder):
         methods[arm] = {
             k: p[k] for k in ("strategies", "paired", "repos", "n", "passed")
         }
+    folder = HERE / "agents"
+    codex = verify_agents(folder)
+    allocation = read(folder / "selection.json")
+    agents = attempts(folder)
+    graded = gate(agents, allocation["visible"])
+    for repo in repos.values():
+        repo["agentCases"] = {}
+    for key, t in agents.items():
+        end = last(graded[key], "codex")
+        code = digest([t["job"], t["diff"]])
+        diffs[code] = t["diff"]
+        repos[t["job"]]["agentCases"][key] = {
+            "codex": {
+                "id": code,
+                "status": end["status"],
+                "session": t["status"],
+                "seconds": t["seconds"],
+                "commands": t["tools"].get("command_execution", 0),
+                "responses": [
+                    [t["usage"].get("output_tokens"), end["status"], end["detail"]]
+                ],
+            }
+        }
+    p = codex["policies"]["primary"]
+    methods["codex"] = {
+        k: p[k] for k in ("strategies", "paired", "repos", "n", "passed")
+    }
+    report["counts"]["codex"] = {
+        "attempts": len(agents),
+        "qualified": p["n"],
+        "audited_pass": p["passed"],
+        "regressed": p["n"] - p["passed"],
+        "multifile": codex["multifile"],
+    }
     return {
         "stats": report["counts"],
         "methods": methods,
         "repos": repos,
         "diffs": diffs,
-        "plans": selection["plans"],
-        "probes": selection["outputs"],
-        "suites": suites,
+        "plans": {**selection["plans"], "codex": allocation["plans"]},
+        "probes": {**selection["outputs"], **allocation["outputs"]},
+        "suites": {**suites, **read(folder / "audit.json")["suites"]},
     }
 
 

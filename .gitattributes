@@ -8,3 +8,4 @@ studies/repositories/licenses/** whitespace=-blank-at-eol
 studies/repositories/records/** linguist-generated=true
 studies/repositories/index.html linguist-generated=true
 studies/repositories/incremental/** linguist-generated=true
+studies/repositories/agents/** linguist-generated=true

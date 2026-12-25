@@ -10,6 +10,8 @@ From the Foundry Lite root, run these commands with Python 3.11–3.13. No depen
 cd studies/repositories
 python3 -m unittest -v test_repositories.py
 python3 analysis.py
+python3 stateful.py
+python3 agent_audit.py
 python3 check.py
 python3 viewer.py --check
 ```
@@ -31,6 +33,8 @@ py="$work/venv/bin/python"
 "$py" runtime.py "$work" --download
 "$py" feasibility.py "$work"
 "$py" evaluate.py "$work"
+"$py" stateful.py --work "$work"
+"$py" agent_audit.py --work "$work"
 ```
 
 This executes untrusted model-generated patches. Inspect the [worker](worker.py) and [runner](runtime.py) first. Use a machine without sensitive data. The worker starts with isolated Python, installs a default-deny macOS Seatbelt profile, checks that the grader source is unreadable and verifies the package import path. It can read its checkout, interpreter and dependency paths, write to scratch and discard output via `/dev/null`. It has no network allowance. There are CPU, file and subprocess wall-time limits. There is no hard memory quota. Candidate and test code share an interpreter within each run. This harness is intended for these recorded samples and offers no protection against a determined adversary. Live execution fails closed where the sandbox is unavailable.
@@ -54,12 +58,30 @@ mkdir "$work/records"
 cp -R records/model.json records/development "$work/records/"
 "$ml" collect.py "$work" "$models"
 "$ml" extend.py "$work" "$models"
+"$ml" stateful.py --work "$work" --generate "$models"
 "$py" evaluate.py "$work" --record
 "$py" analysis.py "$work/records" --record
 "$py" check.py "$work/records"
+"$py" stateful.py --work "$work" --record
 ```
 
 Use [collect.py](collect.py) with `--dev` in a separate empty run if you want to repeat the budget calibration. The shipped lock includes development timing. Regenerating development data requires a new lock. Use a disposable copy of the study, retain its original lock and controls separately, and run `study.py "$work" --freeze` there with those two output paths vacant before starting evaluation. Generation can vary with hardware and numerical kernels. The reproducibility claim concerns replay of the recorded submissions.
+
+## Two exploratory checks
+
+[Working-copy repairs](stateful.json) branch off the second extended turn whenever an applied edit returned the wrong result or raised an exception. One fresh prompt contains the same regions in the edited source with remapped line numbers plus the latest public feedback. Compare that single incremental repair with turn three of the full-rewrite trajectory at the same seed and cap. Both results are scored against the original parent. The intervention changes prompt content and length as well as edit semantics. It was chosen after inspecting public errors. Its [matched outcomes](incremental/results.json) never enter the primary comparison.
+
+The [Codex cohort](AGENT.md) uses fresh sessions on complete public parent checkouts. [agent.py](agent.py) generates the visible check and request and saves only the final edits, session status, aggregate event counts and usage. The runner omits the reference checkout, historical Git data and our scoring files from each supplied working copy. A successful CLI exit alone never earns credit. [agent_audit.py](agent_audit.py) reconstructs each final submission from parent-relative replacement operations, verifies the unified diff, then uses the same public and reserved workers. The observed task is closer to repository work than the localized prompt. Time, model, available tests, tools and context all change together.
+
+To sample new Codex sessions, the command below uses the authenticated CLI and can consume a substantial usage allowance. It requires the exact CLI version in [agent.json](agent.json) and the earlier fresh replay environment. Run it only with appropriate account permission. The checkout is disposable. The CLI workspace-write sandbox is distinct from the stricter evaluation worker. A new hosted run can produce a different patch.
+
+```sh
+"$py" agent.py "$work"
+"$py" agent_audit.py --work "$work" --record
+"$py" check.py --agents "$work/agents"
+```
+
+The JSONL events are temporary. Transport errors before a tool action may leave private diagnostic files under the work directory. No raw sessions, private diagnostic files, account IDs, model reasoning or authentication data are released. The [saved submissions](agents/attempts) suffice to regrade each final filesystem change. Replaying past tool calls or reconstructing every model decision is outside the evidence available here.
 
 ## How the comparisons work
 

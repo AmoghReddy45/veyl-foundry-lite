@@ -42,10 +42,8 @@ def verify(folder):
     pins = read(ROOT / "pins.json")
     controls = read(ROOT / "controls.json")
     allocation = read(folder / "selection.json")
-    pool = allocation["outputs"]
     measured = read(folder / "audit.json")["suites"]
     rosters = read(ROOT / "tests.json")
-    jobs = read(ROOT / "questions.json")
     check(set(controls), set(rosters))
     for name, r in rosters.items():
         for ref in ["target", "parent"]:
@@ -81,7 +79,6 @@ def verify(folder):
             else:
                 key = None
             groups[n][arm].append(key)
-    deltas = []
     for arm in ["short", "extended", "continued"]:
         keys = [k for n in groups for k in groups[n][arm]]
         check(len(keys), 48)
@@ -90,11 +87,25 @@ def verify(folder):
             result["counts"][arm]["audited_pass"],
             sum(x is not None and not measured[x]["failed"] for x in keys),
         )
-    summary = result["policies"]["primary"]
+        verify_choices(
+            result["policies"]["primary" if arm == "extended" else arm],
+            {n: g[arm] for n, g in groups.items()},
+            8,
+            allocation["outputs"],
+            allocation["plans"][arm],
+            measured,
+        )
+    print("Recomputed three local arms and seven rules by enumeration.")
+
+
+def verify_choices(summary, groups, size, pool, plans, measured):
+    controls = read(ROOT / "controls.json")
+    jobs = read(ROOT / "questions.json")
     outcomes = Counter()
+    deltas = []
     for name, arms in groups.items():
-        check(len(arms["extended"]), 8)
-        keys = list(filter(None, arms["extended"]))
+        check(len(arms), size)
+        keys = list(filter(None, arms))
         if not keys:
             continue
         q = range(6)
@@ -110,7 +121,7 @@ def verify(folder):
             )
             for i in q
         ]
-        check(pairs, allocation["plans"]["extended"][name]["pairs"])
+        check(pairs, plans[name]["pairs"])
         methods = {
             "visible": [[]],
             "random": [[i] for i in q],
@@ -142,10 +153,53 @@ def verify(folder):
     for m, v in outcomes.items():
         check(summary["strategies"][m]["wrong"], v)
     check(summary["paired"]["delta"], mean(deltas) if deltas else None)
+
+
+def verify_agents(folder):
+    controls = read(ROOT / "controls.json")
+    tests = read(ROOT / "tests.json")
+    result = read(folder / "results.json")
+    allocation = read(folder / "selection.json")
+    measured = read(folder / "audit.json")["suites"]
+    groups = {n: [] for n in controls}
+    for f in sorted((folder / "attempts").glob("*.json")):
+        data = read(f)
+        n = data["job"]
+        ok = (
+            data["diff"]
+            and not data["disallowed_changes"]
+            and sha(allocation["visible"][f.stem])
+            == sha(controls[n]["target"]["visible"])
+        )
+        key = None
+        if ok:
+            key = sha([n, data["diff"]])
+            audit = measured[key]
+            check(audit["roster"], sha(tests[n]))
+            check(audit["skipped"], controls[n]["target"]["suite"]["skipped"])
+            check(set(audit["failed"]) <= set(tests[n]), True)
+        groups[n].append(key)
+    keys = [v for group in groups.values() for v in group if v]
+    check(len(keys), result["public"].get("pass", 0))
+    check(sum(not measured[v]["failed"] for v in keys), result["audits"].get("pass", 0))
+    verify_choices(
+        result["policies"]["primary"],
+        groups,
+        3,
+        allocation["outputs"],
+        allocation["plans"],
+        measured,
+    )
     print(
-        "Verified the three budget yields, named upstream tests and seven decision rules by enumeration."
+        "Recomputed agent eligibility, reserved passes and seven rules by enumeration."
     )
 
 
 if __name__ == "__main__":
-    verify(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "records")
+    if len(sys.argv) == 1:
+        verify(ROOT / "records")
+        verify_agents(ROOT / "agents")
+    elif len(sys.argv) == 3 and sys.argv[1] == "--agents":
+        verify_agents(Path(sys.argv[2]))
+    else:
+        verify(Path(sys.argv[1]))
