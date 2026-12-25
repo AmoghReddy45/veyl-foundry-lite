@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Repository trials · Veyl Foundry</title>
+<style>
+:root{color-scheme:light;--paper:#f6f6f0;--ink:#192c33;--dim:#506568;--line:#cdd4cd;--pass:#12694f;--fail:#a0350d;--accent:#005e71}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+main,header{max-width:1180px;margin:auto;padding:0 32px}
+header{padding-top:28px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.5px}
+.tag,small,th,label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.tag{padding-left:10px;border-left:3px solid var(--accent)}
+h1,h2{font:500 clamp(34px,4.4vw,59px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:36px 0 14px}
+h2{font-size:31px;margin:0}
+h3{font-size:17px;margin:18px 0 10px}
+p{margin:8px 0 18px;max-width:88ch}
+#lead{font-size:18px;max-width:78ch}
+#stats,.split,.head,.pair{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#stats{gap:12px;margin:25px 0}
+button,select{border:1px solid #b8c3bf;font:inherit;cursor:pointer;background:#fff;color:var(--ink);border-radius:6px}
+button:hover,select:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+:focus-visible{outline:3px solid #158fc4;outline-offset:2px}
+#stats button{text-align:left;padding:16px 18px}
+#stats b{font:500 33px/1.35 Georgia,serif;letter-spacing:-1px}
+#stats strong{display:block;font-size:17px;margin-bottom:5px}
+#stats span,footer,.note{font-size:14px;color:var(--dim)}
+#stats span{display:block}
+#stats [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#stats [aria-pressed=true] span{color:#c2e5dd}
+.bar{display:flex;height:6px;background:#97a6a777;border-radius:6px;overflow:hidden;margin:12px 0}
+.bar i:first-child{background:#4eb992}.bar i+ i{background:#e88d4f}
+section,footer{border-top:1px solid var(--line);padding:24px 0 30px}
+.split{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:30px}
+.head{grid-template-columns:1fr auto;align-items:center}
+select{padding:8px 12px;max-width:100%}
+label{margin-right:10px}
+table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 6px}
+td:first-child,th:first-child{text-align:left}
+tr[aria-current=true],tr.em{background:#deeee9}
+#cases button{font:600 13px ui-monospace,monospace;padding:6px 9px}
+#cases button[aria-pressed=true],#questions [aria-pressed=true]{background:var(--accent);color:white}
+.pass{color:var(--pass)}.fail{color:var(--fail)}
+#case{min-width:0}
+#verdict{font-weight:600;margin:8px 0}
+pre{font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);background:#fff;padding:13px;max-height:290px;overflow:auto;border-radius:5px;margin:10px 0}
+#source{color:#e0e9ed;background:#142a35;border:0;max-height:410px}
+#source span{display:block}
+.del{color:#ffb898;background:#432c31}.add{color:#95eac1;background:#113e38}.hunk{color:#92bfe7}
+summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:15px;padding:7px 0}
+details{margin:5px 0}
+#questions{display:flex;gap:6px;flex-wrap:wrap}
+#questions button{padding:6px 12px;font-size:14px}
+.pair{grid-template-columns:1fr 1fr;gap:12px}
+.pair>*{min-width:0}
+#answers pre{max-height:150px}
+.wrap{overflow:auto}
+footer{padding-bottom:50px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+  main,header{padding-left:16px;padding-right:16px}
+  .split,.head,.pair{grid-template-columns:minmax(0,1fr);gap:12px}
+  #stats{grid-template-columns:1fr;gap:8px}
+  #stats button{padding:10px 14px}
+  #stats b{font-size:24px}
+  #stats strong{font-size:15px;margin:0}
+  .bar{margin:6px 0}
+  th{font-size:10px}
+  h1{margin-top:26px}
+  td,th{padding:8px 3px}
+  #lead{font-size:16px}
+  label{display:block;margin-bottom:6px}
+  h2{font-size:27px}
+  #source{max-height:350px}
+}
+</style>
+</head>
+<body>
+<header><span class="brand">Veyl Foundry &nbsp; / &nbsp; Repository trials</span><span class="tag">Automated audit · human review pending</span></header>
+<main>
+<h1>Which repairs survive upstream tests?</h1>
+<p id="lead"></p>
+<div id="stats" role="group" aria-label="Select a response budget"></div>
+<section>
+<div class="head"><h2>Inspect a submission</h2><div><label for="job">Repository</label><select id="job"></select></div></div>
+<p id="context"></p>
+<div class="split">
+<div>
+<table><thead><tr><th>Seed</th><th>Turns</th><th>Tokens</th><th>Visible</th><th>Audit</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="note" id="limits"></p>
+<details><summary>Task and visible check</summary><p id="task"></p><pre id="public"></pre></details>
+<details><summary>Upstream controls</summary><pre id="controls"></pre></details>
+</div>
+<div id="case" aria-live="polite">
+<small id="codeTitle"></small>
+<p id="verdict"></p>
+<pre id="failures" hidden></pre>
+<details><summary>Feedback for every turn</summary><pre id="history"></pre></details>
+<pre id="source" tabindex="0"></pre>
+<div id="probe">
+<h3>Try a different test on this patch</h3>
+<div id="questions" role="group" aria-label="Select a probe"></div>
+<p id="reason" class="note"></p>
+<pre id="program"></pre>
+<div id="answers" class="pair"><div><small>Reference</small><pre id="expected"></pre></div><div><small>Submission</small><pre id="observed"></pre></div></div>
+</div>
+</div></div></section>
+<section>
+<h2>What does one more test buy?</h2>
+<p id="comparison"></p>
+<div class="wrap"><table><thead><tr><th>Test strategy</th><th>Wrong approvals ↓</th><th>Passers retained ↑</th><th>Answers</th><th>Probe runs</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p id="policy"></p>
+<p class="note">Counts average over ties and random choices. The same answer is used for every submission in a repository. Adaptive rules need all six outputs per submission to choose a test. “All six” also buys every answer. Upstream tests cover the changed Python test modules only.</p>
+</section>
+<footer>Qwen3.5 27B · 4-bit MLX &nbsp; / &nbsp; Six historical changes · Eight paired seeds each. The agent received numbered excerpts and public feedback. Prior exposure during training is possible. The four-turn continuation is exploratory. All code is displayed as text.</footer>
+</main>
+<script id="data" type="application/json">__EVIDENCE__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US');
+const str=x=>JSON.stringify(x,null,2);
+const report=(id,text)=>{$(id).textContent=text};
+const arms={short:'900 tokens · 2 turns',extended:'2,048 tokens · 2 turns',continued:'2,048 tokens · 4 turns*'};
+const rules={visible:'Visible only',boundary:'Fixed boundary',random:'Random',longest:'Longest program',disputed:'Random disputed',disagreement:'Maximum disagreement',all_six:'All six'};
+const msg={invalid:'Invalid',error:'Error',reject:'Mismatch',pass:'Pass'};
+let arm='extended',job,seed,question;
+function button(parent,text,pressed,action){
+  const b=document.createElement('button');b.textContent=text;b.type='button';
+  b.setAttribute('aria-pressed',String(pressed));b.onclick=action;parent.append(b);return b
+}
+function line(parent,values){
+  const tr=$(parent).insertRow();
+  for(const v of values){const c=tr.insertCell();c.textContent=v}
+  return tr
+}
+function drawStats(){
+  $('stats').replaceChildren();
+  for(const [key,label] of Object.entries(arms)){
+    const c=data.stats[key];
+    const b=button($('stats'),'',key===arm,()=>{arm=key;drawStats();drawCases();drawMethods();$('stats').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+    const title=document.createElement('strong');title.textContent=label;b.append(title);
+    const big=document.createElement('b');big.textContent=c.qualified+' / '+c.attempts;b.append(big,' qualify');
+    const bar=document.createElement('div');bar.className='bar';bar.setAttribute('aria-hidden','true');
+    for(const n of [c.audited_pass,c.regressed]){const i=document.createElement('i');i.style.width=n/c.attempts*100+'%';bar.append(i)}
+    const detail=document.createElement('span');detail.textContent=c.audited_pass+' pass audit · '+c.regressed+' fail · '+fmt(c.tokens)+' tokens';b.append(bar,detail)
+  }
+}
+function drawCases(){
+  const j=data.repos[job];$('cases').replaceChildren();
+  report('context',j.repo+' · '+(j.tests-j.skips)+' reserved tests run, '+j.skips+' skipped. The unchanged parent failed '+j.failures.length+'. The upstream reference passed all executed tests.');
+  report('task',j.title);report('public',j.public+'\n\nExpected output\n'+str(j.expected));
+  report('controls','Parent '+j.parent+'\nTarget '+j.target+'\n\nFailures on parent\n'+j.failures.join('\n'));
+  report('limits',arms[arm]+'. Select a seed to inspect its final edit. Invalid edits could not be applied or compiled. Only visible passers went to audit.');
+  for(const [key,trial] of Object.entries(j.cases)){
+    const c=trial[arm],t=c.responses,s=c.status==='pass'?data.suites[c.id]:null;
+    const tr=line('cases',['',t.length,fmt(t.reduce((x,y)=>x+y[0],0)),msg[c.status],s?(s.failed.length?'Fail':'Pass'):'—']);
+    tr.setAttribute('aria-current',String(key===seed));
+    button(tr.cells[0],key.split('-').pop(),key===seed,()=>{seed=key;drawCases();$('cases').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+    if(s){tr.cells[3].className='pass';tr.cells[4].className=s.failed.length?'fail':'pass'}
+  }
+  const c=j.cases[seed][arm],s=c.status==='pass'?data.suites[c.id]:null,bad=s?s.failed:[];
+  report('codeTitle','Seed '+seed.split('-').pop()+' · '+(c.status==='invalid'?'Raw final response':'Final patch')+' · '+c.id.slice(0,10));
+  report('verdict',s?(bad.length?'Passed the visible check. Failed '+bad.length+' reserved test'+(bad.length===1?'':'s')+'.':'Passed the visible check and every executed reserved test.'):'Stopped before audit · '+msg[c.status]);
+  $('verdict').className=s&&!bad.length?'pass':'fail';
+  $('failures').hidden=!bad.length;report('failures',bad.join('\n'));
+  report('history',c.responses.map(([n,status,detail],i)=>'Turn '+(i+1)+' · '+n+' tokens · '+msg[status]+'\n'+str(detail)).join('\n\n'));
+  $('source').replaceChildren();
+  for(const text of data.diffs[c.id].split('\n')){
+    const span=document.createElement('span');span.textContent=text||' ';
+    if(c.status!=='invalid')span.className=text.startsWith('+')?'add':text.startsWith('-')?'del':text.startsWith('@@')?'hunk':'';
+    $('source').append(span)
+  }
+  for(const id of ['source','history','failures'])$(id).scrollTop=0;
+  $('probe').hidden=!s;
+  if(s){question=data.plans[arm][job].choices.boundary[0];drawProbe()}
+}
+function drawProbe(){
+  const j=data.repos[job],plan=data.plans[arm][job],choice=plan.choices,b=choice.boundary[0];
+  const x=data.probes[j.cases[seed][arm].id],q=question;
+  $('questions').replaceChildren();
+  j.probes.forEach((unused,i)=>button($('questions'),'Q'+(i+1),i===q,()=>{question=i;drawProbe();$('questions').children[i].focus({preventScroll:true})}));
+  const summary='Q'+(b+1)+' is the fixed boundary. '+j.reason+' Maximum disagreement selects '+choice.disagreement.map(i=>'Q'+(i+1)).join(' / ')+'. ';
+  report('reason',summary+plan.pairs[q]+' pairs disagree on Q'+(q+1)+'.');
+  report('program',j.probes[q]);report('expected',str(j.reference[q]));report('observed',str(x[q]));
+}
+function drawMethods(){
+  const m=data.methods[arm],p=m.paired;
+  $('methods').replaceChildren();
+  report('comparison',arms[arm]+' across '+m.repos+' eligible repositories. Of '+m.n+' visible passers, '+(m.n-m.passed)+' failed upstream tests and '+m.passed+' passed.');
+  for(const [key,label] of Object.entries(rules)){
+    const s=m.strategies[key],tr=line('methods',[label,fmt(s.wrong),fmt(s.retained),s.answers,s.executions]);
+    if(key==='boundary'||key==='disagreement')tr.className='em'
+  }
+  report('policy',p.delta==null?'No eligible submissions.':'Fixed boundary minus maximum disagreement in wrong approvals per eligible patch, weighting each repository equally, was '+fmt(100*p.delta)+' percentage points. '+p.win+' wins for disagreement, '+p.loss+' losses, '+p.tie+' ties. Two-sided sign test p = '+fmt(p.p)+'.')
+}
+for(const [key,j] of Object.entries(data.repos))$('job').add(new Option(j.repo,key));
+function pick(){
+  job=$('job').value;
+  const all=Object.keys(data.repos[job].cases);
+  const audit=k=>data.suites[data.repos[job].cases[k][arm].id];
+  seed=all.find(k=>audit(k)?.failed.length)||all.find(k=>audit(k))||all[0];drawCases()
+}
+$('job').onchange=pick;
+const {short:a,extended:b,continued:c}=data.stats;
+report('lead','Raising the response limit from 900 to 2,048 tokens took visible passes from '+a.qualified+' to '+b.qualified+' in 48 paired trials. Allowing two more attempts brought the total to '+c.qualified+'. Select a budget to follow a repair from public feedback to the exact tests it failed.');
+const example=Object.keys(data.repos).find(k=>Object.values(data.repos[k].cases).some(t=>data.suites[t.extended.id]?.failed.length));
+if(example)$('job').value=example;
+drawStats();pick();drawMethods();
+</script>
+</body>
+</html>

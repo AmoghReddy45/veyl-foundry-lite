@@ -3,3 +3,8 @@ studies/moov/patches/*.diff -text whitespace=-blank-at-eol,-space-before-tab
 studies/index.html linguist-generated=true
 studies/workflows/index.html linguist-generated=true
 studies/workflows/records/** linguist-generated=true
+
+studies/repositories/licenses/** whitespace=-blank-at-eol
+studies/repositories/records/** linguist-generated=true
+studies/repositories/index.html linguist-generated=true
+studies/repositories/incremental/** linguist-generated=true
