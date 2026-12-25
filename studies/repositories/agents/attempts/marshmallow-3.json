@@ -1,0 +1,115 @@
+{
+  "changes": {
+    "src/marshmallow/decorators.py": [
+      [
+        85,
+        86,
+        [
+          "def validates(*field_names: str) -> Callable[..., Any]:\n"
+        ]
+      ],
+      [
+        88,
+        89,
+        [
+          "    :param field_names: Names of the fields to validate. The method receives\n",
+          "        each value separately with its external key as the keyword argument\n",
+          "        ``data_key``.\n"
+        ]
+      ],
+      [
+        90,
+        91,
+        [
+          "    return set_hook(None, VALIDATES, field_names=field_names)\n"
+        ]
+      ]
+    ],
+    "src/marshmallow/schema.py": [
+      [
+        1120,
+        1120,
+        [
+          "        items = data if many else (data,)\n"
+        ]
+      ],
+      [
+        1122,
+        1123,
+        [
+          "            for field_name in validator_kwargs[\"field_names\"]:\n",
+          "                try:\n",
+          "                    field_obj = self.fields[field_name]\n",
+          "                except KeyError as error:\n",
+          "                    if field_name in self.declared_fields:\n",
+          "                        continue\n",
+          "                    raise ValueError(f'\"{field_name}\" field does not exist.') from error\n"
+        ]
+      ],
+      [
+        1124,
+        1136,
+        [
+          "                data_key = (\n",
+          "                    field_obj.data_key if field_obj.data_key is not None else field_name\n",
+          "                )\n",
+          "                attribute = field_obj.attribute or field_name\n",
+          "                validate_field = functools.partial(validator, data_key=data_key)\n",
+          "                for idx, item in enumerate(items):\n"
+        ]
+      ],
+      [
+        1137,
+        1138,
+        [
+          "                        value = item[attribute]\n"
+        ]
+      ],
+      [
+        1139,
+        1156,
+        [
+          "                        continue\n"
+        ]
+      ],
+      [
+        1157,
+        1158,
+        [
+          "                        getter_func=validate_field,\n"
+        ]
+      ],
+      [
+        1161,
+        1161,
+        [
+          "                        index=idx if many and self.opts.index_errors else None,\n"
+        ]
+      ],
+      [
+        1163,
+        1164,
+        [
+          "                        item.pop(attribute, None)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/marshmallow/decorators.py\n+++ b/src/marshmallow/decorators.py\n@@ -83,12 +83,14 @@\n     __marshmallow_hook__: dict[str, list[tuple[bool, Any]]] | None = None\n \n \n-def validates(field_name: str) -> Callable[..., Any]:\n+def validates(*field_names: str) -> Callable[..., Any]:\n     \"\"\"Register a field validator.\n \n-    :param field_name: Name of the field that the method validates.\n-    \"\"\"\n-    return set_hook(None, VALIDATES, field_name=field_name)\n+    :param field_names: Names of the fields to validate. The method receives\n+        each value separately with its external key as the keyword argument\n+        ``data_key``.\n+    \"\"\"\n+    return set_hook(None, VALIDATES, field_names=field_names)\n \n \n def validates_schema(\n--- a/src/marshmallow/schema.py\n+++ b/src/marshmallow/schema.py\n@@ -1118,50 +1118,36 @@\n         )\n \n     def _invoke_field_validators(self, *, error_store: ErrorStore, data, many: bool):\n+        items = data if many else (data,)\n         for attr_name, _, validator_kwargs in self._hooks[VALIDATES]:\n             validator = getattr(self, attr_name)\n-            field_name = validator_kwargs[\"field_name\"]\n-\n-            try:\n-                field_obj = self.fields[field_name]\n-            except KeyError as error:\n-                if field_name in self.declared_fields:\n-                    continue\n-                raise ValueError(f'\"{field_name}\" field does not exist.') from error\n-\n-            data_key = (\n-                field_obj.data_key if field_obj.data_key is not None else field_name\n-            )\n-            if many:\n-                for idx, item in enumerate(data):\n+            for field_name in validator_kwargs[\"field_names\"]:\n+                try:\n+                    field_obj = self.fields[field_name]\n+                except KeyError as error:\n+                    if field_name in self.declared_fields:\n+                        continue\n+                    raise ValueError(f'\"{field_name}\" field does not exist.') from error\n+\n+                data_key = (\n+                    field_obj.data_key if field_obj.data_key is not None else field_name\n+                )\n+                attribute = field_obj.attribute or field_name\n+                validate_field = functools.partial(validator, data_key=data_key)\n+                for idx, item in enumerate(items):\n                     try:\n-                        value = item[field_obj.attribute or field_name]\n+                        value = item[attribute]\n                     except KeyError:\n-                        pass\n-                    else:\n-                        validated_value = self._call_and_store(\n-                            getter_func=validator,\n-                            data=value,\n-                            field_name=data_key,\n-                            error_store=error_store,\n-                            index=(idx if self.opts.index_errors else None),\n-                        )\n-                        if validated_value is missing:\n-                            item.pop(field_name, None)\n-            else:\n-                try:\n-                    value = data[field_obj.attribute or field_name]\n-                except KeyError:\n-                    pass\n-                else:\n+                        continue\n                     validated_value = self._call_and_store(\n-                        getter_func=validator,\n+                        getter_func=validate_field,\n                         data=value,\n                         field_name=data_key,\n                         error_store=error_store,\n+                        index=idx if many and self.opts.index_errors else None,\n                     )\n                     if validated_value is missing:\n-                        data.pop(field_name, None)\n+                        item.pop(attribute, None)\n \n     def _invoke_schema_validators(\n         self,\n",
+  "disallowed_changes": 0,
+  "id": "marshmallow-3",
+  "job": "marshmallow",
+  "prompt": "784f37da756f089b1d16ce7ab63a3787594fb0e38b84c5972d5dd65393203584",
+  "seconds": 50.985,
+  "status": "complete",
+  "tools": {
+    "command_execution": 7
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 110407,
+    "input_tokens": 120936,
+    "output_tokens": 1928,
+    "reasoning_output_tokens": 16
+  }
+}

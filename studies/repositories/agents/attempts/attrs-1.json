@@ -1,0 +1,163 @@
+{
+  "changes": {
+    "src/attr/_make.py": [
+      [
+        116,
+        117,
+        [
+          "    kw_only=None,\n"
+        ]
+      ],
+      [
+        376,
+        377,
+        [
+          "    cls,\n",
+          "    these,\n",
+          "    auto_attribs,\n",
+          "    kw_only,\n",
+          "    collect_by_mro,\n",
+          "    field_transformer,\n",
+          "    force_kw_only=True,\n"
+        ]
+      ],
+      [
+        432,
+        433,
+        [
+          "        fca(attr_name, ca, anns.get(attr_name), kw_only, force_kw_only)\n",
+          "        for attr_name, ca in ca_list\n"
+        ]
+      ],
+      [
+        444,
+        446,
+        [
+          "    if kw_only and force_kw_only:\n"
+        ]
+      ],
+      [
+        677,
+        677,
+        [
+          "        force_kw_only=True,\n"
+        ]
+      ],
+      [
+        685,
+        685,
+        [
+          "            force_kw_only,\n"
+        ]
+      ],
+      [
+        1354,
+        1354,
+        [
+          "    force_kw_only=True,\n"
+        ]
+      ],
+      [
+        1472,
+        1472,
+        [
+          "            force_kw_only,\n"
+        ]
+      ],
+      [
+        2518,
+        2519,
+        [
+          "    def from_counting_attr(\n",
+          "        cls,\n",
+          "        name: str,\n",
+          "        ca: _CountingAttr,\n",
+          "        type=None,\n",
+          "        kw_only=False,\n",
+          "        force_kw_only=False,\n",
+          "    ):\n"
+        ]
+      ],
+      [
+        2525,
+        2525,
+        [
+          "\n",
+          "        if ca.kw_only is not None and not (kw_only and force_kw_only):\n",
+          "            kw_only = ca.kw_only\n",
+          "\n"
+        ]
+      ],
+      [
+        2537,
+        2538,
+        [
+          "            kw_only,\n"
+        ]
+      ]
+    ],
+    "src/attr/_next_gen.py": [
+      [
+        36,
+        36,
+        [
+          "    force_kw_only=False,\n"
+        ]
+      ],
+      [
+        216,
+        218,
+        [
+          "            Make new attributes keyword-only by default in the generated\n",
+          "            ``__init__``. Inherited attributes retain their original setting.\n",
+          "\n",
+          "        force_kw_only (bool):\n",
+          "            If *kw_only* is also True, make all attributes keyword-only,\n",
+          "            including inherited attributes and those with ``kw_only=False``.\n",
+          "            Defaults to True for `attr.s`.\n"
+        ]
+      ],
+      [
+        358,
+        358,
+        [
+          "            force_kw_only=force_kw_only,\n"
+        ]
+      ],
+      [
+        426,
+        427,
+        [
+          "    kw_only=None,\n"
+        ]
+      ],
+      [
+        552,
+        555,
+        [
+          "        kw_only (bool | None):\n",
+          "            Make this attribute keyword-only in the generated ``__init__``.\n",
+          "            If None, use the class setting.\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/attr/_make.py\n+++ b/src/attr/_make.py\n@@ -114,7 +114,7 @@\n     type=None,\n     converter=None,\n     factory=None,\n-    kw_only=False,\n+    kw_only=None,\n     eq=None,\n     order=None,\n     on_setattr=None,\n@@ -374,7 +374,13 @@\n \n \n def _transform_attrs(\n-    cls, these, auto_attribs, kw_only, collect_by_mro, field_transformer\n+    cls,\n+    these,\n+    auto_attribs,\n+    kw_only,\n+    collect_by_mro,\n+    field_transformer,\n+    force_kw_only=True,\n ) -> _Attributes:\n     \"\"\"\n     Transform all `_CountingAttr`s on a class into `Attribute`s.\n@@ -430,7 +436,8 @@\n \n     fca = Attribute.from_counting_attr\n     own_attrs = [\n-        fca(attr_name, ca, anns.get(attr_name)) for attr_name, ca in ca_list\n+        fca(attr_name, ca, anns.get(attr_name), kw_only, force_kw_only)\n+        for attr_name, ca in ca_list\n     ]\n \n     if collect_by_mro:\n@@ -442,8 +449,7 @@\n             cls, {a.name for a in own_attrs}\n         )\n \n-    if kw_only:\n-        own_attrs = [a.evolve(kw_only=True) for a in own_attrs]\n+    if kw_only and force_kw_only:\n         base_attrs = [a.evolve(kw_only=True) for a in base_attrs]\n \n     attrs = base_attrs + own_attrs\n@@ -675,6 +681,7 @@\n         on_setattr,\n         has_custom_setattr,\n         field_transformer,\n+        force_kw_only=True,\n     ):\n         attrs, base_attrs, base_map = _transform_attrs(\n             cls,\n@@ -683,6 +690,7 @@\n             kw_only,\n             collect_by_mro,\n             field_transformer,\n+            force_kw_only,\n         )\n \n         self._cls = cls\n@@ -1352,6 +1360,7 @@\n     field_transformer=None,\n     match_args=True,\n     unsafe_hash=None,\n+    force_kw_only=True,\n ):\n     r\"\"\"\n     A class decorator that adds :term:`dunder methods` according to the\n@@ -1470,6 +1479,7 @@\n             on_setattr,\n             has_own_setattr,\n             field_transformer,\n+            force_kw_only,\n         )\n \n         if _determine_whether_to_implement(\n@@ -2516,13 +2526,24 @@\n         raise FrozenInstanceError\n \n     @classmethod\n-    def from_counting_attr(cls, name: str, ca: _CountingAttr, type=None):\n+    def from_counting_attr(\n+        cls,\n+        name: str,\n+        ca: _CountingAttr,\n+        type=None,\n+        kw_only=False,\n+        force_kw_only=False,\n+    ):\n         # type holds the annotated value. deal with conflicts:\n         if type is None:\n             type = ca.type\n         elif ca.type is not None:\n             msg = f\"Type annotation and type argument cannot both be present for '{name}'.\"\n             raise ValueError(msg)\n+\n+        if ca.kw_only is not None and not (kw_only and force_kw_only):\n+            kw_only = ca.kw_only\n+\n         return cls(\n             name,\n             ca._default,\n@@ -2535,7 +2556,7 @@\n             ca.metadata,\n             type,\n             ca.converter,\n-            ca.kw_only,\n+            kw_only,\n             ca.eq,\n             ca.eq_key,\n             ca.order,\n--- a/src/attr/_next_gen.py\n+++ b/src/attr/_next_gen.py\n@@ -34,6 +34,7 @@\n     str=False,\n     auto_attribs=None,\n     kw_only=False,\n+    force_kw_only=False,\n     cache_hash=False,\n     auto_exc=True,\n     eq=None,\n@@ -214,8 +215,13 @@\n                 5. Subclasses of a frozen class are frozen too.\n \n         kw_only (bool):\n-            Make all attributes keyword-only in the generated ``__init__`` (if\n-            *init* is False, this parameter is ignored).\n+            Make new attributes keyword-only by default in the generated\n+            ``__init__``. Inherited attributes retain their original setting.\n+\n+        force_kw_only (bool):\n+            If *kw_only* is also True, make all attributes keyword-only,\n+            including inherited attributes and those with ``kw_only=False``.\n+            Defaults to True for `attr.s`.\n \n         weakref_slot (bool):\n             Make instances weak-referenceable.  This has no effect unless\n@@ -356,6 +362,7 @@\n             str=str,\n             auto_attribs=auto_attribs,\n             kw_only=kw_only,\n+            force_kw_only=force_kw_only,\n             cache_hash=cache_hash,\n             auto_exc=auto_exc,\n             eq=eq,\n@@ -424,7 +431,7 @@\n     type=None,\n     converter=None,\n     factory=None,\n-    kw_only=False,\n+    kw_only=None,\n     eq=None,\n     order=None,\n     on_setattr=None,\n@@ -550,9 +557,9 @@\n             itself. You can use it as part of your own code or for `static type\n             checking <types>`.\n \n-        kw_only (bool):\n-            Make this attribute keyword-only in the generated ``__init__`` (if\n-            ``init`` is False, this parameter is ignored).\n+        kw_only (bool | None):\n+            Make this attribute keyword-only in the generated ``__init__``.\n+            If None, use the class setting.\n \n         on_setattr (~typing.Callable | list[~typing.Callable] | None | ~typing.Literal[attrs.setters.NO_OP]):\n             Allows to overwrite the *on_setattr* setting from `attr.s`. If left\n",
+  "disallowed_changes": 0,
+  "id": "attrs-1",
+  "job": "attrs",
+  "prompt": "a299ca49b8d17f765e01ec179fb1008f73552691c07b59a49e3a98e39a255bbb",
+  "seconds": 75.371,
+  "status": "complete",
+  "tools": {
+    "command_execution": 9,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 213199,
+    "input_tokens": 228750,
+    "output_tokens": 2764,
+    "reasoning_output_tokens": 92
+  }
+}

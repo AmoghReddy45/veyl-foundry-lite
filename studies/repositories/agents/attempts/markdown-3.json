@@ -1,0 +1,128 @@
+{
+  "changes": {
+    "markdown/extensions/attr_list.py": [
+      [
+        30,
+        30,
+        [
+          "from ..serializers import HTML_BOOLEAN_ATTRIBUTES, XHTML_BOOLEAN_ATTRIBUTES\n"
+        ]
+      ],
+      [
+        56,
+        57,
+        [
+          "    return t, None\n"
+        ]
+      ],
+      [
+        68,
+        69,
+        [
+          "def get_attrs_and_remainder(attrs_string: str) -> tuple[list[tuple[str, str | None]], str]:\n"
+        ]
+      ],
+      [
+        81,
+        82,
+        [
+          "def get_attrs(str: str) -> list[tuple[str, str | None]]:  # pragma: no cover\n"
+        ]
+      ],
+      [
+        184,
+        184,
+        [
+          "        booleans = HTML_BOOLEAN_ATTRIBUTES if self.md.output_format == 'html' else XHTML_BOOLEAN_ATTRIBUTES\n"
+        ]
+      ],
+      [
+        193,
+        194,
+        [
+          "                if v is None and k in booleans:\n",
+          "                    v = k\n"
+        ]
+      ]
+    ],
+    "markdown/extensions/fenced_code.py": [
+      [
+        173,
+        174,
+        [
+          "    def handle_attrs(self, attrs: Iterable[tuple[str, str | None]]) -> tuple[str, list[str], dict[str, Any]]:\n"
+        ]
+      ],
+      [
+        179,
+        179,
+        [
+          "            if v is None:\n",
+          "                v = k\n"
+        ]
+      ]
+    ],
+    "markdown/serializers.py": [
+      [
+        54,
+        54,
+        [
+          "\n",
+          "HTML_BOOLEAN_ATTRIBUTES = frozenset({\n",
+          "    'allowfullscreen', 'async', 'autofocus', 'autoplay', 'checked', 'controls', 'default', 'defer',\n",
+          "    'disabled', 'formnovalidate', 'hidden', 'inert', 'ismap', 'itemscope', 'loop', 'multiple', 'muted',\n",
+          "    'nomodule', 'novalidate', 'open', 'playsinline', 'readonly', 'required', 'reversed', 'selected',\n",
+          "})\n",
+          "XHTML_BOOLEAN_ATTRIBUTES = frozenset({\n",
+          "    'checked', 'compact', 'declare', 'defer', 'disabled', 'ismap', 'multiple', 'noresize', 'noshade',\n",
+          "    'nowrap', 'readonly', 'selected',\n",
+          "})\n"
+        ]
+      ],
+      [
+        161,
+        161,
+        [
+          "                    if v is None or (format == 'html' and k == v and k in HTML_BOOLEAN_ATTRIBUTES):\n",
+          "                        write(f\" {k}\")\n",
+          "                        continue\n"
+        ]
+      ],
+      [
+        166,
+        171,
+        [
+          "                    write(f' {k}=\"{v}\"')\n"
+        ]
+      ]
+    ],
+    "markdown/treeprocessors.py": [
+      [
+        482,
+        483,
+        [
+          "                if value is not None:\n",
+          "                    elem.set(key, self.unescape(value))\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -28,6 +28,7 @@\n from typing import TYPE_CHECKING\n \n from . import Extension\n+from ..serializers import HTML_BOOLEAN_ATTRIBUTES, XHTML_BOOLEAN_ATTRIBUTES\n from ..treeprocessors import Treeprocessor\n import re\n \n@@ -54,7 +55,7 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n \n \n _scanner = re.Scanner([\n@@ -66,7 +67,7 @@\n ])\n \n \n-def get_attrs_and_remainder(attrs_string: str) -> tuple[list[tuple[str, str]], str]:\n+def get_attrs_and_remainder(attrs_string: str) -> tuple[list[tuple[str, str | None]], str]:\n     \"\"\" Parse attribute list and return a list of attribute tuples.\n \n     Additionally, return any text that remained after a curly brace. In typical cases, its presence\n@@ -79,7 +80,7 @@\n     return attrs, remainder\n \n \n-def get_attrs(str: str) -> list[tuple[str, str]]:  # pragma: no cover\n+def get_attrs(str: str) -> list[tuple[str, str | None]]:  # pragma: no cover\n     \"\"\" Soft-deprecated. Prefer `get_attrs_and_remainder`. \"\"\"\n     return get_attrs_and_remainder(str)[0]\n \n@@ -182,6 +183,7 @@\n         if strict and remainder:\n             return remainder\n \n+        booleans = HTML_BOOLEAN_ATTRIBUTES if self.md.output_format == 'html' else XHTML_BOOLEAN_ATTRIBUTES\n         for k, v in attrs:\n             if k == '.':\n                 # add to class\n@@ -191,7 +193,8 @@\n                 else:\n                     elem.set('class', v)\n             else:\n-                # assign attribute `k` with `v`\n+                if v is None and k in booleans:\n+                    v = k\n                 elem.set(self.sanitize_name(k), v)\n         # The text that we initially over-matched will be put back.\n         return remainder\n--- a/markdown/extensions/fenced_code.py\n+++ b/markdown/extensions/fenced_code.py\n@@ -171,12 +171,14 @@\n                 break\n         return text.split(\"\\n\")\n \n-    def handle_attrs(self, attrs: Iterable[tuple[str, str]]) -> tuple[str, list[str], dict[str, Any]]:\n+    def handle_attrs(self, attrs: Iterable[tuple[str, str | None]]) -> tuple[str, list[str], dict[str, Any]]:\n         \"\"\" Return tuple: `(id, [list, of, classes], {configs})` \"\"\"\n         id = ''\n         classes = []\n         configs = {}\n         for k, v in attrs:\n+            if v is None:\n+                v = k\n             if k == 'id':\n                 id = v\n             elif k == '.':\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -52,6 +52,16 @@\n from typing import Callable, Literal, NoReturn\n \n __all__ = ['to_html_string', 'to_xhtml_string']\n+\n+HTML_BOOLEAN_ATTRIBUTES = frozenset({\n+    'allowfullscreen', 'async', 'autofocus', 'autoplay', 'checked', 'controls', 'default', 'defer',\n+    'disabled', 'formnovalidate', 'hidden', 'inert', 'ismap', 'itemscope', 'loop', 'multiple', 'muted',\n+    'nomodule', 'novalidate', 'open', 'playsinline', 'readonly', 'required', 'reversed', 'selected',\n+})\n+XHTML_BOOLEAN_ATTRIBUTES = frozenset({\n+    'checked', 'compact', 'declare', 'defer', 'disabled', 'ismap', 'multiple', 'noresize', 'noshade',\n+    'nowrap', 'readonly', 'selected',\n+})\n \n RE_AMP = re.compile(r'&(?!(?:\\#[0-9]+|\\#x[0-9a-f]+|[0-9a-z]+);)', re.I)\n \n@@ -159,16 +169,15 @@\n                     if isinstance(k, QName):\n                         # Assume a text only `QName`\n                         k = k.text\n+                    if v is None or (format == 'html' and k == v and k in HTML_BOOLEAN_ATTRIBUTES):\n+                        write(f\" {k}\")\n+                        continue\n                     if isinstance(v, QName):\n                         # Assume a text only `QName`\n                         v = v.text\n                     else:\n                         v = _escape_attrib_html(v)\n-                    if k == v and format == 'html':\n-                        # handle boolean attributes\n-                        write(f\" {v}\")\n-                    else:\n-                        write(f' {k}=\"{v}\"')\n+                    write(f' {k}=\"{v}\"')\n             if namespace_uri:\n                 write(f' xmlns=\"{_escape_attrib(namespace_uri)}\"')\n             if format == \"xhtml\" and tag.lower() in HTML_EMPTY:\n--- a/markdown/treeprocessors.py\n+++ b/markdown/treeprocessors.py\n@@ -480,4 +480,5 @@\n                 elem.tail = self.unescape(elem.tail)\n             # Unescape attribute values\n             for key, value in elem.items():\n-                elem.set(key, self.unescape(value))\n+                if value is not None:\n+                    elem.set(key, self.unescape(value))\n",
+  "disallowed_changes": 0,
+  "id": "markdown-3",
+  "job": "markdown",
+  "prompt": "b1e6d9a531641198e1a46c147084ea28bcc5cddb90cf73a5863b09265ebe98b1",
+  "seconds": 56.47,
+  "status": "complete",
+  "tools": {
+    "command_execution": 8,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 166296,
+    "input_tokens": 179996,
+    "output_tokens": 1933,
+    "reasoning_output_tokens": 49
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "changes": {
+    "src/jinja2/compiler.py": [
+      [
+        798,
+        798,
+        [
+          "\n",
+          "        if node.required:\n",
+          "            self.writeline(f\"if len(context.blocks[{node.name!r}]) <= 1:\", node)\n",
+          "            self.indent()\n",
+          "            self.writeline(\n",
+          "                f'raise TemplateRuntimeError(\"Required block {node.name!r} not found\")'\n",
+          "            )\n",
+          "            self.outdent()\n"
+        ]
+      ]
+    ],
+    "src/jinja2/nodes.py": [
+      [
+        344,
+        345,
+        [
+          "    fields = (\"name\", \"body\", \"scoped\", \"required\")\n"
+        ]
+      ]
+    ],
+    "src/jinja2/parser.py": [
+      [
+        257,
+        257,
+        [
+          "        node.required = self.stream.skip_if(\"name:required\")\n"
+        ]
+      ],
+      [
+        268,
+        268,
+        [
+          "        if node.required:\n",
+          "            for stmt in node.body:\n",
+          "                if not isinstance(stmt, nodes.Output) or any(\n",
+          "                    not isinstance(child, nodes.TemplateData) or child.data.strip()\n",
+          "                    for child in stmt.nodes\n",
+          "                ):\n",
+          "                    self.fail(\n",
+          "                        \"Required blocks can only contain comments or whitespace\",\n",
+          "                        stmt.lineno,\n",
+          "                    )\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/jinja2/compiler.py\n+++ b/src/jinja2/compiler.py\n@@ -797,6 +797,14 @@\n         else:\n             context = self.get_context_ref()\n \n+        if node.required:\n+            self.writeline(f\"if len(context.blocks[{node.name!r}]) <= 1:\", node)\n+            self.indent()\n+            self.writeline(\n+                f'raise TemplateRuntimeError(\"Required block {node.name!r} not found\")'\n+            )\n+            self.outdent()\n+\n         if not self.environment.is_async and frame.buffer is None:\n             self.writeline(\n                 f\"yield from context.blocks[{node.name!r}][0]({context})\", node\n--- a/src/jinja2/nodes.py\n+++ b/src/jinja2/nodes.py\n@@ -342,7 +342,7 @@\n class Block(Stmt):\n     \"\"\"A node that represents a block.\"\"\"\n \n-    fields = (\"name\", \"body\", \"scoped\")\n+    fields = (\"name\", \"body\", \"scoped\", \"required\")\n \n \n class Include(Stmt):\n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -255,6 +255,7 @@\n         node = nodes.Block(lineno=next(self.stream).lineno)\n         node.name = self.stream.expect(\"name\").value\n         node.scoped = self.stream.skip_if(\"name:scoped\")\n+        node.required = self.stream.skip_if(\"name:required\")\n \n         # common problem people encounter when switching from django\n         # to jinja.  we do not support hyphens in block names, so let's\n@@ -266,6 +267,17 @@\n             )\n \n         node.body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        if node.required:\n+            for stmt in node.body:\n+                if not isinstance(stmt, nodes.Output) or any(\n+                    not isinstance(child, nodes.TemplateData) or child.data.strip()\n+                    for child in stmt.nodes\n+                ):\n+                    self.fail(\n+                        \"Required blocks can only contain comments or whitespace\",\n+                        stmt.lineno,\n+                    )\n+\n         self.stream.skip_if(\"name:\" + node.name)\n         return node\n \n",
+  "disallowed_changes": 0,
+  "id": "jinja-1",
+  "job": "jinja",
+  "prompt": "4fa846b92192c95d68e90ffa8ea3dabc8fafa25e1f06ef7e35508df55c4811d5",
+  "seconds": 48.768,
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 103436,
+    "input_tokens": 112965,
+    "output_tokens": 1774,
+    "reasoning_output_tokens": 18
+  }
+}

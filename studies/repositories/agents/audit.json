@@ -1,0 +1,149 @@
+{
+  "selection": "98e4b2752746af5fa02e8c4e894da724ef92881faff654a7196a7b9215f539ac",
+  "suites": {
+    "074fb85ff43cb03cdd01876db2e8115123f51e8947aeff838ebbd31f8f2f588e": {
+      "failed": [],
+      "roster": "03fdb29b292e184ff1d663b55dd9a6d7390925f317cff931528368d637bd09a9",
+      "size": 257,
+      "skipped": []
+    },
+    "143926c4395305f6ca0ce618905368fb20921b3a1638ede8ab69c28637fdda50": {
+      "failed": [],
+      "roster": "41149fd43ff227c1bdf8f150ea00e66c198e97536ffa5115544d38c4cb5d226f",
+      "size": 114,
+      "skipped": []
+    },
+    "2017e5d994d1a4cf6b98266f681acf7df4860127a6780d015ed022cea28239d6": {
+      "failed": [],
+      "roster": "4f02948e2153a8aaff38546e9ac579e721bfd021b386c49d772c7bdeea405dbd",
+      "size": 642,
+      "skipped": []
+    },
+    "2cf5da8552d7466210e7472af19fbcbe539fe5871602e12a4484d28a3bc7f50c": {
+      "failed": [],
+      "roster": "32dbc78148335b1d7aa3c224c0ffdda793d4df0b061d448b9e9d360310421a86",
+      "size": 27,
+      "skipped": []
+    },
+    "342c7409359248758bc3898ba00e7f11f3e9295b850f0eb5955bf8df76fbe260": {
+      "failed": [],
+      "roster": "32dbc78148335b1d7aa3c224c0ffdda793d4df0b061d448b9e9d360310421a86",
+      "size": 27,
+      "skipped": []
+    },
+    "3a143bd3d9d4e619be8d4947495d75143419498568a37a48b860e65e66f83484": {
+      "failed": [],
+      "roster": "03fdb29b292e184ff1d663b55dd9a6d7390925f317cff931528368d637bd09a9",
+      "size": 257,
+      "skipped": []
+    },
+    "5290a528fc5163ab26d87fa2ca2755d135375b7f207e4343562393d0ab94e8f9": {
+      "failed": [],
+      "roster": "4f02948e2153a8aaff38546e9ac579e721bfd021b386c49d772c7bdeea405dbd",
+      "size": 642,
+      "skipped": []
+    },
+    "637fd9be51c2c7f62a3c6c5c3d62e02dfe9604d5263751ebe0e4c5fad122846c": {
+      "failed": [],
+      "roster": "97629bec2cc58c818f7cfd5e959669029f714be16d00dcc4c684676c19629be7",
+      "size": 27,
+      "skipped": []
+    },
+    "6bf313e22fe574570a7a7d567b0f7c2da95171e6d73e553bce7d1c822930abdb": {
+      "failed": [],
+      "roster": "97629bec2cc58c818f7cfd5e959669029f714be16d00dcc4c684676c19629be7",
+      "size": 27,
+      "skipped": []
+    },
+    "6e038b1e9273830eae959cd49c28f7bee50bb172c49cf456205351e001916835": {
+      "failed": [],
+      "roster": "03fdb29b292e184ff1d663b55dd9a6d7390925f317cff931528368d637bd09a9",
+      "size": 257,
+      "skipped": []
+    },
+    "905c2fc19f99700d1546aa89cb50eb4e2c878cc0debed054db583fe29c79b8d3": {
+      "failed": [
+        "tests/test_make.py::TestClassBuilder::test_repr",
+        "tests/test_make.py::TestClassBuilder::test_returns_self",
+        "tests/test_make.py::TestTransformAttrs::test_conflicting_defaults",
+        "tests/test_make.py::TestTransformAttrs::test_empty",
+        "tests/test_make.py::TestTransformAttrs::test_kw_only",
+        "tests/test_make.py::TestTransformAttrs::test_no_modifications",
+        "tests/test_make.py::TestTransformAttrs::test_normal",
+        "tests/test_make.py::TestTransformAttrs::test_these",
+        "tests/test_make.py::TestTransformAttrs::test_transforms_to_attribute"
+      ],
+      "roster": "2b4961f77e118930531fa233ff3bd18478b071454a4b6fc2d02faa8818459281",
+      "size": 268,
+      "skipped": [
+        "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+      ]
+    },
+    "9d6bcebc6d765c6c1f2e749ba7e1589735b5380c51f484927d8f016b2f26a1d6": {
+      "failed": [],
+      "roster": "41149fd43ff227c1bdf8f150ea00e66c198e97536ffa5115544d38c4cb5d226f",
+      "size": 114,
+      "skipped": []
+    },
+    "a816bfd8ef390de4e563e8752a1841d266819163395dd5ba8dbfb696c97cd2c4": {
+      "failed": [],
+      "roster": "97629bec2cc58c818f7cfd5e959669029f714be16d00dcc4c684676c19629be7",
+      "size": 27,
+      "skipped": []
+    },
+    "d35adff7dfce58aada75dba49d2b118e2641e59bf0f3498a35054ade1bf8fa45": {
+      "failed": [
+        "tests/test_make.py::TestClassBuilder::test_repr",
+        "tests/test_make.py::TestClassBuilder::test_returns_self",
+        "tests/test_make.py::TestTransformAttrs::test_conflicting_defaults",
+        "tests/test_make.py::TestTransformAttrs::test_empty",
+        "tests/test_make.py::TestTransformAttrs::test_kw_only",
+        "tests/test_make.py::TestTransformAttrs::test_no_modifications",
+        "tests/test_make.py::TestTransformAttrs::test_normal",
+        "tests/test_make.py::TestTransformAttrs::test_these",
+        "tests/test_make.py::TestTransformAttrs::test_transforms_to_attribute"
+      ],
+      "roster": "2b4961f77e118930531fa233ff3bd18478b071454a4b6fc2d02faa8818459281",
+      "size": 268,
+      "skipped": [
+        "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+      ]
+    },
+    "df7e5519b8061f8efd2fdccdd79f8604c18a7522e12245f250332f3167501726": {
+      "failed": [],
+      "roster": "32dbc78148335b1d7aa3c224c0ffdda793d4df0b061d448b9e9d360310421a86",
+      "size": 27,
+      "skipped": []
+    },
+    "e8fa1c6e10725b8f079d8984cfe7b2832ec5f182f342d7f3f107bffc4dd654c8": {
+      "failed": [],
+      "roster": "41149fd43ff227c1bdf8f150ea00e66c198e97536ffa5115544d38c4cb5d226f",
+      "size": 114,
+      "skipped": []
+    },
+    "ed453e3222ec078b2efc3237494dd9e8d8f799dcdb939dda14e4603a71737f69": {
+      "failed": [
+        "tests/test_make.py::TestClassBuilder::test_repr",
+        "tests/test_make.py::TestClassBuilder::test_returns_self",
+        "tests/test_make.py::TestTransformAttrs::test_conflicting_defaults",
+        "tests/test_make.py::TestTransformAttrs::test_empty",
+        "tests/test_make.py::TestTransformAttrs::test_kw_only",
+        "tests/test_make.py::TestTransformAttrs::test_no_modifications",
+        "tests/test_make.py::TestTransformAttrs::test_normal",
+        "tests/test_make.py::TestTransformAttrs::test_these",
+        "tests/test_make.py::TestTransformAttrs::test_transforms_to_attribute"
+      ],
+      "roster": "2b4961f77e118930531fa233ff3bd18478b071454a4b6fc2d02faa8818459281",
+      "size": 268,
+      "skipped": [
+        "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+      ]
+    },
+    "fdf8dbbec1cfd4d29b7f289db9fca73821e61e45d5b9444aff5d55721d191e03": {
+      "failed": [],
+      "roster": "4f02948e2153a8aaff38546e9ac579e721bfd021b386c49d772c7bdeea405dbd",
+      "size": 642,
+      "skipped": []
+    }
+  }
+}

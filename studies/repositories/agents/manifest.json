@@ -1,0 +1,23 @@
+{
+  "attempts/attrs-1.json": "82315e4522e13025c6a0b3dd23fa7d31ac28eb1e7829ad3207be87a36bb266e8",
+  "attempts/attrs-2.json": "eb11a7446be7372ef5e626134fad15292afed363f64f479f81e051e6122478b8",
+  "attempts/attrs-3.json": "fb032b4661250aaf4bac81fe8207011526a52f8d0a902354b522c5742191c7f0",
+  "attempts/click-1.json": "21c554f01709a96d9b9b8db8ec50b940da3442050a45a502e57854ecda3ea280",
+  "attempts/click-2.json": "6a439267c7f0e16b12b619868d16f26b74890399b2e75fa553c457ea7da1a9d9",
+  "attempts/click-3.json": "99874c140a0d890680c2fb43ecb9f431924ae73d56a4b33aa5e400273e866e39",
+  "attempts/jinja-1.json": "8eb42255cd52e52483bed784496587f30224e8feeb637444c4ad80658706242a",
+  "attempts/jinja-2.json": "2b1b2ab70595e0fca5a674af1c8f3015960a18b194b6d688881d1c216e4f9509",
+  "attempts/jinja-3.json": "33b391731e78bd41824b4731ac7e4a7d6f3c33fe2f310b2b09b903dead86d1f2",
+  "attempts/markdown-1.json": "97db2a62f14c8eabc1b6fa1c8061c5b61ca2123006e0f9bd89cdc005bb1753ea",
+  "attempts/markdown-2.json": "be538f4d43adca7bd8ac7d7d5251ec6695b81a42e3b4be7855b127599dd7a0e4",
+  "attempts/markdown-3.json": "7f950c270dfd25d7929ee0a97c0f7be0680718a3b1b94a86b2e3c0580654ff0c",
+  "attempts/marshmallow-1.json": "8d0e62ead1bc3c269e30fb124397104a5855fd51b0dc7fad6479436c01405aaf",
+  "attempts/marshmallow-2.json": "023ef36d5c20ce720f13c5dca98e8e3dcabde8959527d1e2a96cd72ad5f3873e",
+  "attempts/marshmallow-3.json": "211048e733a34dc4e1f50ba42f51d9521f17f9ed5e492bbc66c8dcbc31c904d1",
+  "attempts/rich-1.json": "a18bd1769e42f7eeeb1b8d1eb3c1b7f728965dd15933032304af917715376cc6",
+  "attempts/rich-2.json": "b9378242481e0b23cc927faf9a7f5436b225bad753b126086e305c2123e9d495",
+  "attempts/rich-3.json": "837423619d063f28a84d229ccc7e7597604e509e3d059b6680e965c426eb77fe",
+  "audit.json": "fd7d626fb10c642c131d786ebc37d66a245ae3d2b19149308ff88d35f22ca57f",
+  "results.json": "0e757e853d20443304c304c58727027e5a87abfd4a1e39fe601e1ca2049c620b",
+  "selection.json": "98e4b2752746af5fa02e8c4e894da724ef92881faff654a7196a7b9215f539ac"
+}

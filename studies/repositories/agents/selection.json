@@ -1,0 +1,1467 @@
+{
+  "attempts": "0c6de44f6c950b0970bd59ef240a55f3eac30adc38645090dafc18d7f7149195",
+  "outputs": {
+    "074fb85ff43cb03cdd01876db2e8115123f51e8947aeff838ebbd31f8f2f588e": [
+      {
+        "result": [
+          [
+            [
+              "high",
+              1
+            ],
+            [
+              "high",
+              -3
+            ],
+            [
+              "low",
+              -2
+            ],
+            [
+              "low",
+              0
+            ]
+          ],
+          {
+            "0": {
+              "low": [
+                "negative"
+              ]
+            },
+            "1": {
+              "high": [
+                "negative"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "low",
+              6
+            ]
+          ],
+          {}
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "high",
+              -8
+            ]
+          ],
+          {
+            "high": [
+              "negative"
+            ]
+          }
+        ]
+      },
+      {
+        "result": "\"y\" field does not exist."
+      },
+      {
+        "result": [
+          {
+            "actual": 9
+          },
+          [
+            [
+              9,
+              {
+                "data_key": "external"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "high",
+              5
+            ]
+          ],
+          {}
+        ]
+      }
+    ],
+    "143926c4395305f6ca0ce618905368fb20921b3a1638ede8ab69c28637fdda50": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "result": [
+          "漢a",
+          "字bc",
+          "漢"
+        ]
+      }
+    ],
+    "2017e5d994d1a4cf6b98266f681acf7df4860127a6780d015ed022cea28239d6": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: 'export', 'import', 'report'?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "result": "No such option '--cod'. (Did you mean one of: '--code', '--cold'?)"
+      },
+      {
+        "result": [
+          "move",
+          "Try again. Did you mean 'moveit'?"
+        ]
+      },
+      {
+        "result": "Error: No such option '--eight'. (Did you mean one of: '--height', '--weight'?)"
+      },
+      {
+        "result": [
+          null,
+          null
+        ]
+      }
+    ],
+    "2cf5da8552d7466210e7472af19fbcbe539fe5871602e12a4484d28a3bc7f50c": [
+      {
+        "result": "<p><a download=\"download\" href=\"x\">save</a></p>"
+      },
+      {
+        "result": "<h1 checked=\"checked\" hidden>Section</h1>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+      },
+      {
+        "result": "<pre><code class=\"language-lang\" custom=\"custom\">body\n</code></pre>"
+      },
+      {
+        "result": [
+          [
+            [
+              "mode",
+              null
+            ],
+            [
+              "checked",
+              null
+            ],
+            [
+              "item",
+              "a"
+            ],
+            [
+              "id",
+              "doc"
+            ],
+            [
+              ".",
+              "small"
+            ]
+          ],
+          ""
+        ]
+      }
+    ],
+    "342c7409359248758bc3898ba00e7f11f3e9295b850f0eb5955bf8df76fbe260": [
+      {
+        "result": "<p><a download=\"download\" href=\"x\">save</a></p>"
+      },
+      {
+        "result": "<h1 checked=\"checked\" hidden>Section</h1>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+      },
+      {
+        "result": "<pre><code class=\"language-lang\" custom=\"custom\">body\n</code></pre>"
+      },
+      {
+        "result": [
+          [
+            [
+              "mode",
+              null
+            ],
+            [
+              "checked",
+              null
+            ],
+            [
+              "item",
+              "a"
+            ],
+            [
+              "id",
+              "doc"
+            ],
+            [
+              ".",
+              "small"
+            ]
+          ],
+          ""
+        ]
+      }
+    ],
+    "3a143bd3d9d4e619be8d4947495d75143419498568a37a48b860e65e66f83484": [
+      {
+        "result": [
+          [
+            [
+              "high",
+              1
+            ],
+            [
+              "high",
+              -3
+            ],
+            [
+              "low",
+              -2
+            ],
+            [
+              "low",
+              0
+            ]
+          ],
+          {
+            "0": {
+              "low": [
+                "negative"
+              ]
+            },
+            "1": {
+              "high": [
+                "negative"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "low",
+              6
+            ]
+          ],
+          {}
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "high",
+              -8
+            ]
+          ],
+          {
+            "high": [
+              "negative"
+            ]
+          }
+        ]
+      },
+      {
+        "result": "\"y\" field does not exist."
+      },
+      {
+        "result": [
+          {
+            "actual": 9
+          },
+          [
+            [
+              9,
+              {
+                "data_key": "external"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "high",
+              5
+            ]
+          ],
+          {}
+        ]
+      }
+    ],
+    "5290a528fc5163ab26d87fa2ca2755d135375b7f207e4343562393d0ab94e8f9": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: 'export', 'import', 'report'?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "result": "No such option '--cod'. (Did you mean one of: '--code', '--cold'?)"
+      },
+      {
+        "result": [
+          "move",
+          "Try again. Did you mean 'moveit'?"
+        ]
+      },
+      {
+        "result": "Error: No such option '--eight'. (Did you mean one of: '--height', '--weight'?)"
+      },
+      {
+        "result": [
+          null,
+          null
+        ]
+      }
+    ],
+    "637fd9be51c2c7f62a3c6c5c3d62e02dfe9604d5263751ebe0e4c5fad122846c": [
+      {
+        "result": "syntax"
+      },
+      {
+        "result": "leaf"
+      },
+      {
+        "result": "redblue"
+      },
+      {
+        "result": "syntax"
+      },
+      {
+        "result": "runtime"
+      },
+      {
+        "result": "plain"
+      }
+    ],
+    "6bf313e22fe574570a7a7d567b0f7c2da95171e6d73e553bce7d1c822930abdb": [
+      {
+        "result": "syntax"
+      },
+      {
+        "result": "leaf"
+      },
+      {
+        "result": "redblue"
+      },
+      {
+        "result": "syntax"
+      },
+      {
+        "result": "runtime"
+      },
+      {
+        "result": "plain"
+      }
+    ],
+    "6e038b1e9273830eae959cd49c28f7bee50bb172c49cf456205351e001916835": [
+      {
+        "result": [
+          [
+            [
+              "high",
+              1
+            ],
+            [
+              "high",
+              -3
+            ],
+            [
+              "low",
+              -2
+            ],
+            [
+              "low",
+              0
+            ]
+          ],
+          {
+            "0": {
+              "low": [
+                "negative"
+              ]
+            },
+            "1": {
+              "high": [
+                "negative"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "low",
+              6
+            ]
+          ],
+          {}
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "high",
+              -8
+            ]
+          ],
+          {
+            "high": [
+              "negative"
+            ]
+          }
+        ]
+      },
+      {
+        "result": "\"y\" field does not exist."
+      },
+      {
+        "result": [
+          {
+            "actual": 9
+          },
+          [
+            [
+              9,
+              {
+                "data_key": "external"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            [
+              "high",
+              5
+            ]
+          ],
+          {}
+        ]
+      }
+    ],
+    "905c2fc19f99700d1546aa89cb50eb4e2c878cc0debed054db583fe29c79b8d3": [
+      {
+        "result": [
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      }
+    ],
+    "9d6bcebc6d765c6c1f2e749ba7e1589735b5380c51f484927d8f016b2f26a1d6": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "result": [
+          "漢a",
+          "字bc",
+          "漢"
+        ]
+      }
+    ],
+    "a816bfd8ef390de4e563e8752a1841d266819163395dd5ba8dbfb696c97cd2c4": [
+      {
+        "result": "syntax"
+      },
+      {
+        "result": "leaf"
+      },
+      {
+        "result": "redblue"
+      },
+      {
+        "result": "syntax"
+      },
+      {
+        "result": "runtime"
+      },
+      {
+        "result": "plain"
+      }
+    ],
+    "d35adff7dfce58aada75dba49d2b118e2641e59bf0f3498a35054ade1bf8fa45": [
+      {
+        "result": [
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      }
+    ],
+    "df7e5519b8061f8efd2fdccdd79f8604c18a7522e12245f250332f3167501726": [
+      {
+        "result": "<p><a download=\"download\" href=\"x\">save</a></p>"
+      },
+      {
+        "result": "<h1 checked=\"checked\" hidden>Section</h1>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+      },
+      {
+        "result": "<pre><code class=\"language-lang\" custom=\"custom\">body\n</code></pre>"
+      },
+      {
+        "result": [
+          [
+            [
+              "mode",
+              null
+            ],
+            [
+              "checked",
+              null
+            ],
+            [
+              "item",
+              "a"
+            ],
+            [
+              "id",
+              "doc"
+            ],
+            [
+              ".",
+              "small"
+            ]
+          ],
+          ""
+        ]
+      }
+    ],
+    "e8fa1c6e10725b8f079d8984cfe7b2832ec5f182f342d7f3f107bffc4dd654c8": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "result": [
+          "漢a",
+          "字bc",
+          "漢"
+        ]
+      }
+    ],
+    "ed453e3222ec078b2efc3237494dd9e8d8f799dcdb939dda14e4603a71737f69": [
+      {
+        "result": [
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "parent",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      },
+      {
+        "result": [
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      }
+    ],
+    "fdf8dbbec1cfd4d29b7f289db9fca73821e61e45d5b9444aff5d55721d191e03": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: 'export', 'import', 'report'?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "result": "No such option '--cod'. (Did you mean one of: '--code', '--cold'?)"
+      },
+      {
+        "result": [
+          "move",
+          "Try again. Did you mean 'moveit'?"
+        ]
+      },
+      {
+        "result": "Error: No such option '--eight'. (Did you mean one of: '--height', '--weight'?)"
+      },
+      {
+        "result": [
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "plans": {
+    "attrs": {
+      "choices": {
+        "all_six": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "boundary": [
+          2
+        ],
+        "disagreement": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "disputed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "longest": [
+          2
+        ],
+        "random": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "visible": []
+      },
+      "pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "click": {
+      "choices": {
+        "all_six": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "boundary": [
+          0
+        ],
+        "disagreement": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "disputed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "longest": [
+          0
+        ],
+        "random": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "visible": []
+      },
+      "pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "jinja": {
+      "choices": {
+        "all_six": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "boundary": [
+          1
+        ],
+        "disagreement": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "disputed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "longest": [
+          2
+        ],
+        "random": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "visible": []
+      },
+      "pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "markdown": {
+      "choices": {
+        "all_six": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "boundary": [
+          0
+        ],
+        "disagreement": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "disputed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "longest": [
+          4
+        ],
+        "random": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "visible": []
+      },
+      "pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "marshmallow": {
+      "choices": {
+        "all_six": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "boundary": [
+          0
+        ],
+        "disagreement": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "disputed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "longest": [
+          0
+        ],
+        "random": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "visible": []
+      },
+      "pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rich": {
+      "choices": {
+        "all_six": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "boundary": [
+          1
+        ],
+        "disagreement": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "disputed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "longest": [
+          2
+        ],
+        "random": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "visible": []
+      },
+      "pairs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "visible": {
+    "attrs-1": {
+      "result": [
+        [
+          "parent",
+          "POSITIONAL_OR_KEYWORD"
+        ],
+        [
+          "value",
+          "POSITIONAL_OR_KEYWORD"
+        ],
+        [
+          "other",
+          "KEYWORD_ONLY"
+        ]
+      ]
+    },
+    "attrs-2": {
+      "result": [
+        [
+          "parent",
+          "POSITIONAL_OR_KEYWORD"
+        ],
+        [
+          "value",
+          "POSITIONAL_OR_KEYWORD"
+        ],
+        [
+          "other",
+          "KEYWORD_ONLY"
+        ]
+      ]
+    },
+    "attrs-3": {
+      "result": [
+        [
+          "parent",
+          "POSITIONAL_OR_KEYWORD"
+        ],
+        [
+          "value",
+          "POSITIONAL_OR_KEYWORD"
+        ],
+        [
+          "other",
+          "KEYWORD_ONLY"
+        ]
+      ]
+    },
+    "click-1": {
+      "result": [
+        2,
+        "Error: No such command 'deply'. Did you mean 'deploy'?"
+      ]
+    },
+    "click-2": {
+      "result": [
+        2,
+        "Error: No such command 'deply'. Did you mean 'deploy'?"
+      ]
+    },
+    "click-3": {
+      "result": [
+        2,
+        "Error: No such command 'deply'. Did you mean 'deploy'?"
+      ]
+    },
+    "jinja-1": {
+      "result": "runtime"
+    },
+    "jinja-2": {
+      "result": "runtime"
+    },
+    "jinja-3": {
+      "result": "runtime"
+    },
+    "markdown-1": {
+      "result": "<p><a download href=\"book\">notes</a></p>"
+    },
+    "markdown-2": {
+      "result": "<p><a download href=\"book\">notes</a></p>"
+    },
+    "markdown-3": {
+      "result": "<p><a download href=\"book\">notes</a></p>"
+    },
+    "marshmallow-1": {
+      "result": [
+        [
+          [
+            "high",
+            5
+          ],
+          [
+            "low",
+            2
+          ]
+        ],
+        {}
+      ]
+    },
+    "marshmallow-2": {
+      "result": [
+        [
+          [
+            "high",
+            5
+          ],
+          [
+            "low",
+            2
+          ]
+        ],
+        {}
+      ]
+    },
+    "marshmallow-3": {
+      "result": [
+        [
+          [
+            "high",
+            5
+          ],
+          [
+            "low",
+            2
+          ]
+        ],
+        {}
+      ]
+    },
+    "rich-1": {
+      "result": [
+        [
+          "a中",
+          "b"
+        ],
+        [
+          "a中",
+          "b"
+        ]
+      ]
+    },
+    "rich-2": {
+      "result": [
+        [
+          "a中",
+          "b"
+        ],
+        [
+          "a中",
+          "b"
+        ]
+      ]
+    },
+    "rich-3": {
+      "result": [
+        [
+          "a中",
+          "b"
+        ],
+        [
+          "a中",
+          "b"
+        ]
+      ]
+    }
+  }
+}
