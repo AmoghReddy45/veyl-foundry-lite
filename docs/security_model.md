@@ -1,39 +1,10 @@
-# Security and execution boundaries
+# Execution and evidence boundaries
 
-## Foundry Lite runs on your machine
+Use only trusted local tasks, code, commands and run bundles. The runner executes shell commands and Python on your machine as your user. It is a teaching and reproduction tool. It does not sandbox code, conceal fixtures, prevent access to the host filesystem or block network access. The example Dockerfile is illustrative.
 
-Lite copies the example workspace, runs its configured checks as local shell
-commands, and saves an event log. An optional `--command` also runs locally.
-These processes inherit your user's permissions and environment. The copied
-workspace is not an isolation boundary.
+- The runner copies the task, creates a separate submission workspace, supplies a temporary home and passes a small environment including the host PATH. The repair command does not receive the task root variable. The grader runs separately. A process can still discover nearby files. Never treat these results as a blind evaluation of an untrusted agent.
+- Each process has a wall-clock timeout (60 seconds by default for a command or checker, five seconds per billing invocation). The runner rejects process streams over 1 MB at completion. There is no hard disk or memory quota. Candidate billing files over 64 KiB each are out of scope.
+- Use a fresh output directory. Existing run paths are refused. Successful and rejected grades keep a copy of the task and candidate plus an unsigned SHA-256 file manifest. The runtime is local. This detects accidental changes, and cannot authenticate a bundle from another party. Inspect the contents before regrading or sharing. Logs can include commands, paths and terminal output.
+- The Moov study executes pinned upstream Go tests separately. Some bind loopback sockets. Offline mode requires a Git checkout with the pinned object and cached dependencies. It disables module downloads. It does not enforce network isolation.
 
-Use trusted task definitions and code. The included Dockerfile describes the
-example environment; the Lite runner does not start Docker or enforce a
-container boundary. It does not restrict filesystem access or network access.
-
-The selected `--output` directory is replaced on each run. Use a dedicated
-directory such as `out/starter`, never a directory containing work you need to
-keep. Local logs can contain command output and paths; inspect them before sharing.
-
-## Public release scope
-
-The runnable package originates from an explicit allowlist: the public README,
-package metadata, public docs, Lite runner, and public example. Documentation is
-maintained against the released code and published Veyl product pages.
-`PUBLIC_EXPORT_MANIFEST.json` records the original code export and subsequent
-documentation updates.
-
-Private implementation, grading material, internal experiments, customer
-information, and operational configuration are excluded. See the
-[public/private boundary](private_corpus_note.md).
-
-## Managed product boundaries
-
-The managed product has a separate, engagement-specific execution and data
-boundary. Its controls are not provided by installing Foundry Lite. The public
-[security page](https://veyl.work/security) describes infrastructure options,
-provider disclosure, access, retention, and the current certification posture.
-
-For a security concern involving this repository, contact
-[amogh@veyl.work](mailto:amogh@veyl.work) without including sensitive data in a
-public issue.
+The historical export appears in [the manifest](../PUBLIC_EXPORT_MANIFEST.json). Public diagnostics are self-contained. Private tasks, graders, provider logs and customer material stay outside this package. Managed deployment controls are described separately on the [security page](https://veyl.work/security).

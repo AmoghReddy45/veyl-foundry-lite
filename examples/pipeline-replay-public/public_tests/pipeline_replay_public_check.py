@@ -1,77 +1,152 @@
-from __future__ import annotations
+"""Black-box checker. Exit 1 requires a completed, structured behavioral verdict."""
 
 import json
 import os
 import subprocess
 import sys
-import tempfile
-import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from cases import NAMES, cases
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = Path(os.environ.get("FOUNDRY_WORKSPACE", ROOT / "workspace")).resolve()
-CLI = WORKSPACE / "pipeline_replay.py"
-FIXTURES = ROOT / "fixtures"
-EXPECTED = FIXTURES / "expected"
 
 
-def read_jsonl(path: Path) -> list[dict[str, object]]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+def sorted_object(pairs):
+    keys = [key for key, _ in pairs]
+    if keys != sorted(set(keys)):
+        raise ValueError("keys must be sorted and unique")
+    return dict(pairs)
 
 
-class PublicPipelineReplayTest(unittest.TestCase):
-    def execute_cli(self, root: Path, input_names: tuple[str, ...], output_name: str) -> Path:
-        output = root / output_name
-        cmd = [sys.executable, str(CLI)]
-        for name in input_names:
-            cmd.extend(["--input", str(FIXTURES / name)])
+def difference(expected, actual, path=""):
+    if type(expected) is type(actual):
+        if isinstance(expected, dict) and expected.keys() == actual.keys():
+            for key in expected:
+                delta = difference(expected[key], actual[key], f"{path}.{key}")
+                if delta:
+                    return delta
+            return None
+        if isinstance(expected, list):
+            for i, (left, right) in enumerate(zip(expected, actual)):
+                delta = difference(left, right, f"{path}[{i}]")
+                if delta:
+                    return delta
+            return difference(len(expected), len(actual), path + ".length")
+        if expected == actual:
+            return None
+    return {"path": path, "expected": expected, "observed": actual}
+
+
+def invoke(streams):
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        output = root / "output"
+        cmd = [sys.executable, "-B", str(WORKSPACE / "pipeline_replay.py")]
+        for i, stream in enumerate(streams):
+            path = root / f"{i}.ndjson"
+            path.write_text(
+                "".join(json.dumps(r, sort_keys=True) + "\n" for r in stream),
+                encoding="utf8",
+            )
+            cmd.extend(["--input", str(path)])
         cmd.extend(["--output", str(output)])
-        result = subprocess.run(cmd, cwd=WORKSPACE, text=True, capture_output=True, check=False)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        return output
-
-    def test_public_outputs_match_expected_artifacts(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            output = self.execute_cli(
-                Path(tmp),
-                ("stream_public_a.ndjson", "stream_public_b.ndjson"),
-                "out",
+        env = {"HOME": folder, "PATH": os.defpath, "TMPDIR": folder, "TZ": "UTC"}
+        with (root / "stderr").open("wb") as errors:
+            result = subprocess.run(
+                cmd,
+                check=False,
+                cwd=WORKSPACE,
+                env=env,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=errors,
+                timeout=5,
             )
-            for name in ("ledger.jsonl", "invoice.jsonl", "audit.jsonl"):
-                with self.subTest(name=name):
-                    self.assertEqual(
-                        (output / name).read_text(encoding="utf-8"),
-                        (EXPECTED / name).read_text(encoding="utf-8"),
-                    )
+        if result.returncode:
+            with (root / "stderr").open("rb") as errors:
+                raise RuntimeError(
+                    f"candidate exited {result.returncode}: {errors.read(500)!r}"
+                )
+        raw = {}
+        for name in NAMES:
+            path = output / (name + ".jsonl")
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 65536:
+                raise RuntimeError(f"missing or invalid artifact {name}")
+            raw[name] = path.read_bytes()
+        return raw
 
-    def test_replay_is_stable_when_input_order_changes(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            first = self.execute_cli(root, ("stream_public_a.ndjson", "stream_public_b.ndjson"), "first")
-            reversed_order = self.execute_cli(root, ("stream_public_b.ndjson", "stream_public_a.ndjson"), "reversed")
-            for name in ("ledger.jsonl", "invoice.jsonl", "audit.jsonl"):
-                with self.subTest(name=name):
-                    self.assertEqual(
-                        (first / name).read_text(encoding="utf-8"),
-                        (reversed_order / name).read_text(encoding="utf-8"),
-                    )
 
-    def test_invoice_totals_match_ledger_lines(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            output = self.execute_cli(
-                Path(tmp),
-                ("stream_public_a.ndjson", "stream_public_b.ndjson"),
-                "out",
-            )
-            ledger = read_jsonl(output / "ledger.jsonl")
-            invoices = read_jsonl(output / "invoice.jsonl")
-            for invoice in invoices:
-                key = (invoice["account_id"], invoice["bill_date"])
-                lines = [row for row in ledger if (row["account_id"], row["bill_date"]) == key]
-                self.assertEqual(invoice["line_count"], len(lines))
-                self.assertEqual(invoice["subtotal_cents"], sum(row["gross_cents"] for row in lines))
+def invoice_impact(case, rows):
+    """Lead with the actual monetary change even when row order or counts differ."""
+    account = "acct_new" if case.name == "new_account" else "acct_orion"
+
+    def subtotal(records):
+        matches = [
+            r.get("subtotal_cents")
+            for r in records
+            if isinstance(r, dict)
+            and r.get("account_id") == account
+            and r.get("bill_date") == "2026-02-02"
+        ]
+        return matches[0] if len(matches) == 1 else matches
+
+    return difference(
+        subtotal(case.gold["invoice"]),
+        subtotal(rows),
+        f"invoice[{account},2026-02-02].subtotal_cents",
+    )
+
+
+def assess(case):
+    # Reverse file order AND row order. Compare bytes across runs of the same
+    # candidate, but compare typed values across different implementations.
+    results = []
+    first = invoke(case.streams)
+    other = invoke([list(reversed(s)) for s in reversed(case.streams)])
+    for name in NAMES:
+        try:
+            rows = [
+                json.loads(
+                    s, object_pairs_hook=sorted_object, parse_constant=invalid_number
+                )
+                for s in first[name].decode("utf8").splitlines()
+            ]
+            delta = difference(case.gold[name], rows, name)
+            if delta and name == "invoice":
+                delta = invoice_impact(case, rows) or delta
+        except (ValueError, UnicodeError) as error:
+            delta = {
+                "path": name,
+                "expected": "well-formed sorted JSONL",
+                "observed": str(error),
+            }
+        results.append(
+            {"id": case.name + "." + name, "rule": case.rule, "difference": delta}
+        )
+        results.append(
+            {
+                "id": case.name + "." + name + "_stable",
+                "rule": "Reordering files and rows preserves bytes.",
+                "difference": None
+                if first[name] == other[name]
+                else {"path": name, "expected": "stable", "observed": "changed"},
+            }
+        )
+    return results
+
+
+def invalid_number(value):
+    raise ValueError(f"non-finite value {value}")
+
+
+def grade():
+    checks = [item for case in cases() for item in assess(case)]
+    return {"format": "foundry-v1", "checks": checks}
 
 
 if __name__ == "__main__":
-    unittest.main()
+    report = grade()
+    print(json.dumps(report, allow_nan=False))
+    sys.exit(int(any(c["difference"] for c in report["checks"])))
