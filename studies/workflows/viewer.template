@@ -55,7 +55,7 @@ footer{margin-top:30px;border-top:1px solid #c2cec5;padding-top:14px;color:#5264
 <p>Each method sees the same submissions. An approval is counted as wrong here when the submission fails at least one of six separate audit cases. Lower is better. Each workflow contributes equally to the last column.</p>
 <div class="scroll"><table><thead><tr><th>Test strategy</th><th>Extra runs</th><th>Answers</th><th>Approved</th><th>Wrong approvals</th><th>Rejected audit passers</th><th>Mean wrong rate</th></tr></thead><tbody id="methods"></tbody></table></div>
 <p class="cost">Fractional counts are exact averages over random choices or ties, rounded for display. Random, boundary and longest each run one extra input per public passer. Disagreement needs all six outputs to decide which answer to request. The last row uses six answers.</p>
-<div class="callout" id="stats"></div></section>
+<div class="callout" id="stats" aria-label="Interpretation"></div></section>
 <section><div class="row"><h2>Try a question on the frozen submissions</h2><select id="job" aria-label="Workflow"></select></div>
 <div class="panel">
 <div class="row"><b id="context"></b><span class="badge" id="distinct"></span></div>
@@ -89,12 +89,12 @@ function row(table,values,style=''){
 }
 const count=Object.keys(data.records).length,wrong=r.survivors-r.audit_pass;
 set('attempts',count);set('visible',r.survivors+' / '+count);set('missed',wrong+' / '+r.survivors);set('gain',pp(t.mean));
-set('lead',(r.switch?'The disagreement rule cleared the prespecified threshold.':'Keep the fixed boundary test under the prespecified rule.')+' Choosing by disagreement helped on '+t.wins+' workflows, hurt on '+t.losses+' and tied on '+t.ties+'.');
+set('lead',(r.switch?'The disagreement rule cleared the prespecified threshold.':'Keep the fixed boundary test under the prespecified rule.')+' The only gain came from a workflow with one qualifying submission. All six test choices tied, so the selector chose at random.');
 for(const [id,label] of Object.entries(methods)){
  const m=r.methods[id];
  row('methods',[label,m.extra_executions,m.answers,fmt(m.accepted),fmt(m.wrong),fmt(r.audit_pass-m.right),pct(m.macro_wrong)],id==='disagreement'?'chosen':id==='all_six'?'costly':'')
 }
-set('stats','Gain is the fixed boundary wrong-approval rate minus the disagreement rate, in percentage points per visible passer. Positive favors disagreement. Paired 95% bootstrap interval '+span(t.bootstrap)+'. Leave one workflow out, '+span(t.leave_one_out)+'. Two-sided sign test p = '+t.p.toPrecision(3)+' with '+(t.n-t.ties)+' non-tied workflows. The small sample limits precision.');
+set('stats','The entire observed advantage comes from workshop seating. Its single public passer makes all six questions tie. The selector falls back to random choice and catches the error only on Q5. Gain is the fixed boundary wrong-approval rate minus the disagreement rate, in percentage points per visible passer. Positive favors disagreement. Paired 95% bootstrap interval '+span(t.bootstrap)+'. Leave one workflow out, '+span(t.leave_one_out)+'. Two-sided sign test p = '+t.p.toPrecision(3)+' with '+(t.n-t.ties)+' informative pair. The small sample limits precision.');
 const a=report.automatic_review;
 set('scope','A manual trace and executable rule agreed on all 112 cases. They share an author. A fresh 27B context saw only the policy and audit inputs. Its answers matched on '+(a.cases-a.dissent.length)+' of '+a.cases+' cases, with '+a.unavailable+' unavailable. It shares the solver model family. The primary score uses the frozen rules.');
 set('sensitivity','When only audit rows with a matching blind answer count, the gain is '+pp(report.agreement.paired.mean)+'. Counting exact duplicate source just once within each workflow gives '+pp(report.unique.paired.mean)+'.');
@@ -140,7 +140,7 @@ function selectJob(value){
  chosen=ids.find(id=>res.decisions[id]?.audit_misses.length)||ids.find(id=>res.decisions[id])||ids[0];
  el('submission').open=false;set('policy',w.policy);set('context',res.visible+' of 6 passed visible tests');set('distinct',res.distinct_behaviors+' distinct pool output patterns');
  set('public',w.visible.map(([x,y])=>json(x)+' → '+json(y)).join('\n'));
- set('reason','Boundary choice Q'+(w.boundary+1)+'. '+w.why);
+ set('reason','Boundary choice Q'+(w.boundary+1)+'. '+w.why+(res.visible===0?' No public passer. No question was purchased.':Math.max(...res.pairs)===0?' Every question ties at zero differing pairs, so the disagreement rule chooses uniformly.':''));
  el('buttons').replaceChildren();
  res.pairs.forEach((pairs,i)=>{
   const b=document.createElement('button');b.textContent='Q'+(i+1);
@@ -148,10 +148,14 @@ function selectJob(value){
   const m=document.createElement('em');m.textContent=[w.boundary===i?'Fixed':'',res.picks.disagreement.includes(i)?'Max':''].filter(Boolean).join(' · ')||'—';b.append(m);
   b.onclick=()=>change(i);el('buttons').append(b)
  });
- change(res.picks.disagreement[0])
+ change(w.boundary)
 }
 for(const [k,n] of Object.entries(names))el('job').add(new Option(n,k));
 el('job').onchange=e=>selectJob(e.target.value);
-const prioritized=Object.keys(names).sort((a,b)=>Math.max(...r.workflows[b].pairs)-Math.max(...r.workflows[a].pairs));
+const impact=name=>{
+ const m=r.workflows[name].methods;
+ return Math.abs((m.boundary.wrong_per_visible??0)-(m.disagreement.wrong_per_visible??0))
+};
+const prioritized=Object.keys(names).sort((a,b)=>impact(b)-impact(a)||Math.max(...r.workflows[b].pairs)-Math.max(...r.workflows[a].pairs));
 selectJob(prioritized[0]);
 </script></body></html>

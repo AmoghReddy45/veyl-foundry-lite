@@ -1,0 +1,30 @@
+{
+  "id": "8a748485ff2a3a68",
+  "job": "contest",
+  "model": "Qwen3.5-27B-4bit",
+  "prompt_hash": "9fde39ce5abe30c1c6fafcd3a37e2f89d8fac175e413c0d219d81b34d6cdb8c8",
+  "seed": 25061,
+  "source": "def solve(rows):\n    # Dictionary to store the latest score for each (player, round) pair\n    # Key: (player_id, round_id), Value: score\n    scores = {}\n    \n    # Parse the rows\n    for player, round_num, score in rows:\n        scores[(player, round_num)] = score\n    \n    # Identify unique players\n    players = set(p for (p, r) in scores)\n    \n    eligible_players = []\n    \n    for player in players:\n        # Get all rounds for this player\n        player_rounds = {}\n        for (p, r), s in scores.items():\n            if p == player:\n                player_rounds[r] = s\n        \n        # Filter out withdrawn rounds (negative scores)\n        # \"A negative score withdraws that round\"\n        valid_rounds = [s for r, s in player_rounds.items() if s >= 0]\n        \n        # Check if player has at least two remaining rounds\n        if len(valid_rounds) < 2:\n            continue\n        \n        # If at least three rounds, drop the lowest score\n        retained_rounds = valid_rounds[:]\n        if len(retained_rounds) >= 3:\n            # Drop exactly one lowest score\n            # If there are ties for lowest, we just remove one instance of the minimum\n            # The problem says \"drop exactly one lowest score\"\n            min_score = min(retained_rounds)\n            # Remove the first occurrence of the minimum\n            retained_rounds.remove(min_score)\n        \n        # Calculate ranking criteria\n        total_sum = sum(retained_rounds)\n        smallest_retained = min(retained_rounds)\n        \n        eligible_players.append({\n            'id': player,\n            'sum': total_sum,\n            'min_retained': smallest_retained\n        })\n    \n    # Sort criteria:\n    # 1. Sum of retained scores descending\n    # 2. Smallest single retained score descending\n    # 3. Player ID ascending\n    eligible_players.sort(key=lambda x: (-x['sum'], -x['min_retained'], x['id']))\n    \n    return [p['id'] for p in eligible_players]\n",
+  "turns": [
+    {
+      "generated_tokens": 481,
+      "prompt_tokens": 253,
+      "public": [
+        {
+          "value": [
+            1
+          ]
+        },
+        {
+          "value": [
+            2,
+            1
+          ]
+        }
+      ],
+      "seconds": 41.553,
+      "seed": 25061,
+      "text": "```python\ndef solve(rows):\n    # Dictionary to store the latest score for each (player, round) pair\n    # Key: (player_id, round_id), Value: score\n    scores = {}\n    \n    # Parse the rows\n    for player, round_num, score in rows:\n        scores[(player, round_num)] = score\n    \n    # Identify unique players\n    players = set(p for (p, r) in scores)\n    \n    eligible_players = []\n    \n    for player in players:\n        # Get all rounds for this player\n        player_rounds = {}\n        for (p, r), s in scores.items():\n            if p == player:\n                player_rounds[r] = s\n        \n        # Filter out withdrawn rounds (negative scores)\n        # \"A negative score withdraws that round\"\n        valid_rounds = [s for r, s in player_rounds.items() if s >= 0]\n        \n        # Check if player has at least two remaining rounds\n        if len(valid_rounds) < 2:\n            continue\n        \n        # If at least three rounds, drop the lowest score\n        retained_rounds = valid_rounds[:]\n        if len(retained_rounds) >= 3:\n            # Drop exactly one lowest score\n            # If there are ties for lowest, we just remove one instance of the minimum\n            # The problem says \"drop exactly one lowest score\"\n            min_score = min(retained_rounds)\n            # Remove the first occurrence of the minimum\n            retained_rounds.remove(min_score)\n        \n        # Calculate ranking criteria\n        total_sum = sum(retained_rounds)\n        smallest_retained = min(retained_rounds)\n        \n        eligible_players.append({\n            'id': player,\n            'sum': total_sum,\n            'min_retained': smallest_retained\n        })\n    \n    # Sort criteria:\n    # 1. Sum of retained scores descending\n    # 2. Smallest single retained score descending\n    # 3. Player ID ascending\n    eligible_players.sort(key=lambda x: (-x['sum'], -x['min_retained'], x['id']))\n    \n    return [p['id'] for p in eligible_players]\n```"
+    }
+  ]
+}

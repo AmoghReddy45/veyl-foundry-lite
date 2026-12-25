@@ -12,6 +12,7 @@ From the Foundry Lite root on Python 3.11 or later. These commands use only the 
 python3 -m unittest discover -s studies/workflows -p test_study.py -v
 python3 studies/workflows/analyze.py
 python3 studies/workflows/crosscheck.py
+python3 studies/workflows/audit_check.py --check
 python3 studies/workflows/tables.py --check
 python3 studies/workflows/viewer.py --check
 ```

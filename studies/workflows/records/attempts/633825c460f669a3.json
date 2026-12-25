@@ -1,0 +1,30 @@
+{
+  "id": "633825c460f669a3",
+  "job": "contest",
+  "model": "Qwen3.5-27B-4bit",
+  "prompt_hash": "9fde39ce5abe30c1c6fafcd3a37e2f89d8fac175e413c0d219d81b34d6cdb8c8",
+  "seed": 25062,
+  "source": "def solve(rows):\n    # Dictionary to store scores: (player, round) -> score\n    scores_map = {}\n    \n    # Process rows in arrival order; later entries overwrite previous ones for same (player, round)\n    for player, round_num, score in rows:\n        scores_map[(player, round_num)] = score\n    \n    # Group scores by player\n    player_scores = {}\n    for (player, round_num), score in scores_map.items():\n        if player not in player_scores:\n            player_scores[player] = []\n        player_scores[player].append(score)\n    \n    eligible_players = []\n    \n    for player, score_list in player_scores.items():\n        # Filter out negative scores (withdrawals)\n        retained = [s for s in score_list if s >= 0]\n        \n        # Need at least two remaining rounds\n        if len(retained) < 2:\n            continue\n        \n        # If at least three remain, drop exactly one lowest score\n        if len(retained) >= 3:\n            retained.sort()  # Sort to find the lowest\n            retained = retained[1:]  # Drop the lowest (first after sort)\n        \n        # Calculate metrics for ranking\n        total_sum = sum(retained)\n        min_retained = min(retained)\n        \n        eligible_players.append({\n            'id': player,\n            'sum': total_sum,\n            'min': min_retained\n        })\n    \n    # Sort by:\n    # 1. Sum of retained scores descending\n    # 2. Smallest single retained score descending\n    # 3. Player ID ascending\n    eligible_players.sort(key=lambda x: (-x['sum'], -x['min'], x['id']))\n    \n    # Return list of player IDs in ranked order\n    return [p['id'] for p in eligible_players]\n",
+  "turns": [
+    {
+      "generated_tokens": 405,
+      "prompt_tokens": 253,
+      "public": [
+        {
+          "value": [
+            1
+          ]
+        },
+        {
+          "value": [
+            2,
+            1
+          ]
+        }
+      ],
+      "seconds": 36.534,
+      "seed": 25062,
+      "text": "```python\ndef solve(rows):\n    # Dictionary to store scores: (player, round) -> score\n    scores_map = {}\n    \n    # Process rows in arrival order; later entries overwrite previous ones for same (player, round)\n    for player, round_num, score in rows:\n        scores_map[(player, round_num)] = score\n    \n    # Group scores by player\n    player_scores = {}\n    for (player, round_num), score in scores_map.items():\n        if player not in player_scores:\n            player_scores[player] = []\n        player_scores[player].append(score)\n    \n    eligible_players = []\n    \n    for player, score_list in player_scores.items():\n        # Filter out negative scores (withdrawals)\n        retained = [s for s in score_list if s >= 0]\n        \n        # Need at least two remaining rounds\n        if len(retained) < 2:\n            continue\n        \n        # If at least three remain, drop exactly one lowest score\n        if len(retained) >= 3:\n            retained.sort()  # Sort to find the lowest\n            retained = retained[1:]  # Drop the lowest (first after sort)\n        \n        # Calculate metrics for ranking\n        total_sum = sum(retained)\n        min_retained = min(retained)\n        \n        eligible_players.append({\n            'id': player,\n            'sum': total_sum,\n            'min': min_retained\n        })\n    \n    # Sort by:\n    # 1. Sum of retained scores descending\n    # 2. Smallest single retained score descending\n    # 3. Player ID ascending\n    eligible_players.sort(key=lambda x: (-x['sum'], -x['min'], x['id']))\n    \n    # Return list of player IDs in ranked order\n    return [p['id'] for p in eligible_players]\n```"
+    }
+  ]
+}

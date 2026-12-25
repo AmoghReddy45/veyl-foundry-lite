@@ -1,0 +1,48 @@
+{
+  "id": "a97dd7cb1eda047a",
+  "job": "edits",
+  "model": "Qwen3.5-27B-4bit",
+  "prompt_hash": "d8ef8baeddba944825865d0f12025156412c199401111ace12c895904a389147",
+  "seed": 25031,
+  "source": "def solve(rows):\n    current = 0\n    undo_stack = []\n    redo_stack = []\n    \n    for op, n in rows:\n        if op == 1:\n            # Assign n\n            if n != current:\n                undo_stack.append(current)\n                redo_stack.clear()\n                current = n\n            # If n == current, it's a no-op, redo is preserved\n        \n        elif op == 2:\n            # Undo up to n changes\n            for _ in range(n):\n                if not undo_stack:\n                    break\n                redo_stack.append(current)\n                current = undo_stack.pop()\n        \n        elif op == 3:\n            # Redo up to n changes\n            for _ in range(n):\n                if not redo_stack:\n                    break\n                undo_stack.append(current)\n                current = redo_stack.pop()\n        \n        elif op == 4:\n            # Save checkpoint: discard undo history, preserve redo\n            undo_stack.clear()\n    \n    return [current, len(undo_stack), len(redo_stack)]\n",
+  "turns": [
+    {
+      "generated_tokens": 900,
+      "prompt_tokens": 249,
+      "public": [
+        {
+          "error": "SyntaxError: invalid syntax (submission.py, line 65)"
+        },
+        {
+          "error": "SyntaxError: invalid syntax (submission.py, line 65)"
+        }
+      ],
+      "seconds": 31.727,
+      "seed": 25031,
+      "text": "```python\ndef solve(rows):\n    results = []\n    for row in rows:\n        ops = row[0]\n        # expected format of output row: [current value, available undo count, available redo count]\n        # but the input example shows [[ops], [expected_output]] structure for the outer list\n        # Let's parse the input structure correctly based on the example:\n        # The input is a list of \"cases\". Each case is [ops_list, expected_output_list].\n        # However, the function signature is solve(rows) where rows is \"a list of lists of integers\".\n        # The example input: [[[[1,4],[1,7],[2,1]],[4,1,1]],[[[1,2],[2,1],[3,1]],[2,1,0]]]\n        # This looks like a list of test cases. But the prompt says \"Write solve(rows) taking a list of lists of integers\".\n        # And \"Visible examples (input, expected output)\".\n        # Usually, in these challenges, the function processes the operations and returns the result for that specific set of operations.\n        # If the input is the whole batch including expected outputs, I need to extract just the operations part.\n        # Let's look at the structure again.\n        # Case 1: ops=[[1,4],[1,7],[2,1]], expected=[4,1,1]\n        # Case 2: ops=[[1,2],[2,1],[3,1]], expected=[2,1,0]\n        # The function `solve(rows)` likely takes the list of operation rows for a single scenario?\n        # Or does it take the whole batch and return the batch of results?\n        # \"Write solve(rows) taking a list of lists of integers\".\n        # If `rows` is the list of operations for ONE scenario, then the example input provided is actually a list of scenarios.\n        # But the prompt says \"All inputs follow the rules\".\n        # Let's assume `rows` is the list of operations for a single test case, because the return type is \"a list of integers\" (singular scenario result).\n        # The example input provided in the prompt is a list of [ops, expected] pairs. This is likely the test harness format.\n        # However, if I am to write the function that the test harness calls, the harness probably extracts the first element of each pair and passes it to solve().\n        # OR, the prompt implies that `rows` IS the list of operations, and the example shows the full input to a hypothetical script.\n        # Let's re-read: \"Write solve(rows) taking a list of lists of integers\".\n        # If the input to solve is just the operations, then for the first example, input = [[1,4],[1,7],[2,1]].\n        # Output should be [4, 1, 1].\n        # Let's implement the logic for a single set of operations.\n        \n        current = 0\n        undo_stack = []\n        redo_stack = []\n        \n        for op in ops:\n            if op[0] == 1:\n                n = op[1]\n                # 1 assigns n\n                if n != current:\n                    # Actual assignment\n                    undo_stack.append(current)\n                    redo_stack.clear()\n                    current = n\n                # Assigning current value is a no-op, preserving redo.\n                \n            elif op[0] == 2:\n                n = op[1]\n                # 2 undoes up to n actual changes\n                changes = 0\n                while n > 0 and changes < n and undo_stack:\n                    # Perform undo\n                    redo_stack.append(current)\n                    current = undo_stack.pop()\n                    changes += 1\n                    \n            elif op[0] == 3:\n                n = op[1]\n                # 3 redoes up to n changes\n                changes = 0\n                while n > 0 and changes < n and redo_stack:\n                    # Perform redo\n                    undo_stack.append(current)\n                    current = redo_stack.pop()\n                    changes +="
+    },
+    {
+      "generated_tokens": 236,
+      "prompt_tokens": 1214,
+      "public": [
+        {
+          "value": [
+            4,
+            1,
+            1
+          ]
+        },
+        {
+          "value": [
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "seconds": 10.101,
+      "seed": 35031,
+      "text": "```python\ndef solve(rows):\n    current = 0\n    undo_stack = []\n    redo_stack = []\n    \n    for op, n in rows:\n        if op == 1:\n            # Assign n\n            if n != current:\n                undo_stack.append(current)\n                redo_stack.clear()\n                current = n\n            # If n == current, it's a no-op, redo is preserved\n        \n        elif op == 2:\n            # Undo up to n changes\n            for _ in range(n):\n                if not undo_stack:\n                    break\n                redo_stack.append(current)\n                current = undo_stack.pop()\n        \n        elif op == 3:\n            # Redo up to n changes\n            for _ in range(n):\n                if not redo_stack:\n                    break\n                undo_stack.append(current)\n                current = redo_stack.pop()\n        \n        elif op == 4:\n            # Save checkpoint: discard undo history, preserve redo\n            undo_stack.clear()\n    \n    return [current, len(undo_stack), len(redo_stack)]\n```"
+    }
+  ]
+}

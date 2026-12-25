@@ -1,0 +1,9 @@
+workflow,attempts,visible_pass,audit_pass,distinct_code,distinct_outputs,boundary_pick,max_pick,audit_agreement,visible,random,boundary,longest,disputed,disagreement,all_six
+seating,6,1,0,1,1,Q1,Q1|Q2|Q3|Q4|Q5|Q6,0,1.0,0.833333333,1.0,1.0,0.833333333,0.833333333,0.0
+dispatch,6,4,3,4,2,Q1,Q1|Q2|Q6,2,1.0,0.5,0.0,1.0,0.0,0.0,0.0
+edits,6,1,1,1,1,Q2,Q1|Q2|Q3|Q4|Q5|Q6,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+stock,6,3,3,3,1,Q1,Q1|Q2|Q3|Q4|Q5|Q6,2,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+queue,6,0,0,0,0,,,0,,,,,,,
+contest,6,5,3,5,3,Q5,Q2|Q5,2,2.0,1.666666667,1.0,2.0,1.0,1.0,0.0
+monitor,6,1,1,1,1,Q6,Q1|Q2|Q3|Q4|Q5|Q6,2,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+handoff,6,2,2,2,1,Q3,Q1|Q2|Q3|Q4|Q5|Q6,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0

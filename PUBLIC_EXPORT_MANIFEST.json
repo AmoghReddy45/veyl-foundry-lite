@@ -64,5 +64,16 @@
       ".gitignore"
     ],
     "note": "Public development since the original export. Moov patches apply to the pinned public source. See studies/moov/README.md for provenance."
+  },
+  "workflow_pilot": {
+    "base": "2f62ce16c77c623c9e2088d92f773bd0153a7774",
+    "scope": [
+      "studies/workflows",
+      "README.md",
+      ".github/workflows/verify.yml",
+      ".gitattributes",
+      ".gitignore"
+    ],
+    "note": "Eight synthetic workflows with local model responses and automated audits. Released tasks are retired from future blind use. No third-party model weights included."
   }
 }

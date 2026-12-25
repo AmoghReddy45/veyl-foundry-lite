@@ -25,6 +25,14 @@ jobs:
       - run: python studies/billing/validate.py
       - run: python studies/moov/verify.py
       - run: python studies/report.py --check
+      - name: Verify paired study without executing model code
+        run: |
+          python -m unittest discover -s studies/workflows -p test_study.py -v
+          python studies/workflows/analyze.py
+          python studies/workflows/crosscheck.py
+          python studies/workflows/audit_check.py --check
+          python studies/workflows/tables.py --check
+          python studies/workflows/viewer.py --check
       - name: Regrade both outcomes and rebuild with existing output
         run: |
           foundry-lite run --task examples/pipeline-replay-public --expect-fail

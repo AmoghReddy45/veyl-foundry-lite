@@ -1,0 +1,30 @@
+{
+  "id": "5ef822672542d421",
+  "job": "contest",
+  "model": "Qwen3.5-27B-4bit",
+  "prompt_hash": "9fde39ce5abe30c1c6fafcd3a37e2f89d8fac175e413c0d219d81b34d6cdb8c8",
+  "seed": 25060,
+  "source": "def solve(rows):\n    # Dictionary to store the latest score for each (player, round) pair\n    player_round_scores = {}\n\n    # Process each row: [player, round, score]\n    for row in rows:\n        player, round_num, score = row\n        key = (player, round_num)\n        # Update or add the score for this player and round\n        player_round_scores[key] = score\n\n    # Group scores by player\n    player_data = {}\n    for (player, round_num), score in player_round_scores.items():\n        if player not in player_data:\n            player_data[player] = []\n        # A negative score withdraws that round, so we only consider non-negative scores\n        if score >= 0:\n            player_data[player].append(score)\n\n    # Filter eligible players: need at least two remaining rounds\n    eligible_players = {pid: scores for pid, scores in player_data.items() if len(scores) >= 2}\n\n    # Calculate final scores and retained scores for ranking\n    player_results = []\n    for pid, scores in eligible_players.items():\n        # If at least three rounds remain, drop exactly one lowest score\n        if len(scores) >= 3:\n            # Sort to find the lowest, then remove one instance of it\n            sorted_scores = sorted(scores)\n            # Drop the lowest score (the first one in sorted list)\n            retained_scores = scores[:scores.index(sorted_scores[0])] + scores[scores.index(sorted_scores[0]) + 1:]\n        else:\n            # Exactly two rounds, keep both\n            retained_scores = scores\n\n        total_sum = sum(retained_scores)\n        # Smallest single retained score (for tie-breaking)\n        min_retained = min(retained_scores)\n\n        player_results.append((pid, total_sum, min_retained))\n\n    # Sort by:\n    # 1. Sum of retained scores descending\n    # 2. Smallest single retained score descending\n    # 3. Player ID ascending\n    player_results.sort(key=lambda x: (-x[1], -x[2], x[0]))\n\n    # Return list of player IDs in ranked order\n    return [pid for pid, _, _ in player_results]\n",
+  "turns": [
+    {
+      "generated_tokens": 489,
+      "prompt_tokens": 253,
+      "public": [
+        {
+          "value": [
+            1
+          ]
+        },
+        {
+          "value": [
+            2,
+            1
+          ]
+        }
+      ],
+      "seconds": 41.376,
+      "seed": 25060,
+      "text": "```python\ndef solve(rows):\n    # Dictionary to store the latest score for each (player, round) pair\n    player_round_scores = {}\n\n    # Process each row: [player, round, score]\n    for row in rows:\n        player, round_num, score = row\n        key = (player, round_num)\n        # Update or add the score for this player and round\n        player_round_scores[key] = score\n\n    # Group scores by player\n    player_data = {}\n    for (player, round_num), score in player_round_scores.items():\n        if player not in player_data:\n            player_data[player] = []\n        # A negative score withdraws that round, so we only consider non-negative scores\n        if score >= 0:\n            player_data[player].append(score)\n\n    # Filter eligible players: need at least two remaining rounds\n    eligible_players = {pid: scores for pid, scores in player_data.items() if len(scores) >= 2}\n\n    # Calculate final scores and retained scores for ranking\n    player_results = []\n    for pid, scores in eligible_players.items():\n        # If at least three rounds remain, drop exactly one lowest score\n        if len(scores) >= 3:\n            # Sort to find the lowest, then remove one instance of it\n            sorted_scores = sorted(scores)\n            # Drop the lowest score (the first one in sorted list)\n            retained_scores = scores[:scores.index(sorted_scores[0])] + scores[scores.index(sorted_scores[0]) + 1:]\n        else:\n            # Exactly two rounds, keep both\n            retained_scores = scores\n\n        total_sum = sum(retained_scores)\n        # Smallest single retained score (for tie-breaking)\n        min_retained = min(retained_scores)\n\n        player_results.append((pid, total_sum, min_retained))\n\n    # Sort by:\n    # 1. Sum of retained scores descending\n    # 2. Smallest single retained score descending\n    # 3. Player ID ascending\n    player_results.sort(key=lambda x: (-x[1], -x[2], x[0]))\n\n    # Return list of player IDs in ranked order\n    return [pid for pid, _, _ in player_results]\n```"
+    }
+  ]
+}
