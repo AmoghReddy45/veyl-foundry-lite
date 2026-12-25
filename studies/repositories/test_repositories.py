@@ -307,6 +307,22 @@ assert _ClassBuilder(A, second=False)
             ),
         )
 
+    def test_rich_keyword_mismatch(self):
+        from rich_diagnostic import EXPECTED
+
+        cases = read(HERE / "rich_diagnostic.json")["outcomes"]
+        local = {k: v for k, v in cases.items() if k.startswith("rich-15")}
+        self.assertEqual(len(local), 8)
+        for k, v in local.items():
+            self.assertEqual(v["positional"], EXPECTED["positional"])
+            if k == "rich-15406":
+                self.assertEqual(v, EXPECTED)
+            else:
+                self.assertFalse(v["width"])
+                self.assertEqual(v["keyword"], "TypeError")
+        for n in range(1, 4):
+            self.assertEqual(cases["rich-" + str(n)], EXPECTED)
+
     def test_diagnostic_does_not_overwrite_failures(self):
         from attrs_diagnostic import verify
 

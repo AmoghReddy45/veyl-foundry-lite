@@ -12,6 +12,7 @@ python3 -m unittest -v test_repositories.py
 python3 analysis.py
 python3 stateful.py
 python3 agent_audit.py
+python3 rich_diagnostic.py
 python3 attrs_diagnostic.py
 python3 parent_tests.py
 python3 check.py
@@ -37,6 +38,7 @@ py="$work/venv/bin/python"
 "$py" evaluate.py "$work"
 "$py" stateful.py --work "$work"
 "$py" agent_audit.py --work "$work"
+"$py" rich_diagnostic.py --work "$work"
 "$py" attrs_diagnostic.py --work "$work"
 "$py" parent_tests.py --work "$work"
 ```

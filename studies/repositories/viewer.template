@@ -106,6 +106,7 @@ footer{padding-bottom:50px}
 <div id="case" aria-live="polite">
 <small id="codeTitle"></small>
 <p id="verdict"></p>
+<div class="note" id="richNote" hidden>The task requires <code>width=</code>. The reserved suite did not catch a keyword mismatch on seven of eight local repairs. Q6 tests the keyword. Seed 15406 is the only local repair that passes it.</div>
 <div class="note" id="sensitivity" hidden>All three attrs submissions used a different argument order in two private helpers. Naming those arguments in the test calls alone clears all nine failures. All three matched the reference on 360 public cases. These post-hoc checks leave the original score unchanged.</div>
 <pre id="failures" hidden></pre>
 <details><summary>Public check feedback</summary><pre id="history"></pre></details>
@@ -125,7 +126,7 @@ footer{padding-bottom:50px}
 <p id="policy"></p>
 <p class="note">Wrong approvals count patches that failed the upstream audit. A failed test can reflect an implementation requirement absent from the user request. Counts average over ties and random choices. The same answer is used for every submission in a repository. Adaptive rules need all six outputs per submission to choose a test. “All six” also buys every answer. Upstream tests cover the changed Python test modules only.</p>
 </section>
-<footer>Six historical changes · Qwen3.5 27B 4-bit MLX received numbered excerpts. Codex had the full parent checkout. These are separate studies. Prior exposure during training is possible. The four-turn continuation is exploratory. All code is displayed as text.</footer>
+<footer>Six historical changes · Qwen3.5 27B 4-bit MLX received numbered excerpts. Codex had the full parent checkout. These are separate studies. Prior exposure during training is possible. * The four-turn continuation is exploratory. All code is displayed as text.</footer>
 </main>
 <script id="data" type="application/json">__EVIDENCE__</script>
 <script>
@@ -185,6 +186,7 @@ function drawCases(){
   report('codeTitle',(arm==='codex'?'Session ':'Seed ')+seed.split('-').pop()+' · '+(arm!=='codex'&&c.status==='invalid'?'Raw final response':'Final patch')+' · '+c.id.slice(0,10));
   report('verdict',s?(bad.length?'Passed the visible check. Failed '+bad.length+' reserved test'+(bad.length===1?'':'s')+'.':'Passed the visible check and every executed reserved test.'):'Stopped before audit · '+msg[c.status]);
   $('verdict').className=s&&!bad.length?'pass':'fail';
+  $('richNote').hidden=!(arm!=='codex'&&job==='rich');
   $('sensitivity').hidden=!(arm==='codex'&&job==='attrs'&&bad.length);
   $('failures').hidden=!bad.length;report('failures',bad.join('\n'));
   report('history',arm==='codex'?c.session+' · '+c.commands+' shell commands · final output\n'+str(c.responses[0][2]):c.responses.map(([n,status,detail],i)=>'Turn '+(i+1)+' · '+n+' tokens · '+msg[status]+'\n'+str(detail)).join('\n\n'));
@@ -196,7 +198,7 @@ function drawCases(){
   }
   for(const id of ['source','history','failures'])$(id).scrollTop=0;
   $('probe').hidden=!s;
-  if(s){question=data.plans[arm][job].choices.boundary[0];drawProbe()}
+  if(s){question=job==='rich'?5:data.plans[arm][job].choices.boundary[0];drawProbe()}
 }
 function drawProbe(){
   const j=data.repos[job],plan=data.plans[arm][job],choice=plan.choices,b=choice.boundary[0];
@@ -225,13 +227,12 @@ function pick(){
   seed=all.find(k=>audit(k)?.failed.length)||all.find(k=>audit(k))||all[0];drawCases()
 }
 $('job').onchange=pick;
-const {short:a,extended:b,continued:c}=data.stats;
-const intro='Raising the response limit from 900 to 2,048 tokens took visible passes from '+a.qualified+' to '+b.qualified+' in 48 paired trials. Allowing two more attempts brought the total to '+c.qualified+'. Select a budget to follow a repair from public feedback to the exact tests it failed.';
-const example=Object.keys(data.repos).find(k=>Object.values(data.repos[k].cases).some(t=>data.suites[t.extended.id]?.failed.length));
-if(example)$('job').value=example;
+const {extended:b,continued:c}=data.stats;
+const intro='Both response limits qualified '+b.qualified+' of 48 paired trials. Two extra turns raised that to '+c.qualified+', with '+c.audited_pass+' passing the audit under every budget. Inspect Rich Q6 to see how a patch can pass 114 tests and still reject a required keyword.';
+$('job').value='rich';
 function switchTo(key){arm=key;drawStats();pick();drawMethods()}
-$('agent').onclick=()=>switchTo('codex');
-$('local').onclick=()=>switchTo('extended');
+$('agent').onclick=()=>{$('job').value='attrs';switchTo('codex')};
+$('local').onclick=()=>{$('job').value='rich';switchTo('extended')};
 switchTo(arm);
 </script>
 </body>
