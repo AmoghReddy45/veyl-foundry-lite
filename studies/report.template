@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Foundry · Grader audit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f5;color:#172c29;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1130px;margin:auto;padding:0 36px 44px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c7d3cc;padding:22px 0}.logo{font-size:21px;font-weight:690;letter-spacing:-1px}
+.logo span{color:#697973;font-weight:450}nav{justify-content:flex-start;gap:4px}
+button,select{color:inherit;font:inherit;cursor:pointer}select{max-width:100%;background:white;border-radius:5px;padding:8px;border:1px solid #bccac3}
+button{background:transparent;border:0;border-radius:5px;padding:8px 13px}
+button[aria-pressed=true]{color:#fff;background:#173f38}button:hover{box-shadow:inset 0 0 0 1px #8ba8a2}
+h1,h2,p{margin:0}h1{font:normal clamp(34px,5.5vw,61px)/1.06 Georgia,serif;letter-spacing:-1.7px;margin:11px 0 14px;max-width:940px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.45px;overflow-wrap:anywhere}p{color:#53645f;max-width:740px}
+small,.kicker,code,.value,.tag{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.kicker{text-transform:uppercase;letter-spacing:1.15px;font-size:11px;color:#53645f}
+#hero{padding:38px 0 28px}#detail{border:1px solid #cdd8d1;padding:23px 26px 24px;background:#fff;border-radius:10px;margin-bottom:28px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 15px}.pair>div{background:#f3f5f2;padding:14px 18px;border-radius:6px}
+.value{display:block;margin-top:5px;font-size:18px;font-weight:560;letter-spacing:-.55px}
+#fact{max-width:none;font-size:16px;color:#223b36}.ok{color:#076454}.warn{color:#a63e0a}
+#trace{white-space:pre-wrap;overflow-wrap:anywhere;display:block;background:#162f2b;color:#e4f5f2;padding:14px 16px;border-radius:5px;margin:13px 0 0}
+summary{cursor:pointer;margin:12px 0 0;font-size:14px;color:#186957}
+.table{margin:13px 0 18px;border-top:1px solid #c7d3cc}.entry,.head{display:grid;align-items:center;grid-template-columns: minmax(0,1.45fr) 1.2fr .8fr;gap:8px;text-align:left;width:100%;padding:10px 12px;border-bottom:1px solid #dde3dd;border-radius:0;overflow-wrap:anywhere}
+.entry[aria-current=true]{background:#e1eee7;box-shadow:inset 3px 0 #127466}.entry span:first-child{font-weight:550}
+.entry span:nth-child(n+2){font-variant-numeric:tabular-nums}.head{color:#53645f;font-size:13px}.tag{font-size:11px;color:#48625d}footer{color:#53645f;border-top:1px solid #c7d3cc;padding-top:18px;font-size:13px}
+a{color:#076454}button:focus-visible,summary:focus-visible{outline:2px solid #157a6a;outline-offset:2px}
+@media(max-width:640px){main{padding:0 15px 26px}header{padding:12px 0}#detail{padding:17px 14px}#hero{padding:24px 0}.pair{grid-template-columns:1fr;gap:5px}.pair>div{padding:10px 13px}.entry,.head{font-size:13px;padding:10px 4px 10px 8px;grid-template-columns:1.2fr .9fr .8fr}.value{font-size:16px}.kicker{font-size:10px}h2{font-size:18px}.tag{font-size:10px}select{font-size:16px}nav button{padding:8px 10px}}
+</style></head>
+<body><main>
+<header><div class="logo">Veyl <span>/ Foundry Lite</span></div><nav aria-label="Study"><button id="moov">Moov ACH</button><button id="billing">Billing replay</button></nav></header>
+<section id="hero"><div class="kicker" id="caption"></div><h1 id="title"></h1><p id="intro"></p></section>
+<section id="detail" aria-live="polite" aria-label="Selected candidate">
+<div class="row"><h2 id="name"></h2><span id="id" class="tag"></span></div>
+<div class="pair"><div><span class="kicker" id="a"></span><span class="value" id="va"></span></div><div><span class="kicker" id="b"></span><span class="value" id="vb"></span></div></div>
+<p id="fact"></p><details id="more"><summary>Inspect recorded evidence</summary><code id="trace"></code></details></section>
+<div class="row"><h2 id="tableTitle"></h2><select id="filter" aria-label="Filter candidates"></select></div>
+<div class="table" id="results"></div>
+<footer><p id="scope"></p><br><a id="data">Recorded results</a> · <a id="method">Methods and replay</a></footer>
+</main>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+const data=JSON.parse(document.getElementById('records').textContent);
+const get=id=>document.getElementById(id);
+const set=(id,value)=>get(id).textContent=value;
+const labels={reference:'Reference',spaces:'Different JSON spacing',sum_in_reverse:'Reverse addition order',future_plan:'Use a future rate',overwrite_line:'Overwrite previous charges',merge_dates:'Merge dates',wrong_default:'Wrong default plan',cap_duplicates:'Cap duplicates at one',skip_corrections:'Ignore corrections',keep_deleted:'Bill deleted usage',bill_on_arrival:'Bill by arrival'};
+let study,rows;
+function selectCandidate(key,scroll){
+ const item=rows.find(r=>r.key===key), isMoov=study==='moov';
+ const {row,control,old,now}=item;
+ set('name',item.label);set('id',item.origin);
+ set('a',isMoov?'Upstream packages':'Original checks');set('b',isMoov?'Foundry checks':'Revised checks');
+ set('va',isMoov?row.ordinary.passed_packages+' / 71 passed':old?'Pass':'Reject');
+ set('vb',isMoov?(33-row.focused.failures.length)+' / 33 passed':now?'Pass':'Reject');
+ get('va').className='value '+(old===control?'ok':'warn');get('vb').className='value '+(now===control?'ok':'warn');
+ let fact;
+ if (isMoov){
+   if(control)fact='This unchanged source or preserved refactor passed both suites.';
+   else if(key==='shared-LoanDebit')fact='The $1 million reversal still contains a debit of 100,000,000 cents. Validation recalculates zero and rejects the file. Every upstream package passed.';
+   else if(key==='shared-LoanCredit')fact='The omitted credit breaks the input file before the reversal can start. Both domestic and international totals also fail.';
+   else fact='The totals check supplied 173 cents for this code. The edited '+(item.site==='iat'?'international switch':'shared helper')+' counted zero. '+(old?'The upstream suite missed the change.':'The upstream suite caught it too.');
+   if(item.hist && Number(item.hist.green_packages)!==row.ordinary.passed_packages)fact+=' The archived run recorded '+item.hist.green_packages+' green packages.';
+ }else{
+   if(control) fact=key==='spaces'?'All twelve original records match, including types and sorted keys. The original checker rejected the added spaces.':'The candidate satisfies the contract on all ten inputs.';
+   else {
+     const diff=row.witness.difference, unit=key==='cap_duplicates'?'':'¢';
+     fact=row.witness.rule+' Expected '+diff.expected+unit+', observed '+diff.observed+unit+'.';
+   }
+ }
+ set('fact',fact);get('more').open=false;set('trace',JSON.stringify(row,null,2));
+ document.querySelectorAll('.entry').forEach(b=>b.setAttribute('aria-current',String(b.dataset.key===key)));
+ if(scroll)get('detail').scrollIntoView({block:'nearest'});
+}
+function table(){
+ const which=get('filter').value, isMoov=study==='moov';
+ const chosen=rows.filter(r=>which==='all'||(which==='miss'&&!r.control&&r.old)||(which==='control'&&r.control)||(which==='hit'&&!r.control&&!r.old));
+ set('tableTitle',chosen.length+' candidates');
+ const host=get('results');host.replaceChildren();
+ const header=document.createElement('div');header.className='head';host.append(header);
+ for(const h of ['Candidate',isMoov?'Upstream':'Original',isMoov?'Foundry':'Revised']){
+    const cell=document.createElement('span');cell.textContent=h;header.append(cell)
+ }
+ for(const r of chosen){
+   const b=document.createElement('button');b.dataset.key=r.key;b.className='entry';host.append(b);
+   const name=document.createElement('span');name.textContent=r.label;name.append(document.createElement('br'));
+   const note=document.createElement('span');note.className='tag';note.textContent=r.origin;name.append(note);b.append(name);
+   for(const pass of [r.old,r.now]){
+     const status=document.createElement('span');status.textContent=r.control?(pass?'Accepted':'Rejected'):(pass?'Missed':'Caught');
+     status.className=pass===r.control?'ok':'warn';b.append(status)
+   }
+   b.onclick=()=>selectCandidate(r.key,true)
+ }
+ selectCandidate(chosen[0].key,false)
+}
+function show(mode){
+ study=mode;const moov=mode==='moov';
+ for(const id of ['moov','billing'])get(id).setAttribute('aria-pressed',String(id===mode));
+ const history=Object.fromEntries(data.history.map(h=>[h.site+'-'+h.code,h]));
+ rows=Object.entries(moov?data.moov.runs:data.billing).map(([key,row])=>{
+   const hist=history[key],control=moov?!hist:!row.witness;
+   const site=hist?.site;
+   return {key,row,hist,control,site,label:moov?(hist?.code||key):labels[key],
+    origin:control?'Valid control':moov?(site==='iat'?'IAT switch':'Shared helper'):'Seeded fault',
+    old:moov?row.ordinary.verdict==='survived':row.baseline_pass,now:moov?!row.focused.failures.length:row.revised_pass}
+ });
+ const lead=moov?'shared-LoanDebit':'future_plan';
+ const score=r=>r.key===lead?0:r.control?3:r.old?1:2;
+ rows.sort((a,b)=>score(a)-score(b));
+ const missed=rows.filter(r=>!r.control&&r.old).length,bad=rows.filter(r=>!r.control).length;
+ set('caption',moov?'Moov ACH   /   cc95789   /   32 omissions':'Billing replay   /   10 scenarios   /   60 checks');
+ set('title',moov?missed+' of '+bad+' omissions passed the upstream suite.':'A correct invoice failed on whitespace.');
+ set('intro',moov?'Foundry caught every seeded omission using public totals checks. All three archived refactors and the original source still passed.':'The original checks also accepted '+missed+' of '+bad+' billing defects. The revised grader accepted all three valid controls and rejected all eight faults.');
+ set('scope',moov?'One historical revision. Each mutation removes one identifier. Shared helper changes affect two paths. The international switch changes affect one. These are controlled experiments, independent of Moov.':'Every fault here was selected after inspecting the fixture. These controls test the grader and cannot estimate natural agent error rates.');
+ get('data').href=mode+'/results.json';get('method').href=mode+'/README.md';
+ const filter=get('filter');filter.replaceChildren();
+ for(const [value,text] of [['all','All candidates'],['miss','Missed by baseline'],['hit','Caught by baseline'],['control','Valid controls']])filter.add(new Option(text,value));
+ table()
+}
+get('filter').onchange=table;
+get('moov').onclick=()=>show('moov');get('billing').onclick=()=>show('billing');
+show('moov')
+</script></body></html>

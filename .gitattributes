@@ -1,0 +1,3 @@
+# Unified diffs preserve a leading context space, including before tabs and blank lines.
+studies/moov/patches/*.diff -text whitespace=-blank-at-eol,-space-before-tab
+studies/index.html linguist-generated=true

@@ -43,5 +43,26 @@
       "https://veyl.work/evidence",
       "https://veyl.work/security"
     ]
+  },
+  "public_revision": {
+    "version": "0.2.0",
+    "base": "206e299da7d55d1ac3189d793e5c8f28b131aca7",
+    "scope": [
+      "foundry_lite",
+      "examples/pipeline-replay-public",
+      "tests",
+      "studies/billing",
+      "studies/moov",
+      "studies/report.py",
+      "studies/report.template",
+      "studies/index.html",
+      "docs",
+      "README.md",
+      "pyproject.toml",
+      ".github/workflows/verify.yml",
+      ".gitattributes",
+      ".gitignore"
+    ],
+    "note": "Public development since the original export. Moov patches apply to the pinned public source. See studies/moov/README.md for provenance."
   }
 }

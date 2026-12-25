@@ -1,0 +1,73 @@
+diff --git a/batch.go b/batch.go
+index 5519ddec..da36d82a 100644
+--- a/batch.go
++++ b/batch.go
+@@ -753,21 +753,37 @@ func (batch *Batch) isBatchAmount() error {
+ 
+ func (batch *Batch) calculateBatchAmounts() (credit int, debit int) {
+ 	for _, entry := range batch.Entries {
+-		switch entry.TransactionCode {
+-		case CheckingCredit, CheckingReturnNOCCredit, CheckingPrenoteCredit, CheckingZeroDollarRemittanceCredit,
+-			SavingsCredit, SavingsReturnNOCCredit, SavingsPrenoteCredit, SavingsZeroDollarRemittanceCredit, GLCredit,
+-			GLReturnNOCCredit, GLPrenoteCredit, GLZeroDollarRemittanceCredit, LoanCredit, LoanReturnNOCCredit,
+-			LoanPrenoteCredit, LoanZeroDollarRemittanceCredit:
++		switch {
++		case isCreditTransactionCode(entry.TransactionCode):
+ 			credit = credit + entry.Amount
+-		case CheckingDebit, CheckingReturnNOCDebit, CheckingPrenoteDebit, CheckingZeroDollarRemittanceDebit,
+-			SavingsDebit, SavingsReturnNOCDebit, SavingsPrenoteDebit, SavingsZeroDollarRemittanceDebit, GLDebit,
+-			GLReturnNOCDebit, GLPrenoteDebit, GLZeroDollarRemittanceDebit, LoanDebit, LoanReturnNOCDebit:
++		case isDebitTransactionCode(entry.TransactionCode):
+ 			debit = debit + entry.Amount
+ 		}
+ 	}
+ 	return credit, debit
+ }
+ 
++func isCreditTransactionCode(transactionCode int) bool {
++	switch transactionCode {
++	case CheckingCredit, CheckingReturnNOCCredit, CheckingPrenoteCredit, CheckingZeroDollarRemittanceCredit,
++		SavingsCredit, SavingsReturnNOCCredit, SavingsPrenoteCredit, SavingsZeroDollarRemittanceCredit, GLCredit,
++		GLReturnNOCCredit, GLPrenoteCredit, GLZeroDollarRemittanceCredit, LoanCredit, LoanReturnNOCCredit,
++		LoanPrenoteCredit, LoanZeroDollarRemittanceCredit:
++		return true
++	}
++	return false
++}
++
++func isDebitTransactionCode(transactionCode int) bool {
++	switch transactionCode {
++	case CheckingDebit, CheckingReturnNOCDebit, CheckingPrenoteDebit, CheckingZeroDollarRemittanceDebit,
++		SavingsDebit, SavingsReturnNOCDebit, SavingsPrenoteDebit, SavingsZeroDollarRemittanceDebit, GLDebit,
++		GLReturnNOCDebit, GLPrenoteDebit, GLZeroDollarRemittanceDebit, LoanDebit, LoanReturnNOCDebit:
++		return true
++	}
++	return false
++}
++
+ func (batch *Batch) calculateADVBatchAmounts() (credit int, debit int) {
+ 	for _, entry := range batch.ADVEntries {
+ 		if entry.TransactionCode == CreditForDebitsOriginated ||
+diff --git a/iatBatch.go b/iatBatch.go
+index 1ca897b2..1e6160ad 100644
+--- a/iatBatch.go
++++ b/iatBatch.go
+@@ -429,15 +429,10 @@ func (iatBatch *IATBatch) isBatchAmount() error {
+ 
+ func (iatBatch *IATBatch) calculateBatchAmounts() (credit int, debit int) {
+ 	for _, entry := range iatBatch.Entries {
+-		switch entry.TransactionCode {
+-		case CheckingCredit, CheckingReturnNOCCredit, CheckingPrenoteCredit, CheckingZeroDollarRemittanceCredit,
+-			SavingsCredit, SavingsReturnNOCCredit, SavingsPrenoteCredit, SavingsZeroDollarRemittanceCredit, GLCredit,
+-			GLReturnNOCCredit, GLPrenoteCredit, GLZeroDollarRemittanceCredit, LoanCredit, LoanReturnNOCCredit,
+-			LoanPrenoteCredit, LoanZeroDollarRemittanceCredit:
++		switch {
++		case isCreditTransactionCode(entry.TransactionCode):
+ 			credit = credit + entry.Amount
+-		case CheckingDebit, CheckingReturnNOCDebit, CheckingPrenoteDebit, CheckingZeroDollarRemittanceDebit,
+-			SavingsDebit, SavingsReturnNOCDebit, SavingsPrenoteDebit, SavingsZeroDollarRemittanceDebit, GLDebit,
+-			GLReturnNOCDebit, GLPrenoteDebit, GLZeroDollarRemittanceDebit, LoanDebit, LoanReturnNOCDebit:
++		case isDebitTransactionCode(entry.TransactionCode):
+ 			debit = debit + entry.Amount
+ 		}
+ 	}

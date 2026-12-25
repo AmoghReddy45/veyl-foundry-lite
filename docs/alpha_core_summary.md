@@ -16,10 +16,10 @@ list for the code in this repository.
 2. Copy its workspace to a local output directory.
 3. Optionally execute a command or apply the included public implementation.
 4. Run the visible checks and record their results.
-5. Display the saved event log.
+5. Display the event log or verify and regrade the saved submission.
 6. Export public task metadata as an evaluation payload.
 
-The public sample contains all its visible checks and fixtures. Private grading,
+The public sample contains all its visible checks and fixtures. Separate public studies include grader controls and a pinned Go reproduction. Private grading,
 managed deployment, multi-provider experiments, and customer operating controls
 are outside this package.
 
