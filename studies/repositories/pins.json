@@ -1,0 +1,126 @@
+{
+  "packaging": {
+    "repo": "pypa/packaging",
+    "package": "packaging",
+    "parent": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+    "target": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+    "src": "src",
+    "tests": [
+      "tests/test_markers.py",
+      "tests/test_requirements.py"
+    ],
+    "files": [
+      "src/packaging/markers.py",
+      "src/packaging/requirements.py"
+    ]
+  },
+  "python-dotenv": {
+    "repo": "theskumar/python-dotenv",
+    "package": "dotenv",
+    "parent": "751f8c148222e58aa173c83c4e5e6cfccb2cc124",
+    "target": "f7b18d9c72d1abcc2ad4023424b84f5bee30d266",
+    "src": "src",
+    "tests": [
+      "tests/test_main.py",
+      "tests/test_parser.py"
+    ],
+    "files": [
+      "src/dotenv/main.py",
+      "src/dotenv/parser.py"
+    ]
+  },
+  "click": {
+    "repo": "pallets/click",
+    "package": "click",
+    "parent": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+    "target": "831c8f0948af519e45b90801d7430ff25451f972",
+    "src": "src",
+    "tests": [
+      "tests/test_commands.py",
+      "tests/test_options.py"
+    ],
+    "files": [
+      "src/click/__init__.py",
+      "src/click/core.py",
+      "src/click/exceptions.py",
+      "src/click/parser.py"
+    ]
+  },
+  "marshmallow": {
+    "repo": "marshmallow-code/marshmallow",
+    "package": "marshmallow",
+    "parent": "b7026f3b2622cffc981588b647526fa9525f063d",
+    "target": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+    "src": "src",
+    "tests": [
+      "tests/test_context.py",
+      "tests/test_decorators.py",
+      "tests/test_schema.py"
+    ],
+    "files": [
+      "src/marshmallow/decorators.py",
+      "src/marshmallow/schema.py"
+    ]
+  },
+  "jinja": {
+    "repo": "pallets/jinja",
+    "package": "jinja2",
+    "parent": "bc22a8b0d3453f880d7a8ae8b84e385d1c918b02",
+    "target": "35e8f0a09dd7c496de19b5b0ecc22e820fbe9b0b",
+    "src": "src",
+    "tests": [
+      "tests/test_idtracking.py",
+      "tests/test_inheritance.py"
+    ],
+    "files": [
+      "src/jinja2/compiler.py",
+      "src/jinja2/nodes.py",
+      "src/jinja2/parser.py"
+    ]
+  },
+  "markdown": {
+    "repo": "Python-Markdown/markdown",
+    "package": "markdown",
+    "parent": "e76f0b739b5c081f5b6da56a0a5b647c07e4252c",
+    "target": "b97b56cb3d65b46eb976ef69c8718fc8de431b69",
+    "src": ".",
+    "tests": [
+      "tests/test_syntax/extensions/test_attr_list.py"
+    ],
+    "files": [
+      "markdown/extensions/attr_list.py",
+      "markdown/extensions/fenced_code.py",
+      "markdown/serializers.py",
+      "markdown/treeprocessors.py"
+    ]
+  },
+  "rich": {
+    "repo": "Textualize/rich",
+    "package": "rich",
+    "parent": "b32e42bda00c6275d4e18dcbe298268094359549",
+    "target": "59b1aca63bf9ec69ada93af960d8b2a7bd920477",
+    "src": ".",
+    "tests": [
+      "tests/test_cells.py",
+      "tests/test_text.py"
+    ],
+    "files": [
+      "rich/_wrap.py",
+      "rich/cells.py"
+    ]
+  },
+  "attrs": {
+    "repo": "python-attrs/attrs",
+    "package": "attr",
+    "parent": "af349876f4fb5df2b71a3f4878239b775bc89230",
+    "target": "6e3786c599279f24e91b0d57ef448f7a85d7a69f",
+    "src": "src",
+    "tests": [
+      "tests/test_make.py"
+    ],
+    "files": [
+      "src/attr/_make.py",
+      "src/attr/_next_gen.py"
+    ]
+  }
+}
