@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "src/marshmallow/schema.py line 1149: unmatched ')' ())",
+    "status": "invalid"
+  },
+  "prior": "7df461c9e503599e7836e1d8198ecafaa1d808081d8d9dfc289827d04e5ae557",
+  "stream": {
+    "generated": 140,
+    "input": 2032,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "84789ab6e6d5d3969ab98d67abe7789f67d7ad428c374c53e43f5858a3ca77f7",
+    "seconds": 9.044,
+    "seed": 215102,
+    "text": "@@ B 1158 1164\n                        validated_value = self._call_and_store(\n                            getter_func=validator,\n                            data=value,\n                            field_name=data_key,\n                            error_store=error_store,\n                        )\n                        if validated_value is missing:\n                            data.pop(field_name, None)\n@@ B 1142 1148\n                            validated_value = self._call_and_store(\n                                getter_func=validator,\n                                data=value,\n                                field_name=data_key,\n                                error_store=error_store,\n                                index=(idx if self.opts.index_errors else None),\n                            )\n@@ END"
+  }
+}

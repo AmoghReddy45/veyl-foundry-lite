@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "incomplete patch, missing @@ END",
+    "status": "invalid"
+  },
+  "prior": "76a22c173e654757fe3409c3dc30b78df28adf2a01fe6cfe059a130a16823895",
+  "stream": {
+    "generated": 61,
+    "input": 3441,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "af3b1ee1b149a3d6659f07a29e1476ea2896a2ecb7c1f0bc47db2b75f5426f78",
+    "seconds": 8.011,
+    "seed": 215002,
+    "text": "@@ C 264 264\n        message = _(\"No such command '{name}'.\").format(name=command_name)\n@@ C 273 273\n        possibility_str = \", \".join(repr(p) for p in sorted(self.possibilities))"
+  }
+}

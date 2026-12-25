@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "incomplete patch, missing @@ END",
+    "status": "invalid"
+  },
+  "prior": "5983af32fb04ea5406a57fbda8332b605d7d5e05fd9366dc4436534281c37fa5",
+  "stream": {
+    "generated": 111,
+    "input": 2517,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "cec8ce72f73cb1189fc2892e0d27583adbba322c494feae88c40ceff11637864",
+    "seconds": 8.532,
+    "seed": 215202,
+    "text": "@@ C 270 275\n        if node.required:\n            for stmt in body:\n                if not isinstance(stmt, nodes.Output):\n                    self.fail(f\"Required block {node.name!r} must only contain whitespace and comments\")\n                elif any(c not in ' \\t\\n\\r' for c in stmt.nodes[0].as_const() if isinstance(stmt.nodes[0], nodes.Const)):\n                    self.fail(f\"Required block {node.name!r} must only contain whitespace and comments\")"
+  }
+}

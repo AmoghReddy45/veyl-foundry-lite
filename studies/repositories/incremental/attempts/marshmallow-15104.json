@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "incomplete patch, missing @@ END",
+    "status": "invalid"
+  },
+  "prior": "12f9508863c44217c9a66c6211d7dc19d576ee6aa125d9d8d588430de82707d1",
+  "stream": {
+    "generated": 54,
+    "input": 2022,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "732ea86f68c0fd55110e2c3d1a78b2b01820e9218e02fb13ca255a13c5e9d7b2",
+    "seconds": 5.185,
+    "seed": 215104,
+    "text": "@@ B 1158 1163\n                        validated_value = self._call_and_store(\n                            getter_func=validator,\n                            data=value,\n                            field_name=data_key,\n                            error_store=error_store,\n                        )"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "outcome": {
+    "detail": {
+      "result": [
+        2,
+        "Error: No such command 'deply'. Did you mean 'deploy'?"
+      ]
+    },
+    "diff": "--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -33,6 +33,7 @@\n from .exceptions import ClickException as ClickException\n from .exceptions import FileError as FileError\n from .exceptions import MissingParameter as MissingParameter\n+from .exceptions import NoSuchCommand as NoSuchCommand\n from .exceptions import NoSuchOption as NoSuchOption\n from .exceptions import UsageError as UsageError\n from .formatting import HelpFormatter as HelpFormatter\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -29,6 +29,7 @@\n from .exceptions import Exit\n from .exceptions import MissingParameter\n from .exceptions import NoArgsIsHelpError\n+from .exceptions import NoSuchCommand\n from .exceptions import UsageError\n from .formatting import HelpFormatter\n from .formatting import join_options\n@@ -1957,7 +1958,10 @@\n         if cmd is None and not ctx.resilient_parsing:\n             if _split_opt(cmd_name)[0]:\n                 self.parse_args(ctx, args)\n-            ctx.fail(_(\"No such command {name!r}.\").format(name=original_cmd_name))\n+            from difflib import get_close_matches\n+\n+            possibilities = get_close_matches(original_cmd_name, self.list_commands(ctx))\n+            raise NoSuchCommand(original_cmd_name, possibilities=possibilities, ctx=ctx)\n         return cmd_name if cmd else None, cmd, args[1:]\n \n     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:\n--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -224,7 +224,7 @@\n         ctx: Context | None = None,\n     ) -> None:\n         if message is None:\n-            message = _(\"No such option: {name}\").format(name=option_name)\n+            message = _(\"No such option {name!r}.\").format(name=option_name)\n \n         super().__init__(message, ctx)\n         self.option_name = option_name\n@@ -234,12 +234,56 @@\n         if not self.possibilities:\n             return self.message\n \n-        possibility_str = \", \".join(sorted(self.possibilities))\n-        suggest = ngettext(\n-            \"Did you mean {possibility}?\",\n-            \"(Possible options: {possibilities})\",\n-            len(self.possibilities),\n-        ).format(possibility=possibility_str, possibilities=possibility_str)\n+        if len(self.possibilities) == 1:\n+            suggest = _(\"Did you mean {possibility!r}?\").format(\n+                possibility=self.possibilities[0]\n+            )\n+        else:\n+            possibility_str = \", \".join(\n+                repr(p) for p in sorted(self.possibilities)\n+            )\n+            suggest = _(\"(Did you mean one of: {possibilities}?)\").format(\n+                possibilities=possibility_str\n+            )\n+        return f\"{self.message} {suggest}\"\n+\n+\n+class NoSuchCommand(UsageError):\n+    \"\"\"Raised if click attempted to handle a command that does not\n+    exist.\n+\n+    .. versionadded:: 8.0\n+    \"\"\"\n+\n+    def __init__(\n+        self,\n+        command_name: str,\n+        message: str | None = None,\n+        possibilities: cabc.Sequence[str] | None = None,\n+        ctx: Context | None = None,\n+    ) -> None:\n+        if message is None:\n+            message = _(\"No such command {name!r}.\").format(name=command_name)\n+\n+        super().__init__(message, ctx)\n+        self.command_name = command_name\n+        self.possibilities = possibilities\n+\n+    def format_message(self) -> str:\n+        if not self.possibilities:\n+            return self.message\n+\n+        if len(self.possibilities) == 1:\n+            suggest = _(\"Did you mean {possibility!r}?\").format(\n+                possibility=self.possibilities[0]\n+            )\n+        else:\n+            possibility_str = \", \".join(\n+                repr(p) for p in sorted(self.possibilities)\n+            )\n+            suggest = _(\"(Did you mean one of: {possibilities}?)\").format(\n+                possibilities=possibility_str\n+            )\n         return f\"{self.message} {suggest}\"\n \n \n",
+    "files": [
+      "src/click/__init__.py",
+      "src/click/core.py",
+      "src/click/exceptions.py"
+    ],
+    "status": "pass"
+  },
+  "prior": "c5fc2f579c839669b89614b85377cbbc5a0b3b90756fcdedea934462069ffe5d",
+  "stream": {
+    "generated": 230,
+    "input": 3436,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "37ba8f84e367e5b244ef4ce98b7b7ffbff6de089d623e783f8287a70008dc999",
+    "seconds": 12.31,
+    "seed": 215000,
+    "text": "@@ C 237 242\n        if len(self.possibilities) == 1:\n            suggest = _(\"Did you mean {possibility!r}?\").format(\n                possibility=self.possibilities[0]\n            )\n        else:\n            possibility_str = \", \".join(\n                repr(p) for p in sorted(self.possibilities)\n            )\n            suggest = _(\"(Did you mean one of: {possibilities}?)\").format(\n                possibilities=possibility_str\n            )\n@@ C 271 276\n        if len(self.possibilities) == 1:\n            suggest = _(\"Did you mean {possibility!r}?\").format(\n                possibility=self.possibilities[0]\n            )\n        else:\n            possibility_str = \", \".join(\n                repr(p) for p in sorted(self.possibilities)\n            )\n            suggest = _(\"(Did you mean one of: {possibilities}?)\").format(\n                possibilities=possibility_str\n            )\n@@ END"
+  }
+}

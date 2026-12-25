@@ -1,0 +1,25 @@
+{
+  "outcome": {
+    "detail": {
+      "result": "syntax"
+    },
+    "diff": "--- a/src/jinja2/compiler.py\n+++ b/src/jinja2/compiler.py\n@@ -773,6 +773,12 @@\n             self.blockvisit(block.body, block_frame)\n             self.leave_frame(block_frame, with_python_scope=True)\n             self.outdent()\n+            if block.required:\n+                self.writeline(\n+                    f\"if {name!r} not in context.blocks: \"\n+                    f\"raise TemplateRuntimeError(\"\n+                    f\"Required block {name!r} not found)\"\n+                )\n \n         blocks_kv_str = \", \".join(f\"{x!r}: block_{x}\" for x in self.blocks)\n         self.writeline(f\"blocks = {{{blocks_kv_str}}}\", extra=1)\n--- a/src/jinja2/nodes.py\n+++ b/src/jinja2/nodes.py\n@@ -342,7 +342,7 @@\n class Block(Stmt):\n     \"\"\"A node that represents a block.\"\"\"\n \n-    fields = (\"name\", \"body\", \"scoped\")\n+    fields = (\"name\", \"body\", \"scoped\", \"required\")\n \n \n class Include(Stmt):\n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -254,6 +254,9 @@\n     def parse_block(self):\n         node = nodes.Block(lineno=next(self.stream).lineno)\n         node.name = self.stream.expect(\"name\").value\n+        node.required = False\n+        if self.stream.skip_if(\"name:required\"):\n+            node.required = True\n         node.scoped = self.stream.skip_if(\"name:scoped\")\n \n         # common problem people encounter when switching from django\n@@ -267,6 +270,17 @@\n \n         node.body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n         self.stream.skip_if(\"name:\" + node.name)\n+        if node.required:\n+            for item in node.body:\n+                if isinstance(item, nodes.Output):\n+                    if item.nodes:\n+                        self.fail(\n+                            f\"Required block {node.name!r} may only contain whitespace and comments\"\n+                        )\n+                elif not isinstance(item, nodes.CallBlock):\n+                    self.fail(\n+                        f\"Required block {node.name!r} may only contain whitespace and comments\"\n+                    )\n         return node\n \n     def parse_extends(self):\n",
+    "files": [
+      "src/jinja2/compiler.py",
+      "src/jinja2/nodes.py",
+      "src/jinja2/parser.py"
+    ],
+    "status": "reject"
+  },
+  "prior": "7e1f31e1e14653ba1643d695ceb7a1afac4708110dbc736c319cfb1626796441",
+  "stream": {
+    "generated": 107,
+    "input": 2495,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "82c2ff831615104f47f148ac64e64eb5435f43817bd6d2278c9a3c8115266dca",
+    "seconds": 8.293,
+    "seed": 215201,
+    "text": "@@ C 273 282\n        if node.required:\n            for item in node.body:\n                if isinstance(item, nodes.Output):\n                    if item.nodes:\n                        self.fail(\n                            f\"Required block {node.name!r} may only contain whitespace and comments\"\n                        )\n                elif not isinstance(item, nodes.CallBlock):\n                    self.fail(\n                        f\"Required block {node.name!r} may only contain whitespace and comments\"\n                    )\n@@ END"
+  }
+}

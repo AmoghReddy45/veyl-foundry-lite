@@ -2,6 +2,8 @@
 
 | Question | Evidence | Limit |
 |---|---|---|
+| Do visible and upstream tests agree on real multi-file repairs? | [Six repositories](../studies/repositories/README.md) · [Private helper test sensitivity](../studies/repositories/ATTRS.md) | Historical changes, modified test modules only, human review pending |
+| Does a disagreement rule beat a fixed test? | [Eight-workflow pilot](../studies/workflows/README.md) | Synthetic tasks, repeated agent attempts |
 | Can the checker catch incorrect bills and accept equivalent JSON? | [Billing replay](../studies/billing/README.md) | Constructed regression controls |
 | Can one omitted classification pass the full upstream suite and break a reversal? | [Moov ACH reproduction](../studies/moov/README.md) | A fixed revision and deliberately seeded defects |
 | What was measured in the other coding studies? | [Veyl research index](https://veyl.work/evidence) | Historical reports. Their submissions are outside this release. |

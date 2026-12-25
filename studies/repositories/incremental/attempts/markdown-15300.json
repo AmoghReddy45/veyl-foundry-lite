@@ -1,0 +1,26 @@
+{
+  "outcome": {
+    "detail": {
+      "at": "treeprocessors.py:482",
+      "error": "NameError: name 'value' is not defined"
+    },
+    "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -54,7 +54,7 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n \n \n _scanner = re.Scanner([\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -167,6 +167,9 @@\n                     if k == v and format == 'html':\n                         # handle boolean attributes\n                         write(f\" {v}\")\n+                    elif v is None:\n+                        # bare attribute\n+                        write(f\" {k}\")\n                     else:\n                         write(f' {k}=\"{v}\"')\n             if namespace_uri:\n--- a/markdown/treeprocessors.py\n+++ b/markdown/treeprocessors.py\n@@ -479,5 +479,5 @@\n             if elem.tail:\n                 elem.tail = self.unescape(elem.tail)\n             # Unescape attribute values\n-            for key, value in elem.items():\n+            if value is not None:\n                 elem.set(key, self.unescape(value))\n",
+    "files": [
+      "markdown/extensions/attr_list.py",
+      "markdown/serializers.py",
+      "markdown/treeprocessors.py"
+    ],
+    "status": "error"
+  },
+  "prior": "279a11e9d88d070eaa8652edea41015671a1ecd6e6a3f6aad87fa54396b25326",
+  "stream": {
+    "generated": 32,
+    "input": 3282,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "33c9217153b2fcdab8398f4ef08eb64cb42847cbf31e06c89f9c02a4df9c1eee",
+    "seconds": 6.574,
+    "seed": 215300,
+    "text": "@@ D 482 483\n            if value is not None:\n                elem.set(key, self.unescape(value))\n@@ END"
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "ids": {
+    "attrs-15502": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 5412,
+        "patch": null,
+        "qualified": false,
+        "tokens": 139
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 8281,
+        "patch": null,
+        "qualified": false,
+        "tokens": 1411
+      }
+    },
+    "attrs-15503": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 5373,
+        "patch": null,
+        "qualified": false,
+        "tokens": 66
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 8250,
+        "patch": null,
+        "qualified": false,
+        "tokens": 1416
+      }
+    },
+    "attrs-15504": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 5370,
+        "patch": null,
+        "qualified": false,
+        "tokens": 66
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 8307,
+        "patch": null,
+        "qualified": false,
+        "tokens": 1097
+      }
+    },
+    "click-15000": {
+      "incremental": {
+        "audited_pass": true,
+        "input": 3436,
+        "patch": "76b36cd6d0f8758ff77abd9733afbf8ebcb6dcad754b376ecc0180edea5c65e8",
+        "qualified": true,
+        "tokens": 230
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 4555,
+        "patch": null,
+        "qualified": false,
+        "tokens": 650
+      }
+    },
+    "click-15002": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3441,
+        "patch": null,
+        "qualified": false,
+        "tokens": 61
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 4252,
+        "patch": null,
+        "qualified": false,
+        "tokens": 613
+      }
+    },
+    "click-15004": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3397,
+        "patch": null,
+        "qualified": false,
+        "tokens": 2048
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 4499,
+        "patch": null,
+        "qualified": false,
+        "tokens": 742
+      }
+    },
+    "click-15005": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3489,
+        "patch": "9ef18ad7ee046bb41d50e6a889f5b4cad406292ab1d7aca9c04de5c9110be248",
+        "qualified": true,
+        "tokens": 184
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 5190,
+        "patch": null,
+        "qualified": false,
+        "tokens": 1151
+      }
+    },
+    "click-15007": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3373,
+        "patch": null,
+        "qualified": false,
+        "tokens": 174
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 4203,
+        "patch": "e424bdef89d09ce9210e06fdf2a3bf0c5796bee76f957ac40d5290662f78aaad",
+        "qualified": true,
+        "tokens": 591
+      }
+    },
+    "jinja-15201": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2495,
+        "patch": null,
+        "qualified": false,
+        "tokens": 107
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3759,
+        "patch": null,
+        "qualified": false,
+        "tokens": 740
+      }
+    },
+    "jinja-15202": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2517,
+        "patch": null,
+        "qualified": false,
+        "tokens": 111
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3738,
+        "patch": null,
+        "qualified": false,
+        "tokens": 542
+      }
+    },
+    "jinja-15203": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2404,
+        "patch": null,
+        "qualified": false,
+        "tokens": 162
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3510,
+        "patch": null,
+        "qualified": false,
+        "tokens": 606
+      }
+    },
+    "jinja-15204": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2483,
+        "patch": null,
+        "qualified": false,
+        "tokens": 306
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3116,
+        "patch": null,
+        "qualified": false,
+        "tokens": 377
+      }
+    },
+    "jinja-15205": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2497,
+        "patch": null,
+        "qualified": false,
+        "tokens": 72
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3630,
+        "patch": null,
+        "qualified": false,
+        "tokens": 655
+      }
+    },
+    "jinja-15206": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2557,
+        "patch": null,
+        "qualified": false,
+        "tokens": 30
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3775,
+        "patch": null,
+        "qualified": false,
+        "tokens": 700
+      }
+    },
+    "jinja-15207": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2431,
+        "patch": null,
+        "qualified": false,
+        "tokens": 36
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3657,
+        "patch": null,
+        "qualified": false,
+        "tokens": 495
+      }
+    },
+    "markdown-15300": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3282,
+        "patch": null,
+        "qualified": false,
+        "tokens": 32
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3711,
+        "patch": null,
+        "qualified": false,
+        "tokens": 231
+      }
+    },
+    "markdown-15301": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3303,
+        "patch": null,
+        "qualified": false,
+        "tokens": 40
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3780,
+        "patch": "9cae40d3bb4f64426f50e565caf30a0968c05e76b3f23798258a2536ec9bae09",
+        "qualified": true,
+        "tokens": 284
+      }
+    },
+    "markdown-15302": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3300,
+        "patch": "cf63bc2eb184d63e0e4a9513053876582d2cb92161f91d5e850a19594cdac21f",
+        "qualified": true,
+        "tokens": 43
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3979,
+        "patch": "49fc934413fba63a5c22208933fe916d17c1a7a5ec2c9e46b386e131d9d5efd9",
+        "qualified": true,
+        "tokens": 406
+      }
+    },
+    "markdown-15304": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3459,
+        "patch": null,
+        "qualified": false,
+        "tokens": 78
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 4137,
+        "patch": null,
+        "qualified": false,
+        "tokens": 430
+      }
+    },
+    "markdown-15307": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 3283,
+        "patch": null,
+        "qualified": false,
+        "tokens": 42
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 3735,
+        "patch": null,
+        "qualified": false,
+        "tokens": 212
+      }
+    },
+    "marshmallow-15100": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2015,
+        "patch": null,
+        "qualified": false,
+        "tokens": 137
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 2941,
+        "patch": null,
+        "qualified": false,
+        "tokens": 444
+      }
+    },
+    "marshmallow-15101": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 1999,
+        "patch": null,
+        "qualified": false,
+        "tokens": 135
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 2881,
+        "patch": null,
+        "qualified": false,
+        "tokens": 453
+      }
+    },
+    "marshmallow-15102": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2032,
+        "patch": null,
+        "qualified": false,
+        "tokens": 140
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 2954,
+        "patch": null,
+        "qualified": false,
+        "tokens": 459
+      }
+    },
+    "marshmallow-15103": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2005,
+        "patch": null,
+        "qualified": false,
+        "tokens": 137
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 2951,
+        "patch": null,
+        "qualified": false,
+        "tokens": 593
+      }
+    },
+    "marshmallow-15104": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2022,
+        "patch": null,
+        "qualified": false,
+        "tokens": 54
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 2893,
+        "patch": null,
+        "qualified": false,
+        "tokens": 424
+      }
+    },
+    "marshmallow-15106": {
+      "incremental": {
+        "audited_pass": false,
+        "input": 2014,
+        "patch": null,
+        "qualified": false,
+        "tokens": 123
+      },
+      "rewrite": {
+        "audited_pass": false,
+        "input": 2940,
+        "patch": null,
+        "qualified": false,
+        "tokens": 423
+      }
+    }
+  },
+  "n": 26,
+  "totals": {
+    "incremental": {
+      "audited_pass": 1,
+      "input": 79389,
+      "qualified": 3,
+      "tokens": 4753
+    },
+    "rewrite": {
+      "audited_pass": 0,
+      "input": 109624,
+      "qualified": 3,
+      "tokens": 16145
+    }
+  }
+}
