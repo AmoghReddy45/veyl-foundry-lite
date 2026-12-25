@@ -12,6 +12,8 @@ python3 -m unittest -v test_repositories.py
 python3 analysis.py
 python3 stateful.py
 python3 agent_audit.py
+python3 attrs_diagnostic.py
+python3 parent_tests.py
 python3 check.py
 python3 viewer.py --check
 ```
@@ -35,6 +37,8 @@ py="$work/venv/bin/python"
 "$py" evaluate.py "$work"
 "$py" stateful.py --work "$work"
 "$py" agent_audit.py --work "$work"
+"$py" attrs_diagnostic.py --work "$work"
+"$py" parent_tests.py --work "$work"
 ```
 
 This executes untrusted model-generated patches. Inspect the [worker](worker.py) and [runner](runtime.py) first. Use a machine without sensitive data. The worker starts with isolated Python, installs a default-deny macOS Seatbelt profile, checks that the grader source is unreadable and verifies the package import path. It can read its checkout, interpreter and dependency paths, write to scratch and discard output via `/dev/null`. It has no network allowance. There are CPU, file and subprocess wall-time limits. There is no hard memory quota. Candidate and test code share an interpreter within each run. This harness is intended for these recorded samples and offers no protection against a determined adversary. Live execution fails closed where the sandbox is unavailable.

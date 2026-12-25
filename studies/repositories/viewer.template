@@ -106,6 +106,7 @@ footer{padding-bottom:50px}
 <div id="case" aria-live="polite">
 <small id="codeTitle"></small>
 <p id="verdict"></p>
+<div class="note" id="sensitivity" hidden>All three attrs submissions used a different argument order in two private helpers. Naming those arguments in the test calls alone clears all nine failures. All three matched the reference on 360 public cases. These post-hoc checks leave the original score unchanged.</div>
 <pre id="failures" hidden></pre>
 <details><summary>Public check feedback</summary><pre id="history"></pre></details>
 <pre id="source" tabindex="0"></pre>
@@ -122,7 +123,7 @@ footer{padding-bottom:50px}
 <p id="comparison"></p>
 <div class="wrap"><table><thead><tr><th>Test strategy</th><th>Wrong approvals ↓</th><th>Passers retained ↑</th><th>Answers</th><th>Probe runs</th></tr></thead><tbody id="methods"></tbody></table></div>
 <p id="policy"></p>
-<p class="note">Counts average over ties and random choices. The same answer is used for every submission in a repository. Adaptive rules need all six outputs per submission to choose a test. “All six” also buys every answer. Upstream tests cover the changed Python test modules only.</p>
+<p class="note">Wrong approvals count patches that failed the upstream audit. A failed test can reflect an implementation requirement absent from the user request. Counts average over ties and random choices. The same answer is used for every submission in a repository. Adaptive rules need all six outputs per submission to choose a test. “All six” also buys every answer. Upstream tests cover the changed Python test modules only.</p>
 </section>
 <footer>Six historical changes · Qwen3.5 27B 4-bit MLX received numbered excerpts. Codex had the full parent checkout. These are separate studies. Prior exposure during training is possible. The four-turn continuation is exploratory. All code is displayed as text.</footer>
 </main>
@@ -184,6 +185,7 @@ function drawCases(){
   report('codeTitle',(arm==='codex'?'Session ':'Seed ')+seed.split('-').pop()+' · '+(arm!=='codex'&&c.status==='invalid'?'Raw final response':'Final patch')+' · '+c.id.slice(0,10));
   report('verdict',s?(bad.length?'Passed the visible check. Failed '+bad.length+' reserved test'+(bad.length===1?'':'s')+'.':'Passed the visible check and every executed reserved test.'):'Stopped before audit · '+msg[c.status]);
   $('verdict').className=s&&!bad.length?'pass':'fail';
+  $('sensitivity').hidden=!(arm==='codex'&&job==='attrs'&&bad.length);
   $('failures').hidden=!bad.length;report('failures',bad.join('\n'));
   report('history',arm==='codex'?c.session+' · '+c.commands+' shell commands · final output\n'+str(c.responses[0][2]):c.responses.map(([n,status,detail],i)=>'Turn '+(i+1)+' · '+n+' tokens · '+msg[status]+'\n'+str(detail)).join('\n\n'));
   $('source').replaceChildren();

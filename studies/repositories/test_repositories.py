@@ -281,3 +281,76 @@ class AgentTests(unittest.TestCase):
                 decode_events(log),
                 ({"command_execution": 1}, {"input_tokens": 31, "output_tokens": 8}),
             )
+
+
+class AuditSensitivityTests(unittest.TestCase):
+    def test_keyword_adapter_preserves_body(self):
+        from attrs_diagnostic import named_calls
+
+        reference = """class _ClassBuilder:
+    def __init__(self, first, second):
+        pass
+def _transform_attrs(x, y, z):
+    pass
+"""
+        original = """# untouched
+a = _ClassBuilder(A, False)
+assert _transform_attrs(C, {'v': 3}, f(1)) == 1
+assert _ClassBuilder(A, second=False)
+"""
+        variant, sites = named_calls(original, reference)
+        self.assertEqual(sites, [["_ClassBuilder", 2], ["_transform_attrs", 3]])
+        self.assertEqual(
+            variant,
+            original.replace("A, False", "first=A, second=False").replace(
+                "C, {'v': 3}, f(1)", "x=C, y={'v': 3}, z=f(1)"
+            ),
+        )
+
+    def test_diagnostic_does_not_overwrite_failures(self):
+        from attrs_diagnostic import verify
+
+        verify()
+        data = read(HERE / "attrs_diagnostic.json")["results"]
+        self.assertEqual(data["target"]["with_names"], [])
+        self.assertGreater(len(data["parent"]["different"]), 0)
+        for key in ["attrs-1", "attrs-2", "attrs-3"]:
+            self.assertEqual(len(data[key]["original"]), 9)
+            self.assertEqual(data[key]["with_names"], [])
+            self.assertEqual(data[key]["different"], [])
+
+
+class ReviewTests(unittest.TestCase):
+    def test_packet_omits_judgment_and_origin(self):
+        from review import prepare
+
+        with TemporaryDirectory() as d:
+            out = Path(d) / "new"
+            items = {
+                "hidden": {
+                    "name": "click",
+                    "diff": "example",
+                    "origins": [["codex", "click-1"]],
+                }
+            }
+            prepare(out, items)
+            key = read(out / "coordinator/key.json")
+            ident = next(iter(key))
+            case = read(out / "review" / (ident + ".json"))
+            self.assertEqual(
+                set(case),
+                {
+                    "case",
+                    "package",
+                    "parent",
+                    "request",
+                    "example",
+                    "expected",
+                    "patch",
+                    "review",
+                },
+            )
+            self.assertTrue(all(x is None for x in case["review"].values()))
+            self.assertEqual(key[ident]["origins"], items["hidden"]["origins"])
+            with self.assertRaises(FileExistsError):
+                prepare(out, items)

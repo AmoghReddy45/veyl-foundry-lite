@@ -37,6 +37,8 @@ jobs:
         run: |
           python -m unittest discover -s studies/repositories -p test_repositories.py -v
           python studies/repositories/analysis.py
+          python studies/repositories/attrs_diagnostic.py
+          python studies/repositories/parent_tests.py
           python studies/repositories/agent_audit.py
           python studies/repositories/check.py
           python studies/repositories/stateful.py

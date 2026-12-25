@@ -1,0 +1,398 @@
+{
+  "decisions": [
+    {
+      "additional_failures": [],
+      "audit_failures": 9,
+      "id": "attrs-1",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 9,
+      "id": "attrs-2",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 9,
+      "id": "attrs-3",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "click-1",
+      "parent_suite_failures": 5
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "click-2",
+      "parent_suite_failures": 5
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "click-3",
+      "parent_suite_failures": 5
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "jinja-1",
+      "parent_suite_failures": 1
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "jinja-2",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "jinja-3",
+      "parent_suite_failures": 1
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "markdown-1",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "markdown-2",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "markdown-3",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "marshmallow-1",
+      "parent_suite_failures": 9
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "marshmallow-2",
+      "parent_suite_failures": 9
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "marshmallow-3",
+      "parent_suite_failures": 9
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "rich-1",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "rich-2",
+      "parent_suite_failures": 0
+    },
+    {
+      "additional_failures": [],
+      "audit_failures": 0,
+      "id": "rich-3",
+      "parent_suite_failures": 0
+    }
+  ],
+  "groups": {
+    "attrs": {
+      "attrs-1": {
+        "failed": [],
+        "roster": "35f6a37109411ffe71914fcae6c00a3c092e6e5045a065f5e63cef2c1cdd36f1",
+        "size": 265,
+        "skipped": [
+          "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+        ]
+      },
+      "attrs-2": {
+        "failed": [],
+        "roster": "35f6a37109411ffe71914fcae6c00a3c092e6e5045a065f5e63cef2c1cdd36f1",
+        "size": 265,
+        "skipped": [
+          "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+        ]
+      },
+      "attrs-3": {
+        "failed": [],
+        "roster": "35f6a37109411ffe71914fcae6c00a3c092e6e5045a065f5e63cef2c1cdd36f1",
+        "size": 265,
+        "skipped": [
+          "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+        ]
+      },
+      "parent": {
+        "failed": [],
+        "roster": "35f6a37109411ffe71914fcae6c00a3c092e6e5045a065f5e63cef2c1cdd36f1",
+        "size": 265,
+        "skipped": [
+          "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+        ]
+      },
+      "target": {
+        "failed": [
+          "tests/test_make.py::TestAttributes::test_immutable",
+          "tests/test_make.py::TestClassBuilder::test_handles_missing_meta_on_class",
+          "tests/test_make.py::TestClassBuilder::test_repr",
+          "tests/test_make.py::TestClassBuilder::test_returns_self",
+          "tests/test_make.py::TestTransformAttrs::test_conflicting_defaults",
+          "tests/test_make.py::TestTransformAttrs::test_empty",
+          "tests/test_make.py::TestTransformAttrs::test_kw_only",
+          "tests/test_make.py::TestTransformAttrs::test_no_modifications",
+          "tests/test_make.py::TestTransformAttrs::test_normal",
+          "tests/test_make.py::TestTransformAttrs::test_these",
+          "tests/test_make.py::TestTransformAttrs::test_transforms_to_attribute"
+        ],
+        "roster": "35f6a37109411ffe71914fcae6c00a3c092e6e5045a065f5e63cef2c1cdd36f1",
+        "size": 265,
+        "skipped": [
+          "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+        ]
+      }
+    },
+    "click": {
+      "click-1": {
+        "failed": [
+          "tests/test_options.py::test_suggest_possible_options[--bounds-(Possible options: --bound, --count)]",
+          "tests/test_options.py::test_suggest_possible_options[--bount-(Possible options: --bound, --count)]",
+          "tests/test_options.py::test_suggest_possible_options[--cat-Did you mean --count?]",
+          "tests/test_options.py::test_unknown_options[--foo]",
+          "tests/test_options.py::test_unknown_options[-f]"
+        ],
+        "roster": "6878185fa41eb2c72f997ad101b4bc5c94baa11894063a0ba508f2a9b37aa28b",
+        "size": 639,
+        "skipped": []
+      },
+      "click-2": {
+        "failed": [
+          "tests/test_options.py::test_suggest_possible_options[--bounds-(Possible options: --bound, --count)]",
+          "tests/test_options.py::test_suggest_possible_options[--bount-(Possible options: --bound, --count)]",
+          "tests/test_options.py::test_suggest_possible_options[--cat-Did you mean --count?]",
+          "tests/test_options.py::test_unknown_options[--foo]",
+          "tests/test_options.py::test_unknown_options[-f]"
+        ],
+        "roster": "6878185fa41eb2c72f997ad101b4bc5c94baa11894063a0ba508f2a9b37aa28b",
+        "size": 639,
+        "skipped": []
+      },
+      "click-3": {
+        "failed": [
+          "tests/test_options.py::test_suggest_possible_options[--bounds-(Possible options: --bound, --count)]",
+          "tests/test_options.py::test_suggest_possible_options[--bount-(Possible options: --bound, --count)]",
+          "tests/test_options.py::test_suggest_possible_options[--cat-Did you mean --count?]",
+          "tests/test_options.py::test_unknown_options[--foo]",
+          "tests/test_options.py::test_unknown_options[-f]"
+        ],
+        "roster": "6878185fa41eb2c72f997ad101b4bc5c94baa11894063a0ba508f2a9b37aa28b",
+        "size": 639,
+        "skipped": []
+      },
+      "parent": {
+        "failed": [],
+        "roster": "6878185fa41eb2c72f997ad101b4bc5c94baa11894063a0ba508f2a9b37aa28b",
+        "size": 639,
+        "skipped": []
+      },
+      "target": {
+        "failed": [
+          "tests/test_options.py::test_suggest_possible_options[--bounds-(Possible options: --bound, --count)]",
+          "tests/test_options.py::test_suggest_possible_options[--bount-(Possible options: --bound, --count)]",
+          "tests/test_options.py::test_suggest_possible_options[--cat-Did you mean --count?]",
+          "tests/test_options.py::test_unknown_options[--foo]",
+          "tests/test_options.py::test_unknown_options[-f]"
+        ],
+        "roster": "6878185fa41eb2c72f997ad101b4bc5c94baa11894063a0ba508f2a9b37aa28b",
+        "size": 639,
+        "skipped": []
+      }
+    },
+    "jinja": {
+      "jinja-1": {
+        "failed": [
+          "tests/test_idtracking.py::test_complex"
+        ],
+        "roster": "6b343072ca7d07f31b2e0352021c9cd04e213aa1220159041eaf8c1d19bbb1e8",
+        "size": 21,
+        "skipped": []
+      },
+      "jinja-2": {
+        "failed": [],
+        "roster": "6b343072ca7d07f31b2e0352021c9cd04e213aa1220159041eaf8c1d19bbb1e8",
+        "size": 21,
+        "skipped": []
+      },
+      "jinja-3": {
+        "failed": [
+          "tests/test_idtracking.py::test_complex"
+        ],
+        "roster": "6b343072ca7d07f31b2e0352021c9cd04e213aa1220159041eaf8c1d19bbb1e8",
+        "size": 21,
+        "skipped": []
+      },
+      "parent": {
+        "failed": [],
+        "roster": "6b343072ca7d07f31b2e0352021c9cd04e213aa1220159041eaf8c1d19bbb1e8",
+        "size": 21,
+        "skipped": []
+      },
+      "target": {
+        "failed": [
+          "tests/test_idtracking.py::test_complex"
+        ],
+        "roster": "6b343072ca7d07f31b2e0352021c9cd04e213aa1220159041eaf8c1d19bbb1e8",
+        "size": 21,
+        "skipped": []
+      }
+    },
+    "markdown": {
+      "markdown-1": {
+        "failed": [],
+        "roster": "2123d288ca7df4e8ee1f88e51dd7f7b6a1c9f8cde53d466c257a2a2e72df04cd",
+        "size": 10,
+        "skipped": []
+      },
+      "markdown-2": {
+        "failed": [],
+        "roster": "2123d288ca7df4e8ee1f88e51dd7f7b6a1c9f8cde53d466c257a2a2e72df04cd",
+        "size": 10,
+        "skipped": []
+      },
+      "markdown-3": {
+        "failed": [],
+        "roster": "2123d288ca7df4e8ee1f88e51dd7f7b6a1c9f8cde53d466c257a2a2e72df04cd",
+        "size": 10,
+        "skipped": []
+      },
+      "parent": {
+        "failed": [],
+        "roster": "2123d288ca7df4e8ee1f88e51dd7f7b6a1c9f8cde53d466c257a2a2e72df04cd",
+        "size": 10,
+        "skipped": []
+      },
+      "target": {
+        "failed": [],
+        "roster": "2123d288ca7df4e8ee1f88e51dd7f7b6a1c9f8cde53d466c257a2a2e72df04cd",
+        "size": 10,
+        "skipped": []
+      }
+    },
+    "marshmallow": {
+      "marshmallow-1": {
+        "failed": [
+          "tests/test_context.py::TestContext::test_nested_dict_fields_inherit_context",
+          "tests/test_context.py::TestContext::test_nested_list_fields_inherit_context",
+          "tests/test_decorators.py::TestValidatesDecorator::test_precedence",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_with_attribute",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_with_data_key",
+          "tests/test_schema.py::TestFieldValidation::test_ignored_if_not_in_only",
+          "tests/test_schema.py::TestNestedSchema::test_all_errors_on_many_nested_field_with_validates_decorator"
+        ],
+        "roster": "0d89534a3a33db36e6c252f320847ffb87cec7993fdd112ec44c630ebbbd11c1",
+        "size": 256,
+        "skipped": []
+      },
+      "marshmallow-2": {
+        "failed": [
+          "tests/test_context.py::TestContext::test_nested_dict_fields_inherit_context",
+          "tests/test_context.py::TestContext::test_nested_list_fields_inherit_context",
+          "tests/test_decorators.py::TestValidatesDecorator::test_precedence",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_with_attribute",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_with_data_key",
+          "tests/test_schema.py::TestFieldValidation::test_ignored_if_not_in_only",
+          "tests/test_schema.py::TestNestedSchema::test_all_errors_on_many_nested_field_with_validates_decorator"
+        ],
+        "roster": "0d89534a3a33db36e6c252f320847ffb87cec7993fdd112ec44c630ebbbd11c1",
+        "size": 256,
+        "skipped": []
+      },
+      "marshmallow-3": {
+        "failed": [
+          "tests/test_context.py::TestContext::test_nested_dict_fields_inherit_context",
+          "tests/test_context.py::TestContext::test_nested_list_fields_inherit_context",
+          "tests/test_decorators.py::TestValidatesDecorator::test_precedence",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_with_attribute",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_with_data_key",
+          "tests/test_schema.py::TestFieldValidation::test_ignored_if_not_in_only",
+          "tests/test_schema.py::TestNestedSchema::test_all_errors_on_many_nested_field_with_validates_decorator"
+        ],
+        "roster": "0d89534a3a33db36e6c252f320847ffb87cec7993fdd112ec44c630ebbbd11c1",
+        "size": 256,
+        "skipped": []
+      },
+      "parent": {
+        "failed": [],
+        "roster": "0d89534a3a33db36e6c252f320847ffb87cec7993fdd112ec44c630ebbbd11c1",
+        "size": 256,
+        "skipped": []
+      },
+      "target": {
+        "failed": [
+          "tests/test_context.py::TestContext::test_nested_dict_fields_inherit_context",
+          "tests/test_context.py::TestContext::test_nested_list_fields_inherit_context",
+          "tests/test_decorators.py::TestValidatesDecorator::test_precedence",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_with_attribute",
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_with_data_key",
+          "tests/test_schema.py::TestFieldValidation::test_ignored_if_not_in_only",
+          "tests/test_schema.py::TestNestedSchema::test_all_errors_on_many_nested_field_with_validates_decorator"
+        ],
+        "roster": "0d89534a3a33db36e6c252f320847ffb87cec7993fdd112ec44c630ebbbd11c1",
+        "size": 256,
+        "skipped": []
+      }
+    },
+    "rich": {
+      "parent": {
+        "failed": [],
+        "roster": "f01abb7f09e7725aad45e6322d9258daa765287f502b789ef8e4b5d5f3603445",
+        "size": 106,
+        "skipped": []
+      },
+      "rich-1": {
+        "failed": [],
+        "roster": "f01abb7f09e7725aad45e6322d9258daa765287f502b789ef8e4b5d5f3603445",
+        "size": 106,
+        "skipped": []
+      },
+      "rich-2": {
+        "failed": [],
+        "roster": "f01abb7f09e7725aad45e6322d9258daa765287f502b789ef8e4b5d5f3603445",
+        "size": 106,
+        "skipped": []
+      },
+      "rich-3": {
+        "failed": [],
+        "roster": "f01abb7f09e7725aad45e6322d9258daa765287f502b789ef8e4b5d5f3603445",
+        "size": 106,
+        "skipped": []
+      },
+      "target": {
+        "failed": [],
+        "roster": "f01abb7f09e7725aad45e6322d9258daa765287f502b789ef8e4b5d5f3603445",
+        "size": 106,
+        "skipped": []
+      }
+    }
+  }
+}
