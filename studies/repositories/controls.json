@@ -1,0 +1,843 @@
+{
+  "attrs": {
+    "parent": {
+      "probes": [
+        {
+          "at": "probe:5",
+          "error": "TypeError: define() got an unexpected keyword argument 'force_kw_only'"
+        },
+        {
+          "result": [
+            [
+              "parent",
+              "KEYWORD_ONLY"
+            ],
+            [
+              "value",
+              "KEYWORD_ONLY"
+            ],
+            [
+              "other",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        },
+        {
+          "at": "probe:5",
+          "error": "TypeError: attrs() got an unexpected keyword argument 'force_kw_only'"
+        },
+        {
+          "result": [
+            [
+              "value",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "other",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "parent",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        },
+        {
+          "result": [
+            [
+              "parent",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "other",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "value",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        },
+        {
+          "at": "probe:5",
+          "error": "TypeError: define() got an unexpected keyword argument 'force_kw_only'"
+        }
+      ],
+      "source": "bddfa452fb8ea29de668a52cb91dc9f2bb429b86fe933ebf823bc715a8ffd9d5",
+      "suite": {
+        "failed": [
+          "tests/test_make.py::TestClassBuilder::test_handles_missing_meta_on_class",
+          "tests/test_make.py::TestClassBuilder::test_repr",
+          "tests/test_make.py::TestClassBuilder::test_returns_self",
+          "tests/test_make.py::TestKeywordOnlyAttributes::test_attr_level_kw_only_and_class_level_kw_only",
+          "tests/test_make.py::TestKeywordOnlyAttributes::test_keyword_only_class_level_subclassing",
+          "tests/test_make.py::TestKeywordOnlyAttributes::test_kw_only_inheritance",
+          "tests/test_make.py::TestKeywordOnlyAttributes::test_kw_only_inheritance_force_kw_only",
+          "tests/test_make.py::TestTransformAttrs::test_conflicting_defaults",
+          "tests/test_make.py::TestTransformAttrs::test_empty",
+          "tests/test_make.py::TestTransformAttrs::test_kw_only",
+          "tests/test_make.py::TestTransformAttrs::test_no_modifications",
+          "tests/test_make.py::TestTransformAttrs::test_normal",
+          "tests/test_make.py::TestTransformAttrs::test_these",
+          "tests/test_make.py::TestTransformAttrs::test_transforms_to_attribute"
+        ],
+        "roster": "2b4961f77e118930531fa233ff3bd18478b071454a4b6fc2d02faa8818459281",
+        "size": 268,
+        "skipped": [
+          "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+        ]
+      },
+      "visible": {
+        "result": [
+          [
+            "parent",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "value",
+            "KEYWORD_ONLY"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      }
+    },
+    "prompt": "7133a17818a8600b01dae162d75e6018dacc8c7d50612d415ae7a3f9e3c22a0b",
+    "target": {
+      "probes": [
+        {
+          "result": [
+            [
+              "parent",
+              "KEYWORD_ONLY"
+            ],
+            [
+              "value",
+              "KEYWORD_ONLY"
+            ],
+            [
+              "other",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        },
+        {
+          "result": [
+            [
+              "parent",
+              "KEYWORD_ONLY"
+            ],
+            [
+              "value",
+              "KEYWORD_ONLY"
+            ],
+            [
+              "other",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        },
+        {
+          "result": [
+            [
+              "parent",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "value",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "other",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        },
+        {
+          "result": [
+            [
+              "value",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "other",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "parent",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        },
+        {
+          "result": [
+            [
+              "parent",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "other",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "value",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        },
+        {
+          "result": [
+            [
+              "value",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "other",
+              "POSITIONAL_OR_KEYWORD"
+            ],
+            [
+              "parent",
+              "KEYWORD_ONLY"
+            ]
+          ]
+        }
+      ],
+      "source": "4100f03ea8416dc79a7129806da1544104c1493fb48ce6ee333f8dfc2eafaaea",
+      "suite": {
+        "failed": [],
+        "roster": "2b4961f77e118930531fa233ff3bd18478b071454a4b6fc2d02faa8818459281",
+        "size": 268,
+        "skipped": [
+          "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+        ]
+      },
+      "visible": {
+        "result": [
+          [
+            "parent",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "value",
+            "POSITIONAL_OR_KEYWORD"
+          ],
+          [
+            "other",
+            "KEYWORD_ONLY"
+          ]
+        ]
+      }
+    }
+  },
+  "click": {
+    "parent": {
+      "probes": [
+        {
+          "result": [
+            2,
+            "Error: No such command 'eport'."
+          ]
+        },
+        {
+          "result": [
+            2,
+            "Error: No such command 'zzzzz'."
+          ]
+        },
+        {
+          "at": "exceptions.py:241",
+          "error": "TypeError: object of type 'list_iterator' has no len()"
+        },
+        {
+          "at": "__init__.py:125",
+          "error": "AttributeError: NoSuchCommand"
+        },
+        {
+          "result": "Error: No such option: --eight (Possible options: --height, --weight)"
+        },
+        {
+          "result": [
+            null,
+            null
+          ]
+        }
+      ],
+      "source": "6172605cc3fe458a4cbec670c256e2617c2f660a7d6c6280a37abcd8d3d47daa",
+      "suite": {
+        "failed": [
+          "tests/test_commands.py::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)]",
+          "tests/test_commands.py::test_suggest_possible_commands[pause-Did you mean 'push'?]",
+          "tests/test_options.py::test_suggest_possible_options[--bounds-(Did you mean one of: '--bound', '--count'?)]",
+          "tests/test_options.py::test_suggest_possible_options[--bount-(Did you mean one of: '--bound', '--count'?)]",
+          "tests/test_options.py::test_suggest_possible_options[--cat-Did you mean '--count'?]",
+          "tests/test_options.py::test_unknown_options[--foo]",
+          "tests/test_options.py::test_unknown_options[-f]"
+        ],
+        "roster": "4f02948e2153a8aaff38546e9ac579e721bfd021b386c49d772c7bdeea405dbd",
+        "size": 642,
+        "skipped": []
+      },
+      "visible": {
+        "result": [
+          2,
+          "Error: No such command 'deply'."
+        ]
+      }
+    },
+    "prompt": "849f83df23659ddc42fc6b52e7b2d21dd65f9ccd16d4edc34aed90f0c6700772",
+    "target": {
+      "probes": [
+        {
+          "result": [
+            2,
+            "Error: No such command 'eport'. (Did you mean one of: 'export', 'import', 'report'?)"
+          ]
+        },
+        {
+          "result": [
+            2,
+            "Error: No such command 'zzzzz'."
+          ]
+        },
+        {
+          "result": "No such option '--cod'. (Did you mean one of: '--code', '--cold'?)"
+        },
+        {
+          "result": [
+            "move",
+            "Try again. Did you mean 'moveit'?"
+          ]
+        },
+        {
+          "result": "Error: No such option '--eight'. (Did you mean one of: '--height', '--weight'?)"
+        },
+        {
+          "result": [
+            null,
+            null
+          ]
+        }
+      ],
+      "source": "ec2cb347f364146e4025be25eed0be024d1e2ba12389faf85ba72341e9f7f87c",
+      "suite": {
+        "failed": [],
+        "roster": "4f02948e2153a8aaff38546e9ac579e721bfd021b386c49d772c7bdeea405dbd",
+        "size": 642,
+        "skipped": []
+      },
+      "visible": {
+        "result": [
+          2,
+          "Error: No such command 'deply'. Did you mean 'deploy'?"
+        ]
+      }
+    }
+  },
+  "jinja": {
+    "parent": {
+      "probes": [
+        {
+          "result": "syntax"
+        },
+        {
+          "result": "syntax"
+        },
+        {
+          "result": "syntax"
+        },
+        {
+          "result": "syntax"
+        },
+        {
+          "result": "syntax"
+        },
+        {
+          "result": "plain"
+        }
+      ],
+      "source": "64df47a70c3fd7999f625b8c0d96fc8804e08192fac6580f0b944bee7a0aaceb",
+      "suite": {
+        "failed": [
+          "tests/test_idtracking.py::test_complex",
+          "tests/test_inheritance.py::TestInheritance::test_invalid_required",
+          "tests/test_inheritance.py::TestInheritance::test_level1_required",
+          "tests/test_inheritance.py::TestInheritance::test_level2_required",
+          "tests/test_inheritance.py::TestInheritance::test_level3_required",
+          "tests/test_inheritance.py::TestInheritance::test_required_with_scope"
+        ],
+        "roster": "97629bec2cc58c818f7cfd5e959669029f714be16d00dcc4c684676c19629be7",
+        "size": 27,
+        "skipped": []
+      },
+      "visible": {
+        "result": "syntax"
+      }
+    },
+    "prompt": "0da2dce9ae7619f647333ca1e5c7ad8ffd49caa5b0c94baf405fdc43ec2b6ea5",
+    "target": {
+      "probes": [
+        {
+          "result": "syntax"
+        },
+        {
+          "result": "leaf"
+        },
+        {
+          "result": "redblue"
+        },
+        {
+          "result": "syntax"
+        },
+        {
+          "result": "runtime"
+        },
+        {
+          "result": "plain"
+        }
+      ],
+      "source": "c48421b657f9baf86802299142338bdc0fe2558d5854057cf2e10b4e1c218b58",
+      "suite": {
+        "failed": [],
+        "roster": "97629bec2cc58c818f7cfd5e959669029f714be16d00dcc4c684676c19629be7",
+        "size": 27,
+        "skipped": []
+      },
+      "visible": {
+        "result": "runtime"
+      }
+    }
+  },
+  "markdown": {
+    "parent": {
+      "probes": [
+        {
+          "result": "<p><a download href=\"x\">save</a></p>"
+        },
+        {
+          "result": "<h1 checked=\"checked\" hidden=\"hidden\">Section</h1>"
+        },
+        {
+          "result": "<h1 checked hidden>Section</h1>"
+        },
+        {
+          "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+        },
+        {
+          "result": "<pre><code class=\"language-lang\" custom=\"custom\">body\n</code></pre>"
+        },
+        {
+          "result": [
+            [
+              [
+                "mode",
+                "mode"
+              ],
+              [
+                "checked",
+                "checked"
+              ],
+              [
+                "item",
+                "a"
+              ],
+              [
+                "id",
+                "doc"
+              ],
+              [
+                ".",
+                "small"
+              ]
+            ],
+            ""
+          ]
+        }
+      ],
+      "source": "7515da0a7e3081e0aa0ac48a49f0c573fc5d2cc1049036f89c15be3fb203bf7c",
+      "suite": {
+        "failed": [
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_bad_syntax_header_with_valueless_attribute",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_explicit_value_equal_to_name_preserved",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_generic_valueless_attribute",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_get_attrs_and_remainder_marks_valueless_as_none",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_html_only_boolean_attribute",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_key_without_value",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_serializer_preserves_explicit_value_equal_to_name",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_serializer_renders_none_value_as_bare_name",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_valueless_attribute_among_valued_attributes",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_valueless_attribute_on_block_element",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_valueless_non_boolean_consistent_across_formats",
+          "tests/test_syntax/extensions/test_attr_list.py::TestAttrListValuelessAttributes::test_valueless_non_boolean_preserved_xhtml"
+        ],
+        "roster": "32dbc78148335b1d7aa3c224c0ffdda793d4df0b061d448b9e9d360310421a86",
+        "size": 27,
+        "skipped": []
+      },
+      "visible": {
+        "result": "<p><a download=\"download\" href=\"book\">notes</a></p>"
+      }
+    },
+    "prompt": "5c9612bc82231e6826550f1b3d65c34eda1e03da2fc84bc1f21e2e1832d16822",
+    "target": {
+      "probes": [
+        {
+          "result": "<p><a download=\"download\" href=\"x\">save</a></p>"
+        },
+        {
+          "result": "<h1 checked=\"checked\" hidden>Section</h1>"
+        },
+        {
+          "result": "<h1 checked hidden>Section</h1>"
+        },
+        {
+          "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+        },
+        {
+          "result": "<pre><code class=\"language-lang\" custom=\"custom\">body\n</code></pre>"
+        },
+        {
+          "result": [
+            [
+              [
+                "mode",
+                null
+              ],
+              [
+                "checked",
+                null
+              ],
+              [
+                "item",
+                "a"
+              ],
+              [
+                "id",
+                "doc"
+              ],
+              [
+                ".",
+                "small"
+              ]
+            ],
+            ""
+          ]
+        }
+      ],
+      "source": "aa31c16ee16a82c9bf271f6c4ed41cef21f8696efa66e2e77b3f913541c69443",
+      "suite": {
+        "failed": [],
+        "roster": "32dbc78148335b1d7aa3c224c0ffdda793d4df0b061d448b9e9d360310421a86",
+        "size": 27,
+        "skipped": []
+      },
+      "visible": {
+        "result": "<p><a download href=\"book\">notes</a></p>"
+      }
+    }
+  },
+  "marshmallow": {
+    "parent": {
+      "probes": [
+        {
+          "at": "probe:6",
+          "error": "TypeError: validates() takes 1 positional argument but 2 were given"
+        },
+        {
+          "at": "probe:6",
+          "error": "TypeError: validates() takes 1 positional argument but 2 were given"
+        },
+        {
+          "at": "probe:6",
+          "error": "TypeError: validates() takes 1 positional argument but 2 were given"
+        },
+        {
+          "at": "probe:4",
+          "error": "TypeError: validates() takes 1 positional argument but 2 were given"
+        },
+        {
+          "result": [
+            {
+              "actual": 9
+            },
+            [
+              [
+                9,
+                {}
+              ]
+            ]
+          ]
+        },
+        {
+          "at": "probe:6",
+          "error": "TypeError: validates() takes 1 positional argument but 2 were given"
+        }
+      ],
+      "source": "61186bae764f0fbc278247347bb322273443f1456ed4b9400e2767e9e98279f7",
+      "suite": {
+        "failed": [
+          "tests/test_decorators.py::TestValidatesDecorator::test_validates_accepts_multiple_fields"
+        ],
+        "roster": "03fdb29b292e184ff1d663b55dd9a6d7390925f317cff931528368d637bd09a9",
+        "size": 257,
+        "skipped": []
+      },
+      "visible": {
+        "at": "probe:6",
+        "error": "TypeError: validates() takes 1 positional argument but 2 were given"
+      }
+    },
+    "prompt": "9f5a68f950ecabbfac1389087066ee3ef0313c6c134406c6730055c2251530aa",
+    "target": {
+      "probes": [
+        {
+          "result": [
+            [
+              [
+                "high",
+                1
+              ],
+              [
+                "high",
+                -3
+              ],
+              [
+                "low",
+                -2
+              ],
+              [
+                "low",
+                0
+              ]
+            ],
+            {
+              "0": {
+                "low": [
+                  "negative"
+                ]
+              },
+              "1": {
+                "high": [
+                  "negative"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "result": [
+            [
+              [
+                "low",
+                6
+              ]
+            ],
+            {}
+          ]
+        },
+        {
+          "result": [
+            [
+              [
+                "high",
+                -8
+              ]
+            ],
+            {
+              "high": [
+                "negative"
+              ]
+            }
+          ]
+        },
+        {
+          "result": "\"y\" field does not exist."
+        },
+        {
+          "result": [
+            {
+              "actual": 9
+            },
+            [
+              [
+                9,
+                {
+                  "data_key": "external"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "result": [
+            [
+              [
+                "high",
+                5
+              ]
+            ],
+            {}
+          ]
+        }
+      ],
+      "source": "d848aa05241e73678c8e28825cdfe93d081fc92bd17ec28cf9808d02f97e007a",
+      "suite": {
+        "failed": [],
+        "roster": "03fdb29b292e184ff1d663b55dd9a6d7390925f317cff931528368d637bd09a9",
+        "size": 257,
+        "skipped": []
+      },
+      "visible": {
+        "result": [
+          [
+            [
+              "high",
+              5
+            ],
+            [
+              "low",
+              2
+            ]
+          ],
+          {}
+        ]
+      }
+    }
+  },
+  "rich": {
+    "parent": {
+      "probes": [
+        {
+          "result": [
+            "12",
+            "夏日",
+            "日空 "
+          ]
+        },
+        {
+          "result": [
+            "go ",
+            "abcdef",
+            "gh hi"
+          ]
+        },
+        {
+          "result": [
+            "abcde",
+            "長長 ",
+            " a"
+          ]
+        },
+        {
+          "result": [
+            "long",
+            "shor"
+          ]
+        },
+        {
+          "result": [
+            "abc  ",
+            "abcde",
+            "fgh  ",
+            "q"
+          ]
+        },
+        {
+          "at": "probe:2",
+          "error": "TypeError: chop_cells() got an unexpected keyword argument 'width'"
+        }
+      ],
+      "source": "5226495b0b29eff252125d2732d7464ce064f8c03d509af541770f122e3ac0e3",
+      "suite": {
+        "failed": [
+          "tests/test_cells.py::test_chop_cells",
+          "tests/test_cells.py::test_chop_cells_double_width_boundary",
+          "tests/test_cells.py::test_chop_cells_mixed_width",
+          "tests/test_text.py::test_wrap_cjk_mixed"
+        ],
+        "roster": "41149fd43ff227c1bdf8f150ea00e66c198e97536ffa5115544d38c4cb5d226f",
+        "size": 114,
+        "skipped": []
+      },
+      "visible": {
+        "result": [
+          [
+            "b中",
+            "a"
+          ],
+          [
+            "a中",
+            "b"
+          ]
+        ]
+      }
+    },
+    "prompt": "d29bfb50a8dd252dae62949f14c36f8718e48ee2d4abece201e342a07f16bb4b",
+    "target": {
+      "probes": [
+        {
+          "result": [
+            "12夏",
+            "日日",
+            "空茶"
+          ]
+        },
+        {
+          "result": [
+            "go ",
+            "abcdef",
+            "gh hi"
+          ]
+        },
+        {
+          "result": [
+            "abcde",
+            "長長",
+            "長 a"
+          ]
+        },
+        {
+          "result": [
+            "long",
+            "shor"
+          ]
+        },
+        {
+          "result": [
+            "abc  ",
+            "abcde",
+            "fgh  ",
+            "q"
+          ]
+        },
+        {
+          "result": [
+            "漢a",
+            "字bc",
+            "漢"
+          ]
+        }
+      ],
+      "source": "7993c8b9b5c17b5d2b82fb674627f1f0b76a5b0fdb55f6ecac9298384a1b8ddd",
+      "suite": {
+        "failed": [],
+        "roster": "41149fd43ff227c1bdf8f150ea00e66c198e97536ffa5115544d38c4cb5d226f",
+        "size": 114,
+        "skipped": []
+      },
+      "visible": {
+        "result": [
+          [
+            "a中",
+            "b"
+          ],
+          [
+            "a中",
+            "b"
+          ]
+        ]
+      }
+    }
+  }
+}

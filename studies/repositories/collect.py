@@ -9,7 +9,7 @@ from runtime import public
 MODEL = "Qwen3.5-27B-4bit"
 LOW = 900
 DEV_MAX = 4096
-SEEDS = 6
+SEEDS = 8
 
 
 class Engine:
