@@ -26,7 +26,7 @@ MODES_LABEL = {
 
 
 def pct(x):
-    return "—" if x is None else f"{100 * x:.2f}%"
+    return "—" if x is None else f"{float(100 * x):.2f}%"
 
 
 def diff(x):
