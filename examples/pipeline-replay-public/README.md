@@ -1,31 +1,5 @@
-# Pipeline Replay Public Example
+# Pipeline replay
 
-This example is a visible, runnable sample inspired by Veyl's internal
-deterministic billing replay flagship.
+Follow the [billing contract](CONTRACT.md) to repair [the starter](workspace/pipeline_replay.py). Run commands from the repository root as described in the [quickstart](../../docs/quickstart.md).
 
-The starter implementation is incomplete. It treats event streams as an online
-append-only feed and misses important replay semantics.
-
-Run the expected-failure check:
-
-```bash
-python3 -m foundry_lite run --task examples/pipeline-replay-public --expect-fail
-```
-
-Run the public-only passing implementation:
-
-```bash
-python3 -m foundry_lite run --task examples/pipeline-replay-public --use-public-solution
-```
-
-Then repair:
-
-```text
-workspace/pipeline_replay.py
-```
-
-Run the passing check:
-
-```bash
-python3 -m foundry_lite run --task examples/pipeline-replay-public
-```
+The original checker is a frozen baseline. The [revised checker](public_tests/pipeline_replay_public_check.py) checks typed records and deterministic replay independently. The [grader audit](../../studies/billing/README.md) includes the edits and their expected numerical effects.

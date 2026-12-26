@@ -1,0 +1,208 @@
+{
+  "bill_on_arrival": {
+    "baseline_pass": false,
+    "failed_checks": [
+      "exact_start.audit",
+      "exact_start.invoice",
+      "exact_start.ledger",
+      "move_start.audit",
+      "move_start.invoice",
+      "move_start.ledger",
+      "new_account.audit",
+      "new_account.invoice",
+      "new_account.ledger",
+      "next_day.audit",
+      "next_day.invoice",
+      "next_day.ledger",
+      "original.audit",
+      "original.invoice",
+      "original.ledger",
+      "same_line.audit",
+      "same_line.invoice",
+      "same_line.ledger",
+      "third_copy.audit",
+      "third_copy.invoice",
+      "third_copy.ledger"
+    ],
+    "revised_pass": false,
+    "witness": {
+      "difference": {
+        "expected": 136,
+        "observed": 100,
+        "path": "invoice[acct_orion,2026-02-02].subtotal_cents"
+      },
+      "id": "original.invoice",
+      "rule": "A:2 counted once, A:3 corrected by A:4, B:2 removed by B:3. Orion = 100 + 3 \u00d7 12."
+    }
+  },
+  "cap_duplicates": {
+    "baseline_pass": true,
+    "failed_checks": [
+      "third_copy.audit"
+    ],
+    "revised_pass": false,
+    "witness": {
+      "difference": {
+        "expected": 2,
+        "observed": 1,
+        "path": "audit[1].duplicate_count"
+      },
+      "id": "third_copy.audit",
+      "rule": "A:2, B:1 and B:6 share one ID. Count two duplicates."
+    }
+  },
+  "future_plan": {
+    "baseline_pass": true,
+    "failed_checks": [
+      "move_start.invoice",
+      "move_start.ledger"
+    ],
+    "revised_pass": false,
+    "witness": {
+      "difference": {
+        "expected": 236,
+        "observed": 136,
+        "path": "invoice[acct_orion,2026-02-02].subtotal_cents"
+      },
+      "id": "move_start.invoice",
+      "rule": "A:2 at 01:00:00 UTC vs A:1 effective 01:00:01. Orion = 200 + 36."
+    }
+  },
+  "keep_deleted": {
+    "baseline_pass": false,
+    "failed_checks": [
+      "deleted.invoice",
+      "deleted.ledger",
+      "exact_start.invoice",
+      "exact_start.ledger",
+      "move_start.invoice",
+      "move_start.ledger",
+      "new_account.invoice",
+      "new_account.ledger",
+      "next_day.invoice",
+      "next_day.ledger",
+      "original.invoice",
+      "original.ledger",
+      "same_line.invoice",
+      "same_line.ledger",
+      "third_copy.invoice",
+      "third_copy.ledger"
+    ],
+    "revised_pass": false,
+    "witness": {
+      "difference": {
+        "expected": 136,
+        "observed": 226,
+        "path": "invoice[acct_orion,2026-02-02].subtotal_cents"
+      },
+      "id": "original.invoice",
+      "rule": "A:2 counted once, A:3 corrected by A:4, B:2 removed by B:3. Orion = 100 + 3 \u00d7 12."
+    }
+  },
+  "merge_dates": {
+    "baseline_pass": true,
+    "failed_checks": [
+      "next_day.invoice"
+    ],
+    "revised_pass": false,
+    "witness": {
+      "difference": {
+        "expected": 136,
+        "observed": 143,
+        "path": "invoice[acct_orion,2026-02-02].subtotal_cents"
+      },
+      "id": "next_day.invoice",
+      "rule": "B:6 belongs to Feb 3. Feb 2 stays at 136 cents."
+    }
+  },
+  "overwrite_line": {
+    "baseline_pass": true,
+    "failed_checks": [
+      "same_line.invoice",
+      "same_line.ledger"
+    ],
+    "revised_pass": false,
+    "witness": {
+      "difference": {
+        "expected": 143,
+        "observed": 43,
+        "path": "invoice[acct_orion,2026-02-02].subtotal_cents"
+      },
+      "id": "same_line.invoice",
+      "rule": "B:6 adds seven calls to A:2. One API line, 107 + 36 cents."
+    }
+  },
+  "reference": {
+    "baseline_pass": true,
+    "failed_checks": [],
+    "revised_pass": true
+  },
+  "skip_corrections": {
+    "baseline_pass": false,
+    "failed_checks": [
+      "exact_start.audit",
+      "exact_start.invoice",
+      "exact_start.ledger",
+      "move_start.audit",
+      "move_start.invoice",
+      "move_start.ledger",
+      "new_account.audit",
+      "new_account.invoice",
+      "new_account.ledger",
+      "next_day.audit",
+      "next_day.invoice",
+      "next_day.ledger",
+      "original.audit",
+      "original.invoice",
+      "original.ledger",
+      "same_line.audit",
+      "same_line.invoice",
+      "same_line.ledger",
+      "third_copy.audit",
+      "third_copy.invoice",
+      "third_copy.ledger",
+      "ties.audit",
+      "ties.invoice",
+      "ties.ledger"
+    ],
+    "revised_pass": false,
+    "witness": {
+      "difference": {
+        "expected": 136,
+        "observed": 160,
+        "path": "invoice[acct_orion,2026-02-02].subtotal_cents"
+      },
+      "id": "original.invoice",
+      "rule": "A:2 counted once, A:3 corrected by A:4, B:2 removed by B:3. Orion = 100 + 3 \u00d7 12."
+    }
+  },
+  "spaces": {
+    "baseline_pass": false,
+    "failed_checks": [],
+    "revised_pass": true
+  },
+  "sum_in_reverse": {
+    "baseline_pass": true,
+    "failed_checks": [],
+    "revised_pass": true
+  },
+  "wrong_default": {
+    "baseline_pass": true,
+    "failed_checks": [
+      "move_start.invoice",
+      "move_start.ledger",
+      "new_account.invoice",
+      "new_account.ledger"
+    ],
+    "revised_pass": false,
+    "witness": {
+      "difference": {
+        "expected": 14,
+        "observed": 7,
+        "path": "invoice[acct_new,2026-02-02].subtotal_cents"
+      },
+      "id": "new_account.invoice",
+      "rule": "B:6 has no plan. Seven calls at 2 cents each."
+    }
+  }
+}

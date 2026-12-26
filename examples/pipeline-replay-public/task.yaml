@@ -10,7 +10,8 @@ task_prompt: >
   invoice.jsonl, and audit.jsonl. Rebuild canonical billing state from all input
   rows rather than trusting arrival or file order. Handle duplicate IDs,
   effective-time plan changes, corrections, tombstones, late arrivals, and
-  deterministic JSONL output with sorted keys.
+  deterministic JSONL output with sorted keys. CONTRACT.md defines the rules,
+  supported inputs, output schemas and tie breaks.
 public_checks:
   - python3 public_tests/pipeline_replay_public_check.py
 public_solution: public_solution/pipeline_replay.py
@@ -20,3 +21,11 @@ metadata:
     - billing
     - deterministic-replay
   note: This is a visible public sample, not the internal flagship grader.
+solution_target: pipeline_replay.py
+check_format: foundry-v1
+expected_failure: original.invoice
+check_count: 60
+expected_difference:
+  path: invoice[acct_orion,2026-02-02].subtotal_cents
+  expected: 136
+  observed: 290

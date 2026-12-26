@@ -2,24 +2,32 @@ from __future__ import annotations
 
 import argparse
 import sys
+
+import yaml
+
 from .export import export_eval
-from .runner import execute_task, replay
+from .runner import execute_task, regrade, replay
 from .schema import load_task
 
 
-def main(argv: list[str] | None = None) -> int:
+def dispatch(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="foundry-lite")
     subparsers = parser.add_subparsers(dest="action", required=True)
 
     execute_parser = subparsers.add_parser("run")
     execute_parser.add_argument("--task", required=True)
-    execute_parser.add_argument("--output", default="out/public-run")
+    execute_parser.add_argument(
+        "--output", help="a new directory (defaults to a unique path under out/)"
+    )
+    execute_parser.add_argument("--timeout", type=int, default=60)
     execute_parser.add_argument("--command", dest="agent_command")
     execute_parser.add_argument("--expect-fail", action="store_true")
     execute_parser.add_argument("--use-public-solution", action="store_true")
 
     replay_parser = subparsers.add_parser("replay")
     replay_parser.add_argument("--run", required=True)
+
+    subparsers.add_parser("regrade").add_argument("--run", required=True)
 
     export_parser = subparsers.add_parser("export")
     export_parser.add_argument("--task", required=True)
@@ -32,20 +40,35 @@ def main(argv: list[str] | None = None) -> int:
             task,
             args.output,
             command=args.agent_command,
+            timeout=args.timeout,
             expect_fail=args.expect_fail,
             use_public_solution=args.use_public_solution,
         )
+        print(
+            f"{result.status.upper()} · {len(result.checks)} checks · {result.session_dir}"
+        )
+        if result.status == "error":
+            for event in result.events:
+                if event.get("stderr_tail"):
+                    print(event["stderr_tail"], file=sys.stderr)
+                if event["type"] == "execution.error":
+                    print(event["message"], file=sys.stderr)
+            return 2
+        failures = [c for c in result.checks if c["difference"]]
+        if failures:
+            first = failures[0]
+            print(f"{len(failures)} differences · {first['id']} · {first['rule']}")
+            print(first["difference"])
         if args.expect_fail:
-            if result.passed:
-                print("Expected public checks to fail, but they passed.", file=sys.stderr)
-                return 1
-            print(f"Public checks failed as expected. Log: {result.session_dir / 'log.json'}")
-            return 0
-        if result.passed:
-            print(f"Public checks passed. Log: {result.session_dir / 'log.json'}")
-            return 0
-        print(f"Public checks failed. Log: {result.session_dir / 'log.json'}", file=sys.stderr)
-        return 1
+            if result.expected_failure:
+                print(f"Expected rejection confirmed · {task.expected_failure}")
+                return 0
+            print("Expected assertion did not fail.", file=sys.stderr)
+            return 1
+        return 0 if result.passed else 1
+    if args.action == "regrade":
+        print(regrade(args.run))
+        return 0
     if args.action == "replay":
         print(replay(args.run), end="")
         return 0
@@ -54,6 +77,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Wrote {args.output}")
         return 0
     raise AssertionError(args.action)
+
+
+def main(argv=None):
+    try:
+        return dispatch(argv)
+    except (ValueError, OSError, yaml.YAMLError) as exc:
+        print(f"foundry-lite: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

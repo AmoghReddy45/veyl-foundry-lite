@@ -1,7 +1,7 @@
 # Public and private material
 
 This repository contains one intentionally public example, its visible fixtures,
-its passing implementation, the Lite runner, and public-facing documentation.
+its passing implementation, the Lite runner, and public-facing documentation. The studies directory also includes billing controls and public-source patches for the independent Moov ACH reproduction.
 The [research guide](public_evidence.md) links to separately published studies.
 
 The managed platform's implementation, private evaluation collections, grading

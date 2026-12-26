@@ -1,63 +1,28 @@
-# Foundry Lite quickstart
+# Run and regrade a billing repair
 
-Use Python 3.11 or later and run the commands from the repository root. The
-included example requires PyYAML; it does not require a model account or Docker.
+Use Python 3.11 or newer on macOS or Linux. From the repository root, create a virtual environment and install the package.
 
-```bash
-git clone https://github.com/AmoghReddy45/veyl-foundry-lite.git
-cd veyl-foundry-lite
+```sh
 python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install 'PyYAML>=6.0'
+. .venv/bin/activate
+python -m pip install .
+task=examples/pipeline-replay-public
+foundry-lite run --task "$task" --expect-fail
+foundry-lite regrade --run out/latest
+foundry-lite run --task "$task" --use-public-solution
+foundry-lite replay --run out/latest
+foundry-lite regrade --run out/latest
+foundry-lite export --task "$task" --output out/task.json
 ```
 
-## Observe a failure
+The starter returns 290¢ for the Orion invoice instead of 136¢. Its expected rejection makes the first command succeed. The included implementation passes all 60 checks. Each run gets a unique path. `--output` requires a fresh directory. The symlink `latest` points at the last completed run in its parent directory.
 
-```bash
-python -m foundry_lite run --task examples/pipeline-replay-public --output out/starter --expect-fail
-```
+To test your own work, repair the starter in [the workspace](../examples/pipeline-replay-public/workspace/pipeline_replay.py), following the [contract](../examples/pipeline-replay-public/CONTRACT.md). Run without either demonstration flag.
 
-The starter is deliberately incomplete. `--expect-fail` returns exit code 0 when
-the visible checks fail as expected. The log still records `passed: false`.
+- **Exit 0** means a completed pass or the specifically requested starter rejection.
+- **Exit 1** means a completed mismatch with the requested outcome.
+- **Exit 2** means an execution, configuration or evidence error. Check the log. No assertion score is assigned to an incomplete run.
 
-## Observe a passing implementation
+`replay` prints the stored log. `regrade` checks the file manifest, reruns the saved grader against the saved submission in a temporary copy and compares every decision. It never repeats the optional repair command. `export` writes task metadata. Keep the run directory for regrading.
 
-```bash
-python -m foundry_lite run --task examples/pipeline-replay-public --output out/passing --use-public-solution
-```
-
-This applies the included implementation to a copied workspace. It does not
-modify `examples/pipeline-replay-public/workspace/pipeline_replay.py`.
-
-Inspect each result:
-
-```bash
-python -m foundry_lite replay --run out/starter
-python -m foundry_lite replay --run out/passing
-```
-
-`out/latest` points to the most recent run. Reusing an output directory replaces
-that directory, so use a separate path for results you want to retain.
-
-## Repair the starter yourself
-
-Edit `examples/pipeline-replay-public/workspace/pipeline_replay.py`, then run
-without the included implementation:
-
-```bash
-python -m foundry_lite run --task examples/pipeline-replay-public --output out/my-repair
-```
-
-Exit code 0 means the visible checks passed; exit code 1 means they failed.
-
-## Export public task metadata
-
-```bash
-python -m foundry_lite export --task examples/pipeline-replay-public --output out/pipeline_replay_eval.json
-```
-
-The export contains the task ID, prompt, workspace name, visible-check count,
-and metadata. It is not an archive of the workspace or a deployment credential.
-
-Read the [execution boundary](security_model.md) before supplying your own code
-or commands. Passing the example does not qualify an agent for customer work.
+Read the [execution boundary](security_model.md) before running a command or a bundle. The [paired grader audit](../studies/billing/README.md) works directly from a checkout.

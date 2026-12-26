@@ -1,0 +1,1055 @@
+{
+  "commit": "cc95789cb2cbe478ad48010c496f66805eab574c",
+  "full": true,
+  "go": "go version go1.26.4 darwin/arm64",
+  "packages": {
+    "github.com/moov-io/ach": "test",
+    "github.com/moov-io/ach/addenda": "test",
+    "github.com/moov-io/ach/cmd/achcli": "empty",
+    "github.com/moov-io/ach/cmd/achcli/describe": "test",
+    "github.com/moov-io/ach/cmd/achcli/describe/mask": "test",
+    "github.com/moov-io/ach/cmd/achcli/fix": "test",
+    "github.com/moov-io/ach/cmd/achcli/internal/read": "test",
+    "github.com/moov-io/ach/cmd/achcli/internal/write": "empty",
+    "github.com/moov-io/ach/cmd/readACH": "test",
+    "github.com/moov-io/ach/cmd/server": "empty",
+    "github.com/moov-io/ach/cmd/writeACH": "test",
+    "github.com/moov-io/ach/docs/webui": "empty",
+    "github.com/moov-io/ach/examples": "test",
+    "github.com/moov-io/ach/examples/http": "empty",
+    "github.com/moov-io/ach/examples/micro-entries": "empty",
+    "github.com/moov-io/ach/examples/reversal": "empty",
+    "github.com/moov-io/ach/internal/usabbrev": "test",
+    "github.com/moov-io/ach/server": "test",
+    "github.com/moov-io/ach/server/test": "empty",
+    "github.com/moov-io/ach/server/test/issue403": "test",
+    "github.com/moov-io/ach/server/test/issue786": "test",
+    "github.com/moov-io/ach/server/test/unordered_batches": "test",
+    "github.com/moov-io/ach/test/ach-ack-read": "test",
+    "github.com/moov-io/ach/test/ach-ack-write": "test",
+    "github.com/moov-io/ach/test/ach-adv-read": "test",
+    "github.com/moov-io/ach/test/ach-adv-write": "test",
+    "github.com/moov-io/ach/test/ach-adv-write-multipleBatches": "test",
+    "github.com/moov-io/ach/test/ach-arc-read": "test",
+    "github.com/moov-io/ach/test/ach-arc-write": "test",
+    "github.com/moov-io/ach/test/ach-atx-read": "test",
+    "github.com/moov-io/ach/test/ach-atx-write": "test",
+    "github.com/moov-io/ach/test/ach-boc-read": "test",
+    "github.com/moov-io/ach/test/ach-boc-write": "test",
+    "github.com/moov-io/ach/test/ach-ccd-read": "test",
+    "github.com/moov-io/ach/test/ach-ccd-write": "test",
+    "github.com/moov-io/ach/test/ach-cie-read": "test",
+    "github.com/moov-io/ach/test/ach-cie-write": "test",
+    "github.com/moov-io/ach/test/ach-cor-read": "test",
+    "github.com/moov-io/ach/test/ach-cor-write": "test",
+    "github.com/moov-io/ach/test/ach-ctx-read": "test",
+    "github.com/moov-io/ach/test/ach-ctx-write": "test",
+    "github.com/moov-io/ach/test/ach-dne-read": "test",
+    "github.com/moov-io/ach/test/ach-dne-write": "test",
+    "github.com/moov-io/ach/test/ach-enr-read": "test",
+    "github.com/moov-io/ach/test/ach-enr-write": "test",
+    "github.com/moov-io/ach/test/ach-iat-read": "test",
+    "github.com/moov-io/ach/test/ach-iat-write": "test",
+    "github.com/moov-io/ach/test/ach-iat-write-mutipleBatches": "test",
+    "github.com/moov-io/ach/test/ach-keep-trace-number": "test",
+    "github.com/moov-io/ach/test/ach-mte-read": "test",
+    "github.com/moov-io/ach/test/ach-mte-write": "test",
+    "github.com/moov-io/ach/test/ach-pop-read": "test",
+    "github.com/moov-io/ach/test/ach-pop-write": "test",
+    "github.com/moov-io/ach/test/ach-pos-read": "test",
+    "github.com/moov-io/ach/test/ach-pos-write": "test",
+    "github.com/moov-io/ach/test/ach-ppd-read": "test",
+    "github.com/moov-io/ach/test/ach-ppd-write": "test",
+    "github.com/moov-io/ach/test/ach-rck-read": "test",
+    "github.com/moov-io/ach/test/ach-rck-write": "test",
+    "github.com/moov-io/ach/test/ach-segment-keep-trace-number": "test",
+    "github.com/moov-io/ach/test/ach-shr-read": "test",
+    "github.com/moov-io/ach/test/ach-shr-write": "test",
+    "github.com/moov-io/ach/test/ach-tel-read": "test",
+    "github.com/moov-io/ach/test/ach-tel-write": "test",
+    "github.com/moov-io/ach/test/ach-trc-read": "test",
+    "github.com/moov-io/ach/test/ach-trc-write": "test",
+    "github.com/moov-io/ach/test/ach-trx-read": "test",
+    "github.com/moov-io/ach/test/ach-trx-write": "test",
+    "github.com/moov-io/ach/test/ach-web-read": "test",
+    "github.com/moov-io/ach/test/ach-web-write": "test",
+    "github.com/moov-io/ach/test/ach-xck-read": "test",
+    "github.com/moov-io/ach/test/ach-xck-write": "test",
+    "github.com/moov-io/ach/test/bench": "test",
+    "github.com/moov-io/ach/test/fuzz": "test",
+    "github.com/moov-io/ach/test/issues": "test",
+    "github.com/moov-io/ach/test/moov": "test",
+    "github.com/moov-io/ach/test/same-day-ach-ppd-read": "test",
+    "github.com/moov-io/ach/test/same-day-ach-ppd-write": "test",
+    "github.com/moov-io/ach/test/server-example": "empty",
+    "github.com/moov-io/ach/test/simple-file-creation": "test"
+  },
+  "runs": {
+    "iat-CheckingCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/CheckingCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 22: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/server::TestServer__CreateFileEndpoint",
+          "github.com/moov-io/ach/test/issues::TestIssue1275",
+          "github.com/moov-io/ach::TestACHFileIATAddenda99",
+          "github.com/moov-io/ach::TestACHFileRead",
+          "github.com/moov-io/ach::TestACHFileRead2",
+          "github.com/moov-io/ach::TestACHFileRead3",
+          "github.com/moov-io/ach::TestACHIATAddenda17",
+          "github.com/moov-io/ach::TestACHIATAddenda1718",
+          "github.com/moov-io/ach::TestFileIATSegmentFileCreditOnly",
+          "github.com/moov-io/ach::TestFileIAT__SegmentFile",
+          "github.com/moov-io/ach::TestIATBatch_ValidateTotals",
+          "github.com/moov-io/ach::TestIATBatch_ValidateTotals/multiple_entries_with_amount_mismatch",
+          "github.com/moov-io/ach::TestIATBatch__UnmarshalJSON",
+          "github.com/moov-io/ach::TestIterator",
+          "github.com/moov-io/ach::TestIterator/more_valid_files"
+        ],
+        "fatal_packages": {
+          "github.com/moov-io/ach/examples": "TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 100000",
+          "github.com/moov-io/ach/test/ach-iat-read": "TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 100000"
+        },
+        "passed_packages": 66,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "d193421e4fa0afe0c4df4ade4cc7554489b96ac1cc6b5f0d10e2e79cc2086855"
+      }
+    },
+    "iat-CheckingDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/CheckingDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 27: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/cmd/achcli/describe::TestDescribeIAT",
+          "github.com/moov-io/ach/test/issues::TestIssue1275",
+          "github.com/moov-io/ach::TestACHFileRead",
+          "github.com/moov-io/ach::TestACHFileRead2",
+          "github.com/moov-io/ach::TestACHFileRead3",
+          "github.com/moov-io/ach::TestACHIATAddenda17",
+          "github.com/moov-io/ach::TestACHIATAddenda1718",
+          "github.com/moov-io/ach::TestFileFlattenFileMultipleIATBatchHeaders",
+          "github.com/moov-io/ach::TestFileIATSegmentFileDebitOnly",
+          "github.com/moov-io/ach::TestFileIAT__SegmentFile",
+          "github.com/moov-io/ach::TestFile_FlattenFileOneIATBatchHeader",
+          "github.com/moov-io/ach::TestFlattenFile",
+          "github.com/moov-io/ach::TestFlattenFile/IAT_batches",
+          "github.com/moov-io/ach::TestIterator",
+          "github.com/moov-io/ach::TestIterator/more_valid_files",
+          "github.com/moov-io/ach::TestIterator/skip_IAT_batches/entries_for_now",
+          "github.com/moov-io/ach::TestMergeDir__IAT",
+          "github.com/moov-io/ach::TestMergeDir__MixedIATAndNonIAT",
+          "github.com/moov-io/ach::TestMergeDir__MixedIATSameHeader",
+          "github.com/moov-io/ach::TestMergeFiles__IAT",
+          "github.com/moov-io/ach::TestMergeFiles__IATAndNonIAT",
+          "github.com/moov-io/ach::TestMergeFiles__IATAndNonIATApart",
+          "github.com/moov-io/ach::TestMergeFiles__IATMultiple",
+          "github.com/moov-io/ach::TestMergeFiles__IATSameBatchAndTrace"
+        ],
+        "fatal_packages": {
+          "github.com/moov-io/ach/examples": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 100000"
+        },
+        "passed_packages": 67,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "c1459c69de06ee93c3dba8b53e22a42bafb70e75d3ca0a753e43fbddd01f416e"
+      }
+    },
+    "iat-CheckingReturnNOCCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/CheckingReturnNOCCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 21: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach::TestACHFileIATAddenda98"
+        ],
+        "fatal_packages": {},
+        "passed_packages": 70,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "418cb83c151b29b5fd65d5a19e767676ee225906f89d7dca07399307792bac7a"
+      }
+    },
+    "iat-CheckingReturnNOCDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/CheckingReturnNOCDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 26: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "e9651a80e911a90441f539f3e8f584d875276511113e414371b7b1a2abbc9546"
+      }
+    },
+    "iat-GLCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/GLCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 42: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "471d75b31b092fd3838f55bdccaa603d664e754bca5f674a4b2a97eab9a36d6e"
+      }
+    },
+    "iat-GLDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/GLDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 47: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "2c7fa69f8c15cb37941d582d75513f944253eb8b518010bd9d8f6f206415b4fd"
+      }
+    },
+    "iat-GLReturnNOCCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/GLReturnNOCCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 41: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "12c7578706a36fe189e480b42340b8252215f5bec5ace654617f7951450694db"
+      }
+    },
+    "iat-GLReturnNOCDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/GLReturnNOCDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 46: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "199698c4aa4ebb63a4477dbf73ddf2601d233253dd881471d5d96ef5e67571a2"
+      }
+    },
+    "iat-LoanCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/LoanCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 52: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "23cf96b7f2f7e1a3b544f97bc46e55988120dbca4de1bae2a208b46b9d90622a"
+      }
+    },
+    "iat-LoanDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/LoanDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 55: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "010ada3ccf9c8c28a9da5645c599d6f8a8c311cecd257ef248aab7348781758d"
+      }
+    },
+    "iat-LoanReturnNOCCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/LoanReturnNOCCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 51: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "ad4b1689d37df7d3e58adc159db91efa3f8c54f6f4da617d07ddab9de2454541"
+      }
+    },
+    "iat-LoanReturnNOCDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/LoanReturnNOCDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 56: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "822de89d05003c9fd843fedcf0d472d1828e0e5dea9bea4e2877936aaa7b87bf"
+      }
+    },
+    "iat-SavingsCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/SavingsCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 32: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "fbb053340753ad886c61e973cc4e3a19d6ce98cfa8eac4e3de88347344ce3cc6"
+      }
+    },
+    "iat-SavingsDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/SavingsDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 37: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "259eb5e2c1de3155eb1c3bc33072427cb283b979caa6888dbc6e79c41cb8bd6d"
+      }
+    },
+    "iat-SavingsReturnNOCCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/SavingsReturnNOCCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 31: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "749acf86f61890cefcfc4a09fbdf88b4e149d04ab74b90eb3596325985556f8c"
+      }
+    },
+    "iat-SavingsReturnNOCDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/iat/SavingsReturnNOCDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 36: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "717a6bd7c9a770cd1a339604489483807bbb2919e85638c0a4571c3e0ff20f3b"
+      }
+    },
+    "shared-CheckingCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/CheckingCredit",
+          "TestFoundryTotals/iat/CheckingCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 22: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 22: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/server::TestBalanceFile",
+          "github.com/moov-io/ach/server::TestFiles_CreateWithOffset",
+          "github.com/moov-io/ach/server::TestFiles_MergeFiles",
+          "github.com/moov-io/ach/server::TestFiles__segmentFileEndpoint",
+          "github.com/moov-io/ach/server::TestFiles__segmentFileEndpointJSON",
+          "github.com/moov-io/ach/server::TestFlattenBatches",
+          "github.com/moov-io/ach/server::TestServer__CreateFileEndpoint",
+          "github.com/moov-io/ach/test/issues::TestIssue1275",
+          "github.com/moov-io/ach/test/issues::TestIssue1378",
+          "github.com/moov-io/ach/test/issues::TestIssue1595",
+          "github.com/moov-io/ach/test/issues::TestIssue1600_TEL_Validate",
+          "github.com/moov-io/ach/test/issues::TestIssue1600_TEL_Validate/AllowEmptyIndividualName",
+          "github.com/moov-io/ach/test/issues::TestIssue1620",
+          "github.com/moov-io/ach/test/issues::TestIssue1620/Forward_-_no_error",
+          "github.com/moov-io/ach/test/issues::TestIssue1620/Return_-_AllowInvalidAmounts",
+          "github.com/moov-io/ach/test/issues::TestIssue1620/Return_-_no_error",
+          "github.com/moov-io/ach/test/issues::TestIssue863",
+          "github.com/moov-io/ach/test/moov::TestReadWithMoovIDs",
+          "github.com/moov-io/ach::TestBatchDNEMismatch",
+          "github.com/moov-io/ach::TestBatchSHR_AcceptCredits",
+          "github.com/moov-io/ach::TestBatch__CalculateBalancedOffsetCredit",
+          "github.com/moov-io/ach::TestBatch__CalculateBalancedOffsetDebit",
+          "github.com/moov-io/ach::TestBatch__CalculateBalancedOffsetDebitAndCredit",
+          "github.com/moov-io/ach::TestTEL_Reversal"
+        ],
+        "fatal_packages": {
+          "github.com/moov-io/ach/examples": "TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000",
+          "github.com/moov-io/ach/test/ach-cie-read": "TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000",
+          "github.com/moov-io/ach/test/ach-iat-read": "TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 100000",
+          "github.com/moov-io/ach/test/ach-ppd-read": "TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000",
+          "github.com/moov-io/ach/test/ach-web-read": "TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 10799",
+          "github.com/moov-io/ach/test/same-day-ach-ppd-read": "TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000"
+        },
+        "passed_packages": 61,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "0f5e1f44bab0478dfab2871259f51b3d18b4bad61205e439b1de02fe3cc89328",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-CheckingDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/CheckingDebit",
+          "TestFoundryTotals/iat/CheckingDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 27: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 27: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/cmd/achcli/describe::TestDescribeFile",
+          "github.com/moov-io/ach/cmd/achcli/describe::TestDescribeIAT",
+          "github.com/moov-io/ach/cmd/achcli/fix::TestPerform",
+          "github.com/moov-io/ach/cmd/achcli/fix::TestPerform/ppd-debit.ach",
+          "github.com/moov-io/ach/cmd/achcli/internal/read::TestRead",
+          "github.com/moov-io/ach/cmd/achcli/internal/read::TestRead/ppd-debit-invalid-entryDetail-checkDigit.ach",
+          "github.com/moov-io/ach/server::TestBalanceFile",
+          "github.com/moov-io/ach/server::TestBalanceFile_OriginalUnchanged",
+          "github.com/moov-io/ach/server::TestBuildFile_OriginalUnchanged",
+          "github.com/moov-io/ach/server::TestFiles_CreateWithOffset",
+          "github.com/moov-io/ach/server::TestFiles_MergeFiles",
+          "github.com/moov-io/ach/server::TestFiles__CreateFileEndpoint",
+          "github.com/moov-io/ach/server::TestFiles__CreateFileNacha",
+          "github.com/moov-io/ach/server::TestFiles__segmentFileEndpoint",
+          "github.com/moov-io/ach/server::TestFiles__segmentFileEndpointJSON",
+          "github.com/moov-io/ach/server::TestServer__CreateFileEndpoint",
+          "github.com/moov-io/ach/test/issues::TestIssue1010",
+          "github.com/moov-io/ach/test/issues::TestIssue1275",
+          "github.com/moov-io/ach/test/issues::TestIssue1378",
+          "github.com/moov-io/ach/test/issues::TestIssue1600",
+          "github.com/moov-io/ach/test/issues::TestIssue1600/zero_fields",
+          "github.com/moov-io/ach/test/issues::TestIssue1600/zero_fields/2lCompanyNameAllZeros.txt",
+          "github.com/moov-io/ach/test/issues::TestIssue1600_TEL_Validate",
+          "github.com/moov-io/ach/test/issues::TestIssue1600_TEL_Validate/AllowEmptyIndividualName",
+          "github.com/moov-io/ach/test/issues::TestIssue863",
+          "github.com/moov-io/ach/test/issues::TestIssue927",
+          "github.com/moov-io/ach::TestBatch_UnmarshalOffset",
+          "github.com/moov-io/ach::TestBatch__CalculateBalancedOffsetCredit",
+          "github.com/moov-io/ach::TestBatch__Equal",
+          "github.com/moov-io/ach::TestBatch__UnmarshalJSON",
+          "github.com/moov-io/ach::TestBatch__ValidAmountForCodes",
+          "github.com/moov-io/ach::TestBatch__ValidAmountForCodes/prenote",
+          "github.com/moov-io/ach::TestTEL_Reversal"
+        ],
+        "fatal_packages": {
+          "github.com/moov-io/ach/examples": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 250000",
+          "github.com/moov-io/ach/test/ach-arc-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 250000",
+          "github.com/moov-io/ach/test/ach-boc-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 250000",
+          "github.com/moov-io/ach/test/ach-ccd-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 500125",
+          "github.com/moov-io/ach/test/ach-ctx-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000",
+          "github.com/moov-io/ach/test/ach-mte-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 10000",
+          "github.com/moov-io/ach/test/ach-pop-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 250500",
+          "github.com/moov-io/ach/test/ach-pos-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000",
+          "github.com/moov-io/ach/test/ach-ppd-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000",
+          "github.com/moov-io/ach/test/ach-rck-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 2400",
+          "github.com/moov-io/ach/test/ach-shr-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000",
+          "github.com/moov-io/ach/test/ach-tel-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 50000",
+          "github.com/moov-io/ach/test/ach-trc-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 250000",
+          "github.com/moov-io/ach/test/ach-trx-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 250000",
+          "github.com/moov-io/ach/test/ach-xck-read": "TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 250000"
+        },
+        "passed_packages": 50,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "c797f64eccf7c471d9c94c9ab4a5eab358af6e88407a5547ed4e1ee544028333",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-CheckingReturnNOCCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/CheckingReturnNOCCredit",
+          "TestFoundryTotals/iat/CheckingReturnNOCCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 21: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 21: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/cmd/achcli/describe::TestDescribeReturn",
+          "github.com/moov-io/ach/test/issues::TestIssue702",
+          "github.com/moov-io/ach::TestACHFileIATAddenda98",
+          "github.com/moov-io/ach::TestAddenda99Contested__Read",
+          "github.com/moov-io/ach::TestBatch__ValidAmountForCodes",
+          "github.com/moov-io/ach::TestBatch__ValidAmountForCodes/returns",
+          "github.com/moov-io/ach::TestEntryDetail__CategoryJSON",
+          "github.com/moov-io/ach::TestEntryDetail__ParseReturn",
+          "github.com/moov-io/ach::TestIterator",
+          "github.com/moov-io/ach::TestIterator/custom_return_codes",
+          "github.com/moov-io/ach::TestIterator/return_examples",
+          "github.com/moov-io/ach::TestMergeFiles__splitFiles",
+          "github.com/moov-io/ach::TestReadDir",
+          "github.com/moov-io/ach::TestReadFiles",
+          "github.com/moov-io/ach::TestReturnACHFile",
+          "github.com/moov-io/ach::TestReturnACHFileCustomReasonCode"
+        ],
+        "fatal_packages": {},
+        "passed_packages": 68,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "3777c878675f05e892a3423b5377ea6e9cb1b4697f8159019e9e0748398f8569",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-CheckingReturnNOCDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/CheckingReturnNOCDebit",
+          "TestFoundryTotals/iat/CheckingReturnNOCDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 26: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 26: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/cmd/achcli/describe::TestDescribeReturn",
+          "github.com/moov-io/ach/test/issues::TestIssue702",
+          "github.com/moov-io/ach::TestBatch__ValidAmountForCodes",
+          "github.com/moov-io/ach::TestBatch__ValidAmountForCodes/returns",
+          "github.com/moov-io/ach::TestEntryDetail__CategoryJSON",
+          "github.com/moov-io/ach::TestEntryDetail__ParseReturn",
+          "github.com/moov-io/ach::TestIterator",
+          "github.com/moov-io/ach::TestIterator/return_examples",
+          "github.com/moov-io/ach::TestIterator/whitespace_in_file",
+          "github.com/moov-io/ach::TestIterator/whitespace_in_file/first_then_second",
+          "github.com/moov-io/ach::TestIterator/whitespace_in_file/second_then_first",
+          "github.com/moov-io/ach::TestMergeFiles__splitFiles",
+          "github.com/moov-io/ach::TestReadDir",
+          "github.com/moov-io/ach::TestReadFiles",
+          "github.com/moov-io/ach::TestReturnACHFile"
+        ],
+        "fatal_packages": {},
+        "passed_packages": 68,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "4f1999fcc55e369f1ddf37b890819b3aa802e87f7e3b7e918cf175536e23a77a",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-GLCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/GLCredit",
+          "TestFoundryTotals/iat/GLCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 42: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 42: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/test/issues::TestIssue1600",
+          "github.com/moov-io/ach/test/issues::TestIssue1600/zero_fields",
+          "github.com/moov-io/ach/test/issues::TestIssue1600/zero_fields/2lCompanyNameAllZeros.txt"
+        ],
+        "fatal_packages": {},
+        "passed_packages": 70,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "0a2cc68f36810d70c19550a2932e3afc250113088b602a099ebe2d6da9c52612",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-GLDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/GLDebit",
+          "TestFoundryTotals/iat/GLDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 47: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 47: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/test/issues::TestIssue1600_TEL_Validate",
+          "github.com/moov-io/ach/test/issues::TestIssue1600_TEL_Validate/AllowEmptyIndividualName",
+          "github.com/moov-io/ach::TestReversal_GL"
+        ],
+        "fatal_packages": {},
+        "passed_packages": 69,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "e32c15c74029a0356b0af845398f24184f0a2887f36860256ceab92f6adaffb7",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-GLReturnNOCCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/GLReturnNOCCredit",
+          "TestFoundryTotals/iat/GLReturnNOCCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 41: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 41: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "7f05f9b8566148441ef2fc03e65d9604a95c9b79a60eb066d5d394e3969d747b",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-GLReturnNOCDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/GLReturnNOCDebit",
+          "TestFoundryTotals/iat/GLReturnNOCDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 46: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 46: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "4a753c5a967d93edc08d880dc6cd0b27a7c0f1cf66e3983455cae1f35790a0d3",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-LoanCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryReversal",
+          "TestFoundryTotals/domestic/LoanCredit",
+          "TestFoundryTotals/iat/LoanCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 52: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 52: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "line:4 record:Batches *ach.BatchError batch #1 (PPD) TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach::TestReversal_LoanCredit"
+        ],
+        "fatal_packages": {},
+        "passed_packages": 70,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "be5501f143017eeca00317f45b9648e2cdd047e52def4c6e74966f686a5c6672",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-LoanDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryReversal",
+          "TestFoundryTotals/domestic/LoanDebit",
+          "TestFoundryTotals/iat/LoanDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 55: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 55: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0",
+          "reversal validation: batch #1 (PPD) TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 100000000"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "81f804eba197b3d12e634b69d7b69922ba9e0f5799807999f23790cd7bfd6139",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-LoanReturnNOCCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/LoanReturnNOCCredit",
+          "TestFoundryTotals/iat/LoanReturnNOCCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 51: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 51: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "638089d0d0a616a912753373a5aee598ee3db13509db7c506fe0f27e043eaf41",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-LoanReturnNOCDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/LoanReturnNOCDebit",
+          "TestFoundryTotals/iat/LoanReturnNOCDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 56: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 56: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "cbdc12b265d285ceadcae43cf533e2152f82cee997475215bfd33a660f389ce7",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-SavingsCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/SavingsCredit",
+          "TestFoundryTotals/iat/SavingsCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 32: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 32: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach/test/issues::TestIssue863",
+          "github.com/moov-io/ach/test/issues::TestIssue927",
+          "github.com/moov-io/ach::TestBatch__CalculateBalancedOffsetDebitAndCredit",
+          "github.com/moov-io/ach::TestFile__FlattenMicroDeposits",
+          "github.com/moov-io/ach::TestFlattenFile",
+          "github.com/moov-io/ach::TestFlattenFile/Micro_deposits",
+          "github.com/moov-io/ach::TestIterator",
+          "github.com/moov-io/ach::TestIterator/more_valid_files",
+          "github.com/moov-io/ach::TestReader_explicit_contenttype"
+        ],
+        "fatal_packages": {},
+        "passed_packages": 69,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "4d03ef53a173a069db5cb800548a3709f65acb98ca8a054ef0fb2614126cfd44",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-SavingsDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/SavingsDebit",
+          "TestFoundryTotals/iat/SavingsDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 37: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 37: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [
+          "github.com/moov-io/ach::TestBatch__CalculateBalancedOffsetDebit",
+          "github.com/moov-io/ach::TestBatch__CalculateBalancedOffsetDebitAndCredit",
+          "github.com/moov-io/ach::TestBatch__upsertOffsetIdempotent"
+        ],
+        "fatal_packages": {},
+        "passed_packages": 70,
+        "verdict": "caught"
+      },
+      "source": {
+        "batch.go": "a0239a7ec8a777b442c94d9dd75d878da0092dfb843634cda1a01bed7864182f",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-SavingsReturnNOCCredit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/SavingsReturnNOCCredit",
+          "TestFoundryTotals/iat/SavingsReturnNOCCredit"
+        ],
+        "observations": [
+          "valid totals rejected for code 31: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 31: batch #0 () TotalCreditEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "450f7f2045b294c38d75b1d0d466de7747ac4960793474b82e25f0583afe6155",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "shared-SavingsReturnNOCDebit": {
+      "focused": {
+        "failures": [
+          "TestFoundryTotals/domestic/SavingsReturnNOCDebit",
+          "TestFoundryTotals/iat/SavingsReturnNOCDebit"
+        ],
+        "observations": [
+          "valid totals rejected for code 36: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "valid totals rejected for code 36: batch #0 () TotalDebitEntryDollarAmount calculated 0 is out-of-balance with batch control 173",
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "5a91951171e5036c28125c3e6f6300fdf3d1d279d47f6677388e5fd2875552c0",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "trial-1": {
+      "focused": {
+        "failures": [],
+        "observations": [
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "acadbea74f4aed191debe3dcfe7bad03550d03cf3960ed29da8406097c8385b4",
+        "iatBatch.go": "217fd349ffc5a27a822a67b4c0908905e60b413d3899f333225d4a1b875b9a60"
+      }
+    },
+    "trial-2": {
+      "focused": {
+        "failures": [],
+        "observations": [
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "b1c28fd3dada5a11f0ef01ff5630bb20457a3bb0f40361eb50a23890160f51b3",
+        "iatBatch.go": "dd414ad0d1cdf80954be981a61f9909706f1adc2e25b13af4e7e1fa899dd2713"
+      }
+    },
+    "trial-3": {
+      "focused": {
+        "failures": [],
+        "observations": [
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "46942e21991d3d37cf7bdb02e6c5d8f2e2699d377c333d2d4057f32dade2dbe1",
+        "iatBatch.go": "2e9502467bb26bffc268959ea898e9235f2316dba6474442dfb5da3597aba337"
+      }
+    },
+    "upstream": {
+      "focused": {
+        "failures": [],
+        "observations": [
+          "code=55 amount=100000000 control_debit=100000000 control_credit=0"
+        ]
+      },
+      "ordinary": {
+        "failed_tests": [],
+        "fatal_packages": {},
+        "passed_packages": 71,
+        "verdict": "survived"
+      },
+      "source": {
+        "batch.go": "6fbcdf306bd5a4d8f9a32e66250564ffaf4fdce36cff84e766b92627acda1bc4",
+        "iatBatch.go": "217fd349ffc5a27a822a67b4c0908905e60b413d3899f333225d4a1b875b9a60"
+      }
+    }
+  }
+}

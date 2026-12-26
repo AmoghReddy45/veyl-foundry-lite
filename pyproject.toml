@@ -1,6 +1,6 @@
 [project]
 name = "veyl-foundry-lite"
-version = "0.1.0"
+version = "0.2.0"
 description = "A local, runnable example of Veyl's agent evaluation loop."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -10,3 +10,10 @@ dependencies = [
 
 [project.scripts]
 foundry-lite = "foundry_lite.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["foundry_lite"]
