@@ -1,0 +1,200 @@
+{
+  "changes": {
+    "tomlkit/__init__.py": [
+      [
+        21,
+        21,
+        [
+          "from tomlkit.api import rename_symbol\n"
+        ]
+      ],
+      [
+        50,
+        50,
+        [
+          "    \"rename_symbol\",\n"
+        ]
+      ]
+    ],
+    "tomlkit/api.py": [
+      [
+        36,
+        36,
+        [
+          "from tomlkit.parser import plan_rename\n"
+        ]
+      ],
+      [
+        37,
+        37,
+        [
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Rename the key directly under tool while preserving source formatting.\"\"\"\n",
+          "    edits = plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "\n",
+          "    pieces = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        assert isinstance(start, int) and isinstance(end, int)\n",
+          "        assert isinstance(replacement, str)\n",
+          "        pieces.append(source[cursor:start])\n",
+          "        pieces.append(replacement)\n",
+          "        cursor = end\n",
+          "    pieces.append(source[cursor:])\n",
+          "    return \"\".join(pieces)\n"
+        ]
+      ]
+    ],
+    "tomlkit/parser.py": [
+      [
+        356,
+        356,
+        [
+          "        key = self._parse_key_part()\n",
+          "        if self._current == \".\":\n",
+          "            self.inc()\n",
+          "            return key.concat(self._parse_key())\n",
+          "\n",
+          "        return key\n",
+          "\n",
+          "    def _parse_key_part(self) -> SingleKey:\n"
+        ]
+      ],
+      [
+        361,
+        362,
+        [
+          "    def _parse_quoted_key(self) -> SingleKey:\n"
+        ]
+      ],
+      [
+        383,
+        387,
+        [
+          "        return SingleKey(str(key_str), t=key_type, sep=\"\", original=original)\n"
+        ]
+      ],
+      [
+        388,
+        391,
+        [
+          "    def _parse_bare_key(self) -> SingleKey:\n"
+        ]
+      ],
+      [
+        409,
+        416,
+        [
+          "        return SingleKey(key, KeyType.Bare, \"\", original)\n"
+        ]
+      ],
+      [
+        886,
+        892,
+        [
+          "    def _parse_table_header(self) -> tuple[Key, bool]:\n"
+        ]
+      ],
+      [
+        897,
+        898,
+        []
+      ],
+      [
+        918,
+        918,
+        [
+          "        self.inc()  # Skip closing bracket\n",
+          "        if is_aot:\n",
+          "            # TODO: Verify close bracket\n",
+          "            self.inc()\n",
+          "\n",
+          "        return key, is_aot\n",
+          "\n",
+          "    def _parse_table(\n",
+          "        self, parent_name: Key | None = None, parent: Table | None = None\n",
+          "    ) -> tuple[Key, Table | AoT]:\n",
+          "        \"\"\"\n",
+          "        Parses a table element.\n",
+          "        \"\"\"\n",
+          "        indent = self.extract()\n",
+          "        key, is_aot = self._parse_table_header()\n"
+        ]
+      ],
+      [
+        938,
+        943,
+        []
+      ],
+      [
+        1141,
+        1141,
+        [
+          "\n",
+          "\n",
+          "class _RenameParser(Parser):\n",
+          "    def __init__(self, source: str, old: str, new: str) -> None:\n",
+          "        super().__init__(source)\n",
+          "        self._old = old\n",
+          "        self._new = new\n",
+          "        self._path: tuple[str, ...] = ()\n",
+          "        self.edits: list[list[int | str]] = []\n",
+          "\n",
+          "    def _parse_key_part(self) -> SingleKey:\n",
+          "        start = self._idx\n",
+          "        part = super()._parse_key_part()\n",
+          "        if self._path == (\"tool\",) and part.key == self._old:\n",
+          "            start += len(part.delimiter)\n",
+          "            self.edits.append([start, start + len(self._old), self._new])\n",
+          "        self._path += (part.key,)\n",
+          "        return part\n",
+          "\n",
+          "    def _parse_key_value(self, parse_comment: bool = False) -> tuple[Key, Item]:\n",
+          "        # Inline tables inherit the assignment path until the value ends.\n",
+          "        parent = self._path\n",
+          "        result = super()._parse_key_value(parse_comment)\n",
+          "        self._path = parent\n",
+          "        return result\n",
+          "\n",
+          "    def plan(self) -> list[list[int | str]]:\n",
+          "        # Read each header once, without the lookahead used to group tables.\n",
+          "        while not self.end():\n",
+          "            if self._parse_item() is None:\n",
+          "                self._path = ()\n",
+          "                self._parse_table_header()\n",
+          "                self._parse_comment_trail()\n",
+          "        return self.edits\n",
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> list[list[int | str]]:\n",
+          "    \"\"\"Return [start, end, new] edits for tool.old in original character offsets.\"\"\"\n",
+          "    return _RenameParser(source, old, new).plan()\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tomlkit/__init__.py\n+++ b/tomlkit/__init__.py\n@@ -19,6 +19,7 @@\n from tomlkit.api import nl\n from tomlkit.api import parse\n from tomlkit.api import register_encoder\n+from tomlkit.api import rename_symbol\n from tomlkit.api import string\n from tomlkit.api import table\n from tomlkit.api import time\n@@ -48,6 +49,7 @@\n     \"loads\",\n     \"nl\",\n     \"parse\",\n+    \"rename_symbol\",\n     \"string\",\n     \"table\",\n     \"time\",\n--- a/tomlkit/api.py\n+++ b/tomlkit/api.py\n@@ -34,7 +34,26 @@\n from tomlkit.items import Whitespace\n from tomlkit.items import item\n from tomlkit.parser import Parser\n+from tomlkit.parser import plan_rename\n from tomlkit.toml_document import TOMLDocument\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Rename the key directly under tool while preserving source formatting.\"\"\"\n+    edits = plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+\n+    pieces = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        assert isinstance(start, int) and isinstance(end, int)\n+        assert isinstance(replacement, str)\n+        pieces.append(source[cursor:start])\n+        pieces.append(replacement)\n+        cursor = end\n+    pieces.append(source[cursor:])\n+    return \"\".join(pieces)\n \n \n def loads(string: str | bytes) -> TOMLDocument:\n--- a/tomlkit/parser.py\n+++ b/tomlkit/parser.py\n@@ -354,12 +354,20 @@\n         while self._current.is_spaces() and self.inc():\n             # Skip any leading whitespace\n             pass\n+        key = self._parse_key_part()\n+        if self._current == \".\":\n+            self.inc()\n+            return key.concat(self._parse_key())\n+\n+        return key\n+\n+    def _parse_key_part(self) -> SingleKey:\n         if self._current in \"\\\"'\":\n             return self._parse_quoted_key()\n         else:\n             return self._parse_bare_key()\n \n-    def _parse_quoted_key(self) -> Key:\n+    def _parse_quoted_key(self) -> SingleKey:\n         \"\"\"\n         Parses a key enclosed in either single or double quotes.\n         \"\"\"\n@@ -381,14 +389,9 @@\n         while self._current.is_spaces() and self.inc():\n             pass\n         original += self.extract()\n-        key = SingleKey(str(key_str), t=key_type, sep=\"\", original=original)\n-        if self._current == \".\":\n-            self.inc()\n-            key = key.concat(self._parse_key())\n-\n-        return key\n-\n-    def _parse_bare_key(self) -> Key:\n+        return SingleKey(str(key_str), t=key_type, sep=\"\", original=original)\n+\n+    def _parse_bare_key(self) -> SingleKey:\n         \"\"\"\n         Parses a bare key.\n         \"\"\"\n@@ -407,13 +410,7 @@\n             # Bare key with spaces in it\n             raise self.parse_error(ParseError, f'Invalid key \"{key}\"')\n \n-        key = SingleKey(key, KeyType.Bare, \"\", original)\n-\n-        if self._current == \".\":\n-            self.inc()\n-            key = key.concat(self._parse_key())\n-\n-        return key\n+        return SingleKey(key, KeyType.Bare, \"\", original)\n \n     def _parse_value(self) -> Item:\n         \"\"\"\n@@ -884,18 +881,12 @@\n                 # consume this char, EOF here is an issue (middle of string)\n                 self.inc(exception=UnexpectedEofError)\n \n-    def _parse_table(\n-        self, parent_name: Key | None = None, parent: Table | None = None\n-    ) -> tuple[Key, Table | AoT]:\n-        \"\"\"\n-        Parses a table element.\n-        \"\"\"\n+    def _parse_table_header(self) -> tuple[Key, bool]:\n         if self._current != \"[\":\n             raise self.parse_error(\n                 InternalParserError, \"_parse_table() called on non-bracket character.\"\n             )\n \n-        indent = self.extract()\n         self.inc()  # Skip opening bracket\n \n         if self.end():\n@@ -916,6 +907,21 @@\n         elif self._current != \"]\":\n             raise self.parse_error(UnexpectedCharError, self._current)\n \n+        self.inc()  # Skip closing bracket\n+        if is_aot:\n+            # TODO: Verify close bracket\n+            self.inc()\n+\n+        return key, is_aot\n+\n+    def _parse_table(\n+        self, parent_name: Key | None = None, parent: Table | None = None\n+    ) -> tuple[Key, Table | AoT]:\n+        \"\"\"\n+        Parses a table element.\n+        \"\"\"\n+        indent = self.extract()\n+        key, is_aot = self._parse_table_header()\n         key.sep = \"\"\n         full_key = key\n         name_parts = tuple(key)\n@@ -936,11 +942,6 @@\n         name_parts = name_parts[len(parent_name_parts) :]\n \n         values = Container(True)\n-\n-        self.inc()  # Skip closing bracket\n-        if is_aot:\n-            # TODO: Verify close bracket\n-            self.inc()\n \n         cws, comment, trail = self._parse_comment_trail()\n \n@@ -1139,3 +1140,42 @@\n                     value = None\n \n             return value, extracted\n+\n+\n+class _RenameParser(Parser):\n+    def __init__(self, source: str, old: str, new: str) -> None:\n+        super().__init__(source)\n+        self._old = old\n+        self._new = new\n+        self._path: tuple[str, ...] = ()\n+        self.edits: list[list[int | str]] = []\n+\n+    def _parse_key_part(self) -> SingleKey:\n+        start = self._idx\n+        part = super()._parse_key_part()\n+        if self._path == (\"tool\",) and part.key == self._old:\n+            start += len(part.delimiter)\n+            self.edits.append([start, start + len(self._old), self._new])\n+        self._path += (part.key,)\n+        return part\n+\n+    def _parse_key_value(self, parse_comment: bool = False) -> tuple[Key, Item]:\n+        # Inline tables inherit the assignment path until the value ends.\n+        parent = self._path\n+        result = super()._parse_key_value(parse_comment)\n+        self._path = parent\n+        return result\n+\n+    def plan(self) -> list[list[int | str]]:\n+        # Read each header once, without the lookahead used to group tables.\n+        while not self.end():\n+            if self._parse_item() is None:\n+                self._path = ()\n+                self._parse_table_header()\n+                self._parse_comment_trail()\n+        return self.edits\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> list[list[int | str]]:\n+    \"\"\"Return [start, end, new] edits for tool.old in original character offsets.\"\"\"\n+    return _RenameParser(source, old, new).plan()\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:10:24+00:00",
+  "id": "tomlkit-3",
+  "job": "tomlkit",
+  "prompt": "32c8b765e57028b017975ea716e0b6d1ad7f70c8f6e8306a11a9ee844456b70d",
+  "seconds": 77.959,
+  "started": "2026-12-26T05:09:06+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 9,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 196116,
+    "input_tokens": 211740,
+    "output_tokens": 2689,
+    "reasoning_output_tokens": 282
+  }
+}

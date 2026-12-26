@@ -1,0 +1,165 @@
+{
+  "changes": {
+    "tomlkit/__init__.py": [
+      [
+        21,
+        21,
+        [
+          "from tomlkit.api import rename_symbol\n"
+        ]
+      ],
+      [
+        57,
+        57,
+        [
+          "    \"rename_symbol\",\n"
+        ]
+      ]
+    ],
+    "tomlkit/api.py": [
+      [
+        9,
+        9,
+        [
+          "from typing import cast\n"
+        ]
+      ],
+      [
+        36,
+        36,
+        [
+          "from tomlkit.parser import plan_rename\n"
+        ]
+      ],
+      [
+        37,
+        37,
+        [
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Rename tool.old to tool.new while preserving all surrounding text.\"\"\"\n",
+          "    edits = plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "\n",
+          "    pieces = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        pieces.append(source[cursor : cast(int, start)])\n",
+          "        pieces.append(cast(str, replacement))\n",
+          "        cursor = cast(int, end)\n",
+          "    pieces.append(source[cursor:])\n",
+          "    return \"\".join(pieces)\n"
+        ]
+      ]
+    ],
+    "tomlkit/parser.py": [
+      [
+        57,
+        57,
+        [
+          "class _RenamePlanner:\n",
+          "    def __init__(self, old: str, new: str) -> None:\n",
+          "        self.target = (\"tool\", old)\n",
+          "        self.new = new\n",
+          "        self.path: tuple[str, ...] = ()\n",
+          "        self.edits: list[list[int | str]] = []\n",
+          "\n",
+          "    def enter(self, key: Key, start: int) -> None:\n",
+          "        \"\"\"Extend the current path through each explicitly written segment.\"\"\"\n",
+          "        for part in key:\n",
+          "            self.path += (part.key,)\n",
+          "            spelling = part.as_string()\n",
+          "            if self.path == self.target:\n",
+          "                # The original spelling includes padding on both sides.\n",
+          "                leading = len(spelling) - len(spelling.lstrip(\" \\t\"))\n",
+          "                begin = start + leading + len(part.delimiter)\n",
+          "                self.edits.append([begin, begin + len(part.key), self.new])\n",
+          "            start += len(spelling) + 1  # Include the separating dot.\n",
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> list[list[int | str]]:\n",
+          "    \"\"\"Return [start, end, replacement] edits for tool.old in source order.\"\"\"\n",
+          "    parser = Parser(source)\n",
+          "    planner = _RenamePlanner(old, new)\n",
+          "    parser._planner = planner\n",
+          "    parser.parse()\n",
+          "    return planner.edits\n",
+          "\n",
+          "\n"
+        ]
+      ],
+      [
+        67,
+        67,
+        [
+          "        self._planner: _RenamePlanner | None = None\n"
+        ]
+      ],
+      [
+        310,
+        310,
+        [
+          "        start = self._idx\n"
+        ]
+      ],
+      [
+        330,
+        330,
+        [
+          "        # Inline tables inherit the assignment path only within this value.\n",
+          "        if self._planner is not None:\n",
+          "            parent = self._planner.path\n",
+          "            self._planner.enter(key, start)\n"
+        ]
+      ],
+      [
+        331,
+        331,
+        [
+          "        if self._planner is not None:\n",
+          "            self._planner.path = parent\n"
+        ]
+      ],
+      [
+        909,
+        909,
+        [
+          "        start = self._idx\n"
+        ]
+      ],
+      [
+        917,
+        917,
+        [
+          "\n",
+          "        # Headers are absolute, even when parsed as children of another table.\n",
+          "        if self._planner is not None:\n",
+          "            self._planner.path = ()\n",
+          "            self._planner.enter(key, start)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tomlkit/__init__.py\n+++ b/tomlkit/__init__.py\n@@ -19,6 +19,7 @@\n from tomlkit.api import nl\n from tomlkit.api import parse\n from tomlkit.api import register_encoder\n+from tomlkit.api import rename_symbol\n from tomlkit.api import string\n from tomlkit.api import table\n from tomlkit.api import time\n@@ -55,5 +56,6 @@\n     \"value\",\n     \"ws\",\n     \"register_encoder\",\n+    \"rename_symbol\",\n     \"unregister_encoder\",\n ]\n--- a/tomlkit/api.py\n+++ b/tomlkit/api.py\n@@ -7,6 +7,7 @@\n from typing import IO\n from typing import Iterable\n from typing import TypeVar\n+from typing import cast\n \n from tomlkit._utils import parse_rfc3339\n from tomlkit.container import Container\n@@ -34,7 +35,24 @@\n from tomlkit.items import Whitespace\n from tomlkit.items import item\n from tomlkit.parser import Parser\n+from tomlkit.parser import plan_rename\n from tomlkit.toml_document import TOMLDocument\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Rename tool.old to tool.new while preserving all surrounding text.\"\"\"\n+    edits = plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+\n+    pieces = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        pieces.append(source[cursor : cast(int, start)])\n+        pieces.append(cast(str, replacement))\n+        cursor = cast(int, end)\n+    pieces.append(source[cursor:])\n+    return \"\".join(pieces)\n \n \n def loads(string: str | bytes) -> TOMLDocument:\n--- a/tomlkit/parser.py\n+++ b/tomlkit/parser.py\n@@ -55,6 +55,35 @@\n CHR_DEL = 0x7F\n \n \n+class _RenamePlanner:\n+    def __init__(self, old: str, new: str) -> None:\n+        self.target = (\"tool\", old)\n+        self.new = new\n+        self.path: tuple[str, ...] = ()\n+        self.edits: list[list[int | str]] = []\n+\n+    def enter(self, key: Key, start: int) -> None:\n+        \"\"\"Extend the current path through each explicitly written segment.\"\"\"\n+        for part in key:\n+            self.path += (part.key,)\n+            spelling = part.as_string()\n+            if self.path == self.target:\n+                # The original spelling includes padding on both sides.\n+                leading = len(spelling) - len(spelling.lstrip(\" \\t\"))\n+                begin = start + leading + len(part.delimiter)\n+                self.edits.append([begin, begin + len(part.key), self.new])\n+            start += len(spelling) + 1  # Include the separating dot.\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> list[list[int | str]]:\n+    \"\"\"Return [start, end, replacement] edits for tool.old in source order.\"\"\"\n+    parser = Parser(source)\n+    planner = _RenamePlanner(old, new)\n+    parser._planner = planner\n+    parser.parse()\n+    return planner.edits\n+\n+\n class Parser:\n     \"\"\"\n     Parser for TOML documents.\n@@ -65,6 +94,7 @@\n         self._src = Source(decode(string))\n \n         self._aot_stack: list[Key] = []\n+        self._planner: _RenamePlanner | None = None\n \n     @property\n     def _state(self):\n@@ -308,6 +338,7 @@\n         indent = self.extract()\n \n         # Key\n+        start = self._idx\n         key = self._parse_key()\n \n         self.mark()\n@@ -328,7 +359,13 @@\n             key.sep += self.extract()\n \n         # Value\n+        # Inline tables inherit the assignment path only within this value.\n+        if self._planner is not None:\n+            parent = self._planner.path\n+            self._planner.enter(key, start)\n         val = self._parse_value()\n+        if self._planner is not None:\n+            self._planner.path = parent\n         # Comment\n         if parse_comment:\n             cws, comment, trail = self._parse_comment_trail()\n@@ -907,6 +944,7 @@\n                 raise self.parse_error(UnexpectedEofError)\n \n             is_aot = True\n+        start = self._idx\n         try:\n             key = self._parse_key()\n         except EmptyKeyError:\n@@ -915,6 +953,11 @@\n             raise self.parse_error(UnexpectedEofError)\n         elif self._current != \"]\":\n             raise self.parse_error(UnexpectedCharError, self._current)\n+\n+        # Headers are absolute, even when parsed as children of another table.\n+        if self._planner is not None:\n+            self._planner.path = ()\n+            self._planner.enter(key, start)\n \n         key.sep = \"\"\n         full_key = key\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:02:18+00:00",
+  "id": "tomlkit-1",
+  "job": "tomlkit",
+  "prompt": "32c8b765e57028b017975ea716e0b6d1ad7f70c8f6e8306a11a9ee844456b70d",
+  "seconds": 78.868,
+  "started": "2026-12-26T05:00:59+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 9,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 195435,
+    "input_tokens": 211639,
+    "output_tokens": 2636,
+    "reasoning_output_tokens": 304
+  }
+}

@@ -1,0 +1,3306 @@
+{
+  "attempts": "a66bab179ddaff47444f466fc71e6c0338bf1c19da495903ee9746c12e6a8377",
+  "gates": {
+    "dotenv-1": {
+      "name": "dotenv",
+      "patch": "e3921ccd8a24198915621d85471f718191f1e8edb840fd9b9b308e83a96e7876",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ],
+            [
+              11,
+              15,
+              "entry"
+            ]
+          ],
+          "entry=x\nB=${entry}\n"
+        ]
+      }
+    },
+    "dotenv-2": {
+      "name": "dotenv",
+      "patch": "d0e56808c9af0357346f473497e389729e9b7b4b2bff8b5a7a59369dbc571063",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ],
+            [
+              11,
+              15,
+              "entry"
+            ]
+          ],
+          "entry=x\nB=${entry}\n"
+        ]
+      }
+    },
+    "dotenv-3": {
+      "name": "dotenv",
+      "patch": "73170d2b1f314363a71c953917afa3fcd3e395fdfa915cc3327e7ca3c648c2f7",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ],
+            [
+              11,
+              15,
+              "entry"
+            ]
+          ],
+          "entry=x\nB=${entry}\n"
+        ]
+      }
+    },
+    "jinja2-1": {
+      "name": "jinja2",
+      "patch": "a644b3231c5eb98b3038def026c4726b7d4e0a3b4e34dfa25435942e5486562d",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              3,
+              7,
+              "entry"
+            ]
+          ],
+          "{{ entry }}"
+        ]
+      }
+    },
+    "jinja2-2": {
+      "name": "jinja2",
+      "patch": "226ae40b67a538abde79e51b44355d5dc09b0c9140ad599f637bbc76b668b63d",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              3,
+              7,
+              "entry"
+            ]
+          ],
+          "{{ entry }}"
+        ]
+      }
+    },
+    "jinja2-3": {
+      "name": "jinja2",
+      "patch": "5f62bc8172178236b00e7a8ee65d842bbbdaec540a7c973943b3e2f7f917e910",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              3,
+              7,
+              "entry"
+            ]
+          ],
+          "{{ entry }}"
+        ]
+      }
+    },
+    "jmespath-1": {
+      "name": "jmespath",
+      "patch": "cdd57df161006d0f87e27dbacafd08581bd9f51808399c76589ebf264965d51a",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ]
+          ],
+          "entry.name"
+        ]
+      }
+    },
+    "jmespath-2": {
+      "name": "jmespath",
+      "patch": "44c8a0ea8ece5911e5e57ee7b78d63edbef56b328ca183c140cdf17dea612b9d",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ]
+          ],
+          "entry.name"
+        ]
+      }
+    },
+    "jmespath-3": {
+      "name": "jmespath",
+      "patch": "bf370c8a5d3560137fa04882876c767cf7e847fb4cf529f3a4b37c76f1724ae8",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ]
+          ],
+          "entry.name"
+        ]
+      }
+    },
+    "markdown_it-1": {
+      "name": "markdown_it",
+      "patch": "d2a46a529bd2f1b73202e3c0b7458d3983481a8aa62e033359a766a5651ec0b5",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              7,
+              11,
+              "entry"
+            ],
+            [
+              15,
+              19,
+              "entry"
+            ]
+          ],
+          "[link][entry]\n\n[entry]: /x\n"
+        ]
+      }
+    },
+    "markdown_it-2": {
+      "name": "markdown_it",
+      "patch": "c5d96013ebf7311db9c0a71e8e1e914e4c615b483ef3fc2b5c09fa13dbea8633",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              7,
+              11,
+              "entry"
+            ],
+            [
+              15,
+              19,
+              "entry"
+            ]
+          ],
+          "[link][entry]\n\n[entry]: /x\n"
+        ]
+      }
+    },
+    "markdown_it-3": {
+      "name": "markdown_it",
+      "patch": "b3a8f6ad4294bbf07cbd1c39995f5b78a791960259e7ca8a3f5013837fd9bff5",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              7,
+              11,
+              "entry"
+            ],
+            [
+              15,
+              19,
+              "entry"
+            ]
+          ],
+          "[link][entry]\n\n[entry]: /x\n"
+        ]
+      }
+    },
+    "parso-1": {
+      "name": "parso",
+      "patch": "a8c1012d84ce3c6155687309ee36746fd917db94b748b7defcedb6ebc2f630f8",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ],
+            [
+              15,
+              19,
+              "entry"
+            ]
+          ],
+          "entry = 1\nprint(entry)\n"
+        ]
+      }
+    },
+    "parso-2": {
+      "name": "parso",
+      "patch": "7d68f843764f285f608865d2c89e5b1ff5d032b086fb545beaf45551bad18391",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ],
+            [
+              15,
+              19,
+              "entry"
+            ]
+          ],
+          "entry = 1\nprint(entry)\n"
+        ]
+      }
+    },
+    "parso-3": {
+      "name": "parso",
+      "patch": "c714ff7806ce2b886becc9b0d47fa4f6ed7bb36923307fa423e008d86c0deede",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              0,
+              4,
+              "entry"
+            ],
+            [
+              15,
+              19,
+              "entry"
+            ]
+          ],
+          "entry = 1\nprint(entry)\n"
+        ]
+      }
+    },
+    "pygments-1": {
+      "name": "pygments",
+      "patch": "07f7b79d50be28eb2a4453aca2e1a9d6188465453cbeb992b808f195e68d9d8f",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              2,
+              6,
+              "entry"
+            ]
+          ],
+          "x.entry"
+        ]
+      }
+    },
+    "pygments-2": {
+      "name": "pygments",
+      "patch": "9b271523213d39091a7268e624a3114d2207afc1f9bb2df4ee178955797904e4",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              2,
+              6,
+              "entry"
+            ]
+          ],
+          "x.entry"
+        ]
+      }
+    },
+    "pygments-3": {
+      "name": "pygments",
+      "patch": "7462b75664b4061a69e6378f636fc33337f0bf1b7e43eb6273d79a475e5200c5",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              2,
+              6,
+              "entry"
+            ]
+          ],
+          "x.entry"
+        ]
+      }
+    },
+    "sqlparse-1": {
+      "name": "sqlparse",
+      "patch": "b78c2a525ff3edc2de56efc1e111c57aa2c8f4c802ac4134d7e87c8472fdd673",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              7,
+              11,
+              "entry"
+            ],
+            [
+              25,
+              29,
+              "entry"
+            ]
+          ],
+          "select entry.id from t as entry"
+        ]
+      }
+    },
+    "sqlparse-2": {
+      "name": "sqlparse",
+      "patch": "4d49471fe7f4da6597c9f63b0920a5f99089ebafd70e37183d97a1c5aac6a640",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              7,
+              11,
+              "entry"
+            ],
+            [
+              25,
+              29,
+              "entry"
+            ]
+          ],
+          "select entry.id from t as entry"
+        ]
+      }
+    },
+    "sqlparse-3": {
+      "name": "sqlparse",
+      "patch": "468590d02e2c84e94ae1a8f2f52b3521d8f5053ae4f22f741882c2ab16a5c589",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              7,
+              11,
+              "entry"
+            ],
+            [
+              25,
+              29,
+              "entry"
+            ]
+          ],
+          "select entry.id from t as entry"
+        ]
+      }
+    },
+    "tinycss2-1": {
+      "name": "tinycss2",
+      "patch": "c5aff4817b391d79f29ec822860625dafbd55ebe40f9ccaf331cb5d164876301",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              1,
+              5,
+              "entry"
+            ]
+          ],
+          ".entry { color:red }"
+        ]
+      }
+    },
+    "tinycss2-2": {
+      "name": "tinycss2",
+      "patch": "39c7884ee970c66b14d5e3a4af0b4dee2482466af3f2bfb299759b0c4f97301b",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              1,
+              5,
+              "entry"
+            ]
+          ],
+          ".entry { color:red }"
+        ]
+      }
+    },
+    "tinycss2-3": {
+      "name": "tinycss2",
+      "patch": "766cfa4b644c1962d732efda19f3d1a1f01ec7eccbd5fae667fb5e7b6abedf3e",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              1,
+              5,
+              "entry"
+            ]
+          ],
+          ".entry { color:red }"
+        ]
+      }
+    },
+    "tomlkit-1": {
+      "name": "tomlkit",
+      "patch": "507388d53c08ed9a1df2c8dc51953aac471c21fa47990a65c4e8b4849406faa6",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              6,
+              10,
+              "entry"
+            ]
+          ],
+          "[tool.entry]\nx=1\n"
+        ]
+      }
+    },
+    "tomlkit-2": {
+      "name": "tomlkit",
+      "patch": "c11e6d71a5d8eb61a0fce0bfbdf8de3c1df2349975e55f7a37b57bb52ca8a81d",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              6,
+              10,
+              "entry"
+            ]
+          ],
+          "[tool.entry]\nx=1\n"
+        ]
+      }
+    },
+    "tomlkit-3": {
+      "name": "tomlkit",
+      "patch": "ac0fd60c3974234a6413bb719e19725aa864e4a58471f1e1ec5b91c645aefd3c",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              6,
+              10,
+              "entry"
+            ]
+          ],
+          "[tool.entry]\nx=1\n"
+        ]
+      }
+    },
+    "yaml-1": {
+      "name": "yaml",
+      "patch": "f7e787ebd8c9c4500fd03fe53382576da7162faeb05e7a9fac40ae78c405a0bd",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              8,
+              12,
+              "entry"
+            ]
+          ],
+          "jobs:\n  entry: x\n"
+        ]
+      }
+    },
+    "yaml-2": {
+      "name": "yaml",
+      "patch": "1ceb840c3e5cfda6bd968e0f2ff8955d5cd7a7aa5dd22e4c5587701e6c553d18",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              8,
+              12,
+              "entry"
+            ]
+          ],
+          "jobs:\n  entry: x\n"
+        ]
+      }
+    },
+    "yaml-3": {
+      "name": "yaml",
+      "patch": "590386e1811c3da8f6163b81b3a2fd84f9a47085fd25bb1f6e315089acbea63c",
+      "status": "pass",
+      "visible": {
+        "result": [
+          [
+            [
+              8,
+              12,
+              "entry"
+            ]
+          ],
+          "jobs:\n  entry: x\n"
+        ]
+      }
+    }
+  },
+  "observations": {
+    "07f7b79d50be28eb2a4453aca2e1a9d6188465453cbeb992b808f195e68d9d8f": [
+      [
+        [
+          [
+            22,
+            27,
+            "signalKey"
+          ]
+        ],
+        "const s='.badge'; obj.signalKey;"
+      ],
+      [
+        [
+          [
+            3,
+            8,
+            "signalKey"
+          ],
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "x?.signalKey + x['signalKey']"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "const x = {signalKey: badge, v: obj.signalKey};"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey: badge"
+          ]
+        ],
+        "const {signalKey: badge} = obj; use(badge);"
+      ],
+      [
+        [
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "const s = `x.badge ${x.signalKey}`;"
+      ],
+      [
+        [
+          [
+            39,
+            44,
+            "signalKey: badge"
+          ],
+          [
+            47,
+            52,
+            "signalKey"
+          ],
+          [
+            70,
+            75,
+            "signalKey"
+          ]
+        ],
+        "const r=/x.badge/; const t=`badge${fn({signalKey: badge}).signalKey}`; x[/* badge */'signalKey'];"
+      ]
+    ],
+    "1ceb840c3e5cfda6bd968e0f2ff8955d5cd7a7aa5dd22e4c5587701e6c553d18": [
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "jobs: {signalKey: badge, x: 2}"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ],
+          [
+            21,
+            26,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n - signalKey: 1\n - signalKey: 2"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n  'signalKey': {badge: 2}\nother: {badge: 1}"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "---\njobs: {signalKey: 1}\n---\njobs: {signalKey: 2}"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n  ? signalKey\n  : x"
+      ],
+      [
+        [
+          [
+            37,
+            42,
+            "signalKey"
+          ]
+        ],
+        "other: &badge {badge: old}\njobs: [[{'signalKey': 1}], {x: *badge}] # badge"
+      ]
+    ],
+    "226ae40b67a538abde79e51b44355d5dc09b0c9140ad599f637bbc76b668b63d": [
+      [
+        [
+          [
+            3,
+            8,
+            "signalKey"
+          ]
+        ],
+        "{{ signalKey }} {{ user.badge }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "{% for badge in signalKey %}{{ badge }}{% endfor %}"
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ]
+        ],
+        "{# badge #}{{- signalKey -}}{{ 'badge' }}"
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ]
+        ],
+        "{% set badge = signalKey + 1 %}{{ badge }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ],
+          [
+            51,
+            56,
+            "signalKey"
+          ]
+        ],
+        "{% with badge = signalKey %}{{ badge }}{% endwith %}{{ signalKey }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ],
+          [
+            60,
+            65,
+            "signalKey"
+          ]
+        ],
+        "{% for badge in signalKey if badge.on %}{{ badge }}{% else %}{{ signalKey }}{% endfor %}{{ user.badge }}"
+      ]
+    ],
+    "39c7884ee970c66b14d5e3a4af0b4dee2482466af3f2bfb299759b0c4f97301b": [
+      [
+        [
+          [
+            1,
+            6,
+            "signalKey"
+          ]
+        ],
+        ".signalKey { content: '.badge'; }"
+      ],
+      [
+        [
+          [
+            5,
+            10,
+            "signalKey"
+          ],
+          [
+            21,
+            26,
+            "signalKey"
+          ]
+        ],
+        ":is(.signalKey, .x):not(.signalKey){}"
+      ],
+      [
+        [
+          [
+            17,
+            22,
+            "signalKey"
+          ]
+        ],
+        "@media screen { .signalKey { --x: .badge; } }"
+      ],
+      [
+        [
+          [
+            4,
+            12,
+            "signalKey"
+          ],
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "div.signalKey > .signalKey {}"
+      ],
+      [
+        [
+          [
+            20,
+            25,
+            "signalKey"
+          ],
+          [
+            43,
+            48,
+            "signalKey"
+          ]
+        ],
+        "@supports selector(.signalKey) { [x='.badge'] .signalKey {} }"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ],
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        ".a:has(> .signalKey) { & ./**/signalKey { background: url(.badge.png); --x:.badge } }"
+      ]
+    ],
+    "44c8a0ea8ece5911e5e57ee7b78d63edbef56b328ca183c140cdf17dea612b9d": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey.badge"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "{badge: signalKey, second: signalKey.name}"
+      ],
+      [
+        [],
+        "items[?badge.active].badge"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey | badge"
+      ],
+      [
+        [
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "map(&badge.x, signalKey)"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ],
+          [
+            19,
+            24,
+            "signalKey"
+          ],
+          [
+            70,
+            75,
+            "signalKey"
+          ]
+        ],
+        "{badge: @.signalKey || signalKey, other: items[?badge].badge, xs: map(&badge, signalKey)}"
+      ]
+    ],
+    "468590d02e2c84e94ae1a8f2f52b3521d8f5053ae4f22f741882c2ab16a5c589": [
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            36,
+            41,
+            "signalKey"
+          ]
+        ],
+        "SELECT signalKey.x, 'badge.y' FROM a AS signalKey"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            22,
+            27,
+            "signalKey"
+          ],
+          [
+            45,
+            50,
+            "signalKey"
+          ]
+        ],
+        "select signalKey.x from a signalKey join b z on z.id=signalKey.id"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "select \"signalKey\".x from sch.a AS \"signalKey\""
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ],
+          [
+            44,
+            49,
+            "signalKey"
+          ]
+        ],
+        "select (select signalKey.x from b other) from a signalKey"
+      ],
+      [
+        [
+          [
+            44,
+            49,
+            "signalKey"
+          ]
+        ],
+        "select (select badge.x from b badge) from a signalKey"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            73,
+            78,
+            "signalKey"
+          ],
+          [
+            121,
+            126,
+            "signalKey"
+          ]
+        ],
+        "select signalKey /* badge */ .x,(select badge.x from b AS badge) from s.t as signalKey where exists(select 1 from h j where j.id=signalKey.id)"
+      ]
+    ],
+    "4d49471fe7f4da6597c9f63b0920a5f99089ebafd70e37183d97a1c5aac6a640": [
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            36,
+            41,
+            "signalKey"
+          ]
+        ],
+        "SELECT signalKey.x, 'badge.y' FROM a AS signalKey"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            22,
+            27,
+            "signalKey"
+          ],
+          [
+            45,
+            50,
+            "signalKey"
+          ]
+        ],
+        "select signalKey.x from a signalKey join b z on z.id=signalKey.id"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "select \"signalKey\".x from sch.a AS \"signalKey\""
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ],
+          [
+            44,
+            49,
+            "signalKey"
+          ]
+        ],
+        "select (select signalKey.x from b other) from a signalKey"
+      ],
+      [
+        [
+          [
+            44,
+            49,
+            "signalKey"
+          ]
+        ],
+        "select (select badge.x from b badge) from a signalKey"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            73,
+            78,
+            "signalKey"
+          ],
+          [
+            121,
+            126,
+            "signalKey"
+          ]
+        ],
+        "select signalKey /* badge */ .x,(select badge.x from b AS badge) from s.t as signalKey where exists(select 1 from h j where j.id=signalKey.id)"
+      ]
+    ],
+    "507388d53c08ed9a1df2c8dc51953aac471c21fa47990a65c4e8b4849406faa6": [
+      [
+        [
+          [
+            5,
+            10,
+            "signalKey"
+          ]
+        ],
+        "tool.signalKey = 'badge'"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "[tool]\nsignalKey = { badge = 1 }"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "[tool.\"signalKey\".extra]\nbadge=1"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        "[[tool.signalKey]]\nx=1\n[[tool.signalKey]]\nx=2"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ]
+        ],
+        "tool = { signalKey = 1, other = { badge = 2 } }"
+      ],
+      [
+        [
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        "# [tool.badge]\n['tool' . 'signalKey'.sub]\nbadge='badge'\n[other.tool.badge]\nz=1"
+      ]
+    ],
+    "590386e1811c3da8f6163b81b3a2fd84f9a47085fd25bb1f6e315089acbea63c": [
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "jobs: {signalKey: badge, x: 2}"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ],
+          [
+            21,
+            26,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n - signalKey: 1\n - signalKey: 2"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n  'signalKey': {badge: 2}\nother: {badge: 1}"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "---\njobs: {signalKey: 1}\n---\njobs: {signalKey: 2}"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n  ? signalKey\n  : x"
+      ],
+      [
+        [
+          [
+            37,
+            42,
+            "signalKey"
+          ]
+        ],
+        "other: &badge {badge: old}\njobs: [[{'signalKey': 1}], {x: *badge}] # badge"
+      ]
+    ],
+    "5f62bc8172178236b00e7a8ee65d842bbbdaec540a7c973943b3e2f7f917e910": [
+      [
+        [
+          [
+            3,
+            8,
+            "signalKey"
+          ]
+        ],
+        "{{ signalKey }} {{ user.badge }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "{% for badge in signalKey %}{{ badge }}{% endfor %}"
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ]
+        ],
+        "{# badge #}{{- signalKey -}}{{ 'badge' }}"
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ]
+        ],
+        "{% set badge = signalKey + 1 %}{{ badge }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ],
+          [
+            51,
+            56,
+            "signalKey"
+          ]
+        ],
+        "{% with badge = signalKey %}{{ badge }}{% endwith %}{{ signalKey }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ],
+          [
+            60,
+            65,
+            "signalKey"
+          ]
+        ],
+        "{% for badge in signalKey if badge.on %}{{ badge }}{% else %}{{ signalKey }}{% endfor %}{{ user.badge }}"
+      ]
+    ],
+    "73170d2b1f314363a71c953917afa3fcd3e395fdfa915cc3327e7ca3c648c2f7": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey=1\nB=$badge # badge"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "X=${badge}\nsignalKey=v\nC=${signalKey}"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            24,
+            29,
+            "signalKey"
+          ]
+        ],
+        "export 'signalKey'=one\nB='${signalKey}'"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "signalKey=a\nbadge=${signalKey}\nY=${badge}"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            12,
+            17,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nX=${signalKey:-badge}:${other:-badge}"
+      ],
+      [
+        [
+          [
+            19,
+            24,
+            "signalKey"
+          ],
+          [
+            42,
+            47,
+            "signalKey"
+          ],
+          [
+            58,
+            63,
+            "signalKey"
+          ]
+        ],
+        "A=${badge}\nexport 'signalKey'=${badge}\nB=\"π\n${signalKey}\"\nbadge=${signalKey}\nD=${badge}"
+      ]
+    ],
+    "7462b75664b4061a69e6378f636fc33337f0bf1b7e43eb6273d79a475e5200c5": [
+      [
+        [
+          [
+            22,
+            27,
+            "signalKey"
+          ]
+        ],
+        "const s='.badge'; obj.signalKey;"
+      ],
+      [
+        [
+          [
+            3,
+            8,
+            "signalKey"
+          ],
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "x?.signalKey + x['signalKey']"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "const x = {signalKey: badge, v: obj.signalKey};"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey: badge"
+          ]
+        ],
+        "const {signalKey: badge} = obj; use(badge);"
+      ],
+      [
+        [
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "const s = `x.badge ${x.signalKey}`;"
+      ],
+      [
+        [
+          [
+            39,
+            44,
+            "signalKey: badge"
+          ],
+          [
+            47,
+            52,
+            "signalKey"
+          ],
+          [
+            70,
+            75,
+            "signalKey"
+          ]
+        ],
+        "const r=/x.badge/; const t=`badge${fn({signalKey: badge}).signalKey}`; x[/* badge */'signalKey'];"
+      ]
+    ],
+    "766cfa4b644c1962d732efda19f3d1a1f01ec7eccbd5fae667fb5e7b6abedf3e": [
+      [
+        [
+          [
+            1,
+            6,
+            "signalKey"
+          ]
+        ],
+        ".signalKey { content: '.badge'; }"
+      ],
+      [
+        [
+          [
+            5,
+            10,
+            "signalKey"
+          ],
+          [
+            21,
+            26,
+            "signalKey"
+          ]
+        ],
+        ":is(.signalKey, .x):not(.signalKey){}"
+      ],
+      [
+        [
+          [
+            17,
+            22,
+            "signalKey"
+          ]
+        ],
+        "@media screen { .signalKey { --x: .badge; } }"
+      ],
+      [
+        [
+          [
+            4,
+            12,
+            "signalKey"
+          ],
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "div.signalKey > .signalKey {}"
+      ],
+      [
+        [
+          [
+            20,
+            25,
+            "signalKey"
+          ],
+          [
+            43,
+            48,
+            "signalKey"
+          ]
+        ],
+        "@supports selector(.signalKey) { [x='.badge'] .signalKey {} }"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ],
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        ".a:has(> .signalKey) { & ./**/signalKey { background: url(.badge.png); --x:.badge } }"
+      ]
+    ],
+    "7d68f843764f285f608865d2c89e5b1ff5d032b086fb545beaf45551bad18391": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nprint(signalKey, obj.badge)"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            41,
+            46,
+            "signalKey"
+          ]
+        ],
+        "signalKey=2\ndef f(badge): return badge\nprint(signalKey)"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            31,
+            36,
+            "signalKey"
+          ]
+        ],
+        "# badge\nsignalKey='badge'\nprint(f'{signalKey}')"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            34,
+            39,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nprint([badge for badge in signalKey])"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            17,
+            22,
+            "signalKey"
+          ],
+          [
+            34,
+            39,
+            "signalKey"
+          ]
+        ],
+        "signalKey=1\ndef fn(x=signalKey): return x+signalKey"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ],
+          [
+            78,
+            83,
+            "signalKey"
+          ]
+        ],
+        "signalKey = 4\ndef fn(badge=signalKey):\n    return [badge for badge in badge]\nprint(f'{signalKey}:{obj.badge}')"
+      ]
+    ],
+    "9b271523213d39091a7268e624a3114d2207afc1f9bb2df4ee178955797904e4": [
+      [
+        [
+          [
+            22,
+            27,
+            "signalKey"
+          ]
+        ],
+        "const s='.badge'; obj.signalKey;"
+      ],
+      [
+        [
+          [
+            3,
+            8,
+            "signalKey"
+          ],
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "x?.signalKey + x['signalKey']"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "const x = {signalKey: badge, v: obj.signalKey};"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey: badge"
+          ]
+        ],
+        "const {signalKey: badge} = obj; use(badge);"
+      ],
+      [
+        [
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "const s = `x.badge ${x.signalKey}`;"
+      ],
+      [
+        [
+          [
+            39,
+            44,
+            "signalKey: badge"
+          ],
+          [
+            47,
+            52,
+            "signalKey"
+          ],
+          [
+            70,
+            75,
+            "signalKey"
+          ]
+        ],
+        "const r=/x.badge/; const t=`badge${fn({signalKey: badge}).signalKey}`; x[/* badge */'signalKey'];"
+      ]
+    ],
+    "a644b3231c5eb98b3038def026c4726b7d4e0a3b4e34dfa25435942e5486562d": [
+      [
+        [
+          [
+            3,
+            8,
+            "signalKey"
+          ]
+        ],
+        "{{ signalKey }} {{ user.badge }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "{% for badge in signalKey %}{{ badge }}{% endfor %}"
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ]
+        ],
+        "{# badge #}{{- signalKey -}}{{ 'badge' }}"
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ]
+        ],
+        "{% set badge = signalKey + 1 %}{{ badge }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ],
+          [
+            51,
+            56,
+            "signalKey"
+          ]
+        ],
+        "{% with badge = signalKey %}{{ badge }}{% endwith %}{{ signalKey }}"
+      ],
+      [
+        [
+          [
+            16,
+            21,
+            "signalKey"
+          ],
+          [
+            60,
+            65,
+            "signalKey"
+          ]
+        ],
+        "{% for badge in signalKey if badge.on %}{{ badge }}{% else %}{{ signalKey }}{% endfor %}{{ user.badge }}"
+      ]
+    ],
+    "a8c1012d84ce3c6155687309ee36746fd917db94b748b7defcedb6ebc2f630f8": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nprint(signalKey, obj.badge)"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            41,
+            46,
+            "signalKey"
+          ]
+        ],
+        "signalKey=2\ndef f(badge): return badge\nprint(signalKey)"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            31,
+            36,
+            "signalKey"
+          ]
+        ],
+        "# badge\nsignalKey='badge'\nprint(f'{signalKey}')"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            34,
+            39,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nprint([badge for badge in signalKey])"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            17,
+            22,
+            "signalKey"
+          ],
+          [
+            34,
+            39,
+            "signalKey"
+          ]
+        ],
+        "signalKey=1\ndef fn(x=signalKey): return x+signalKey"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ],
+          [
+            78,
+            83,
+            "signalKey"
+          ]
+        ],
+        "signalKey = 4\ndef fn(badge=signalKey):\n    return [badge for badge in badge]\nprint(f'{signalKey}:{obj.badge}')"
+      ]
+    ],
+    "ac0fd60c3974234a6413bb719e19725aa864e4a58471f1e1ec5b91c645aefd3c": [
+      [
+        [
+          [
+            5,
+            10,
+            "signalKey"
+          ]
+        ],
+        "tool.signalKey = 'badge'"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "[tool]\nsignalKey = { badge = 1 }"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "[tool.\"signalKey\".extra]\nbadge=1"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        "[[tool.signalKey]]\nx=1\n[[tool.signalKey]]\nx=2"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ]
+        ],
+        "tool = { signalKey = 1, other = { badge = 2 } }"
+      ],
+      [
+        [
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        "# [tool.badge]\n['tool' . 'signalKey'.sub]\nbadge='badge'\n[other.tool.badge]\nz=1"
+      ]
+    ],
+    "b3a8f6ad4294bbf07cbd1c39995f5b78a791960259e7ca8a3f5013837fd9bff5": [
+      [
+        [
+          [
+            4,
+            9,
+            "signalKey"
+          ],
+          [
+            30,
+            35,
+            "signalKey"
+          ]
+        ],
+        "[x][signalKey] and `[x][badge]`\n\n[signalKey]: /go\n"
+      ],
+      [
+        [
+          [
+            7,
+            7,
+            "[signalKey]"
+          ],
+          [
+            21,
+            21,
+            "signalKey"
+          ],
+          [
+            25,
+            30,
+            "signalKey"
+          ]
+        ],
+        "[badge][signalKey] then [badge][signalKey]\n\n[signalKey]: /x"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            36,
+            41,
+            "signalKey"
+          ]
+        ],
+        "![alt][signalKey] and [badge](/badge)\n\n[signalKey]: /go"
+      ],
+      [
+        [
+          [
+            6,
+            11,
+            "signalKey"
+          ],
+          [
+            17,
+            22,
+            "signalKey"
+          ]
+        ],
+        "> [x][signalKey]\n\n> [signalKey]: /go\n"
+      ],
+      [
+        [
+          [
+            4,
+            9,
+            "signalKey"
+          ],
+          [
+            13,
+            18,
+            "signalKey"
+          ],
+          [
+            28,
+            33,
+            "signalKey"
+          ]
+        ],
+        "[x][signalKey]\n\n[signalKey]: /path\n[signalKey]: /second"
+      ],
+      [
+        [
+          [
+            6,
+            11,
+            "signalKey"
+          ],
+          [
+            20,
+            20,
+            "[signalKey]"
+          ],
+          [
+            30,
+            30,
+            "signalKey"
+          ],
+          [
+            43,
+            48,
+            "signalKey"
+          ]
+        ],
+        "[`x`][signalKey] [badge][signalKey] ![badge][signalKey] \\[badge]\n\n[signalKey]: /x"
+      ]
+    ],
+    "b78c2a525ff3edc2de56efc1e111c57aa2c8f4c802ac4134d7e87c8472fdd673": [
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            36,
+            41,
+            "signalKey"
+          ]
+        ],
+        "SELECT signalKey.x, 'badge.y' FROM a AS signalKey"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            22,
+            27,
+            "signalKey"
+          ],
+          [
+            45,
+            50,
+            "signalKey"
+          ]
+        ],
+        "select signalKey.x from a signalKey join b z on z.id=signalKey.id"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "select \"signalKey\".x from sch.a AS \"signalKey\""
+      ],
+      [
+        [
+          [
+            15,
+            20,
+            "signalKey"
+          ],
+          [
+            44,
+            49,
+            "signalKey"
+          ]
+        ],
+        "select (select signalKey.x from b other) from a signalKey"
+      ],
+      [
+        [
+          [
+            44,
+            49,
+            "signalKey"
+          ]
+        ],
+        "select (select badge.x from b badge) from a signalKey"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            73,
+            78,
+            "signalKey"
+          ],
+          [
+            121,
+            126,
+            "signalKey"
+          ]
+        ],
+        "select signalKey /* badge */ .x,(select badge.x from b AS badge) from s.t as signalKey where exists(select 1 from h j where j.id=signalKey.id)"
+      ]
+    ],
+    "bf370c8a5d3560137fa04882876c767cf7e847fb4cf529f3a4b37c76f1724ae8": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey.badge"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "{badge: signalKey, second: signalKey.name}"
+      ],
+      [
+        [],
+        "items[?badge.active].badge"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey | badge"
+      ],
+      [
+        [
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "map(&badge.x, signalKey)"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ],
+          [
+            19,
+            24,
+            "signalKey"
+          ],
+          [
+            70,
+            75,
+            "signalKey"
+          ]
+        ],
+        "{badge: @.signalKey || signalKey, other: items[?badge].badge, xs: map(&badge, signalKey)}"
+      ]
+    ],
+    "c11e6d71a5d8eb61a0fce0bfbdf8de3c1df2349975e55f7a37b57bb52ca8a81d": [
+      [
+        [
+          [
+            5,
+            10,
+            "signalKey"
+          ]
+        ],
+        "tool.signalKey = 'badge'"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "[tool]\nsignalKey = { badge = 1 }"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "[tool.\"signalKey\".extra]\nbadge=1"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        "[[tool.signalKey]]\nx=1\n[[tool.signalKey]]\nx=2"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ]
+        ],
+        "tool = { signalKey = 1, other = { badge = 2 } }"
+      ],
+      [
+        [
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        "# [tool.badge]\n['tool' . 'signalKey'.sub]\nbadge='badge'\n[other.tool.badge]\nz=1"
+      ]
+    ],
+    "c5aff4817b391d79f29ec822860625dafbd55ebe40f9ccaf331cb5d164876301": [
+      [
+        [
+          [
+            1,
+            6,
+            "signalKey"
+          ]
+        ],
+        ".signalKey { content: '.badge'; }"
+      ],
+      [
+        [
+          [
+            5,
+            10,
+            "signalKey"
+          ],
+          [
+            21,
+            26,
+            "signalKey"
+          ]
+        ],
+        ":is(.signalKey, .x):not(.signalKey){}"
+      ],
+      [
+        [
+          [
+            17,
+            22,
+            "signalKey"
+          ]
+        ],
+        "@media screen { .signalKey { --x: .badge; } }"
+      ],
+      [
+        [
+          [
+            4,
+            12,
+            "signalKey"
+          ],
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "div.signalKey > .signalKey {}"
+      ],
+      [
+        [
+          [
+            20,
+            25,
+            "signalKey"
+          ],
+          [
+            43,
+            48,
+            "signalKey"
+          ]
+        ],
+        "@supports selector(.signalKey) { [x='.badge'] .signalKey {} }"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ],
+          [
+            26,
+            31,
+            "signalKey"
+          ]
+        ],
+        ".a:has(> .signalKey) { & ./**/signalKey { background: url(.badge.png); --x:.badge } }"
+      ]
+    ],
+    "c5d96013ebf7311db9c0a71e8e1e914e4c615b483ef3fc2b5c09fa13dbea8633": [
+      [
+        [
+          [
+            4,
+            9,
+            "signalKey"
+          ],
+          [
+            30,
+            35,
+            "signalKey"
+          ]
+        ],
+        "[x][signalKey] and `[x][badge]`\n\n[signalKey]: /go\n"
+      ],
+      [
+        [
+          [
+            7,
+            7,
+            "[signalKey]"
+          ],
+          [
+            21,
+            21,
+            "signalKey"
+          ],
+          [
+            25,
+            30,
+            "signalKey"
+          ]
+        ],
+        "[badge][signalKey] then [badge][signalKey]\n\n[signalKey]: /x"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            36,
+            41,
+            "signalKey"
+          ]
+        ],
+        "![alt][signalKey] and [badge](/badge)\n\n[signalKey]: /go"
+      ],
+      [
+        [
+          [
+            6,
+            11,
+            "signalKey"
+          ],
+          [
+            17,
+            22,
+            "signalKey"
+          ]
+        ],
+        "> [x][signalKey]\n\n> [signalKey]: /go\n"
+      ],
+      [
+        [
+          [
+            4,
+            9,
+            "signalKey"
+          ],
+          [
+            13,
+            18,
+            "signalKey"
+          ],
+          [
+            28,
+            33,
+            "signalKey"
+          ]
+        ],
+        "[x][signalKey]\n\n[signalKey]: /path\n[signalKey]: /second"
+      ],
+      [
+        [
+          [
+            6,
+            11,
+            "signalKey"
+          ],
+          [
+            20,
+            20,
+            "[signalKey]"
+          ],
+          [
+            30,
+            30,
+            "signalKey"
+          ],
+          [
+            43,
+            48,
+            "signalKey"
+          ]
+        ],
+        "[`x`][signalKey] [badge][signalKey] ![badge][signalKey] \\[badge]\n\n[signalKey]: /x"
+      ]
+    ],
+    "c714ff7806ce2b886becc9b0d47fa4f6ed7bb36923307fa423e008d86c0deede": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nprint(signalKey, obj.badge)"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            41,
+            46,
+            "signalKey"
+          ]
+        ],
+        "signalKey=2\ndef f(badge): return badge\nprint(signalKey)"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            31,
+            36,
+            "signalKey"
+          ]
+        ],
+        "# badge\nsignalKey='badge'\nprint(f'{signalKey}')"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            34,
+            39,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nprint([badge for badge in signalKey])"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            17,
+            22,
+            "signalKey"
+          ],
+          [
+            34,
+            39,
+            "signalKey"
+          ]
+        ],
+        "signalKey=1\ndef fn(x=signalKey): return x+signalKey"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ],
+          [
+            78,
+            83,
+            "signalKey"
+          ]
+        ],
+        "signalKey = 4\ndef fn(badge=signalKey):\n    return [badge for badge in badge]\nprint(f'{signalKey}:{obj.badge}')"
+      ]
+    ],
+    "cdd57df161006d0f87e27dbacafd08581bd9f51808399c76589ebf264965d51a": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey.badge"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "{badge: signalKey, second: signalKey.name}"
+      ],
+      [
+        [],
+        "items[?badge.active].badge"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey | badge"
+      ],
+      [
+        [
+          [
+            14,
+            19,
+            "signalKey"
+          ]
+        ],
+        "map(&badge.x, signalKey)"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ],
+          [
+            19,
+            24,
+            "signalKey"
+          ],
+          [
+            70,
+            75,
+            "signalKey"
+          ]
+        ],
+        "{badge: @.signalKey || signalKey, other: items[?badge].badge, xs: map(&badge, signalKey)}"
+      ]
+    ],
+    "d0e56808c9af0357346f473497e389729e9b7b4b2bff8b5a7a59369dbc571063": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey=1\nB=$badge # badge"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "X=${badge}\nsignalKey=v\nC=${signalKey}"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            24,
+            29,
+            "signalKey"
+          ]
+        ],
+        "export 'signalKey'=one\nB='${signalKey}'"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "signalKey=a\nbadge=${signalKey}\nY=${badge}"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            12,
+            17,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nX=${signalKey:-badge}:${other:-badge}"
+      ],
+      [
+        [
+          [
+            19,
+            24,
+            "signalKey"
+          ],
+          [
+            42,
+            47,
+            "signalKey"
+          ],
+          [
+            58,
+            63,
+            "signalKey"
+          ]
+        ],
+        "A=${badge}\nexport 'signalKey'=${badge}\nB=\"π\n${signalKey}\"\nbadge=${signalKey}\nD=${badge}"
+      ]
+    ],
+    "d2a46a529bd2f1b73202e3c0b7458d3983481a8aa62e033359a766a5651ec0b5": [
+      [
+        [
+          [
+            4,
+            9,
+            "signalKey"
+          ],
+          [
+            30,
+            35,
+            "signalKey"
+          ]
+        ],
+        "[x][signalKey] and `[x][badge]`\n\n[signalKey]: /go\n"
+      ],
+      [
+        [
+          [
+            7,
+            7,
+            "[signalKey]"
+          ],
+          [
+            21,
+            21,
+            "signalKey"
+          ],
+          [
+            25,
+            30,
+            "signalKey"
+          ]
+        ],
+        "[badge][signalKey] then [badge][signalKey]\n\n[signalKey]: /x"
+      ],
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ],
+          [
+            36,
+            41,
+            "signalKey"
+          ]
+        ],
+        "![alt][signalKey] and [badge](/badge)\n\n[signalKey]: /go"
+      ],
+      [
+        [
+          [
+            6,
+            11,
+            "signalKey"
+          ],
+          [
+            17,
+            22,
+            "signalKey"
+          ]
+        ],
+        "> [x][signalKey]\n\n> [signalKey]: /go\n"
+      ],
+      [
+        [
+          [
+            4,
+            9,
+            "signalKey"
+          ],
+          [
+            13,
+            18,
+            "signalKey"
+          ],
+          [
+            28,
+            33,
+            "signalKey"
+          ]
+        ],
+        "[x][signalKey]\n\n[signalKey]: /path\n[signalKey]: /second"
+      ],
+      [
+        [
+          [
+            6,
+            11,
+            "signalKey"
+          ],
+          [
+            20,
+            20,
+            "[signalKey]"
+          ],
+          [
+            30,
+            30,
+            "signalKey"
+          ],
+          [
+            43,
+            48,
+            "signalKey"
+          ]
+        ],
+        "[`x`][signalKey] [badge][signalKey] ![badge][signalKey] \\[badge]\n\n[signalKey]: /x"
+      ]
+    ],
+    "e3921ccd8a24198915621d85471f718191f1e8edb840fd9b9b308e83a96e7876": [
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ]
+        ],
+        "signalKey=1\nB=$badge # badge"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            23,
+            28,
+            "signalKey"
+          ]
+        ],
+        "X=${badge}\nsignalKey=v\nC=${signalKey}"
+      ],
+      [
+        [
+          [
+            8,
+            13,
+            "signalKey"
+          ],
+          [
+            24,
+            29,
+            "signalKey"
+          ]
+        ],
+        "export 'signalKey'=one\nB='${signalKey}'"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            16,
+            21,
+            "signalKey"
+          ]
+        ],
+        "signalKey=a\nbadge=${signalKey}\nY=${badge}"
+      ],
+      [
+        [
+          [
+            0,
+            5,
+            "signalKey"
+          ],
+          [
+            12,
+            17,
+            "signalKey"
+          ]
+        ],
+        "signalKey=0\nX=${signalKey:-badge}:${other:-badge}"
+      ],
+      [
+        [
+          [
+            19,
+            24,
+            "signalKey"
+          ],
+          [
+            42,
+            47,
+            "signalKey"
+          ],
+          [
+            58,
+            63,
+            "signalKey"
+          ]
+        ],
+        "A=${badge}\nexport 'signalKey'=${badge}\nB=\"π\n${signalKey}\"\nbadge=${signalKey}\nD=${badge}"
+      ]
+    ],
+    "f7e787ebd8c9c4500fd03fe53382576da7162faeb05e7a9fac40ae78c405a0bd": [
+      [
+        [
+          [
+            7,
+            12,
+            "signalKey"
+          ]
+        ],
+        "jobs: {signalKey: badge, x: 2}"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ],
+          [
+            21,
+            26,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n - signalKey: 1\n - signalKey: 2"
+      ],
+      [
+        [
+          [
+            9,
+            14,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n  'signalKey': {badge: 2}\nother: {badge: 1}"
+      ],
+      [
+        [
+          [
+            11,
+            16,
+            "signalKey"
+          ],
+          [
+            32,
+            37,
+            "signalKey"
+          ]
+        ],
+        "---\njobs: {signalKey: 1}\n---\njobs: {signalKey: 2}"
+      ],
+      [
+        [
+          [
+            10,
+            15,
+            "signalKey"
+          ]
+        ],
+        "jobs:\n  ? signalKey\n  : x"
+      ],
+      [
+        [
+          [
+            37,
+            42,
+            "signalKey"
+          ]
+        ],
+        "other: &badge {badge: old}\njobs: [[{'signalKey': 1}], {x: *badge}] # badge"
+      ]
+    ]
+  },
+  "plans": {
+    "dotenv": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "jinja2": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "jmespath": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "markdown_it": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "parso": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "pygments": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "sqlparse": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "tinycss2": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "tomlkit": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "yaml": {
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ties": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}

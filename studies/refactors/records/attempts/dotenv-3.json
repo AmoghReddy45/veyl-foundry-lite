@@ -1,0 +1,154 @@
+{
+  "changes": {
+    "src/dotenv/__init__.py": [
+      [
+        0,
+        1,
+        [
+          "from typing import Any, Optional, cast\n"
+        ]
+      ],
+      [
+        4,
+        4,
+        [
+          "from .parser import plan_rename as _plan_rename\n",
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Rename the first definition of old and references to that definition.\"\"\"\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in _plan_rename(source, old, new):\n",
+          "        parts.append(source[cursor:cast(int, start)])\n",
+          "        parts.append(cast(str, replacement))\n",
+          "        cursor = cast(int, end)\n",
+          "    parts.append(source[cursor:])\n",
+          "    return \"\".join(parts)\n"
+        ]
+      ],
+      [
+        42,
+        42,
+        [
+          "           'rename_symbol',\n"
+        ]
+      ]
+    ],
+    "src/dotenv/parser.py": [
+      [
+        2,
+        4,
+        [
+          "from io import StringIO\n",
+          "from typing import (IO, Iterator, List, Match, NamedTuple, Optional,\n",
+          "                    Pattern, Sequence, Union)\n",
+          "\n",
+          "from .variables import _posix_variable\n"
+        ]
+      ],
+      [
+        134,
+        134,
+        [
+          "class _BindingOffsets:\n",
+          "    key_start: int = 0\n",
+          "    value_start: int = 0\n",
+          "    value_end: int = 0\n",
+          "\n",
+          "\n"
+        ]
+      ],
+      [
+        135,
+        135,
+        [
+          "    return _parse_binding(reader, None)\n",
+          "\n",
+          "\n",
+          "def _parse_binding(reader: Reader, offsets: Optional[_BindingOffsets]) -> Binding:\n"
+        ]
+      ],
+      [
+        146,
+        146,
+        [
+          "        if offsets is not None:\n",
+          "            offsets.key_start = reader.position.chars + int(reader.peek(1) == \"'\")\n"
+        ]
+      ],
+      [
+        148,
+        148,
+        [
+          "        value: Optional[str]\n"
+        ]
+      ],
+      [
+        150,
+        151,
+        [
+          "            start = reader.position.chars\n",
+          "            value = parse_value(reader)\n",
+          "            if offsets is not None:\n",
+          "                # Quoted values may shrink during escape decoding. Unquoted\n",
+          "                # values retain their spelling but lose trailing comments.\n",
+          "                if reader.string[start:start + 1] in (\"'\", '\"'):\n",
+          "                    offsets.value_start = start + 1\n",
+          "                    offsets.value_end = reader.position.chars - 1\n",
+          "                else:\n",
+          "                    offsets.value_start = start\n",
+          "                    offsets.value_end = start + len(value)\n"
+        ]
+      ],
+      [
+        175,
+        175,
+        [
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> List[List[Union[int, str]]]:\n",
+          "    \"\"\"Return source edits for the first definition of old and its uses.\"\"\"\n",
+          "    reader = Reader(StringIO(source))\n",
+          "    edits: List[List[Union[int, str]]] = []\n",
+          "    active = False\n",
+          "    while reader.has_next():\n",
+          "        offsets = _BindingOffsets()\n",
+          "        binding = _parse_binding(reader, offsets)\n",
+          "        # The right-hand side still sees the previous definition. Match on\n",
+          "        # source text since escapes cannot create delimiters or identifiers.\n",
+          "        if active and binding.value is not None:\n",
+          "            for match in _posix_variable.finditer(source, offsets.value_start, offsets.value_end):\n",
+          "                if match[\"name\"] == old:\n",
+          "                    edits.append([match.start(\"name\"), match.end(\"name\"), new])\n",
+          "        if binding.key == old:\n",
+          "            if active:\n",
+          "                break\n",
+          "            edits.append([offsets.key_start, offsets.key_start + len(old), new])\n",
+          "            active = True\n",
+          "    return edits\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/dotenv/__init__.py\n+++ b/src/dotenv/__init__.py\n@@ -1,7 +1,20 @@\n-from typing import Any, Optional\n+from typing import Any, Optional, cast\n \n from .main import (dotenv_values, find_dotenv, get_key, load_dotenv, set_key,\n                    unset_key)\n+from .parser import plan_rename as _plan_rename\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Rename the first definition of old and references to that definition.\"\"\"\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in _plan_rename(source, old, new):\n+        parts.append(source[cursor:cast(int, start)])\n+        parts.append(cast(str, replacement))\n+        cursor = cast(int, end)\n+    parts.append(source[cursor:])\n+    return \"\".join(parts)\n \n \n def load_ipython_extension(ipython: Any) -> None:\n@@ -40,6 +53,7 @@\n \n \n __all__ = ['get_cli_string',\n+           'rename_symbol',\n            'load_dotenv',\n            'dotenv_values',\n            'get_key',\n--- a/src/dotenv/parser.py\n+++ b/src/dotenv/parser.py\n@@ -1,7 +1,10 @@\n import codecs\n import re\n-from typing import (IO, Iterator, Match, NamedTuple, Optional,  # noqa:F401\n-                    Pattern, Sequence, Tuple)\n+from io import StringIO\n+from typing import (IO, Iterator, List, Match, NamedTuple, Optional,\n+                    Pattern, Sequence, Union)\n+\n+from .variables import _posix_variable\n \n \n def make_regex(string: str, extra_flags: int = 0) -> Pattern[str]:\n@@ -132,7 +135,17 @@\n         return parse_unquoted_value(reader)\n \n \n+class _BindingOffsets:\n+    key_start: int = 0\n+    value_start: int = 0\n+    value_end: int = 0\n+\n+\n def parse_binding(reader: Reader) -> Binding:\n+    return _parse_binding(reader, None)\n+\n+\n+def _parse_binding(reader: Reader, offsets: Optional[_BindingOffsets]) -> Binding:\n     reader.set_mark()\n     try:\n         reader.read_regex(_multiline_whitespace)\n@@ -144,11 +157,24 @@\n                 error=False,\n             )\n         reader.read_regex(_export)\n+        if offsets is not None:\n+            offsets.key_start = reader.position.chars + int(reader.peek(1) == \"'\")\n         key = parse_key(reader)\n         reader.read_regex(_whitespace)\n+        value: Optional[str]\n         if reader.peek(1) == \"=\":\n             reader.read_regex(_equal_sign)\n-            value: Optional[str] = parse_value(reader)\n+            start = reader.position.chars\n+            value = parse_value(reader)\n+            if offsets is not None:\n+                # Quoted values may shrink during escape decoding. Unquoted\n+                # values retain their spelling but lose trailing comments.\n+                if reader.string[start:start + 1] in (\"'\", '\"'):\n+                    offsets.value_start = start + 1\n+                    offsets.value_end = reader.position.chars - 1\n+                else:\n+                    offsets.value_start = start\n+                    offsets.value_end = start + len(value)\n         else:\n             value = None\n         reader.read_regex(_comment)\n@@ -173,3 +199,25 @@\n     reader = Reader(stream)\n     while reader.has_next():\n         yield parse_binding(reader)\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> List[List[Union[int, str]]]:\n+    \"\"\"Return source edits for the first definition of old and its uses.\"\"\"\n+    reader = Reader(StringIO(source))\n+    edits: List[List[Union[int, str]]] = []\n+    active = False\n+    while reader.has_next():\n+        offsets = _BindingOffsets()\n+        binding = _parse_binding(reader, offsets)\n+        # The right-hand side still sees the previous definition. Match on\n+        # source text since escapes cannot create delimiters or identifiers.\n+        if active and binding.value is not None:\n+            for match in _posix_variable.finditer(source, offsets.value_start, offsets.value_end):\n+                if match[\"name\"] == old:\n+                    edits.append([match.start(\"name\"), match.end(\"name\"), new])\n+        if binding.key == old:\n+            if active:\n+                break\n+            edits.append([offsets.key_start, offsets.key_start + len(old), new])\n+            active = True\n+    return edits\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:09:06+00:00",
+  "id": "dotenv-3",
+  "job": "dotenv",
+  "prompt": "631503779f6c5a764d6d23f56ad14992a574518419f514ae0a2789842d0d0cf7",
+  "seconds": 61.604,
+  "started": "2026-12-26T05:08:04+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 3
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 128520,
+    "input_tokens": 139209,
+    "output_tokens": 2145,
+    "reasoning_output_tokens": 284
+  }
+}

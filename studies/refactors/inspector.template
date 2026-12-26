@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Foundry · Source migrations</title>
+<style>
+:root{--bg:#f8f8f3;--ink:#162f34;--dim:#50656b;--line:#ccd6d0;--green:#00604c;--soft:#e0efe8;--red:#983c26;--pink:#ffebe2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.42 system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:21px 34px}
+header,footer,.split,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.split{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+header b{letter-spacing:-.04em;font-size:19px}
+header b:before{content:'';display:inline-block;vertical-align:middle;background:var(--green);width:14px;height:14px;transform:skewY(-18deg);margin-right:11px}
+small,label{display:block;text-transform:uppercase;font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.055em;color:var(--dim)}
+h1,h2{font:500 clamp(36px,4.4vw,60px)/1.08 Georgia,serif;letter-spacing:-.041em;margin:24px 0 12px}
+h2{font-size:31px;margin:10px 0}
+h3{font-size:17px;margin:16px 0 6px}
+p{max-width:82ch;margin:5px 0 13px}.note,footer{font-size:14px;color:var(--dim)}
+button,select{font:inherit;font-size:14px;color:inherit;max-width:100%;border:1px solid #b8c9c2;background:white;padding:8px 12px;border-radius:6px}
+button{cursor:pointer}button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #99701d;outline-offset:2px}
+#totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:9px;background:white;margin:20px 0;overflow:hidden}
+#totals>div{padding:14px 18px;border-right:1px solid var(--line)}
+#totals>div:last-child{color:white;background:var(--ink);border-right:0}
+#totals>div:last-child small{color:#b8d7ca}
+#totals b{font:500 36px/1.35 Georgia,serif;margin-right:6px}
+#totals span{font-size:14px;display:block}
+nav{gap:3px;border-bottom:1px solid var(--line);margin-bottom:23px}
+nav button,nav button[aria-pressed=true]{font-weight:630;border:0;border-bottom:3px solid transparent;background:none;border-radius:0;color:var(--dim);padding:9px 14px}
+nav button[aria-pressed=true]{border-color:var(--green);color:var(--ink)}
+#inspect{display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px}
+aside{border-right:1px solid var(--line);padding-right:16px}
+aside select{width:100%;margin:5px 0 15px}
+#list{overflow:auto;max-height:700px;padding:4px}
+#list button{background:none;width:100%;border-radius:0;color:var(--ink);border:0;border-bottom:1px solid var(--line);text-align:left;padding:10px 9px;font-weight:540}
+#list button[aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 var(--green);border-radius:4px}
+#list small{font-size:10px}
+.good{background:var(--soft);color:var(--green)}.bad{background:var(--pink);color:var(--red)}
+#list b{font:650 13px/1.4 ui-monospace,monospace;border-radius:4px;padding:2px 5px}
+article{min-width:0}
+#cases,#questions{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}
+#cases button,#questions button{font:550 13px/1.4 ui-monospace,monospace;width:38px;padding:6px 0;border:1px solid transparent}
+#cases button[aria-pressed=true],#questions button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.box{background:white;border:1px solid var(--line);padding:14px 18px;border-radius:9px;margin:12px 0}
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+pre,code{font:13px/1.52 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:3}
+pre{max-height:320px;overflow:auto;background:#f4f6f5;padding:12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:5px}
+#diff{background:var(--ink);color:#eff9f4;max-height:480px}
+mark{color:inherit;background:#ffe298;box-decoration-break:clone}
+.note strong{color:var(--ink)}
+.call{padding:8px 12px;border-left:3px solid var(--green);margin:14px 0}
+details{border-top:1px solid var(--line);padding:9px 0}
+summary{font-weight:600;color:var(--green);cursor:pointer}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font:14px/1.4 system-ui;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 8px}
+th:first-child,td:first-child{text-align:left}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:15px 0}
+[hidden]{display:none!important}
+@media(max-width:830px){
+main{padding:15px}header small{font-size:10px}
+#totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+#totals>div{padding:10px;border-bottom:1px solid var(--line)}
+#totals b{font-size:28px}#totals small{font-size:10px}#totals span{font-size:12px}
+#inspect,.panel{grid-template-columns:minmax(0,1fr);gap:13px}
+aside{padding:0;border:0}#list{max-height:132px}
+nav button,nav button[aria-pressed=true]{padding:8px;font-size:13px}
+.box{padding:10px}
+h2{font-size:26px}
+.row{gap:6px}
+#cases button{width:32px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>Veyl Foundry</b><small>Source migrations &nbsp; / &nbsp; Human review pending</small></header>
+<h1>Which names should change?</h1>
+<p>Renaming one symbol can break another scope. Inspect 30 Codex submissions on ten public repositories and compare the tests that decide which changes to accept.</p>
+<div id="totals"></div>
+<nav aria-label="Pages"><button id="inspectTab" aria-pressed="true">Inspect patches</button><button id="compareTab" aria-pressed="false">Compare graders</button><button id="aboutTab" aria-pressed="false">Method</button></nav>
+<section id="inspect">
+<aside><label for="filter">Show repositories with</label>
+<select id="filter"><option value="all">All submissions</option><option value="fail">Audit failure</option><option value="miss">Missed by longest</option><option value="split">Graders disagree</option><option value="pass">Audit pass</option><option value="reject">Ineligible submission</option></select>
+<div class="split"><small id="found"></small><small>Audit failures</small></div>
+<div id="list"></div></aside>
+<article id="detail">
+<div class="split"><small id="project"></small><div id="tabs" class="row"></div></div>
+<h2 id="title"></h2><p class="note" id="info"></p>
+<div id="eligible">
+<p id="decisions" class="call"></p>
+<div class="box">
+<div class="split"><strong>26 reserved inputs</strong><small id="counter"></small></div>
+<div id="cases"></div>
+<div class="split"><strong>Six grader probes</strong><small id="policy"></small></div>
+<div id="questions"></div>
+<p class="note">Red indicates a mismatch. Green indicates an exact match. Q6 is always longest.</p>
+<div class="split"><b id="current"></b><label><input id="esc" type="checkbox"> Show escapes</label></div>
+<p id="meta" class="note"></p>
+<small>Original source</small><pre id="source"></pre>
+<div class="panel"><div><small>Expected text</small><pre id="expected"></pre></div><div><small>Submitted result</small><pre id="seen"></pre></div></div>
+<div id="extra" class="note"></div>
+<details id="plans"><summary>Original character offsets and replacements</summary>
+<div class="panel"><div><small>Expected plan</small><pre id="key"></pre></div><div><small>Returned plan</small><pre id="actual"></pre></div></div></details>
+</div>
+<details><summary>Upstream compatibility</summary><pre id="upstream"></pre></details>
+</div>
+<div id="denied" class="call" hidden></div>
+<details><summary>Task and visible example</summary><pre id="brief"></pre><pre id="example"></pre><pre id="visible"></pre></details>
+<details><summary>Submitted diff</summary><pre id="diff" tabindex="0"></pre></details>
+</article>
+</section>
+<section id="compare" hidden>
+<div class="split"><h2>What gets approved?</h2><select id="mode" aria-label="Analysis"><option value="primary">Primary audit</option><option value="unique">Distinct diffs</option><option value="lf">First variants</option><option value="text">Text only</option><option value="regression">Also require upstream tests</option><option value="projection">Language projection</option></select></div>
+<p id="denom"></p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Wrong approvals ↓</th><th>Passes kept ↑</th><th>Answers</th><th>Probe runs</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="call" id="effect"></p><p class="note" id="uncertainty"></p>
+<p class="note">Expected counts integrate ties and random choices. Answers and runs count extra probes. Upstream tests incur separate costs. Positive differences favor disagreement. Only the primary analysis determines the default.</p>
+</section>
+<section id="about" hidden>
+<h2>What was held back?</h2>
+<h3>1 · Generate independently</h3><p>Three Codex CLI sessions per project received a fresh checkout, a new request and one example. All requests are retired. The public code may have been familiar to the model.</p>
+<h3>2 · Choose a test</h3><p>The longest input combines several contexts. Disagreement runs six inputs and selects the one where the most pairs of submissions produce different answers, breaking ties uniformly. The selection was committed before auditing the held-out inputs.</p>
+<h3>3 · Read the full result</h3><p>Both the minimal edit list and final text must match. The first thirteen inputs include twelve focused examples and a longer document. The second thirteen use different names and CRLF where there are newlines. Repetitions inside a project are correlated.</p>
+<h3>4 · Cross-check the answer key</h3><p>Separate language checks compare syntax, rendering or execution plans on unmodified packages. They can miss formatting and offset errors. SQL can retain the original query plan without renaming anything. No human verdicts have been assigned.</p>
+</section>
+<footer><span>Self-contained report · Code displayed as text only</span><span>Veyl Foundry Lite</span></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v;
+const data=JSON.parse($('data').textContent),clients=data.clients,primary=data.analysis.primary.pair;
+const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text!==null)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el};
+const active=(b,yes)=>b.setAttribute('aria-pressed',String(yes));
+const button=(root,title,fn,cls)=>{const b=add(root,'button',title,cls);b.onclick=fn;active(b,false);return b};
+const fmt=n=>n==null?'—':String(Number(n.toFixed(3)));
+const json=v=>JSON.stringify(v,null,2);
+const pad=n=>String(n).padStart(2,'0');
+const pass=s=>s.approvals?.audit==='pass',fail=s=>s.approvals?.audit==='fail';
+const missed=s=>fail(s)&&s.approvals.longest==='1';
+const split=s=>s.sha&&s.approvals.longest!==s.approvals.disagreement;
+const filters={all:()=>true,fail,pass,miss:missed,split,reject:s=>!s.sha};
+const rank=s=>missed(s)?0:fail(s)&&split(s)?1:fail(s)?2:split(s)?3:pass(s)?4:5;
+const grade=v=>v==='1'?'accepts':v==='0'?'rejects':'accepts with probability '+v;
+for(const [label,num,base,desc] of [['Eligible',primary.cases,30,'visible passes'],['Audit failures',primary.labels.fail,primary.cases,'original submissions'],['Longest missed',primary.strategies.longest.wrong_on_labeled,primary.labels.fail,'wrong approvals'],['Disagreement missed',primary.strategies.disagreement.wrong_on_labeled,primary.labels.fail,'expected wrong approvals']]){
+ const el=add($('totals'),'div',null);add(el,'small',label);add(el,'b',fmt(num));el.append(' / '+base);add(el,'span',desc)
+}
+let task,session,index;
+function refresh(){
+ const match=filters[$('filter').value];
+ const names=Object.keys(clients).filter(n=>clients[n].attempts.some(match));
+ $('detail').hidden=names.length===0;$('list').replaceChildren();
+ put('found',names.length+' of 10');
+ const best=n=>Math.min(...clients[n].attempts.filter(match).map(rank));
+ names.sort((a,b)=>best(a)-best(b));
+ for(const name of names){
+   const t=clients[name],b=button($('list'),null,()=>select(name));b.dataset.name=name;
+   add(b,'small',t.repo.split('/')[0]);const r=add(b,'div',null,'split'),count=t.attempts.filter(fail).length;
+   add(r,'span',name);add(r,'b',count+' / '+t.attempts.filter(s=>s.sha).length,count?'bad':'good');
+ }
+ if(names.length)select(names[0]);
+ $('list').scrollTop=0;
+}
+function select(name){
+ task=clients[name];
+ for(const b of $('list').children)active(b,b.dataset.name===name);
+ put('project',task.repo+' / '+task.sha.slice(0,9));put('title',task.label);
+ put('brief',task.brief);put('example',task.example+'\n\nExpected '+json(task.public));
+ $('tabs').replaceChildren();
+ task.attempts.forEach((s,i)=>button($('tabs'),'Session '+(i+1),()=>openSession(s)));
+ openSession(task.attempts.filter(filters[$('filter').value]).sort((a,b)=>rank(a)-rank(b))[0])
+}
+function openSession(s){
+ session=s;
+ [...$('tabs').children].forEach((b,j)=>active(b,task.attempts[j]===s));
+ put('info',s.id+' · '+s.status+' · '+s.files.length+' files · '+s.seconds+' s');
+ put('visible',json(s.visible));put('diff',s.diff||'No source changes.');$('diff').scrollTop=0;
+ $('eligible').hidden=!s.sha;$('denied').hidden=!!s.sha;
+ if(!s.sha){put('denied','Excluded by visible check · '+s.gate);return}
+ const misses=Object.keys(s.missed).map(Number).filter(i=>i>=6);
+ put('decisions','Longest '+grade(s.approvals.longest)+'. Disagreement '+grade(s.approvals.disagreement)+'. Reserved audit '+(fail(s)?'failed.':'passed.'));
+ put('policy','Selected · '+task.choice.ties.map(i=>'Q'+(i+1)).join(', '));
+ put('counter',misses.length+' mismatches');
+ put('upstream',(task.tests-s.failed.length)+' of '+task.tests+' previously passing tests passed.\n'+s.failed.join('\n'));
+ $('cases').replaceChildren();$('questions').replaceChildren();
+ task.cases.forEach((c,i)=>{
+   const b=button($(i<6?'questions':'cases'),i<6?'Q'+(i+1):pad(i-5),()=>display(i),i in s.missed?'bad':'good');
+   b.dataset.index=i;b.setAttribute('aria-label',(i<6?'Question '+(i+1):'Reserved '+(i-5))+(i in s.missed?' mismatch':' match'))
+ });
+ display(misses[0]??Object.keys(s.missed).map(Number)[0]??6)
+}
+function display(i){
+ index=i;
+ for(const p of ['cases','questions'])for(const b of $(p).children)active(b,Number(b.dataset.index)===i);
+ const c=task.cases[i],v=i in session.missed?session.missed[i]:c.answer,problem=i in session.missed;
+ const escape=t=>$('esc').checked?JSON.stringify(t):t;
+ put('source',escape(c.args[0]));put('expected',escape(c.answer[1]));
+ const got=Array.isArray(v)?v[1]:json(v);
+ const text=typeof got==='string'?got:json(got);
+ const a=Array.from(escape(c.answer[1])),b=Array.from(escape(text));
+ const box=$('seen');box.replaceChildren();
+ let start=0,end=0;
+ while(start<Math.min(a.length,b.length)&&a[start]===b[start])start++;
+ while(end<Math.min(a.length,b.length)-start&&a[a.length-end-1]===b[b.length-end-1])end++;
+ box.append(b.slice(0,start).join(''));
+ if(a.length!==start||b.length!==start)add(box,'mark',b.slice(start,b.length-end).join(''));
+ box.append(b.slice(b.length-end).join(''));
+ put('key',json(c.answer[0]));put('actual',json(Array.isArray(v)?v[0]:v));
+ $('plans').open=problem&&got===c.answer[1];
+ put('current',(i<6?'Probe Q'+(i+1):'Reserved '+pad(i-5))+' · '+c.args[1]+' → '+c.args[2]);
+ put('meta',(i<6?'Visible to selector':(i<19?'First variant':'Second variant')+' · template '+((i-6)%13+1))+' · '+(problem?(got===c.answer[1]?'Plan mismatch':'Result mismatch'):'Matched'));
+ put('extra',i<6?'Unequal submission pairs on this question · '+task.choice.scores[i]:'Separate language check · '+session.projection[i-6]);
+ for(const id of ['source','expected','seen','key','actual'])$(id).scrollTop=0;
+}
+function compare(){
+ const mode=$('mode').value,s=data.analysis[mode],p=s.pair,t=p.inference;
+ put('denom',p.labels.pass+' passes · '+p.labels.fail+' failures · '+p.repositories+' repositories');
+ $('methods').replaceChildren();
+ for(const [m,label] of data.strategies){
+  const row=$('methods').insertRow(),r=s.methods[m];
+  if(['longest','disagreement'].includes(m))row.className='good';
+  for(const cell of [label,fmt(r.wrong),fmt(r.kept),r.answers,r.runs])row.insertCell().textContent=cell;
+ }
+ put('effect','Reduction in wrong approvals · '+fmt(p.wrong_approval_reduction*100)+' pp. Change in passes kept · '+fmt(p.retained_pass_change*100)+' pp. Default · '+data.default+'.');
+ put('uncertainty',t.wins+' wins · '+t.losses+' losses · '+t.ties+' ties. '+(t.sign_p===null?'No informative signs.':'Two-sided sign p = '+t.sign_p+'. ')+(t.bootstrap95?'Repository bootstrap 95% interval '+t.bootstrap95.map(x=>fmt(x*100)).join(' to ')+' pp. ':'')+(!p.labels.fail?'No failures to rank detection.':'')+(!p.labels.pass?'No passes to rank retention.':''))
+}
+const views=['inspect','compare','about'];
+for(const t of views)$(t+'Tab').onclick=()=>{for(const p of views){$(p).hidden=p!==t;active($(p+'Tab'),p===t)}};
+$('filter').onchange=refresh;$('mode').onchange=compare;$('esc').onchange=()=>display(index);
+refresh();compare();
+</script>
+</body></html>

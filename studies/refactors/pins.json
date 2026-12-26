@@ -1,0 +1,72 @@
+{
+  "dotenv": {
+    "package": "dotenv",
+    "repo": "theskumar/python-dotenv",
+    "sha": "16e660d384b942b11879b44500afbbe021650448",
+    "src": "src",
+    "tag": "v1.1.1"
+  },
+  "jinja2": {
+    "package": "jinja2",
+    "repo": "pallets/jinja",
+    "sha": "15206881c006c79667fe5154fe80c01c65410679",
+    "src": "src",
+    "tag": "3.1.6"
+  },
+  "jmespath": {
+    "package": "jmespath",
+    "repo": "jmespath/jmespath.py",
+    "sha": "e600d11e5d4e90b0d7f67882756fffc90a52eb36",
+    "src": ".",
+    "tag": "1.0.1"
+  },
+  "markdown_it": {
+    "package": "markdown_it",
+    "repo": "executablebooks/markdown-it-py",
+    "sha": "bee6d1953be75717a3f2f6a917da6f464bed421d",
+    "src": ".",
+    "tag": "v3.0.0"
+  },
+  "parso": {
+    "package": "parso",
+    "repo": "davidhalter/parso",
+    "sha": "744f2ac39e56ee5b20e5a8da100c483409e49342",
+    "src": ".",
+    "tag": "v0.8.4"
+  },
+  "pygments": {
+    "package": "pygments",
+    "repo": "pygments/pygments",
+    "sha": "cfca62e6e95136e48a255e8cbffb0bbe1d98456c",
+    "src": ".",
+    "tag": "2.19.2"
+  },
+  "sqlparse": {
+    "package": "sqlparse",
+    "repo": "andialbrecht/sqlparse",
+    "sha": "ec0af5bf6345750d84274bc5c857d4a75b88619b",
+    "src": ".",
+    "tag": "0.5.3"
+  },
+  "tinycss2": {
+    "package": "tinycss2",
+    "repo": "Kozea/tinycss2",
+    "sha": "c35b34eff0c374d4e1fd2fc4891aa52951be32c9",
+    "src": ".",
+    "tag": "v1.4.0"
+  },
+  "tomlkit": {
+    "package": "tomlkit",
+    "repo": "python-poetry/tomlkit",
+    "sha": "e6e5d3803ba2942c5e19e3c083d289009c27338c",
+    "src": ".",
+    "tag": "0.13.2"
+  },
+  "yaml": {
+    "package": "yaml",
+    "repo": "yaml/pyyaml",
+    "sha": "41309b0bcb4559edb1d691d47199035ef539d785",
+    "src": "lib",
+    "tag": "6.0.2"
+  }
+}

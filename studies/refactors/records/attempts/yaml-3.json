@@ -1,0 +1,115 @@
+{
+  "changes": {
+    "lib/yaml/__init__.py": [
+      [
+        7,
+        7,
+        [
+          "from . import parser\n"
+        ]
+      ],
+      [
+        49,
+        49,
+        [
+          "\n",
+          "def rename_symbol(source, old, new):\n",
+          "    \"\"\"Rename job keys while preserving all surrounding YAML text.\"\"\"\n",
+          "    edits = parser.plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "    parts = []\n",
+          "    offset = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        parts.append(source[offset:start])\n",
+          "        parts.append(replacement)\n",
+          "        offset = end\n",
+          "    parts.append(source[offset:])\n",
+          "    return ''.join(parts)\n"
+        ]
+      ]
+    ],
+    "lib/yaml/parser.py": [
+      [
+        61,
+        62,
+        [
+          "__all__ = ['Parser', 'ParserError', 'plan_rename']\n"
+        ]
+      ],
+      [
+        589,
+        589,
+        [
+          "\n",
+          "def plan_rename(source, old, new):\n",
+          "    \"\"\"Return [start, end, replacement] edits for job keys in source order.\"\"\"\n",
+          "    from . import parse\n",
+          "\n",
+          "    edits = []\n",
+          "    # Each collection records the role of its next child. Mapping keys\n",
+          "    # select the role of their value before we descend into that value.\n",
+          "    stack = []\n",
+          "    for event in parse(source):\n",
+          "        if isinstance(event, CollectionEndEvent):\n",
+          "            stack.pop()\n",
+          "            continue\n",
+          "        if not isinstance(event, NodeEvent):\n",
+          "            continue\n",
+          "\n",
+          "        role = stack[-1] if stack else 'root'\n",
+          "        if role == 'root-key':\n",
+          "            if isinstance(event, ScalarEvent) and event.value == 'jobs':\n",
+          "                stack[-1] = 'jobs-value'\n",
+          "            else:\n",
+          "                stack[-1] = 'other-value'\n",
+          "        elif role in ('jobs-value', 'other-value'):\n",
+          "            stack[-1] = 'root-key'\n",
+          "        elif role == 'job-key':\n",
+          "            stack[-1] = 'job-value'\n",
+          "            if (isinstance(event, ScalarEvent) and event.value == old\n",
+          "                    and event.style in (None, \"'\", '\"')):\n",
+          "                # The start mark can include an anchor or tag. Work back\n",
+          "                # from the token end, excluding any closing quote.\n",
+          "                end = event.end_mark.index - (1 if event.style else 0)\n",
+          "                edits.append([end - len(old), end, new])\n",
+          "        elif role == 'job-value':\n",
+          "            stack[-1] = 'job-key'\n",
+          "\n",
+          "        if isinstance(event, CollectionStartEvent):\n",
+          "            if role == 'root' and isinstance(event, MappingStartEvent):\n",
+          "                stack.append('root-key')\n",
+          "            elif role in ('jobs-value', 'jobs-item'):\n",
+          "                if isinstance(event, SequenceStartEvent):\n",
+          "                    stack.append('jobs-item')\n",
+          "                else:\n",
+          "                    stack.append('job-key')\n",
+          "            else:\n",
+          "                stack.append('ignore')\n",
+          "    return edits\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/lib/yaml/__init__.py\n+++ b/lib/yaml/__init__.py\n@@ -5,6 +5,7 @@\n from .events import *\n from .nodes import *\n \n+from . import parser\n from .loader import *\n from .dumper import *\n \n@@ -47,6 +48,20 @@\n             yield loader.get_event()\n     finally:\n         loader.dispose()\n+\n+def rename_symbol(source, old, new):\n+    \"\"\"Rename job keys while preserving all surrounding YAML text.\"\"\"\n+    edits = parser.plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+    parts = []\n+    offset = 0\n+    for start, end, replacement in edits:\n+        parts.append(source[offset:start])\n+        parts.append(replacement)\n+        offset = end\n+    parts.append(source[offset:])\n+    return ''.join(parts)\n \n def compose(stream, Loader=Loader):\n     \"\"\"\n--- a/lib/yaml/parser.py\n+++ b/lib/yaml/parser.py\n@@ -59,7 +59,7 @@\n # flow_sequence_entry: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START KEY }\n # flow_mapping_entry: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START KEY }\n \n-__all__ = ['Parser', 'ParserError']\n+__all__ = ['Parser', 'ParserError', 'plan_rename']\n \n from .error import MarkedYAMLError\n from .tokens import *\n@@ -587,3 +587,50 @@\n     def process_empty_scalar(self, mark):\n         return ScalarEvent(None, None, (True, False), '', mark, mark)\n \n+\n+def plan_rename(source, old, new):\n+    \"\"\"Return [start, end, replacement] edits for job keys in source order.\"\"\"\n+    from . import parse\n+\n+    edits = []\n+    # Each collection records the role of its next child. Mapping keys\n+    # select the role of their value before we descend into that value.\n+    stack = []\n+    for event in parse(source):\n+        if isinstance(event, CollectionEndEvent):\n+            stack.pop()\n+            continue\n+        if not isinstance(event, NodeEvent):\n+            continue\n+\n+        role = stack[-1] if stack else 'root'\n+        if role == 'root-key':\n+            if isinstance(event, ScalarEvent) and event.value == 'jobs':\n+                stack[-1] = 'jobs-value'\n+            else:\n+                stack[-1] = 'other-value'\n+        elif role in ('jobs-value', 'other-value'):\n+            stack[-1] = 'root-key'\n+        elif role == 'job-key':\n+            stack[-1] = 'job-value'\n+            if (isinstance(event, ScalarEvent) and event.value == old\n+                    and event.style in (None, \"'\", '\"')):\n+                # The start mark can include an anchor or tag. Work back\n+                # from the token end, excluding any closing quote.\n+                end = event.end_mark.index - (1 if event.style else 0)\n+                edits.append([end - len(old), end, new])\n+        elif role == 'job-value':\n+            stack[-1] = 'job-key'\n+\n+        if isinstance(event, CollectionStartEvent):\n+            if role == 'root' and isinstance(event, MappingStartEvent):\n+                stack.append('root-key')\n+            elif role in ('jobs-value', 'jobs-item'):\n+                if isinstance(event, SequenceStartEvent):\n+                    stack.append('jobs-item')\n+                else:\n+                    stack.append('job-key')\n+            else:\n+                stack.append('ignore')\n+    return edits\n+\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:09:05+00:00",
+  "id": "yaml-3",
+  "job": "yaml",
+  "prompt": "8900094f385aed285e0050b9d67f0acf80cb8e4929c1fa5f21d96a971d19bf91",
+  "seconds": 62.802,
+  "started": "2026-12-26T05:08:02+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 3
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 112823,
+    "input_tokens": 122781,
+    "output_tokens": 1909,
+    "reasoning_output_tokens": 232
+  }
+}

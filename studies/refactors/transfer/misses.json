@@ -1,0 +1,3167 @@
+[
+  {
+    "case": "pygments-1",
+    "expected": [
+      [],
+      "label: { badge }"
+    ],
+    "input": [
+      "label: { badge }",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 2,
+    "phase": "probe",
+    "returned": [
+      [
+        [
+          9,
+          14,
+          "freshKey: badge"
+        ]
+      ],
+      "label: { freshKey: badge }"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          25,
+          30,
+          "freshKey"
+        ]
+      ],
+      "const f = function() {}[\"freshKey\"];"
+    ],
+    "input": [
+      "const f = function() {}[\"badge\"];",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 3,
+    "phase": "probe",
+    "returned": [
+      [],
+      "const f = function() {}[\"badge\"];"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          33,
+          39,
+          "shifted"
+        ]
+      ],
+      "outer: { inner: { parcel } } obj.shifted;"
+    ],
+    "input": [
+      "outer: { inner: { parcel } } obj.parcel;",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 1,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          24,
+          "shifted: parcel"
+        ],
+        [
+          33,
+          39,
+          "shifted"
+        ]
+      ],
+      "outer: { inner: { shifted: parcel } } obj.shifted;"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          45,
+          51,
+          "shifted"
+        ]
+      ],
+      "const key = function show() { return 1; } [ 'shifted' ];"
+    ],
+    "input": [
+      "const key = function show() { return 1; } [ 'parcel' ];",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 2,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "const key = function show() { return 1; } [ 'parcel' ];"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          51,
+          57,
+          "shifted"
+        ]
+      ],
+      "function f(){ show: { /* x */ parcel } return data.shifted; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ parcel } return data.parcel; }",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 3,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          36,
+          "shifted: parcel"
+        ],
+        [
+          51,
+          57,
+          "shifted"
+        ]
+      ],
+      "function f(){ show: { /* x */ shifted: parcel } return data.shifted; }"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          29,
+          35,
+          "shifted: parcel"
+        ],
+        [
+          41,
+          47,
+          "shifted"
+        ]
+      ],
+      "let x = function() { return {shifted: parcel}; }['shifted'];"
+    ],
+    "input": [
+      "let x = function() { return {parcel}; }['parcel'];",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 4,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          29,
+          35,
+          "shifted: parcel"
+        ]
+      ],
+      "let x = function() { return {shifted: parcel}; }['parcel'];"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          44,
+          50,
+          "shifted"
+        ]
+      ],
+      "if (flag) { again: { parcel } } else { data.shifted }"
+    ],
+    "input": [
+      "if (flag) { again: { parcel } } else { data.parcel }",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 5,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          27,
+          "shifted: parcel"
+        ],
+        [
+          44,
+          50,
+          "shifted"
+        ]
+      ],
+      "if (flag) { again: { shifted: parcel } } else { data.shifted }"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          52,
+          58,
+          "shifted"
+        ],
+        [
+          69,
+          75,
+          "shifted"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"shifted\"] || data.shifted;"
+    ],
+    "input": [
+      "let result = function(x) { return x; } /* note */ [\"parcel\"] || data.parcel;",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 6,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          69,
+          75,
+          "shifted"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"parcel\"] || data.shifted;"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          32,
+          37,
+          "newCount"
+        ]
+      ],
+      "outer: { inner: { count } } obj.newCount;"
+    ],
+    "input": [
+      "outer: { inner: { count } } obj.count;",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 7,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          23,
+          "newCount: count"
+        ],
+        [
+          32,
+          37,
+          "newCount"
+        ]
+      ],
+      "outer: { inner: { newCount: count } } obj.newCount;"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          45,
+          50,
+          "newCount"
+        ]
+      ],
+      "const key = function show() { return 1; } [ 'newCount' ];"
+    ],
+    "input": [
+      "const key = function show() { return 1; } [ 'count' ];",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 8,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "const key = function show() { return 1; } [ 'count' ];"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          50,
+          55,
+          "newCount"
+        ]
+      ],
+      "function f(){ show: { /* x */ count } return data.newCount; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ count } return data.count; }",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 9,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          35,
+          "newCount: count"
+        ],
+        [
+          50,
+          55,
+          "newCount"
+        ]
+      ],
+      "function f(){ show: { /* x */ newCount: count } return data.newCount; }"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          29,
+          34,
+          "newCount: count"
+        ],
+        [
+          40,
+          45,
+          "newCount"
+        ]
+      ],
+      "let x = function() { return {newCount: count}; }['newCount'];"
+    ],
+    "input": [
+      "let x = function() { return {count}; }['count'];",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 10,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          29,
+          34,
+          "newCount: count"
+        ]
+      ],
+      "let x = function() { return {newCount: count}; }['count'];"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          43,
+          48,
+          "newCount"
+        ]
+      ],
+      "if (flag) { again: { count } } else { data.newCount }"
+    ],
+    "input": [
+      "if (flag) { again: { count } } else { data.count }",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 11,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          26,
+          "newCount: count"
+        ],
+        [
+          43,
+          48,
+          "newCount"
+        ]
+      ],
+      "if (flag) { again: { newCount: count } } else { data.newCount }"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          52,
+          57,
+          "newCount"
+        ],
+        [
+          68,
+          73,
+          "newCount"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"newCount\"] || data.newCount;"
+    ],
+    "input": [
+      "let result = function(x) { return x; } /* note */ [\"count\"] || data.count;",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 12,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          68,
+          73,
+          "newCount"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"count\"] || data.newCount;"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          33,
+          39,
+          "w2"
+        ]
+      ],
+      "outer: { inner: { widget } } obj.w2;"
+    ],
+    "input": [
+      "outer: { inner: { widget } } obj.widget;",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 13,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          24,
+          "w2: widget"
+        ],
+        [
+          33,
+          39,
+          "w2"
+        ]
+      ],
+      "outer: { inner: { w2: widget } } obj.w2;"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          45,
+          51,
+          "w2"
+        ]
+      ],
+      "const key = function show() { return 1; } [ 'w2' ];"
+    ],
+    "input": [
+      "const key = function show() { return 1; } [ 'widget' ];",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 14,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "const key = function show() { return 1; } [ 'widget' ];"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          51,
+          57,
+          "w2"
+        ]
+      ],
+      "function f(){ show: { /* x */ widget } return data.w2; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ widget } return data.widget; }",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 15,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          36,
+          "w2: widget"
+        ],
+        [
+          51,
+          57,
+          "w2"
+        ]
+      ],
+      "function f(){ show: { /* x */ w2: widget } return data.w2; }"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          29,
+          35,
+          "w2: widget"
+        ],
+        [
+          41,
+          47,
+          "w2"
+        ]
+      ],
+      "let x = function() { return {w2: widget}; }['w2'];"
+    ],
+    "input": [
+      "let x = function() { return {widget}; }['widget'];",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 16,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          29,
+          35,
+          "w2: widget"
+        ]
+      ],
+      "let x = function() { return {w2: widget}; }['widget'];"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          44,
+          50,
+          "w2"
+        ]
+      ],
+      "if (flag) { again: { widget } } else { data.w2 }"
+    ],
+    "input": [
+      "if (flag) { again: { widget } } else { data.widget }",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 17,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          27,
+          "w2: widget"
+        ],
+        [
+          44,
+          50,
+          "w2"
+        ]
+      ],
+      "if (flag) { again: { w2: widget } } else { data.w2 }"
+    ]
+  },
+  {
+    "case": "pygments-1",
+    "expected": [
+      [
+        [
+          52,
+          58,
+          "w2"
+        ],
+        [
+          69,
+          75,
+          "w2"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"w2\"] || data.w2;"
+    ],
+    "input": [
+      "let result = function(x) { return x; } /* note */ [\"widget\"] || data.widget;",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 18,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          69,
+          75,
+          "w2"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"widget\"] || data.w2;"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [],
+      "label: { badge }"
+    ],
+    "input": [
+      "label: { badge }",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 2,
+    "phase": "probe",
+    "returned": [
+      [
+        [
+          9,
+          14,
+          "freshKey: badge"
+        ]
+      ],
+      "label: { freshKey: badge }"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          25,
+          30,
+          "freshKey"
+        ]
+      ],
+      "const f = function() {}[\"freshKey\"];"
+    ],
+    "input": [
+      "const f = function() {}[\"badge\"];",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 3,
+    "phase": "probe",
+    "returned": [
+      [],
+      "const f = function() {}[\"badge\"];"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          33,
+          39,
+          "shifted"
+        ]
+      ],
+      "outer: { inner: { parcel } } obj.shifted;"
+    ],
+    "input": [
+      "outer: { inner: { parcel } } obj.parcel;",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 1,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          24,
+          "shifted: parcel"
+        ],
+        [
+          33,
+          39,
+          "shifted"
+        ]
+      ],
+      "outer: { inner: { shifted: parcel } } obj.shifted;"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          45,
+          51,
+          "shifted"
+        ]
+      ],
+      "const key = function show() { return 1; } [ 'shifted' ];"
+    ],
+    "input": [
+      "const key = function show() { return 1; } [ 'parcel' ];",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 2,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "const key = function show() { return 1; } [ 'parcel' ];"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          51,
+          57,
+          "shifted"
+        ]
+      ],
+      "function f(){ show: { /* x */ parcel } return data.shifted; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ parcel } return data.parcel; }",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 3,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          36,
+          "shifted: parcel"
+        ],
+        [
+          51,
+          57,
+          "shifted"
+        ]
+      ],
+      "function f(){ show: { /* x */ shifted: parcel } return data.shifted; }"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          29,
+          35,
+          "shifted: parcel"
+        ],
+        [
+          41,
+          47,
+          "shifted"
+        ]
+      ],
+      "let x = function() { return {shifted: parcel}; }['shifted'];"
+    ],
+    "input": [
+      "let x = function() { return {parcel}; }['parcel'];",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 4,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          29,
+          35,
+          "shifted: parcel"
+        ]
+      ],
+      "let x = function() { return {shifted: parcel}; }['parcel'];"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          44,
+          50,
+          "shifted"
+        ]
+      ],
+      "if (flag) { again: { parcel } } else { data.shifted }"
+    ],
+    "input": [
+      "if (flag) { again: { parcel } } else { data.parcel }",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 5,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          27,
+          "shifted: parcel"
+        ],
+        [
+          44,
+          50,
+          "shifted"
+        ]
+      ],
+      "if (flag) { again: { shifted: parcel } } else { data.shifted }"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          52,
+          58,
+          "shifted"
+        ],
+        [
+          69,
+          75,
+          "shifted"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"shifted\"] || data.shifted;"
+    ],
+    "input": [
+      "let result = function(x) { return x; } /* note */ [\"parcel\"] || data.parcel;",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 6,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          69,
+          75,
+          "shifted"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"parcel\"] || data.shifted;"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          32,
+          37,
+          "newCount"
+        ]
+      ],
+      "outer: { inner: { count } } obj.newCount;"
+    ],
+    "input": [
+      "outer: { inner: { count } } obj.count;",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 7,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          23,
+          "newCount: count"
+        ],
+        [
+          32,
+          37,
+          "newCount"
+        ]
+      ],
+      "outer: { inner: { newCount: count } } obj.newCount;"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          45,
+          50,
+          "newCount"
+        ]
+      ],
+      "const key = function show() { return 1; } [ 'newCount' ];"
+    ],
+    "input": [
+      "const key = function show() { return 1; } [ 'count' ];",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 8,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "const key = function show() { return 1; } [ 'count' ];"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          50,
+          55,
+          "newCount"
+        ]
+      ],
+      "function f(){ show: { /* x */ count } return data.newCount; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ count } return data.count; }",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 9,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          35,
+          "newCount: count"
+        ],
+        [
+          50,
+          55,
+          "newCount"
+        ]
+      ],
+      "function f(){ show: { /* x */ newCount: count } return data.newCount; }"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          29,
+          34,
+          "newCount: count"
+        ],
+        [
+          40,
+          45,
+          "newCount"
+        ]
+      ],
+      "let x = function() { return {newCount: count}; }['newCount'];"
+    ],
+    "input": [
+      "let x = function() { return {count}; }['count'];",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 10,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          29,
+          34,
+          "newCount: count"
+        ]
+      ],
+      "let x = function() { return {newCount: count}; }['count'];"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          43,
+          48,
+          "newCount"
+        ]
+      ],
+      "if (flag) { again: { count } } else { data.newCount }"
+    ],
+    "input": [
+      "if (flag) { again: { count } } else { data.count }",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 11,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          26,
+          "newCount: count"
+        ],
+        [
+          43,
+          48,
+          "newCount"
+        ]
+      ],
+      "if (flag) { again: { newCount: count } } else { data.newCount }"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          52,
+          57,
+          "newCount"
+        ],
+        [
+          68,
+          73,
+          "newCount"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"newCount\"] || data.newCount;"
+    ],
+    "input": [
+      "let result = function(x) { return x; } /* note */ [\"count\"] || data.count;",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 12,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          68,
+          73,
+          "newCount"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"count\"] || data.newCount;"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          33,
+          39,
+          "w2"
+        ]
+      ],
+      "outer: { inner: { widget } } obj.w2;"
+    ],
+    "input": [
+      "outer: { inner: { widget } } obj.widget;",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 13,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          24,
+          "w2: widget"
+        ],
+        [
+          33,
+          39,
+          "w2"
+        ]
+      ],
+      "outer: { inner: { w2: widget } } obj.w2;"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          45,
+          51,
+          "w2"
+        ]
+      ],
+      "const key = function show() { return 1; } [ 'w2' ];"
+    ],
+    "input": [
+      "const key = function show() { return 1; } [ 'widget' ];",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 14,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "const key = function show() { return 1; } [ 'widget' ];"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          51,
+          57,
+          "w2"
+        ]
+      ],
+      "function f(){ show: { /* x */ widget } return data.w2; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ widget } return data.widget; }",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 15,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          36,
+          "w2: widget"
+        ],
+        [
+          51,
+          57,
+          "w2"
+        ]
+      ],
+      "function f(){ show: { /* x */ w2: widget } return data.w2; }"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          29,
+          35,
+          "w2: widget"
+        ],
+        [
+          41,
+          47,
+          "w2"
+        ]
+      ],
+      "let x = function() { return {w2: widget}; }['w2'];"
+    ],
+    "input": [
+      "let x = function() { return {widget}; }['widget'];",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 16,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          29,
+          35,
+          "w2: widget"
+        ]
+      ],
+      "let x = function() { return {w2: widget}; }['widget'];"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          44,
+          50,
+          "w2"
+        ]
+      ],
+      "if (flag) { again: { widget } } else { data.w2 }"
+    ],
+    "input": [
+      "if (flag) { again: { widget } } else { data.widget }",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 17,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          27,
+          "w2: widget"
+        ],
+        [
+          44,
+          50,
+          "w2"
+        ]
+      ],
+      "if (flag) { again: { w2: widget } } else { data.w2 }"
+    ]
+  },
+  {
+    "case": "pygments-2",
+    "expected": [
+      [
+        [
+          52,
+          58,
+          "w2"
+        ],
+        [
+          69,
+          75,
+          "w2"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"w2\"] || data.w2;"
+    ],
+    "input": [
+      "let result = function(x) { return x; } /* note */ [\"widget\"] || data.widget;",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 18,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          69,
+          75,
+          "w2"
+        ]
+      ],
+      "let result = function(x) { return x; } /* note */ [\"widget\"] || data.w2;"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [],
+      "label: { badge }"
+    ],
+    "input": [
+      "label: { badge }",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 2,
+    "phase": "probe",
+    "returned": [
+      [
+        [
+          9,
+          14,
+          "freshKey: badge"
+        ]
+      ],
+      "label: { freshKey: badge }"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          33,
+          39,
+          "shifted"
+        ]
+      ],
+      "outer: { inner: { parcel } } obj.shifted;"
+    ],
+    "input": [
+      "outer: { inner: { parcel } } obj.parcel;",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 1,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          24,
+          "shifted: parcel"
+        ],
+        [
+          33,
+          39,
+          "shifted"
+        ]
+      ],
+      "outer: { inner: { shifted: parcel } } obj.shifted;"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          51,
+          57,
+          "shifted"
+        ]
+      ],
+      "function f(){ show: { /* x */ parcel } return data.shifted; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ parcel } return data.parcel; }",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 3,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          36,
+          "shifted: parcel"
+        ],
+        [
+          51,
+          57,
+          "shifted"
+        ]
+      ],
+      "function f(){ show: { /* x */ shifted: parcel } return data.shifted; }"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          44,
+          50,
+          "shifted"
+        ]
+      ],
+      "if (flag) { again: { parcel } } else { data.shifted }"
+    ],
+    "input": [
+      "if (flag) { again: { parcel } } else { data.parcel }",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 5,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          27,
+          "shifted: parcel"
+        ],
+        [
+          44,
+          50,
+          "shifted"
+        ]
+      ],
+      "if (flag) { again: { shifted: parcel } } else { data.shifted }"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          32,
+          37,
+          "newCount"
+        ]
+      ],
+      "outer: { inner: { count } } obj.newCount;"
+    ],
+    "input": [
+      "outer: { inner: { count } } obj.count;",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 7,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          23,
+          "newCount: count"
+        ],
+        [
+          32,
+          37,
+          "newCount"
+        ]
+      ],
+      "outer: { inner: { newCount: count } } obj.newCount;"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          50,
+          55,
+          "newCount"
+        ]
+      ],
+      "function f(){ show: { /* x */ count } return data.newCount; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ count } return data.count; }",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 9,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          35,
+          "newCount: count"
+        ],
+        [
+          50,
+          55,
+          "newCount"
+        ]
+      ],
+      "function f(){ show: { /* x */ newCount: count } return data.newCount; }"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          43,
+          48,
+          "newCount"
+        ]
+      ],
+      "if (flag) { again: { count } } else { data.newCount }"
+    ],
+    "input": [
+      "if (flag) { again: { count } } else { data.count }",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 11,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          26,
+          "newCount: count"
+        ],
+        [
+          43,
+          48,
+          "newCount"
+        ]
+      ],
+      "if (flag) { again: { newCount: count } } else { data.newCount }"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          33,
+          39,
+          "w2"
+        ]
+      ],
+      "outer: { inner: { widget } } obj.w2;"
+    ],
+    "input": [
+      "outer: { inner: { widget } } obj.widget;",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 13,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          18,
+          24,
+          "w2: widget"
+        ],
+        [
+          33,
+          39,
+          "w2"
+        ]
+      ],
+      "outer: { inner: { w2: widget } } obj.w2;"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          51,
+          57,
+          "w2"
+        ]
+      ],
+      "function f(){ show: { /* x */ widget } return data.w2; }"
+    ],
+    "input": [
+      "function f(){ show: { /* x */ widget } return data.widget; }",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 15,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          30,
+          36,
+          "w2: widget"
+        ],
+        [
+          51,
+          57,
+          "w2"
+        ]
+      ],
+      "function f(){ show: { /* x */ w2: widget } return data.w2; }"
+    ]
+  },
+  {
+    "case": "pygments-3",
+    "expected": [
+      [
+        [
+          44,
+          50,
+          "w2"
+        ]
+      ],
+      "if (flag) { again: { widget } } else { data.w2 }"
+    ],
+    "input": [
+      "if (flag) { again: { widget } } else { data.widget }",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 17,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          21,
+          27,
+          "w2: widget"
+        ],
+        [
+          44,
+          50,
+          "w2"
+        ]
+      ],
+      "if (flag) { again: { w2: widget } } else { data.w2 }"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "freshKey"
+        ],
+        [
+          34,
+          39,
+          "freshKey"
+        ],
+        [
+          48,
+          53,
+          "freshKey"
+        ]
+      ],
+      "select freshKey.id from (a join b as freshKey on a.id=freshKey.id)"
+    ],
+    "input": [
+      "select badge.id from (a join b as badge on a.id=badge.id)",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 2,
+    "phase": "probe",
+    "returned": [
+      [],
+      "select badge.id from (a join b as badge on a.id=badge.id)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "freshKey"
+        ],
+        [
+          26,
+          31,
+          "freshKey"
+        ]
+      ],
+      "select freshKey.v from (b as freshKey)"
+    ],
+    "input": [
+      "select badge.v from (b as badge)",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 3,
+    "phase": "probe",
+    "returned": [
+      [],
+      "select badge.v from (b as badge)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          31,
+          37,
+          "shifted"
+        ],
+        [
+          45,
+          51,
+          "shifted"
+        ],
+        [
+          61,
+          67,
+          "shifted"
+        ]
+      ],
+      "SELECT shifted.x FROM (a JOIN t shifted ON a.k=shifted.k) WHERE shifted.v > 1"
+    ],
+    "input": [
+      "SELECT parcel.x FROM (a JOIN t parcel ON a.k=parcel.k) WHERE parcel.v > 1",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 1,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "SELECT parcel.x FROM (a JOIN t parcel ON a.k=parcel.k) WHERE parcel.v > 1"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          30,
+          36,
+          "shifted"
+        ]
+      ],
+      "select shifted.i from ((foo as shifted))"
+    ],
+    "input": [
+      "select parcel.i from ((foo as parcel))",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 2,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select parcel.i from ((foo as parcel))"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          39,
+          45,
+          "shifted"
+        ],
+        [
+          62,
+          68,
+          "shifted"
+        ],
+        [
+          80,
+          86,
+          "shifted"
+        ]
+      ],
+      "select shifted.* from a left join (b as shifted join x j on j.i=shifted.i) on a.id=shifted.id"
+    ],
+    "input": [
+      "select parcel.* from a left join (b as parcel join x j on j.i=parcel.i) on a.id=parcel.id",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 3,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select parcel.* from a left join (b as parcel join x j on j.i=parcel.i) on a.id=parcel.id"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          15,
+          21,
+          "shifted"
+        ],
+        [
+          52,
+          58,
+          "shifted"
+        ]
+      ],
+      "select (select shifted.id) from (a CROSS JOIN foo AS shifted)"
+    ],
+    "input": [
+      "select (select parcel.id) from (a CROSS JOIN foo AS parcel)",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 4,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select (select parcel.id) from (a CROSS JOIN foo AS parcel)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          23,
+          29,
+          "shifted"
+        ]
+      ],
+      "select shifted.v from a shifted where exists (select 1 from (t parcel join b on b.i=parcel.i) where parcel.k=1)"
+    ],
+    "input": [
+      "select parcel.v from a parcel where exists (select 1 from (t parcel join b on b.i=parcel.i) where parcel.k=1)",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 5,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          23,
+          29,
+          "shifted"
+        ],
+        [
+          82,
+          88,
+          "shifted"
+        ],
+        [
+          98,
+          104,
+          "shifted"
+        ]
+      ],
+      "select shifted.v from a shifted where exists (select 1 from (t parcel join b on b.i=shifted.i) where shifted.k=1)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          38,
+          44,
+          "shifted"
+        ],
+        [
+          48,
+          54,
+          "shifted"
+        ]
+      ],
+      "select shifted.k from (t a join foo as shifted on shifted.i=a.i)"
+    ],
+    "input": [
+      "select parcel.k from (t a join foo as parcel on parcel.i=a.i)",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 6,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select parcel.k from (t a join foo as parcel on parcel.i=a.i)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          30,
+          35,
+          "newCount"
+        ],
+        [
+          43,
+          48,
+          "newCount"
+        ],
+        [
+          58,
+          63,
+          "newCount"
+        ]
+      ],
+      "SELECT newCount.x FROM (a JOIN t newCount ON a.k=newCount.k) WHERE newCount.v > 1"
+    ],
+    "input": [
+      "SELECT count.x FROM (a JOIN t count ON a.k=count.k) WHERE count.v > 1",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 7,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "SELECT count.x FROM (a JOIN t count ON a.k=count.k) WHERE count.v > 1"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          29,
+          34,
+          "newCount"
+        ]
+      ],
+      "select newCount.i from ((foo as newCount))"
+    ],
+    "input": [
+      "select count.i from ((foo as count))",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 8,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select count.i from ((foo as count))"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          38,
+          43,
+          "newCount"
+        ],
+        [
+          60,
+          65,
+          "newCount"
+        ],
+        [
+          77,
+          82,
+          "newCount"
+        ]
+      ],
+      "select newCount.* from a left join (b as newCount join x j on j.i=newCount.i) on a.id=newCount.id"
+    ],
+    "input": [
+      "select count.* from a left join (b as count join x j on j.i=count.i) on a.id=count.id",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 9,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select count.* from a left join (b as count join x j on j.i=count.i) on a.id=count.id"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          15,
+          20,
+          "newCount"
+        ],
+        [
+          51,
+          56,
+          "newCount"
+        ]
+      ],
+      "select (select newCount.id) from (a CROSS JOIN foo AS newCount)"
+    ],
+    "input": [
+      "select (select count.id) from (a CROSS JOIN foo AS count)",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 10,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select (select count.id) from (a CROSS JOIN foo AS count)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          22,
+          27,
+          "newCount"
+        ]
+      ],
+      "select newCount.v from a newCount where exists (select 1 from (t count join b on b.i=count.i) where count.k=1)"
+    ],
+    "input": [
+      "select count.v from a count where exists (select 1 from (t count join b on b.i=count.i) where count.k=1)",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 11,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          22,
+          27,
+          "newCount"
+        ],
+        [
+          79,
+          84,
+          "newCount"
+        ],
+        [
+          94,
+          99,
+          "newCount"
+        ]
+      ],
+      "select newCount.v from a newCount where exists (select 1 from (t count join b on b.i=newCount.i) where newCount.k=1)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          37,
+          42,
+          "newCount"
+        ],
+        [
+          46,
+          51,
+          "newCount"
+        ]
+      ],
+      "select newCount.k from (t a join foo as newCount on newCount.i=a.i)"
+    ],
+    "input": [
+      "select count.k from (t a join foo as count on count.i=a.i)",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 12,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select count.k from (t a join foo as count on count.i=a.i)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          31,
+          37,
+          "w2"
+        ],
+        [
+          45,
+          51,
+          "w2"
+        ],
+        [
+          61,
+          67,
+          "w2"
+        ]
+      ],
+      "SELECT w2.x FROM (a JOIN t w2 ON a.k=w2.k) WHERE w2.v > 1"
+    ],
+    "input": [
+      "SELECT widget.x FROM (a JOIN t widget ON a.k=widget.k) WHERE widget.v > 1",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 13,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "SELECT widget.x FROM (a JOIN t widget ON a.k=widget.k) WHERE widget.v > 1"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          30,
+          36,
+          "w2"
+        ]
+      ],
+      "select w2.i from ((foo as w2))"
+    ],
+    "input": [
+      "select widget.i from ((foo as widget))",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 14,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select widget.i from ((foo as widget))"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          39,
+          45,
+          "w2"
+        ],
+        [
+          62,
+          68,
+          "w2"
+        ],
+        [
+          80,
+          86,
+          "w2"
+        ]
+      ],
+      "select w2.* from a left join (b as w2 join x j on j.i=w2.i) on a.id=w2.id"
+    ],
+    "input": [
+      "select widget.* from a left join (b as widget join x j on j.i=widget.i) on a.id=widget.id",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 15,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select widget.* from a left join (b as widget join x j on j.i=widget.i) on a.id=widget.id"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          15,
+          21,
+          "w2"
+        ],
+        [
+          52,
+          58,
+          "w2"
+        ]
+      ],
+      "select (select w2.id) from (a CROSS JOIN foo AS w2)"
+    ],
+    "input": [
+      "select (select widget.id) from (a CROSS JOIN foo AS widget)",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 16,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select (select widget.id) from (a CROSS JOIN foo AS widget)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          23,
+          29,
+          "w2"
+        ]
+      ],
+      "select w2.v from a w2 where exists (select 1 from (t widget join b on b.i=widget.i) where widget.k=1)"
+    ],
+    "input": [
+      "select widget.v from a widget where exists (select 1 from (t widget join b on b.i=widget.i) where widget.k=1)",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 17,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          23,
+          29,
+          "w2"
+        ],
+        [
+          82,
+          88,
+          "w2"
+        ],
+        [
+          98,
+          104,
+          "w2"
+        ]
+      ],
+      "select w2.v from a w2 where exists (select 1 from (t widget join b on b.i=w2.i) where w2.k=1)"
+    ]
+  },
+  {
+    "case": "sqlparse-1",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          38,
+          44,
+          "w2"
+        ],
+        [
+          48,
+          54,
+          "w2"
+        ]
+      ],
+      "select w2.k from (t a join foo as w2 on w2.i=a.i)"
+    ],
+    "input": [
+      "select widget.k from (t a join foo as widget on widget.i=a.i)",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 18,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select widget.k from (t a join foo as widget on widget.i=a.i)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "freshKey"
+        ],
+        [
+          34,
+          39,
+          "freshKey"
+        ],
+        [
+          48,
+          53,
+          "freshKey"
+        ]
+      ],
+      "select freshKey.id from (a join b as freshKey on a.id=freshKey.id)"
+    ],
+    "input": [
+      "select badge.id from (a join b as badge on a.id=badge.id)",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 2,
+    "phase": "probe",
+    "returned": [
+      [],
+      "select badge.id from (a join b as badge on a.id=badge.id)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "freshKey"
+        ],
+        [
+          26,
+          31,
+          "freshKey"
+        ]
+      ],
+      "select freshKey.v from (b as freshKey)"
+    ],
+    "input": [
+      "select badge.v from (b as badge)",
+      "badge",
+      "freshKey"
+    ],
+    "language": null,
+    "number": 3,
+    "phase": "probe",
+    "returned": [
+      [],
+      "select badge.v from (b as badge)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          31,
+          37,
+          "shifted"
+        ],
+        [
+          45,
+          51,
+          "shifted"
+        ],
+        [
+          61,
+          67,
+          "shifted"
+        ]
+      ],
+      "SELECT shifted.x FROM (a JOIN t shifted ON a.k=shifted.k) WHERE shifted.v > 1"
+    ],
+    "input": [
+      "SELECT parcel.x FROM (a JOIN t parcel ON a.k=parcel.k) WHERE parcel.v > 1",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 1,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "SELECT parcel.x FROM (a JOIN t parcel ON a.k=parcel.k) WHERE parcel.v > 1"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          30,
+          36,
+          "shifted"
+        ]
+      ],
+      "select shifted.i from ((foo as shifted))"
+    ],
+    "input": [
+      "select parcel.i from ((foo as parcel))",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 2,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select parcel.i from ((foo as parcel))"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          39,
+          45,
+          "shifted"
+        ],
+        [
+          62,
+          68,
+          "shifted"
+        ],
+        [
+          80,
+          86,
+          "shifted"
+        ]
+      ],
+      "select shifted.* from a left join (b as shifted join x j on j.i=shifted.i) on a.id=shifted.id"
+    ],
+    "input": [
+      "select parcel.* from a left join (b as parcel join x j on j.i=parcel.i) on a.id=parcel.id",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 3,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select parcel.* from a left join (b as parcel join x j on j.i=parcel.i) on a.id=parcel.id"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          15,
+          21,
+          "shifted"
+        ],
+        [
+          52,
+          58,
+          "shifted"
+        ]
+      ],
+      "select (select shifted.id) from (a CROSS JOIN foo AS shifted)"
+    ],
+    "input": [
+      "select (select parcel.id) from (a CROSS JOIN foo AS parcel)",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 4,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select (select parcel.id) from (a CROSS JOIN foo AS parcel)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          23,
+          29,
+          "shifted"
+        ]
+      ],
+      "select shifted.v from a shifted where exists (select 1 from (t parcel join b on b.i=parcel.i) where parcel.k=1)"
+    ],
+    "input": [
+      "select parcel.v from a parcel where exists (select 1 from (t parcel join b on b.i=parcel.i) where parcel.k=1)",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 5,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          23,
+          29,
+          "shifted"
+        ],
+        [
+          82,
+          88,
+          "shifted"
+        ],
+        [
+          98,
+          104,
+          "shifted"
+        ]
+      ],
+      "select shifted.v from a shifted where exists (select 1 from (t parcel join b on b.i=shifted.i) where shifted.k=1)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "shifted"
+        ],
+        [
+          38,
+          44,
+          "shifted"
+        ],
+        [
+          48,
+          54,
+          "shifted"
+        ]
+      ],
+      "select shifted.k from (t a join foo as shifted on shifted.i=a.i)"
+    ],
+    "input": [
+      "select parcel.k from (t a join foo as parcel on parcel.i=a.i)",
+      "parcel",
+      "shifted"
+    ],
+    "language": "different",
+    "number": 6,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select parcel.k from (t a join foo as parcel on parcel.i=a.i)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          30,
+          35,
+          "newCount"
+        ],
+        [
+          43,
+          48,
+          "newCount"
+        ],
+        [
+          58,
+          63,
+          "newCount"
+        ]
+      ],
+      "SELECT newCount.x FROM (a JOIN t newCount ON a.k=newCount.k) WHERE newCount.v > 1"
+    ],
+    "input": [
+      "SELECT count.x FROM (a JOIN t count ON a.k=count.k) WHERE count.v > 1",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 7,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "SELECT count.x FROM (a JOIN t count ON a.k=count.k) WHERE count.v > 1"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          29,
+          34,
+          "newCount"
+        ]
+      ],
+      "select newCount.i from ((foo as newCount))"
+    ],
+    "input": [
+      "select count.i from ((foo as count))",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 8,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select count.i from ((foo as count))"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          38,
+          43,
+          "newCount"
+        ],
+        [
+          60,
+          65,
+          "newCount"
+        ],
+        [
+          77,
+          82,
+          "newCount"
+        ]
+      ],
+      "select newCount.* from a left join (b as newCount join x j on j.i=newCount.i) on a.id=newCount.id"
+    ],
+    "input": [
+      "select count.* from a left join (b as count join x j on j.i=count.i) on a.id=count.id",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 9,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select count.* from a left join (b as count join x j on j.i=count.i) on a.id=count.id"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          15,
+          20,
+          "newCount"
+        ],
+        [
+          51,
+          56,
+          "newCount"
+        ]
+      ],
+      "select (select newCount.id) from (a CROSS JOIN foo AS newCount)"
+    ],
+    "input": [
+      "select (select count.id) from (a CROSS JOIN foo AS count)",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 10,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select (select count.id) from (a CROSS JOIN foo AS count)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          22,
+          27,
+          "newCount"
+        ]
+      ],
+      "select newCount.v from a newCount where exists (select 1 from (t count join b on b.i=count.i) where count.k=1)"
+    ],
+    "input": [
+      "select count.v from a count where exists (select 1 from (t count join b on b.i=count.i) where count.k=1)",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 11,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          22,
+          27,
+          "newCount"
+        ],
+        [
+          79,
+          84,
+          "newCount"
+        ],
+        [
+          94,
+          99,
+          "newCount"
+        ]
+      ],
+      "select newCount.v from a newCount where exists (select 1 from (t count join b on b.i=newCount.i) where newCount.k=1)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          12,
+          "newCount"
+        ],
+        [
+          37,
+          42,
+          "newCount"
+        ],
+        [
+          46,
+          51,
+          "newCount"
+        ]
+      ],
+      "select newCount.k from (t a join foo as newCount on newCount.i=a.i)"
+    ],
+    "input": [
+      "select count.k from (t a join foo as count on count.i=a.i)",
+      "count",
+      "newCount"
+    ],
+    "language": "different",
+    "number": 12,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select count.k from (t a join foo as count on count.i=a.i)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          31,
+          37,
+          "w2"
+        ],
+        [
+          45,
+          51,
+          "w2"
+        ],
+        [
+          61,
+          67,
+          "w2"
+        ]
+      ],
+      "SELECT w2.x FROM (a JOIN t w2 ON a.k=w2.k) WHERE w2.v > 1"
+    ],
+    "input": [
+      "SELECT widget.x FROM (a JOIN t widget ON a.k=widget.k) WHERE widget.v > 1",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 13,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "SELECT widget.x FROM (a JOIN t widget ON a.k=widget.k) WHERE widget.v > 1"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          30,
+          36,
+          "w2"
+        ]
+      ],
+      "select w2.i from ((foo as w2))"
+    ],
+    "input": [
+      "select widget.i from ((foo as widget))",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 14,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select widget.i from ((foo as widget))"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          39,
+          45,
+          "w2"
+        ],
+        [
+          62,
+          68,
+          "w2"
+        ],
+        [
+          80,
+          86,
+          "w2"
+        ]
+      ],
+      "select w2.* from a left join (b as w2 join x j on j.i=w2.i) on a.id=w2.id"
+    ],
+    "input": [
+      "select widget.* from a left join (b as widget join x j on j.i=widget.i) on a.id=widget.id",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 15,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select widget.* from a left join (b as widget join x j on j.i=widget.i) on a.id=widget.id"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          15,
+          21,
+          "w2"
+        ],
+        [
+          52,
+          58,
+          "w2"
+        ]
+      ],
+      "select (select w2.id) from (a CROSS JOIN foo AS w2)"
+    ],
+    "input": [
+      "select (select widget.id) from (a CROSS JOIN foo AS widget)",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 16,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select (select widget.id) from (a CROSS JOIN foo AS widget)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          23,
+          29,
+          "w2"
+        ]
+      ],
+      "select w2.v from a w2 where exists (select 1 from (t widget join b on b.i=widget.i) where widget.k=1)"
+    ],
+    "input": [
+      "select widget.v from a widget where exists (select 1 from (t widget join b on b.i=widget.i) where widget.k=1)",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 17,
+    "phase": "reserved",
+    "returned": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          23,
+          29,
+          "w2"
+        ],
+        [
+          82,
+          88,
+          "w2"
+        ],
+        [
+          98,
+          104,
+          "w2"
+        ]
+      ],
+      "select w2.v from a w2 where exists (select 1 from (t widget join b on b.i=w2.i) where w2.k=1)"
+    ]
+  },
+  {
+    "case": "sqlparse-2",
+    "expected": [
+      [
+        [
+          7,
+          13,
+          "w2"
+        ],
+        [
+          38,
+          44,
+          "w2"
+        ],
+        [
+          48,
+          54,
+          "w2"
+        ]
+      ],
+      "select w2.k from (t a join foo as w2 on w2.i=a.i)"
+    ],
+    "input": [
+      "select widget.k from (t a join foo as widget on widget.i=a.i)",
+      "widget",
+      "w2"
+    ],
+    "language": "different",
+    "number": 18,
+    "phase": "reserved",
+    "returned": [
+      [],
+      "select widget.k from (t a join foo as widget on widget.i=a.i)"
+    ]
+  }
+]

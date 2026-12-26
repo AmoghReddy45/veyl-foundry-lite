@@ -1,0 +1,15 @@
+{
+  "TRANSFER_PLAN.md": "638cae62a91c37f7686beaa7e8e33c5022aa5f8e3d21c92e63ec24b6c9cf3897",
+  "challenge-lock.json": "bbed98170fe9d599ca262577d3b19dc032a24c29056130cb4da1db4951d39768",
+  "challenge-receipt.json": "72b700532865640402ec4165428adb31512c634bbbadfd725dc45f44da95c6ff",
+  "challenge.py": "ba95c31c43c34a5a20fea6034e05872d62f3b0215be0f8dc961f88f8a1176373",
+  "check_keys.py": "2aecbda424b00109fcb8f05a20da041edb390f86455d027be9aaa67c3c09f5dd",
+  "diagnostic/outcomes.json": "ccaa872c124da3a0b8a997a430d3fa3964258e37eb7e9bb1a6392217b0addc97",
+  "native.py": "c7f8940206d1b4af0c83f460ebd97cd8748efb153e1e48afa52e186905b6f84a",
+  "records/manifest.json": "f3bd5b217f0d01d50c4f0a1805e52d28796455b7b143cca3cf05215aa35281da",
+  "rules.py": "52b9130f590cd8824fef44c8a31970e5e2a35f5ed49400fd2256a4fc87e94606",
+  "secondary.py": "21f5001d8a36579e94aff9e51783fed51e52b491ef5cbfa8cab6dc3f4e410572",
+  "transfer-keys.json": "37b0b4b0bf2af731536aea389404e2cfb8d5f329dd6d5921e048d247e75fcc4b",
+  "transfer.py": "31f96be3268f8e0f4fa0df1d509e46e21289fdc95b946be80535c03c81969f8a",
+  "transfer_cases.py": "5164b7dce775b4c0ad63c32aad40c0c293cd84717a83b7124ac9fe7a5e20a32e"
+}

@@ -1,0 +1,183 @@
+{
+  "changes": {
+    "markdown_it/__init__.py": [
+      [
+        1,
+        2,
+        [
+          "__all__ = (\"MarkdownIt\", \"rename_symbol\")\n"
+        ]
+      ],
+      [
+        4,
+        5,
+        [
+          "from .main import MarkdownIt, rename_symbol\n"
+        ]
+      ]
+    ],
+    "markdown_it/main.py": [
+      [
+        4,
+        4,
+        [
+          "import re\n"
+        ]
+      ],
+      [
+        12,
+        12,
+        [
+          "from .rules_core.normalize import NEWLINES_RE\n"
+        ]
+      ],
+      [
+        355,
+        355,
+        [
+          "\n",
+          "\n",
+          "_BRACKETS = re.compile(r\"[\\[\\]]\")\n",
+          "\n",
+          "\n",
+          "def _reference_spans(\n",
+          "    tokens: list[Token], target: str, offset: int = 0\n",
+          ") -> Iterable[tuple[int, int]]:\n",
+          "    \"\"\"Yield reference spans relative to the enclosing inline block.\"\"\"\n",
+          "    for token in tokens:\n",
+          "        if token.meta.get(\"label\") == target and \"reference_span\" in token.meta:\n",
+          "            start, end = token.meta[\"reference_span\"]\n",
+          "            yield offset + start, offset + end\n",
+          "        # Image descriptions are parsed separately, with their own origin.\n",
+          "        if token.type == \"image\" and token.children:\n",
+          "            yield from _reference_spans(\n",
+          "                token.children, target, offset + token.meta[\"content_start\"]\n",
+          "            )\n",
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> list[list[Any]]:\n",
+          "    \"\"\"Plan a CommonMark reference rename in original string coordinates.\"\"\"\n",
+          "    md = MarkdownIt(\n",
+          "        \"commonmark\",\n",
+          "        {\n",
+          "            \"inline_definitions\": True,\n",
+          "            \"store_labels\": True,\n",
+          "            \"store_label_positions\": True,\n",
+          "        },\n",
+          "    )\n",
+          "    target = utils.normalizeReference(old)\n",
+          "    env: EnvType = {}\n",
+          "    tokens = md.parse(source, env)\n",
+          "    if target not in env.get(\"references\", {}):\n",
+          "        return []\n",
+          "\n",
+          "    lines = [0, *(match.end() for match in NEWLINES_RE.finditer(source))]\n",
+          "    lines.append(len(source))\n",
+          "    edits: list[list[Any]] = []\n",
+          "\n",
+          "    def replace_label(opening: int, label: str) -> None:\n",
+          "        # Keep any surrounding whitespace and continuation line prefixes.\n",
+          "        word = label.strip()\n",
+          "        start = source.index(word, opening + 1)\n",
+          "        edits.append([start, start + len(word), new])\n",
+          "\n",
+          "    for token in tokens:\n",
+          "        if token.map is None:\n",
+          "            continue\n",
+          "        begin, end = (lines[i] for i in token.map)\n",
+          "        if token.type == \"definition\" and token.meta[\"id\"] == target:\n",
+          "            replace_label(source.index(\"[\", begin, end), token.meta[\"label\"])\n",
+          "        elif token.type == \"inline\" and token.children:\n",
+          "            spans = list(_reference_spans(token.children, target))\n",
+          "            if not spans:\n",
+          "                continue\n",
+          "            # CommonMark strips container markers, indentation and heading\n",
+          "            # markup, but preserves every bracket in the inline source.\n",
+          "            # Pair them before interpreting offsets, including literal brackets.\n",
+          "            positions = {\n",
+          "                local.start(): original.start()\n",
+          "                for local, original in zip(\n",
+          "                    _BRACKETS.finditer(token.content),\n",
+          "                    _BRACKETS.finditer(source, begin, end),\n",
+          "                )\n",
+          "            }\n",
+          "            for anchor, stop in spans:\n",
+          "                opening = positions[anchor]\n",
+          "                pos = opening + 1\n",
+          "                if stop == anchor + 1:\n",
+          "                    edits.append([pos, pos, f\"[{new}]\"])\n",
+          "                elif stop == anchor + 2:\n",
+          "                    edits.append([pos, pos, new])\n",
+          "                else:\n",
+          "                    replace_label(opening, token.content[anchor + 1 : stop - 1])\n",
+          "\n",
+          "    return sorted(edits)\n",
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Apply the reference rename without re-rendering the Markdown.\"\"\"\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in plan_rename(source, old, new):\n",
+          "        parts.extend((source[cursor:start], replacement))\n",
+          "        cursor = end\n",
+          "    if not parts:\n",
+          "        return source\n",
+          "    parts.append(source[cursor:])\n",
+          "    return \"\".join(parts)\n"
+        ]
+      ]
+    ],
+    "markdown_it/rules_inline/image.py": [
+      [
+        137,
+        137,
+        [
+          "        if state.md.options.get(\"store_label_positions\"):\n",
+          "            token.meta[\"content_start\"] = labelStart\n"
+        ]
+      ],
+      [
+        144,
+        144,
+        [
+          "            if state.md.options.get(\"store_label_positions\"):\n",
+          "                # Anchor shortcuts at ']' and explicit references at '['.\n",
+          "                anchor = labelEnd if pos == labelEnd + 1 else start - 1\n",
+          "                token.meta[\"reference_span\"] = (anchor, pos)\n"
+        ]
+      ]
+    ],
+    "markdown_it/rules_inline/link.py": [
+      [
+        141,
+        141,
+        [
+          "            if state.md.options.get(\"store_label_positions\"):\n",
+          "                # Anchor shortcuts at ']' and explicit references at '['.\n",
+          "                anchor = labelEnd if pos == labelEnd + 1 else start - 1\n",
+          "                token.meta[\"reference_span\"] = (anchor, pos)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/markdown_it/__init__.py\n+++ b/markdown_it/__init__.py\n@@ -1,5 +1,5 @@\n \"\"\"A Python port of Markdown-It\"\"\"\n-__all__ = (\"MarkdownIt\",)\n+__all__ = (\"MarkdownIt\", \"rename_symbol\")\n __version__ = \"3.0.0\"\n \n-from .main import MarkdownIt\n+from .main import MarkdownIt, rename_symbol\n--- a/markdown_it/main.py\n+++ b/markdown_it/main.py\n@@ -2,6 +2,7 @@\n \n from collections.abc import Callable, Generator, Iterable, Mapping, MutableMapping\n from contextlib import contextmanager\n+import re\n from typing import Any, Literal, overload\n \n from . import helpers, presets\n@@ -10,6 +11,7 @@\n from .parser_core import ParserCore\n from .parser_inline import ParserInline\n from .renderer import RendererHTML, RendererProtocol\n+from .rules_core.normalize import NEWLINES_RE\n from .rules_core.state_core import StateCore\n from .token import Token\n from .utils import EnvType, OptionsDict, OptionsType, PresetType\n@@ -353,3 +355,93 @@\n             ~~~~~~~~~~~\n         \"\"\"\n         return normalize_url.normalizeLinkText(link)\n+\n+\n+_BRACKETS = re.compile(r\"[\\[\\]]\")\n+\n+\n+def _reference_spans(\n+    tokens: list[Token], target: str, offset: int = 0\n+) -> Iterable[tuple[int, int]]:\n+    \"\"\"Yield reference spans relative to the enclosing inline block.\"\"\"\n+    for token in tokens:\n+        if token.meta.get(\"label\") == target and \"reference_span\" in token.meta:\n+            start, end = token.meta[\"reference_span\"]\n+            yield offset + start, offset + end\n+        # Image descriptions are parsed separately, with their own origin.\n+        if token.type == \"image\" and token.children:\n+            yield from _reference_spans(\n+                token.children, target, offset + token.meta[\"content_start\"]\n+            )\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> list[list[Any]]:\n+    \"\"\"Plan a CommonMark reference rename in original string coordinates.\"\"\"\n+    md = MarkdownIt(\n+        \"commonmark\",\n+        {\n+            \"inline_definitions\": True,\n+            \"store_labels\": True,\n+            \"store_label_positions\": True,\n+        },\n+    )\n+    target = utils.normalizeReference(old)\n+    env: EnvType = {}\n+    tokens = md.parse(source, env)\n+    if target not in env.get(\"references\", {}):\n+        return []\n+\n+    lines = [0, *(match.end() for match in NEWLINES_RE.finditer(source))]\n+    lines.append(len(source))\n+    edits: list[list[Any]] = []\n+\n+    def replace_label(opening: int, label: str) -> None:\n+        # Keep any surrounding whitespace and continuation line prefixes.\n+        word = label.strip()\n+        start = source.index(word, opening + 1)\n+        edits.append([start, start + len(word), new])\n+\n+    for token in tokens:\n+        if token.map is None:\n+            continue\n+        begin, end = (lines[i] for i in token.map)\n+        if token.type == \"definition\" and token.meta[\"id\"] == target:\n+            replace_label(source.index(\"[\", begin, end), token.meta[\"label\"])\n+        elif token.type == \"inline\" and token.children:\n+            spans = list(_reference_spans(token.children, target))\n+            if not spans:\n+                continue\n+            # CommonMark strips container markers, indentation and heading\n+            # markup, but preserves every bracket in the inline source.\n+            # Pair them before interpreting offsets, including literal brackets.\n+            positions = {\n+                local.start(): original.start()\n+                for local, original in zip(\n+                    _BRACKETS.finditer(token.content),\n+                    _BRACKETS.finditer(source, begin, end),\n+                )\n+            }\n+            for anchor, stop in spans:\n+                opening = positions[anchor]\n+                pos = opening + 1\n+                if stop == anchor + 1:\n+                    edits.append([pos, pos, f\"[{new}]\"])\n+                elif stop == anchor + 2:\n+                    edits.append([pos, pos, new])\n+                else:\n+                    replace_label(opening, token.content[anchor + 1 : stop - 1])\n+\n+    return sorted(edits)\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Apply the reference rename without re-rendering the Markdown.\"\"\"\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in plan_rename(source, old, new):\n+        parts.extend((source[cursor:start], replacement))\n+        cursor = end\n+    if not parts:\n+        return source\n+    parts.append(source[cursor:])\n+    return \"\".join(parts)\n--- a/markdown_it/rules_inline/image.py\n+++ b/markdown_it/rules_inline/image.py\n@@ -135,6 +135,8 @@\n         token.attrs = {\"src\": href, \"alt\": \"\"}\n         token.children = tokens or None\n         token.content = content\n+        if state.md.options.get(\"store_label_positions\"):\n+            token.meta[\"content_start\"] = labelStart\n \n         if title:\n             token.attrSet(\"title\", title)\n@@ -142,6 +144,10 @@\n         # note, this is not part of markdown-it JS, but is useful for renderers\n         if label and state.md.options.get(\"store_labels\", False):\n             token.meta[\"label\"] = label\n+            if state.md.options.get(\"store_label_positions\"):\n+                # Anchor shortcuts at ']' and explicit references at '['.\n+                anchor = labelEnd if pos == labelEnd + 1 else start - 1\n+                token.meta[\"reference_span\"] = (anchor, pos)\n \n     state.pos = pos\n     state.posMax = max\n--- a/markdown_it/rules_inline/link.py\n+++ b/markdown_it/rules_inline/link.py\n@@ -139,6 +139,10 @@\n         # note, this is not part of markdown-it JS, but is useful for renderers\n         if label and state.md.options.get(\"store_labels\", False):\n             token.meta[\"label\"] = label\n+            if state.md.options.get(\"store_label_positions\"):\n+                # Anchor shortcuts at ']' and explicit references at '['.\n+                anchor = labelEnd if pos == labelEnd + 1 else start - 1\n+                token.meta[\"reference_span\"] = (anchor, pos)\n \n         state.linkLevel += 1\n         state.md.inline.tokenize(state)\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:10:59+00:00",
+  "id": "markdown_it-3",
+  "job": "markdown_it",
+  "prompt": "cc868c851cf314986ce6a5f593536ea7ef39433f1f365ae0b716f83b80ce79e4",
+  "seconds": 103.998,
+  "started": "2026-12-26T05:09:15+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 12
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 279721,
+    "input_tokens": 301447,
+    "output_tokens": 3267,
+    "reasoning_output_tokens": 765
+  }
+}

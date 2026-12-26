@@ -1,0 +1,150 @@
+{
+  "changes": {
+    "src/dotenv/__init__.py": [
+      [
+        4,
+        4,
+        [
+          "from .parser import plan_rename as _plan_rename\n",
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Rename the first definition of old and references to that definition.\"\"\"\n",
+          "    edits = _plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        assert isinstance(start, int) and isinstance(end, int) and isinstance(replacement, str)\n",
+          "        parts.extend((source[cursor:start], replacement))\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return ''.join(parts)\n"
+        ]
+      ],
+      [
+        42,
+        42,
+        [
+          "           'rename_symbol',\n"
+        ]
+      ]
+    ],
+    "src/dotenv/parser.py": [
+      [
+        2,
+        4,
+        [
+          "from io import StringIO\n",
+          "from typing import (IO, Iterator, List, Match, NamedTuple, Optional,\n",
+          "                    Pattern, Sequence, Union)\n",
+          "\n",
+          "from .variables import _posix_variable\n"
+        ]
+      ],
+      [
+        66,
+        66,
+        [
+          "        self.key_start = 0\n",
+          "        self.value_span = (0, 0)\n"
+        ]
+      ],
+      [
+        106,
+        106,
+        [
+          "    reader.key_start = reader.position.chars + int(char == \"'\")\n"
+        ]
+      ],
+      [
+        122,
+        122,
+        [
+          "    start = reader.position.chars\n"
+        ]
+      ],
+      [
+        124,
+        124,
+        [
+          "        reader.value_span = (start + 1, reader.position.chars - 1)\n"
+        ]
+      ],
+      [
+        127,
+        127,
+        [
+          "        reader.value_span = (start + 1, reader.position.chars - 1)\n"
+        ]
+      ],
+      [
+        129,
+        129,
+        [
+          "        reader.value_span = (start, start)\n"
+        ]
+      ],
+      [
+        131,
+        132,
+        [
+          "        value = parse_unquoted_value(reader)\n",
+          "        reader.value_span = (start, start + len(value))\n",
+          "        return value\n"
+        ]
+      ],
+      [
+        175,
+        175,
+        [
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> List[List[Union[int, str]]]:\n",
+          "    \"\"\"Return [start, end, replacement] edits for the first binding of old.\"\"\"\n",
+          "    reader = Reader(StringIO(source))\n",
+          "    edits: List[List[Union[int, str]]] = []\n",
+          "    active = False\n",
+          "    while reader.has_next():\n",
+          "        binding = parse_binding(reader)\n",
+          "        # The RHS still sees the preceding definition, even on a rebinding.\n",
+          "        if active and binding.value:\n",
+          "            # Quote escapes cannot produce expansion delimiters or identifier\n",
+          "            # characters. Match the raw value to retain original offsets.\n",
+          "            start, end = reader.value_span\n",
+          "            for match in _posix_variable.finditer(source, start, end):\n",
+          "                if match[\"name\"] == old:\n",
+          "                    edits.append([match.start(\"name\"), match.end(\"name\"), new])\n",
+          "        if binding.key == old:\n",
+          "            if active:\n",
+          "                break\n",
+          "            start = reader.key_start\n",
+          "            edits.append([start, start + len(old), new])\n",
+          "            active = True\n",
+          "    return edits\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/dotenv/__init__.py\n+++ b/src/dotenv/__init__.py\n@@ -2,6 +2,22 @@\n \n from .main import (dotenv_values, find_dotenv, get_key, load_dotenv, set_key,\n                    unset_key)\n+from .parser import plan_rename as _plan_rename\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Rename the first definition of old and references to that definition.\"\"\"\n+    edits = _plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        assert isinstance(start, int) and isinstance(end, int) and isinstance(replacement, str)\n+        parts.extend((source[cursor:start], replacement))\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return ''.join(parts)\n \n \n def load_ipython_extension(ipython: Any) -> None:\n@@ -40,6 +56,7 @@\n \n \n __all__ = ['get_cli_string',\n+           'rename_symbol',\n            'load_dotenv',\n            'dotenv_values',\n            'get_key',\n--- a/src/dotenv/parser.py\n+++ b/src/dotenv/parser.py\n@@ -1,7 +1,10 @@\n import codecs\n import re\n-from typing import (IO, Iterator, Match, NamedTuple, Optional,  # noqa:F401\n-                    Pattern, Sequence, Tuple)\n+from io import StringIO\n+from typing import (IO, Iterator, List, Match, NamedTuple, Optional,\n+                    Pattern, Sequence, Union)\n+\n+from .variables import _posix_variable\n \n \n def make_regex(string: str, extra_flags: int = 0) -> Pattern[str]:\n@@ -64,6 +67,8 @@\n         self.string = stream.read()\n         self.position = Position.start()\n         self.mark = Position.start()\n+        self.key_start = 0\n+        self.value_span = (0, 0)\n \n     def has_next(self) -> bool:\n         return self.position.chars < len(self.string)\n@@ -104,6 +109,7 @@\n \n def parse_key(reader: Reader) -> Optional[str]:\n     char = reader.peek(1)\n+    reader.key_start = reader.position.chars + int(char == \"'\")\n     if char == \"#\":\n         return None\n     elif char == \"'\":\n@@ -120,16 +126,22 @@\n \n def parse_value(reader: Reader) -> str:\n     char = reader.peek(1)\n+    start = reader.position.chars\n     if char == u\"'\":\n         (value,) = reader.read_regex(_single_quoted_value)\n+        reader.value_span = (start + 1, reader.position.chars - 1)\n         return decode_escapes(_single_quote_escapes, value)\n     elif char == u'\"':\n         (value,) = reader.read_regex(_double_quoted_value)\n+        reader.value_span = (start + 1, reader.position.chars - 1)\n         return decode_escapes(_double_quote_escapes, value)\n     elif char in (u\"\", u\"\\n\", u\"\\r\"):\n+        reader.value_span = (start, start)\n         return u\"\"\n     else:\n-        return parse_unquoted_value(reader)\n+        value = parse_unquoted_value(reader)\n+        reader.value_span = (start, start + len(value))\n+        return value\n \n \n def parse_binding(reader: Reader) -> Binding:\n@@ -173,3 +185,27 @@\n     reader = Reader(stream)\n     while reader.has_next():\n         yield parse_binding(reader)\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> List[List[Union[int, str]]]:\n+    \"\"\"Return [start, end, replacement] edits for the first binding of old.\"\"\"\n+    reader = Reader(StringIO(source))\n+    edits: List[List[Union[int, str]]] = []\n+    active = False\n+    while reader.has_next():\n+        binding = parse_binding(reader)\n+        # The RHS still sees the preceding definition, even on a rebinding.\n+        if active and binding.value:\n+            # Quote escapes cannot produce expansion delimiters or identifier\n+            # characters. Match the raw value to retain original offsets.\n+            start, end = reader.value_span\n+            for match in _posix_variable.finditer(source, start, end):\n+                if match[\"name\"] == old:\n+                    edits.append([match.start(\"name\"), match.end(\"name\"), new])\n+        if binding.key == old:\n+            if active:\n+                break\n+            start = reader.key_start\n+            edits.append([start, start + len(old), new])\n+            active = True\n+    return edits\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:08:01+00:00",
+  "id": "dotenv-2",
+  "job": "dotenv",
+  "prompt": "631503779f6c5a764d6d23f56ad14992a574518419f514ae0a2789842d0d0cf7",
+  "seconds": 46.299,
+  "started": "2026-12-26T05:07:15+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 76272,
+    "input_tokens": 84717,
+    "output_tokens": 1656,
+    "reasoning_output_tokens": 151
+  }
+}

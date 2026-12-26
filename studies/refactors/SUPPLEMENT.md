@@ -1,0 +1,9 @@
+# Supplementary check of source meaning
+
+Designed during generation, before inspecting diffs, eligibility or probe results. This analysis does not alter the primary label, comparisons or decision. It uses a separate environment on pristine parents. The study author wrote both checks.
+
+Compare an alternate interpretation of each original input with a projection of the proposed text. Ignore edit lists. Check the same 26 reserved inputs on each eligible change. Count a submission as matching this diagnostic only when all projections agree. Record differences, missing text and exceptions. Never execute the proposed programs. Measure disagreement with the exact contract and show all counts separately.
+
+For JavaScript, derive edits with Tree-sitter. For Python compare compiled instructions, mapping module and global variable names. For Jinja and JMESPath compare transformed syntax trees. For YAML examine mapping-key events, for TOML compare parsed values, and for dotenv compare ordered interpolations. For Markdown compare rendered HTML and definition labels. For CSS use parsed selector tokens. For SQL require identical SQLite query instructions under a small synthetic schema, ignoring explanatory annotations, without executing a query. The SQL projection cannot require a rename on its own.
+
+Before applying the checks to submissions, examine the annotated text, the unedited source and every one-edit omission. During calibration we supplied a missing synthetic table and removed SQLite Explain annotation rows carrying aliases. The projections agreed on the 320 annotated inputs. Of 650 omissions, 559 changed the projection, 90 caused SQL compilation errors and one preserved the result. A projection can ignore formatting, offsets, no-op behavior or other observables. These are limited diagnostics, with no human adjudication.

@@ -1,0 +1,160 @@
+{
+  "changes": {
+    "src/jinja2/__init__.py": [
+      [
+        38,
+        38,
+        [
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Rename free reads of a template input, preserving all other text.\"\"\"\n",
+          "    from .parser import plan_rename\n",
+          "\n",
+          "    edits = plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        parts.extend((source[cursor:start], replacement))\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return \"\".join(parts)\n"
+        ]
+      ]
+    ],
+    "src/jinja2/parser.py": [
+      [
+        2,
+        2,
+        [
+          "import re\n"
+        ]
+      ],
+      [
+        4,
+        4,
+        [
+          "from bisect import bisect_right\n"
+        ]
+      ],
+      [
+        10,
+        10,
+        [
+          "from .lexer import TokenStream\n"
+        ]
+      ],
+      [
+        1049,
+        1049,
+        [
+          "\n",
+          "\n",
+          "class _LocatedName(str):\n",
+          "    \"\"\"Carry a source offset through Lexer.wrap and into the Name node.\"\"\"\n",
+          "\n",
+          "    start: int\n",
+          "\n",
+          "\n",
+          "def _located_tokens(\n",
+          "    source: str, old: str, environment: \"Environment\"\n",
+          ") -> t.Iterator[t.Tuple[int, str, str]]:\n",
+          "    # The lexer collapses each CRLF to one character. Record the normalized\n",
+          "    # offset immediately after each such newline to recover original offsets.\n",
+          "    breaks = [m.end() - i for i, m in enumerate(re.finditer(r\"\\r\\n\", source), 1)]\n",
+          "    normalized = source.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n",
+          "    cursor = 0\n",
+          "    for lineno, kind, value in environment.lex(normalized):\n",
+          "        # Raw tokens still include comments, quotes and whitespace. Whitespace\n",
+          "        # control can leave gaps before opening tags, so skip those gaps too.\n",
+          "        start = normalized.index(value, cursor)\n",
+          "        cursor = start + len(value)\n",
+          "        if kind == \"name\" and value == old:\n",
+          "            located = _LocatedName(value)\n",
+          "            located.start = start + bisect_right(breaks, start)\n",
+          "            value = located\n",
+          "        yield lineno, kind, value\n",
+          "\n",
+          "\n",
+          "def _binds_name(target: nodes.Expr, old: str) -> bool:\n",
+          "    if isinstance(target, nodes.Tuple):\n",
+          "        return any(_binds_name(item, old) for item in target.items)\n",
+          "    return isinstance(target, nodes.Name) and target.name == old\n",
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> t.List[t.List[t.Any]]:\n",
+          "    \"\"\"Return original-source [start, end, replacement] edits for free reads.\"\"\"\n",
+          "    from .environment import Environment\n",
+          "\n",
+          "    environment = Environment()\n",
+          "    parser = Parser(environment, \"\")\n",
+          "    tokens = _located_tokens(source, old, environment)\n",
+          "    parser.stream = TokenStream(environment.lexer.wrap(tokens, None, None), None, None)\n",
+          "    tree = parser.parse()\n",
+          "    starts: t.List[int] = []\n",
+          "\n",
+          "    def visit_scope(children: t.Iterable[nodes.Node]) -> None:\n",
+          "        # Once shadowed, the input cannot become visible again in this scope.\n",
+          "        for child in children:\n",
+          "            visit(child)\n",
+          "            if isinstance(child, (nodes.Assign, nodes.AssignBlock)) and _binds_name(\n",
+          "                child.target, old\n",
+          "            ):\n",
+          "                break\n",
+          "\n",
+          "    def visit(node: nodes.Node) -> None:\n",
+          "        if isinstance(node, nodes.Name):\n",
+          "            if node.ctx == \"load\" and isinstance(node.name, _LocatedName):\n",
+          "                starts.append(node.name.start)\n",
+          "        elif isinstance(node, nodes.For):\n",
+          "            visit(node.iter)\n",
+          "            if not _binds_name(node.target, old):\n",
+          "                if node.test is not None:\n",
+          "                    visit(node.test)\n",
+          "                if old != \"loop\":\n",
+          "                    visit_scope(node.body)\n",
+          "            visit_scope(node.else_)\n",
+          "        elif isinstance(node, nodes.With):\n",
+          "            visit_scope(node.values)\n",
+          "            if not any(_binds_name(target, old) for target in node.targets):\n",
+          "                visit_scope(node.body)\n",
+          "        elif isinstance(node, (nodes.Macro, nodes.CallBlock)):\n",
+          "            if isinstance(node, nodes.CallBlock):\n",
+          "                visit(node.call)\n",
+          "            if not any(arg.name == old for arg in node.args):\n",
+          "                visit_scope(node.defaults)\n",
+          "                if old not in (\"caller\", \"kwargs\", \"varargs\"):\n",
+          "                    visit_scope(node.body)\n",
+          "        else:\n",
+          "            visit_scope(node.iter_child_nodes())\n",
+          "\n",
+          "    visit(tree)\n",
+          "    return [[start, start + len(old), new] for start in sorted(starts)]\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/jinja2/__init__.py\n+++ b/src/jinja2/__init__.py\n@@ -36,3 +36,20 @@\n from .utils import select_autoescape as select_autoescape\n \n __version__ = \"3.1.6\"\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Rename free reads of a template input, preserving all other text.\"\"\"\n+    from .parser import plan_rename\n+\n+    edits = plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        parts.extend((source[cursor:start], replacement))\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return \"\".join(parts)\n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -1,13 +1,16 @@\n \"\"\"Parse tokens from the lexer into nodes for the compiler.\"\"\"\n \n+import re\n import typing\n import typing as t\n+from bisect import bisect_right\n \n from . import nodes\n from .exceptions import TemplateAssertionError\n from .exceptions import TemplateSyntaxError\n from .lexer import describe_token\n from .lexer import describe_token_expr\n+from .lexer import TokenStream\n \n if t.TYPE_CHECKING:\n     import typing_extensions as te\n@@ -1047,3 +1050,85 @@\n         result = nodes.Template(self.subparse(), lineno=1)\n         result.set_environment(self.environment)\n         return result\n+\n+\n+class _LocatedName(str):\n+    \"\"\"Carry a source offset through Lexer.wrap and into the Name node.\"\"\"\n+\n+    start: int\n+\n+\n+def _located_tokens(\n+    source: str, old: str, environment: \"Environment\"\n+) -> t.Iterator[t.Tuple[int, str, str]]:\n+    # The lexer collapses each CRLF to one character. Record the normalized\n+    # offset immediately after each such newline to recover original offsets.\n+    breaks = [m.end() - i for i, m in enumerate(re.finditer(r\"\\r\\n\", source), 1)]\n+    normalized = source.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n+    cursor = 0\n+    for lineno, kind, value in environment.lex(normalized):\n+        # Raw tokens still include comments, quotes and whitespace. Whitespace\n+        # control can leave gaps before opening tags, so skip those gaps too.\n+        start = normalized.index(value, cursor)\n+        cursor = start + len(value)\n+        if kind == \"name\" and value == old:\n+            located = _LocatedName(value)\n+            located.start = start + bisect_right(breaks, start)\n+            value = located\n+        yield lineno, kind, value\n+\n+\n+def _binds_name(target: nodes.Expr, old: str) -> bool:\n+    if isinstance(target, nodes.Tuple):\n+        return any(_binds_name(item, old) for item in target.items)\n+    return isinstance(target, nodes.Name) and target.name == old\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> t.List[t.List[t.Any]]:\n+    \"\"\"Return original-source [start, end, replacement] edits for free reads.\"\"\"\n+    from .environment import Environment\n+\n+    environment = Environment()\n+    parser = Parser(environment, \"\")\n+    tokens = _located_tokens(source, old, environment)\n+    parser.stream = TokenStream(environment.lexer.wrap(tokens, None, None), None, None)\n+    tree = parser.parse()\n+    starts: t.List[int] = []\n+\n+    def visit_scope(children: t.Iterable[nodes.Node]) -> None:\n+        # Once shadowed, the input cannot become visible again in this scope.\n+        for child in children:\n+            visit(child)\n+            if isinstance(child, (nodes.Assign, nodes.AssignBlock)) and _binds_name(\n+                child.target, old\n+            ):\n+                break\n+\n+    def visit(node: nodes.Node) -> None:\n+        if isinstance(node, nodes.Name):\n+            if node.ctx == \"load\" and isinstance(node.name, _LocatedName):\n+                starts.append(node.name.start)\n+        elif isinstance(node, nodes.For):\n+            visit(node.iter)\n+            if not _binds_name(node.target, old):\n+                if node.test is not None:\n+                    visit(node.test)\n+                if old != \"loop\":\n+                    visit_scope(node.body)\n+            visit_scope(node.else_)\n+        elif isinstance(node, nodes.With):\n+            visit_scope(node.values)\n+            if not any(_binds_name(target, old) for target in node.targets):\n+                visit_scope(node.body)\n+        elif isinstance(node, (nodes.Macro, nodes.CallBlock)):\n+            if isinstance(node, nodes.CallBlock):\n+                visit(node.call)\n+            if not any(arg.name == old for arg in node.args):\n+                visit_scope(node.defaults)\n+                if old not in (\"caller\", \"kwargs\", \"varargs\"):\n+                    visit_scope(node.body)\n+        else:\n+            visit_scope(node.iter_child_nodes())\n+\n+    visit(tree)\n+    return [[start, start + len(old), new] for start in sorted(starts)]\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:12:50+00:00",
+  "id": "jinja2-3",
+  "job": "jinja2",
+  "prompt": "0e6c04cc4944ba3642c9ea86fddbfb83934b0327ffd63b4f01c573af01424745",
+  "seconds": 110.286,
+  "started": "2026-12-26T05:11:00+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 11,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 262284,
+    "input_tokens": 280961,
+    "output_tokens": 3466,
+    "reasoning_output_tokens": 916
+  }
+}
