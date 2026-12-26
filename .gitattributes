@@ -22,3 +22,8 @@ studies/savepoints/client-observations.json linguist-generated=true
 studies/savepoints/controls.json linguist-generated=true
 studies/savepoints/parents.json linguist-generated=true
 studies/savepoints/index.html linguist-generated=true
+
+studies/refactors/records/** linguist-generated=true
+studies/refactors/parents.json linguist-generated=true
+studies/refactors/index.html linguist-generated=true
+studies/refactors/licenses/** whitespace=-blank-at-eol,-space-before-tab
