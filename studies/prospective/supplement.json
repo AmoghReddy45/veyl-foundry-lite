@@ -1,0 +1,12 @@
+{
+  "files": {
+    "challenge-controls.json": "b31adcaf619a5aa345cc9633b66832f92170a718a9747c02c5a2999ea6543672",
+    "challenge.json": "8c2fee2f3c0565553ad3c5f8857767256af270f30ac3b77ad12403c31d5d5e9f",
+    "challenge.py": "27c27ebfe5ceb10829e7fb6a09b591dac0e705eb5536e0b19f6e1d676d215c5e",
+    "measure.py": "722be8512371972d74889692d79dcbcb94f2fec7e60cc94ef0331c9976e1c5c1",
+    "reference-check.json": "e78b595e1bf671cc5b83f418e3b5f79b9a72f38c1f1cbf6b2a96d1fb4d3b0291",
+    "reference_check.py": "9dc2e7e1cf4fc5f39dace6b0bb3827782178ef7fe1b6e483319695f11e4f41b1"
+  },
+  "phase": "During collection, before applying or scoring any submitted diff",
+  "scope": "One additional API example per workflow with literal expectations, a separate reference diagnostic and the live measurement harness. Report separately, with no effect on the original endpoints or draw."
+}
