@@ -1,0 +1,62 @@
+{
+  "after": {
+    "result": [
+      [
+        {
+          "items": [
+            {
+              "ports": [
+                7
+              ]
+            },
+            {
+              "ports": [
+                7
+              ]
+            }
+          ],
+          "offset": 0
+        },
+        {
+          "items": [
+            {},
+            {}
+          ],
+          "offset": 2
+        }
+      ],
+      false
+    ]
+  },
+  "before": {
+    "result": [
+      [
+        {
+          "items": [
+            {
+              "ports": [
+                7
+              ]
+            },
+            {
+              "ports": [
+                7
+              ]
+            }
+          ],
+          "offset": 0
+        },
+        {
+          "items": [
+            {},
+            {}
+          ],
+          "offset": 2
+        }
+      ],
+      true
+    ]
+  },
+  "grid": "66c86784531752e66fe590067f05f34addd110046c720d61e0471406ddd77928",
+  "unchanged_cases": 120
+}

@@ -1,0 +1,86 @@
+{
+  "requests": {
+    "repo": "psf/requests",
+    "tag": "v2.32.5",
+    "sha": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+    "src": "src",
+    "package": "requests"
+  },
+  "werkzeug": {
+    "repo": "pallets/werkzeug",
+    "tag": "3.1.3",
+    "sha": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+    "src": "src",
+    "package": "werkzeug"
+  },
+  "markdown_it": {
+    "repo": "executablebooks/markdown-it-py",
+    "tag": "v3.0.0",
+    "sha": "bee6d1953be75717a3f2f6a917da6f464bed421d",
+    "src": ".",
+    "package": "markdown_it"
+  },
+  "yaml": {
+    "repo": "yaml/pyyaml",
+    "tag": "6.0.2",
+    "sha": "41309b0bcb4559edb1d691d47199035ef539d785",
+    "src": "lib",
+    "package": "yaml"
+  },
+  "jmespath": {
+    "repo": "jmespath/jmespath.py",
+    "tag": "1.0.1",
+    "sha": "e600d11e5d4e90b0d7f67882756fffc90a52eb36",
+    "src": ".",
+    "package": "jmespath"
+  },
+  "tomlkit": {
+    "repo": "python-poetry/tomlkit",
+    "tag": "0.13.2",
+    "sha": "e6e5d3803ba2942c5e19e3c083d289009c27338c",
+    "src": ".",
+    "package": "tomlkit"
+  },
+  "tinydb": {
+    "repo": "msiemens/tinydb",
+    "tag": "v4.8.2",
+    "sha": "10644a0e07ad180c5b756aba272ee6b0dbd12df8",
+    "src": ".",
+    "package": "tinydb"
+  },
+  "networkx": {
+    "repo": "networkx/networkx",
+    "tag": "networkx-3.4.2",
+    "sha": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+    "src": ".",
+    "package": "networkx"
+  },
+  "more_itertools": {
+    "repo": "more-itertools/more-itertools",
+    "tag": "v10.7.0",
+    "sha": "28ab73678adc39eacc2610bd67c1c4a37def6c28",
+    "src": ".",
+    "package": "more_itertools"
+  },
+  "pygments": {
+    "repo": "pygments/pygments",
+    "tag": "2.19.2",
+    "sha": "cfca62e6e95136e48a255e8cbffb0bbe1d98456c",
+    "src": ".",
+    "package": "pygments"
+  },
+  "sqlparse": {
+    "repo": "andialbrecht/sqlparse",
+    "tag": "0.5.3",
+    "sha": "ec0af5bf6345750d84274bc5c857d4a75b88619b",
+    "src": ".",
+    "package": "sqlparse"
+  },
+  "semver": {
+    "repo": "python-semver/python-semver",
+    "tag": "3.0.4",
+    "sha": "6adf8765f6e21910f1f0c13151ce84f32f8d431d",
+    "src": "src",
+    "package": "semver"
+  }
+}
