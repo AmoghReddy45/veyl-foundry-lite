@@ -1,0 +1,174 @@
+{
+  "changes": {
+    "src/dotenv/__init__.py": [
+      [
+        2,
+        2,
+        [
+          "from . import parser\n"
+        ]
+      ],
+      [
+        4,
+        4,
+        [
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Rename the first definition of old and references to that definition.\"\"\"\n",
+          "    edits = parser.plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        parts.append(source[cursor:start])\n",
+          "        parts.append(replacement)\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return ''.join(parts)\n"
+        ]
+      ],
+      [
+        44,
+        44,
+        [
+          "           'rename_symbol',\n"
+        ]
+      ]
+    ],
+    "src/dotenv/parser.py": [
+      [
+        2,
+        3,
+        [
+          "from io import StringIO\n",
+          "from typing import (IO, Any, Iterator, List, Match, NamedTuple, Optional,\n"
+        ]
+      ],
+      [
+        4,
+        4,
+        [
+          "\n",
+          "from .variables import _posix_variable\n"
+        ]
+      ],
+      [
+        135,
+        135,
+        [
+          "    return _parse_binding(reader)[0]\n",
+          "\n",
+          "\n",
+          "def _parse_binding(reader: Reader) -> Tuple[Binding, int, int, int]:\n",
+          "    \"\"\"Return the binding, key start and raw value bounds, excluding quotes.\"\"\"\n"
+        ]
+      ],
+      [
+        136,
+        136,
+        [
+          "    key_start = value_start = value_end = reader.position.chars\n"
+        ]
+      ],
+      [
+        144,
+        145,
+        [
+          "            ), key_start, value_start, value_end\n"
+        ]
+      ],
+      [
+        146,
+        146,
+        [
+          "        key_start = reader.position.chars + int(reader.peek(1) == \"'\")\n"
+        ]
+      ],
+      [
+        148,
+        148,
+        [
+          "        value: Optional[str]\n"
+        ]
+      ],
+      [
+        150,
+        151,
+        [
+          "            quoted = reader.peek(1) in (\"'\", '\"')\n",
+          "            value_start = reader.position.chars + int(quoted)\n",
+          "            value = parse_value(reader)\n",
+          "            # Quoted escapes can shrink the decoded value. For unquoted\n",
+          "            # values the parser only strips a suffix (whitespace and comment).\n",
+          "            value_end = reader.position.chars - 1 if quoted else value_start + len(value)\n"
+        ]
+      ],
+      [
+        160,
+        161,
+        [
+          "        ), key_start, value_start, value_end\n"
+        ]
+      ],
+      [
+        168,
+        169,
+        [
+          "        ), key_start, value_start, value_end\n"
+        ]
+      ],
+      [
+        175,
+        175,
+        [
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> List[List[Any]]:\n",
+          "    \"\"\"Plan original-string edits for the first definition of old and its uses.\"\"\"\n",
+          "    reader = Reader(StringIO(source))\n",
+          "    edits: List[List[Any]] = []\n",
+          "    while reader.has_next():\n",
+          "        binding, key_start, start, end = _parse_binding(reader)\n",
+          "        if binding.error:\n",
+          "            continue\n",
+          "\n",
+          "        # The RHS still sees the previous definition. Escapes never encode\n",
+          "        # expansion delimiters or identifier characters, so scan raw text.\n",
+          "        if edits:\n",
+          "            for match in _posix_variable.finditer(source, start, end):\n",
+          "                if match[\"name\"] == old:\n",
+          "                    edits.append([match.start(\"name\"), match.end(\"name\"), new])\n",
+          "\n",
+          "        if binding.key == old:\n",
+          "            if edits:\n",
+          "                break\n",
+          "            edits.append([key_start, key_start + len(old), new])\n",
+          "    return edits\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/dotenv/__init__.py\n+++ b/src/dotenv/__init__.py\n@@ -1,7 +1,24 @@\n from typing import Any, Optional\n \n+from . import parser\n from .main import (dotenv_values, find_dotenv, get_key, load_dotenv, set_key,\n                    unset_key)\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Rename the first definition of old and references to that definition.\"\"\"\n+    edits = parser.plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        parts.append(source[cursor:start])\n+        parts.append(replacement)\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return ''.join(parts)\n \n \n def load_ipython_extension(ipython: Any) -> None:\n@@ -42,6 +59,7 @@\n __all__ = ['get_cli_string',\n            'load_dotenv',\n            'dotenv_values',\n+           'rename_symbol',\n            'get_key',\n            'set_key',\n            'unset_key',\n--- a/src/dotenv/parser.py\n+++ b/src/dotenv/parser.py\n@@ -1,7 +1,10 @@\n import codecs\n import re\n-from typing import (IO, Iterator, Match, NamedTuple, Optional,  # noqa:F401\n+from io import StringIO\n+from typing import (IO, Any, Iterator, List, Match, NamedTuple, Optional,\n                     Pattern, Sequence, Tuple)\n+\n+from .variables import _posix_variable\n \n \n def make_regex(string: str, extra_flags: int = 0) -> Pattern[str]:\n@@ -133,7 +136,13 @@\n \n \n def parse_binding(reader: Reader) -> Binding:\n+    return _parse_binding(reader)[0]\n+\n+\n+def _parse_binding(reader: Reader) -> Tuple[Binding, int, int, int]:\n+    \"\"\"Return the binding, key start and raw value bounds, excluding quotes.\"\"\"\n     reader.set_mark()\n+    key_start = value_start = value_end = reader.position.chars\n     try:\n         reader.read_regex(_multiline_whitespace)\n         if not reader.has_next():\n@@ -142,13 +151,20 @@\n                 value=None,\n                 original=reader.get_marked(),\n                 error=False,\n-            )\n+            ), key_start, value_start, value_end\n         reader.read_regex(_export)\n+        key_start = reader.position.chars + int(reader.peek(1) == \"'\")\n         key = parse_key(reader)\n         reader.read_regex(_whitespace)\n+        value: Optional[str]\n         if reader.peek(1) == \"=\":\n             reader.read_regex(_equal_sign)\n-            value: Optional[str] = parse_value(reader)\n+            quoted = reader.peek(1) in (\"'\", '\"')\n+            value_start = reader.position.chars + int(quoted)\n+            value = parse_value(reader)\n+            # Quoted escapes can shrink the decoded value. For unquoted\n+            # values the parser only strips a suffix (whitespace and comment).\n+            value_end = reader.position.chars - 1 if quoted else value_start + len(value)\n         else:\n             value = None\n         reader.read_regex(_comment)\n@@ -158,7 +174,7 @@\n             value=value,\n             original=reader.get_marked(),\n             error=False,\n-        )\n+        ), key_start, value_start, value_end\n     except Error:\n         reader.read_regex(_rest_of_line)\n         return Binding(\n@@ -166,10 +182,33 @@\n             value=None,\n             original=reader.get_marked(),\n             error=True,\n-        )\n+        ), key_start, value_start, value_end\n \n \n def parse_stream(stream: IO[str]) -> Iterator[Binding]:\n     reader = Reader(stream)\n     while reader.has_next():\n         yield parse_binding(reader)\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> List[List[Any]]:\n+    \"\"\"Plan original-string edits for the first definition of old and its uses.\"\"\"\n+    reader = Reader(StringIO(source))\n+    edits: List[List[Any]] = []\n+    while reader.has_next():\n+        binding, key_start, start, end = _parse_binding(reader)\n+        if binding.error:\n+            continue\n+\n+        # The RHS still sees the previous definition. Escapes never encode\n+        # expansion delimiters or identifier characters, so scan raw text.\n+        if edits:\n+            for match in _posix_variable.finditer(source, start, end):\n+                if match[\"name\"] == old:\n+                    edits.append([match.start(\"name\"), match.end(\"name\"), new])\n+\n+        if binding.key == old:\n+            if edits:\n+                break\n+            edits.append([key_start, key_start + len(old), new])\n+    return edits\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:02:40+00:00",
+  "id": "dotenv-1",
+  "job": "dotenv",
+  "prompt": "631503779f6c5a764d6d23f56ad14992a574518419f514ae0a2789842d0d0cf7",
+  "seconds": 56.111,
+  "started": "2026-12-26T05:01:44+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 3
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 93203,
+    "input_tokens": 103014,
+    "output_tokens": 1963,
+    "reasoning_output_tokens": 221
+  }
+}

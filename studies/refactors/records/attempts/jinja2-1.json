@@ -1,0 +1,226 @@
+{
+  "changes": {
+    "src/jinja2/__init__.py": [
+      [
+        38,
+        38,
+        [
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Rename free reads of old while preserving all other template text.\"\"\"\n",
+          "    from .parser import plan_rename\n",
+          "\n",
+          "    edits = plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        parts.append(source[cursor:start])\n",
+          "        parts.append(replacement)\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return \"\".join(parts)\n"
+        ]
+      ]
+    ],
+    "src/jinja2/lexer.py": [
+      [
+        682,
+        682,
+        [
+          "        yield from self._tokeniter(source, name, filename, state)\n",
+          "\n",
+          "    def _tokeniter(\n",
+          "        self,\n",
+          "        source: str,\n",
+          "        name: t.Optional[str],\n",
+          "        filename: t.Optional[str],\n",
+          "        state: t.Optional[str],\n",
+          "        mark_name: t.Optional[t.Callable[[str, int], str]] = None,\n",
+          "    ) -> t.Iterator[t.Tuple[int, str, str]]:\n",
+          "        \"\"\"Optionally mark identifiers with their normalized source offsets.\"\"\"\n"
+        ]
+      ],
+      [
+        814,
+        814,
+        [
+          "                    if tokens == TOKEN_NAME and mark_name is not None:\n",
+          "                        data = mark_name(data, pos)\n",
+          "\n"
+        ]
+      ]
+    ],
+    "src/jinja2/parser.py": [
+      [
+        4,
+        4,
+        [
+          "from bisect import bisect_left\n"
+        ]
+      ],
+      [
+        10,
+        10,
+        [
+          "from .lexer import newline_re\n",
+          "from .lexer import TokenStream\n",
+          "from .visitor import NodeVisitor\n"
+        ]
+      ],
+      [
+        59,
+        59,
+        [
+          "        *,\n",
+          "        _stream: t.Optional[TokenStream] = None,\n"
+        ]
+      ],
+      [
+        61,
+        62,
+        [
+          "        if _stream is None:\n",
+          "            _stream = environment._tokenize(source, name, filename, state)\n",
+          "        self.stream = _stream\n"
+        ]
+      ],
+      [
+        1049,
+        1049,
+        [
+          "\n",
+          "\n",
+          "class _LocatedName(str):\n",
+          "    \"\"\"A name token whose position survives lookahead and AST construction.\"\"\"\n",
+          "\n",
+          "    start: int\n",
+          "\n",
+          "\n",
+          "class _FreeReads(NodeVisitor):\n",
+          "    def __init__(self, old: str) -> None:\n",
+          "        self.old = old\n",
+          "        self.bound = False\n",
+          "        self.starts: t.List[int] = []\n",
+          "\n",
+          "    def visit_Name(self, node: nodes.Name) -> None:\n",
+          "        if node.name != self.old:\n",
+          "            return\n",
+          "\n",
+          "        if node.ctx != \"load\":\n",
+          "            self.bound = True\n",
+          "        elif not self.bound and isinstance(node.name, _LocatedName):\n",
+          "            self.starts.append(node.name.start)\n",
+          "\n",
+          "    def visit_NSRef(self, node: nodes.NSRef) -> None:\n",
+          "        # Assigning a namespace attribute reads the namespace itself.\n",
+          "        if not self.bound and isinstance(node.name, _LocatedName):\n",
+          "            self.starts.append(node.name.start)\n",
+          "\n",
+          "    def visit_Assign(self, node: nodes.Assign) -> None:\n",
+          "        self.visit(node.node)\n",
+          "        self.visit(node.target)\n",
+          "\n",
+          "    def visit_For(self, node: nodes.For) -> None:\n",
+          "        self.visit(node.iter)\n",
+          "        outer = self.bound\n",
+          "        self.visit(node.target)\n",
+          "        if node.test is not None:\n",
+          "            self.visit(node.test)\n",
+          "        if self.old != \"loop\":\n",
+          "            for child in node.body:\n",
+          "                self.visit(child)\n",
+          "        self.bound = outer\n",
+          "        for child in node.else_:\n",
+          "            self.visit(child)\n",
+          "        self.bound = outer\n",
+          "\n",
+          "    def visit_With(self, node: nodes.With) -> None:\n",
+          "        for value in node.values:\n",
+          "            self.visit(value)\n",
+          "        outer = self.bound\n",
+          "        for target in node.targets:\n",
+          "            self.visit(target)\n",
+          "        for child in node.body:\n",
+          "            self.visit(child)\n",
+          "        self.bound = outer\n",
+          "\n",
+          "    def visit_Scope(self, node: nodes.Node) -> None:\n",
+          "        outer = self.bound\n",
+          "        self.generic_visit(node)\n",
+          "        self.bound = outer\n",
+          "\n",
+          "    # Macro arguments precede defaults and body in AST field order.\n",
+          "    visit_Macro = visit_Scope\n",
+          "    visit_CallBlock = visit_Scope\n",
+          "    visit_FilterBlock = visit_Scope\n",
+          "    visit_Block = visit_Scope\n",
+          "\n",
+          "    def visit_AssignBlock(self, node: nodes.AssignBlock) -> None:\n",
+          "        outer = self.bound\n",
+          "        for child in node.body:\n",
+          "            self.visit(child)\n",
+          "        if node.filter is not None:\n",
+          "            self.visit(node.filter)\n",
+          "        self.bound = outer\n",
+          "        self.visit(node.target)\n",
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> t.List[t.List[t.Any]]:\n",
+          "    \"\"\"Return [start, end, replacement] edits for free reads of old.\n",
+          "\n",
+          "    Offsets are character indices in the original source, with exclusive ends.\n",
+          "    \"\"\"\n",
+          "    from .environment import Environment\n",
+          "\n",
+          "    # Each CRLF loses one character during lexing. Record the position of\n",
+          "    # each such newline in the normalized text, before whitespace control.\n",
+          "    crlf: t.List[int] = []\n",
+          "    for match in newline_re.finditer(source):\n",
+          "        if match.group() == \"\\r\\n\":\n",
+          "            crlf.append(match.start() - len(crlf))\n",
+          "\n",
+          "    def mark_name(value: str, pos: int) -> str:\n",
+          "        if value != old:\n",
+          "            return value\n",
+          "        name = _LocatedName(value)\n",
+          "        name.start = pos + bisect_left(crlf, pos)\n",
+          "        return name\n",
+          "\n",
+          "    env = Environment()\n",
+          "    lexer = env.lexer\n",
+          "    tokens = lexer._tokeniter(source, None, None, None, mark_name)\n",
+          "    stream = TokenStream(lexer.wrap(tokens), None, None)\n",
+          "    tree = Parser(env, source, _stream=stream).parse()\n",
+          "    reads = _FreeReads(old)\n",
+          "    reads.visit(tree)\n",
+          "    # AST traversal can differ from source order, e.g. conditional expressions.\n",
+          "    return [[start, start + len(old), new] for start in sorted(reads.starts)]\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/jinja2/__init__.py\n+++ b/src/jinja2/__init__.py\n@@ -36,3 +36,21 @@\n from .utils import select_autoescape as select_autoescape\n \n __version__ = \"3.1.6\"\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Rename free reads of old while preserving all other template text.\"\"\"\n+    from .parser import plan_rename\n+\n+    edits = plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        parts.append(source[cursor:start])\n+        parts.append(replacement)\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return \"\".join(parts)\n--- a/src/jinja2/lexer.py\n+++ b/src/jinja2/lexer.py\n@@ -680,6 +680,17 @@\n             Only ``\\\\n``, ``\\\\r\\\\n`` and ``\\\\r`` are treated as line\n             breaks.\n         \"\"\"\n+        yield from self._tokeniter(source, name, filename, state)\n+\n+    def _tokeniter(\n+        self,\n+        source: str,\n+        name: t.Optional[str],\n+        filename: t.Optional[str],\n+        state: t.Optional[str],\n+        mark_name: t.Optional[t.Callable[[str, int], str]] = None,\n+    ) -> t.Iterator[t.Tuple[int, str, str]]:\n+        \"\"\"Optionally mark identifiers with their normalized source offsets.\"\"\"\n         lines = newline_re.split(source)[::2]\n \n         if not self.keep_trailing_newline and lines[-1] == \"\":\n@@ -812,6 +823,9 @@\n                                 )\n \n                     # yield items\n+                    if tokens == TOKEN_NAME and mark_name is not None:\n+                        data = mark_name(data, pos)\n+\n                     if data or tokens not in ignore_if_empty:\n                         yield lineno, tokens, data\n \n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -2,12 +2,16 @@\n \n import typing\n import typing as t\n+from bisect import bisect_left\n \n from . import nodes\n from .exceptions import TemplateAssertionError\n from .exceptions import TemplateSyntaxError\n from .lexer import describe_token\n from .lexer import describe_token_expr\n+from .lexer import newline_re\n+from .lexer import TokenStream\n+from .visitor import NodeVisitor\n \n if t.TYPE_CHECKING:\n     import typing_extensions as te\n@@ -57,9 +61,13 @@\n         name: t.Optional[str] = None,\n         filename: t.Optional[str] = None,\n         state: t.Optional[str] = None,\n+        *,\n+        _stream: t.Optional[TokenStream] = None,\n     ) -> None:\n         self.environment = environment\n-        self.stream = environment._tokenize(source, name, filename, state)\n+        if _stream is None:\n+            _stream = environment._tokenize(source, name, filename, state)\n+        self.stream = _stream\n         self.name = name\n         self.filename = filename\n         self.closed = False\n@@ -1047,3 +1055,110 @@\n         result = nodes.Template(self.subparse(), lineno=1)\n         result.set_environment(self.environment)\n         return result\n+\n+\n+class _LocatedName(str):\n+    \"\"\"A name token whose position survives lookahead and AST construction.\"\"\"\n+\n+    start: int\n+\n+\n+class _FreeReads(NodeVisitor):\n+    def __init__(self, old: str) -> None:\n+        self.old = old\n+        self.bound = False\n+        self.starts: t.List[int] = []\n+\n+    def visit_Name(self, node: nodes.Name) -> None:\n+        if node.name != self.old:\n+            return\n+\n+        if node.ctx != \"load\":\n+            self.bound = True\n+        elif not self.bound and isinstance(node.name, _LocatedName):\n+            self.starts.append(node.name.start)\n+\n+    def visit_NSRef(self, node: nodes.NSRef) -> None:\n+        # Assigning a namespace attribute reads the namespace itself.\n+        if not self.bound and isinstance(node.name, _LocatedName):\n+            self.starts.append(node.name.start)\n+\n+    def visit_Assign(self, node: nodes.Assign) -> None:\n+        self.visit(node.node)\n+        self.visit(node.target)\n+\n+    def visit_For(self, node: nodes.For) -> None:\n+        self.visit(node.iter)\n+        outer = self.bound\n+        self.visit(node.target)\n+        if node.test is not None:\n+            self.visit(node.test)\n+        if self.old != \"loop\":\n+            for child in node.body:\n+                self.visit(child)\n+        self.bound = outer\n+        for child in node.else_:\n+            self.visit(child)\n+        self.bound = outer\n+\n+    def visit_With(self, node: nodes.With) -> None:\n+        for value in node.values:\n+            self.visit(value)\n+        outer = self.bound\n+        for target in node.targets:\n+            self.visit(target)\n+        for child in node.body:\n+            self.visit(child)\n+        self.bound = outer\n+\n+    def visit_Scope(self, node: nodes.Node) -> None:\n+        outer = self.bound\n+        self.generic_visit(node)\n+        self.bound = outer\n+\n+    # Macro arguments precede defaults and body in AST field order.\n+    visit_Macro = visit_Scope\n+    visit_CallBlock = visit_Scope\n+    visit_FilterBlock = visit_Scope\n+    visit_Block = visit_Scope\n+\n+    def visit_AssignBlock(self, node: nodes.AssignBlock) -> None:\n+        outer = self.bound\n+        for child in node.body:\n+            self.visit(child)\n+        if node.filter is not None:\n+            self.visit(node.filter)\n+        self.bound = outer\n+        self.visit(node.target)\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> t.List[t.List[t.Any]]:\n+    \"\"\"Return [start, end, replacement] edits for free reads of old.\n+\n+    Offsets are character indices in the original source, with exclusive ends.\n+    \"\"\"\n+    from .environment import Environment\n+\n+    # Each CRLF loses one character during lexing. Record the position of\n+    # each such newline in the normalized text, before whitespace control.\n+    crlf: t.List[int] = []\n+    for match in newline_re.finditer(source):\n+        if match.group() == \"\\r\\n\":\n+            crlf.append(match.start() - len(crlf))\n+\n+    def mark_name(value: str, pos: int) -> str:\n+        if value != old:\n+            return value\n+        name = _LocatedName(value)\n+        name.start = pos + bisect_left(crlf, pos)\n+        return name\n+\n+    env = Environment()\n+    lexer = env.lexer\n+    tokens = lexer._tokeniter(source, None, None, None, mark_name)\n+    stream = TokenStream(lexer.wrap(tokens), None, None)\n+    tree = Parser(env, source, _stream=stream).parse()\n+    reads = _FreeReads(old)\n+    reads.visit(tree)\n+    # AST traversal can differ from source order, e.g. conditional expressions.\n+    return [[start, start + len(old), new] for start in sorted(reads.starts)]\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:04:52+00:00",
+  "id": "jinja2-1",
+  "job": "jinja2",
+  "prompt": "0e6c04cc4944ba3642c9ea86fddbfb83934b0327ffd63b4f01c573af01424745",
+  "seconds": 101.438,
+  "started": "2026-12-26T05:03:10+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 10,
+    "file_change": 3
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 287047,
+    "input_tokens": 306285,
+    "output_tokens": 3532,
+    "reasoning_output_tokens": 538
+  }
+}

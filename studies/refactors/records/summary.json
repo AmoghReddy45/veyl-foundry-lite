@@ -1,0 +1,2041 @@
+{
+  "analysis": {
+    "lf": {
+      "methods": {
+        "all_six": {
+          "answers": 60,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "coherence": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "disagreement": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "longest": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_1": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_2": {
+          "answers": 20,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 60,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_3": {
+          "answers": 30,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 90,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_4": {
+          "answers": 40,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 120,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_5": {
+          "answers": 50,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 150,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "simple": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "upstream": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        }
+      },
+      "pair": {
+        "baseline": "longest",
+        "by_repository": {
+          "dotenv": 0.0,
+          "jinja2": 0.0,
+          "jmespath": 0.0,
+          "markdown_it": 0.0,
+          "parso": 0.0,
+          "pygments": 0.0,
+          "sqlparse": 0.0,
+          "tinycss2": 0.0,
+          "tomlkit": 0.0,
+          "yaml": 0.0
+        },
+        "candidate": "disagreement",
+        "cases": 30,
+        "inference": {
+          "bootstrap95": null,
+          "labels_to_erase_direction": 0,
+          "losses": 0,
+          "omit_one": [
+            0.0,
+            0.0
+          ],
+          "sign_p": null,
+          "ties": 10,
+          "wins": 0
+        },
+        "labels": {
+          "fail": 0,
+          "pass": 30,
+          "pending": 0
+        },
+        "repositories": 10,
+        "retained_pass_change": 0.0,
+        "strategies": {
+          "disagreement": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          },
+          "longest": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          }
+        },
+        "workflows": 10,
+        "wrong_approval_bounds": [
+          0.0,
+          0.0
+        ],
+        "wrong_approval_reduction": 0.0
+      },
+      "plans": {
+        "dotenv": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jinja2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jmespath": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "markdown_it": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "parso": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "pygments": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sqlparse": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tinycss2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tomlkit": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "yaml": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "switch_criteria_met": false
+    },
+    "primary": {
+      "methods": {
+        "all_six": {
+          "answers": 60,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "coherence": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "disagreement": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "longest": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_1": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_2": {
+          "answers": 20,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 60,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_3": {
+          "answers": 30,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 90,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_4": {
+          "answers": 40,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 120,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_5": {
+          "answers": 50,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 150,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "simple": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "upstream": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        }
+      },
+      "pair": {
+        "baseline": "longest",
+        "by_repository": {
+          "dotenv": 0.0,
+          "jinja2": 0.0,
+          "jmespath": 0.0,
+          "markdown_it": 0.0,
+          "parso": 0.0,
+          "pygments": 0.0,
+          "sqlparse": 0.0,
+          "tinycss2": 0.0,
+          "tomlkit": 0.0,
+          "yaml": 0.0
+        },
+        "candidate": "disagreement",
+        "cases": 30,
+        "inference": {
+          "bootstrap95": null,
+          "labels_to_erase_direction": 0,
+          "losses": 0,
+          "omit_one": [
+            0.0,
+            0.0
+          ],
+          "sign_p": null,
+          "ties": 10,
+          "wins": 0
+        },
+        "labels": {
+          "fail": 0,
+          "pass": 30,
+          "pending": 0
+        },
+        "repositories": 10,
+        "retained_pass_change": 0.0,
+        "strategies": {
+          "disagreement": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          },
+          "longest": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          }
+        },
+        "workflows": 10,
+        "wrong_approval_bounds": [
+          0.0,
+          0.0
+        ],
+        "wrong_approval_reduction": 0.0
+      },
+      "plans": {
+        "dotenv": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jinja2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jmespath": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "markdown_it": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "parso": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "pygments": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sqlparse": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tinycss2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tomlkit": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "yaml": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "switch_criteria_met": false
+    },
+    "projection": {
+      "methods": {
+        "all_six": {
+          "answers": 60,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "coherence": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "disagreement": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "longest": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_1": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_2": {
+          "answers": 20,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 60,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_3": {
+          "answers": 30,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 90,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_4": {
+          "answers": 40,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 120,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_5": {
+          "answers": 50,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 150,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "simple": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "upstream": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        }
+      },
+      "pair": {
+        "baseline": "longest",
+        "by_repository": {
+          "dotenv": 0.0,
+          "jinja2": 0.0,
+          "jmespath": 0.0,
+          "markdown_it": 0.0,
+          "parso": 0.0,
+          "pygments": 0.0,
+          "sqlparse": 0.0,
+          "tinycss2": 0.0,
+          "tomlkit": 0.0,
+          "yaml": 0.0
+        },
+        "candidate": "disagreement",
+        "cases": 30,
+        "inference": {
+          "bootstrap95": null,
+          "labels_to_erase_direction": 0,
+          "losses": 0,
+          "omit_one": [
+            0.0,
+            0.0
+          ],
+          "sign_p": null,
+          "ties": 10,
+          "wins": 0
+        },
+        "labels": {
+          "fail": 0,
+          "pass": 30,
+          "pending": 0
+        },
+        "repositories": 10,
+        "retained_pass_change": 0.0,
+        "strategies": {
+          "disagreement": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          },
+          "longest": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          }
+        },
+        "workflows": 10,
+        "wrong_approval_bounds": [
+          0.0,
+          0.0
+        ],
+        "wrong_approval_reduction": 0.0
+      },
+      "plans": {
+        "dotenv": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jinja2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jmespath": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "markdown_it": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "parso": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "pygments": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sqlparse": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tinycss2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tomlkit": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "yaml": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "switch_criteria_met": false
+    },
+    "regression": {
+      "methods": {
+        "all_six": {
+          "answers": 60,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "coherence": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "disagreement": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "longest": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_1": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_2": {
+          "answers": 20,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 60,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_3": {
+          "answers": 30,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 90,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_4": {
+          "answers": 40,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 120,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_5": {
+          "answers": 50,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 150,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "simple": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "upstream": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        }
+      },
+      "pair": {
+        "baseline": "longest",
+        "by_repository": {
+          "dotenv": 0.0,
+          "jinja2": 0.0,
+          "jmespath": 0.0,
+          "markdown_it": 0.0,
+          "parso": 0.0,
+          "pygments": 0.0,
+          "sqlparse": 0.0,
+          "tinycss2": 0.0,
+          "tomlkit": 0.0,
+          "yaml": 0.0
+        },
+        "candidate": "disagreement",
+        "cases": 30,
+        "inference": {
+          "bootstrap95": null,
+          "labels_to_erase_direction": 0,
+          "losses": 0,
+          "omit_one": [
+            0.0,
+            0.0
+          ],
+          "sign_p": null,
+          "ties": 10,
+          "wins": 0
+        },
+        "labels": {
+          "fail": 0,
+          "pass": 30,
+          "pending": 0
+        },
+        "repositories": 10,
+        "retained_pass_change": 0.0,
+        "strategies": {
+          "disagreement": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          },
+          "longest": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          }
+        },
+        "workflows": 10,
+        "wrong_approval_bounds": [
+          0.0,
+          0.0
+        ],
+        "wrong_approval_reduction": 0.0
+      },
+      "plans": {
+        "dotenv": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jinja2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jmespath": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "markdown_it": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "parso": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "pygments": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sqlparse": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tinycss2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tomlkit": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "yaml": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "switch_criteria_met": false
+    },
+    "text": {
+      "methods": {
+        "all_six": {
+          "answers": 60,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "coherence": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "disagreement": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "longest": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_1": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_2": {
+          "answers": 20,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 60,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_3": {
+          "answers": 30,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 90,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_4": {
+          "answers": 40,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 120,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_5": {
+          "answers": 50,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 150,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "simple": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "upstream": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        }
+      },
+      "pair": {
+        "baseline": "longest",
+        "by_repository": {
+          "dotenv": 0.0,
+          "jinja2": 0.0,
+          "jmespath": 0.0,
+          "markdown_it": 0.0,
+          "parso": 0.0,
+          "pygments": 0.0,
+          "sqlparse": 0.0,
+          "tinycss2": 0.0,
+          "tomlkit": 0.0,
+          "yaml": 0.0
+        },
+        "candidate": "disagreement",
+        "cases": 30,
+        "inference": {
+          "bootstrap95": null,
+          "labels_to_erase_direction": 0,
+          "losses": 0,
+          "omit_one": [
+            0.0,
+            0.0
+          ],
+          "sign_p": null,
+          "ties": 10,
+          "wins": 0
+        },
+        "labels": {
+          "fail": 0,
+          "pass": 30,
+          "pending": 0
+        },
+        "repositories": 10,
+        "retained_pass_change": 0.0,
+        "strategies": {
+          "disagreement": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          },
+          "longest": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          }
+        },
+        "workflows": 10,
+        "wrong_approval_bounds": [
+          0.0,
+          0.0
+        ],
+        "wrong_approval_reduction": 0.0
+      },
+      "plans": {
+        "dotenv": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jinja2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jmespath": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "markdown_it": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "parso": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "pygments": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sqlparse": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tinycss2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tomlkit": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "yaml": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "switch_criteria_met": false
+    },
+    "unique": {
+      "methods": {
+        "all_six": {
+          "answers": 60,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "coherence": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "disagreement": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 180,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "longest": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_1": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_2": {
+          "answers": 20,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 60,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_3": {
+          "answers": 30,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 90,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_4": {
+          "answers": 40,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 120,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "random_5": {
+          "answers": 50,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 150,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "simple": {
+          "answers": 10,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 30,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "upstream": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "kept": 30.0,
+          "kept_rate": 1.0,
+          "runs": 0,
+          "wrong": 0.0,
+          "wrong_rate": 0.0
+        }
+      },
+      "pair": {
+        "baseline": "longest",
+        "by_repository": {
+          "dotenv": 0.0,
+          "jinja2": 0.0,
+          "jmespath": 0.0,
+          "markdown_it": 0.0,
+          "parso": 0.0,
+          "pygments": 0.0,
+          "sqlparse": 0.0,
+          "tinycss2": 0.0,
+          "tomlkit": 0.0,
+          "yaml": 0.0
+        },
+        "candidate": "disagreement",
+        "cases": 30,
+        "inference": {
+          "bootstrap95": null,
+          "labels_to_erase_direction": 0,
+          "losses": 0,
+          "omit_one": [
+            0.0,
+            0.0
+          ],
+          "sign_p": null,
+          "ties": 10,
+          "wins": 0
+        },
+        "labels": {
+          "fail": 0,
+          "pass": 30,
+          "pending": 0
+        },
+        "repositories": 10,
+        "retained_pass_change": 0.0,
+        "strategies": {
+          "disagreement": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          },
+          "longest": {
+            "kept_on_labeled": 30.0,
+            "wrong_on_labeled": 0.0
+          }
+        },
+        "workflows": 10,
+        "wrong_approval_bounds": [
+          0.0,
+          0.0
+        ],
+        "wrong_approval_reduction": 0.0
+      },
+      "plans": {
+        "dotenv": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jinja2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "jmespath": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "markdown_it": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "parso": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "pygments": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "sqlparse": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tinycss2": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tomlkit": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "yaml": {
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ties": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "switch_criteria_met": false
+    }
+  },
+  "commands": 266,
+  "default": "longest",
+  "different": {},
+  "distinct": 30,
+  "executed": 780,
+  "files": {
+    "2": 19,
+    "3": 8,
+    "4": 3
+  },
+  "gates": {
+    "pass": 30
+  },
+  "human": "pending",
+  "missing_usage": [],
+  "seconds": 2826.709,
+  "status": {
+    "complete": 30
+  },
+  "upstream_tests": 31197,
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 6399139,
+    "input_tokens": 6886769,
+    "output_tokens": 97372,
+    "reasoning_output_tokens": 13659
+  }
+}

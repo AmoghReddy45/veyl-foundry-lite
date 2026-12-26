@@ -1,0 +1,108 @@
+{
+  "changes": {
+    "jmespath/__init__.py": [
+      [
+        12,
+        12,
+        [
+          "\n",
+          "\n",
+          "def rename_symbol(source, old, new):\n",
+          "    \"\"\"Rename direct reads of an input field, preserving all other text.\"\"\"\n",
+          "    edits = parser.plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        parts.append(source[cursor:start])\n",
+          "        parts.append(replacement)\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return ''.join(parts)\n"
+        ]
+      ]
+    ],
+    "jmespath/parser.py": [
+      [
+        500,
+        500,
+        [
+          "class _RenameParser(Parser):\n",
+          "    \"\"\"Keep field positions on a private, uncached syntax tree.\"\"\"\n",
+          "\n",
+          "    def parse(self, expression):\n",
+          "        return self._do_parse(expression)\n",
+          "\n",
+          "    def _token_nud_unquoted_identifier(self, token):\n",
+          "        field = super()._token_nud_unquoted_identifier(token)\n",
+          "        field['start'] = token['start']\n",
+          "        return field\n",
+          "\n",
+          "    def _token_nud_quoted_identifier(self, token):\n",
+          "        field = super()._token_nud_quoted_identifier(token)\n",
+          "        field['start'] = token['start'] + 1\n",
+          "        return field\n",
+          "\n",
+          "\n",
+          "def plan_rename(source, old, new):\n",
+          "    \"\"\"Return [start, end, replacement] edits for direct input field reads.\"\"\"\n",
+          "    edits = []\n",
+          "\n",
+          "    def visit(node):\n",
+          "        \"\"\"Visit a node on the input object and report if it passes it through.\"\"\"\n",
+          "        kind = node['type']\n",
+          "        children = node['children']\n",
+          "        if kind in ('current', 'identity'):\n",
+          "            return True\n",
+          "        if kind == 'field':\n",
+          "            if node['value'] == old:\n",
+          "                start = node['start']\n",
+          "                edits.append([start, start + len(old), new])\n",
+          "        elif kind in ('pipe', 'subexpression'):\n",
+          "            # Once the current object changes, no later step can restore it.\n",
+          "            for child in children:\n",
+          "                if not visit(child):\n",
+          "                    return False\n",
+          "            return True\n",
+          "        elif kind in ('projection', 'value_projection', 'filter_projection',\n",
+          "                      'index_expression', 'flatten'):\n",
+          "            # Only the source is evaluated on the input. Predicates and\n",
+          "            # projected expressions operate on elements.\n",
+          "            visit(children[0])\n",
+          "        elif kind != 'expref':\n",
+          "            # Sibling operands, arguments and constructor values each\n",
+          "            # start on the same object. Expression references use elements.\n",
+          "            for child in children:\n",
+          "                visit(child)\n",
+          "        return False\n",
+          "\n",
+          "    visit(_RenameParser().parse(source).parsed)\n",
+          "    return edits\n",
+          "\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/jmespath/__init__.py\n+++ b/jmespath/__init__.py\n@@ -10,3 +10,18 @@\n \n def search(expression, data, options=None):\n     return parser.Parser().parse(expression).search(data, options=options)\n+\n+\n+def rename_symbol(source, old, new):\n+    \"\"\"Rename direct reads of an input field, preserving all other text.\"\"\"\n+    edits = parser.plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        parts.append(source[cursor:start])\n+        parts.append(replacement)\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return ''.join(parts)\n--- a/jmespath/parser.py\n+++ b/jmespath/parser.py\n@@ -498,6 +498,59 @@\n         cls._CACHE.clear()\n \n \n+class _RenameParser(Parser):\n+    \"\"\"Keep field positions on a private, uncached syntax tree.\"\"\"\n+\n+    def parse(self, expression):\n+        return self._do_parse(expression)\n+\n+    def _token_nud_unquoted_identifier(self, token):\n+        field = super()._token_nud_unquoted_identifier(token)\n+        field['start'] = token['start']\n+        return field\n+\n+    def _token_nud_quoted_identifier(self, token):\n+        field = super()._token_nud_quoted_identifier(token)\n+        field['start'] = token['start'] + 1\n+        return field\n+\n+\n+def plan_rename(source, old, new):\n+    \"\"\"Return [start, end, replacement] edits for direct input field reads.\"\"\"\n+    edits = []\n+\n+    def visit(node):\n+        \"\"\"Visit a node on the input object and report if it passes it through.\"\"\"\n+        kind = node['type']\n+        children = node['children']\n+        if kind in ('current', 'identity'):\n+            return True\n+        if kind == 'field':\n+            if node['value'] == old:\n+                start = node['start']\n+                edits.append([start, start + len(old), new])\n+        elif kind in ('pipe', 'subexpression'):\n+            # Once the current object changes, no later step can restore it.\n+            for child in children:\n+                if not visit(child):\n+                    return False\n+            return True\n+        elif kind in ('projection', 'value_projection', 'filter_projection',\n+                      'index_expression', 'flatten'):\n+            # Only the source is evaluated on the input. Predicates and\n+            # projected expressions operate on elements.\n+            visit(children[0])\n+        elif kind != 'expref':\n+            # Sibling operands, arguments and constructor values each\n+            # start on the same object. Expression references use elements.\n+            for child in children:\n+                visit(child)\n+        return False\n+\n+    visit(_RenameParser().parse(source).parsed)\n+    return edits\n+\n+\n @with_repr_method\n class ParsedResult(object):\n     def __init__(self, expression, parsed):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:01:43+00:00",
+  "id": "jmespath-1",
+  "job": "jmespath",
+  "prompt": "451b999cdda097fe7be4629c126c7616dc1ff3100eede4c4493c26f5f5c1c401",
+  "seconds": 44.081,
+  "started": "2026-12-26T05:00:59+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 108998,
+    "input_tokens": 121379,
+    "output_tokens": 1437,
+    "reasoning_output_tokens": 76
+  }
+}

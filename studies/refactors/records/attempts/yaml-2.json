@@ -1,0 +1,124 @@
+{
+  "changes": {
+    "lib/yaml/__init__.py": [
+      [
+        49,
+        49,
+        [
+          "\n",
+          "def rename_symbol(source, old, new):\n",
+          "    \"\"\"Rename job keys while preserving all other source text.\"\"\"\n",
+          "    from .parser import plan_rename\n",
+          "\n",
+          "    edits = plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "    parts = []\n",
+          "    offset = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        parts.extend((source[offset:start], replacement))\n",
+          "        offset = end\n",
+          "    parts.append(source[offset:])\n",
+          "    return ''.join(parts)\n"
+        ]
+      ]
+    ],
+    "lib/yaml/parser.py": [
+      [
+        61,
+        62,
+        [
+          "__all__ = ['Parser', 'ParserError', 'plan_rename']\n"
+        ]
+      ],
+      [
+        70,
+        70,
+        [
+          "\n",
+          "def _skip_node(events, node):\n",
+          "    # Consume a collection without descending recursively or resolving aliases.\n",
+          "    if isinstance(node, CollectionStartEvent):\n",
+          "        depth = 1\n",
+          "        while depth:\n",
+          "            event = next(events)\n",
+          "            if isinstance(event, CollectionStartEvent):\n",
+          "                depth += 1\n",
+          "            elif isinstance(event, CollectionEndEvent):\n",
+          "                depth -= 1\n",
+          "\n",
+          "def _job_keys(events, node):\n",
+          "    # Sequences are transparent only until the first mapping on each path.\n",
+          "    depth = 0\n",
+          "    while True:\n",
+          "        if isinstance(node, SequenceStartEvent):\n",
+          "            depth += 1\n",
+          "        elif isinstance(node, SequenceEndEvent):\n",
+          "            depth -= 1\n",
+          "        elif isinstance(node, MappingStartEvent):\n",
+          "            for key in events:\n",
+          "                if isinstance(key, MappingEndEvent):\n",
+          "                    break\n",
+          "                yield key\n",
+          "                _skip_node(events, key)\n",
+          "                _skip_node(events, next(events))\n",
+          "        if not depth:\n",
+          "            return\n",
+          "        node = next(events)\n",
+          "\n",
+          "def plan_rename(source, old, new):\n",
+          "    \"\"\"Return source edits for immediate job keys across all documents.\"\"\"\n",
+          "    from . import parse\n",
+          "\n",
+          "    edits = []\n",
+          "    events = parse(source)\n",
+          "    for event in events:\n",
+          "        if not isinstance(event, DocumentStartEvent):\n",
+          "            continue\n",
+          "        root = next(events)\n",
+          "        if not isinstance(root, MappingStartEvent):\n",
+          "            _skip_node(events, root)\n",
+          "            continue\n",
+          "        for key in events:\n",
+          "            if isinstance(key, MappingEndEvent):\n",
+          "                break\n",
+          "            _skip_node(events, key)\n",
+          "            value = next(events)\n",
+          "            if not (isinstance(key, ScalarEvent) and key.value == 'jobs'):\n",
+          "                _skip_node(events, value)\n",
+          "                continue\n",
+          "            for job in _job_keys(events, value):\n",
+          "                if (isinstance(job, ScalarEvent) and job.value == old\n",
+          "                        and job.style in (None, \"'\", '\"')):\n",
+          "                    # The start mark can include tags and anchors. Count back\n",
+          "                    # from the end of the unescaped identifier instead.\n",
+          "                    end = job.end_mark.index\n",
+          "                    if job.style:\n",
+          "                        end -= 1\n",
+          "                    edits.append([end - len(old), end, new])\n",
+          "    return edits\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/lib/yaml/__init__.py\n+++ b/lib/yaml/__init__.py\n@@ -47,6 +47,21 @@\n             yield loader.get_event()\n     finally:\n         loader.dispose()\n+\n+def rename_symbol(source, old, new):\n+    \"\"\"Rename job keys while preserving all other source text.\"\"\"\n+    from .parser import plan_rename\n+\n+    edits = plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+    parts = []\n+    offset = 0\n+    for start, end, replacement in edits:\n+        parts.extend((source[offset:start], replacement))\n+        offset = end\n+    parts.append(source[offset:])\n+    return ''.join(parts)\n \n def compose(stream, Loader=Loader):\n     \"\"\"\n--- a/lib/yaml/parser.py\n+++ b/lib/yaml/parser.py\n@@ -59,7 +59,7 @@\n # flow_sequence_entry: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START KEY }\n # flow_mapping_entry: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START KEY }\n \n-__all__ = ['Parser', 'ParserError']\n+__all__ = ['Parser', 'ParserError', 'plan_rename']\n \n from .error import MarkedYAMLError\n from .tokens import *\n@@ -68,6 +68,68 @@\n \n class ParserError(MarkedYAMLError):\n     pass\n+\n+def _skip_node(events, node):\n+    # Consume a collection without descending recursively or resolving aliases.\n+    if isinstance(node, CollectionStartEvent):\n+        depth = 1\n+        while depth:\n+            event = next(events)\n+            if isinstance(event, CollectionStartEvent):\n+                depth += 1\n+            elif isinstance(event, CollectionEndEvent):\n+                depth -= 1\n+\n+def _job_keys(events, node):\n+    # Sequences are transparent only until the first mapping on each path.\n+    depth = 0\n+    while True:\n+        if isinstance(node, SequenceStartEvent):\n+            depth += 1\n+        elif isinstance(node, SequenceEndEvent):\n+            depth -= 1\n+        elif isinstance(node, MappingStartEvent):\n+            for key in events:\n+                if isinstance(key, MappingEndEvent):\n+                    break\n+                yield key\n+                _skip_node(events, key)\n+                _skip_node(events, next(events))\n+        if not depth:\n+            return\n+        node = next(events)\n+\n+def plan_rename(source, old, new):\n+    \"\"\"Return source edits for immediate job keys across all documents.\"\"\"\n+    from . import parse\n+\n+    edits = []\n+    events = parse(source)\n+    for event in events:\n+        if not isinstance(event, DocumentStartEvent):\n+            continue\n+        root = next(events)\n+        if not isinstance(root, MappingStartEvent):\n+            _skip_node(events, root)\n+            continue\n+        for key in events:\n+            if isinstance(key, MappingEndEvent):\n+                break\n+            _skip_node(events, key)\n+            value = next(events)\n+            if not (isinstance(key, ScalarEvent) and key.value == 'jobs'):\n+                _skip_node(events, value)\n+                continue\n+            for job in _job_keys(events, value):\n+                if (isinstance(job, ScalarEvent) and job.value == old\n+                        and job.style in (None, \"'\", '\"')):\n+                    # The start mark can include tags and anchors. Count back\n+                    # from the end of the unescaped identifier instead.\n+                    end = job.end_mark.index\n+                    if job.style:\n+                        end -= 1\n+                    edits.append([end - len(old), end, new])\n+    return edits\n \n class Parser:\n     # Since writing a recursive-descendant parser is a straightforward task, we\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:06:39+00:00",
+  "id": "yaml-2",
+  "job": "yaml",
+  "prompt": "8900094f385aed285e0050b9d67f0acf80cb8e4929c1fa5f21d96a971d19bf91",
+  "seconds": 48.881,
+  "started": "2026-12-26T05:05:50+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 78957,
+    "input_tokens": 88725,
+    "output_tokens": 1627,
+    "reasoning_output_tokens": 183
+  }
+}

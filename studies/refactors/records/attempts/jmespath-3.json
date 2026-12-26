@@ -1,0 +1,132 @@
+{
+  "changes": {
+    "jmespath/__init__.py": [
+      [
+        12,
+        12,
+        [
+          "\n",
+          "\n",
+          "def rename_symbol(source, old, new):\n",
+          "    \"\"\"Rename reads of an input field while preserving the original text.\"\"\"\n",
+          "    edits = parser.plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        parts.extend((source[cursor:start], replacement))\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return ''.join(parts)\n"
+        ]
+      ]
+    ],
+    "jmespath/parser.py": [
+      [
+        139,
+        140,
+        [
+          "    def _field(self, token):\n"
+        ]
+      ],
+      [
+        142,
+        142,
+        [
+          "    def _token_nud_unquoted_identifier(self, token):\n",
+          "        return self._field(token)\n",
+          "\n"
+        ]
+      ],
+      [
+        143,
+        144,
+        []
+      ],
+      [
+        151,
+        152,
+        [
+          "        return self._field(token)\n"
+        ]
+      ],
+      [
+        500,
+        500,
+        [
+          "class _RenameParser(Parser):\n",
+          "    def _field(self, token):\n",
+          "        field = super()._field(token)\n",
+          "        start = token['start']\n",
+          "        if token['type'] == 'quoted_identifier':\n",
+          "            start += 1\n",
+          "        field['start'] = start\n",
+          "        return field\n",
+          "\n",
+          "\n",
+          "def plan_rename(source, old, new):\n",
+          "    \"\"\"Return [start, end, replacement] edits for reads of old on the input.\"\"\"\n",
+          "    # Keep source positions private to this parse, outside the shared cache.\n",
+          "    tree = _RenameParser()._do_parse(source).parsed\n",
+          "    edits = []\n",
+          "\n",
+          "    def visit(node):\n",
+          "        \"\"\"Visit reads on the root and report whether the result is the root.\"\"\"\n",
+          "        kind = node['type']\n",
+          "        children = node['children']\n",
+          "        if kind in ('current', 'identity'):\n",
+          "            return True\n",
+          "        if kind == 'field':\n",
+          "            if node['value'] == old:\n",
+          "                start = node['start']\n",
+          "                edits.append([start, start + len(old), new])\n",
+          "        elif kind in ('pipe', 'subexpression', 'index_expression'):\n",
+          "            # Once the current object changes, no later step can recover it.\n",
+          "            for child in children:\n",
+          "                if not visit(child):\n",
+          "                    return False\n",
+          "            return True\n",
+          "        elif kind in ('projection', 'value_projection', 'filter_projection'):\n",
+          "            # The condition and projected expression run on elements.\n",
+          "            visit(children[0])\n",
+          "        elif kind in ('and_expression', 'or_expression'):\n",
+          "            left = visit(children[0])\n",
+          "            right = visit(children[1])\n",
+          "            return left and right\n",
+          "        elif kind not in ('expref', 'slice'):\n",
+          "            # Siblings share their input. Expression references instead run\n",
+          "            # on array elements, and slice children are numeric bounds.\n",
+          "            for child in children:\n",
+          "                visit(child)\n",
+          "        return False\n",
+          "\n",
+          "    visit(tree)\n",
+          "    return edits\n",
+          "\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/jmespath/__init__.py\n+++ b/jmespath/__init__.py\n@@ -10,3 +10,17 @@\n \n def search(expression, data, options=None):\n     return parser.Parser().parse(expression).search(data, options=options)\n+\n+\n+def rename_symbol(source, old, new):\n+    \"\"\"Rename reads of an input field while preserving the original text.\"\"\"\n+    edits = parser.plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        parts.extend((source[cursor:start], replacement))\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return ''.join(parts)\n--- a/jmespath/parser.py\n+++ b/jmespath/parser.py\n@@ -137,11 +137,13 @@\n     def _token_nud_literal(self, token):\n         return ast.literal(token['value'])\n \n+    def _field(self, token):\n+        return ast.field(token['value'])\n+\n     def _token_nud_unquoted_identifier(self, token):\n-        return ast.field(token['value'])\n+        return self._field(token)\n \n     def _token_nud_quoted_identifier(self, token):\n-        field = ast.field(token['value'])\n         # You can't have a quoted identifier as a function\n         # name.\n         if self._current_token() == 'lparen':\n@@ -149,7 +151,7 @@\n             raise exceptions.ParseError(\n                 0, t['value'], t['type'],\n                 'Quoted identifier not allowed for function names.')\n-        return field\n+        return self._field(token)\n \n     def _token_nud_star(self, token):\n         left = ast.identity()\n@@ -498,6 +500,56 @@\n         cls._CACHE.clear()\n \n \n+class _RenameParser(Parser):\n+    def _field(self, token):\n+        field = super()._field(token)\n+        start = token['start']\n+        if token['type'] == 'quoted_identifier':\n+            start += 1\n+        field['start'] = start\n+        return field\n+\n+\n+def plan_rename(source, old, new):\n+    \"\"\"Return [start, end, replacement] edits for reads of old on the input.\"\"\"\n+    # Keep source positions private to this parse, outside the shared cache.\n+    tree = _RenameParser()._do_parse(source).parsed\n+    edits = []\n+\n+    def visit(node):\n+        \"\"\"Visit reads on the root and report whether the result is the root.\"\"\"\n+        kind = node['type']\n+        children = node['children']\n+        if kind in ('current', 'identity'):\n+            return True\n+        if kind == 'field':\n+            if node['value'] == old:\n+                start = node['start']\n+                edits.append([start, start + len(old), new])\n+        elif kind in ('pipe', 'subexpression', 'index_expression'):\n+            # Once the current object changes, no later step can recover it.\n+            for child in children:\n+                if not visit(child):\n+                    return False\n+            return True\n+        elif kind in ('projection', 'value_projection', 'filter_projection'):\n+            # The condition and projected expression run on elements.\n+            visit(children[0])\n+        elif kind in ('and_expression', 'or_expression'):\n+            left = visit(children[0])\n+            right = visit(children[1])\n+            return left and right\n+        elif kind not in ('expref', 'slice'):\n+            # Siblings share their input. Expression references instead run\n+            # on array elements, and slice children are numeric bounds.\n+            for child in children:\n+                visit(child)\n+        return False\n+\n+    visit(tree)\n+    return edits\n+\n+\n @with_repr_method\n class ParsedResult(object):\n     def __init__(self, expression, parsed):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:11:18+00:00",
+  "id": "jmespath-3",
+  "job": "jmespath",
+  "prompt": "451b999cdda097fe7be4629c126c7616dc1ff3100eede4c4493c26f5f5c1c401",
+  "seconds": 47.616,
+  "started": "2026-12-26T05:10:30+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 124127,
+    "input_tokens": 136207,
+    "output_tokens": 1621,
+    "reasoning_output_tokens": 76
+  }
+}

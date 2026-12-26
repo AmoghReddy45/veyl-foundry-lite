@@ -1,0 +1,162 @@
+{
+  "changes": {
+    "markdown_it/__init__.py": [
+      [
+        1,
+        2,
+        [
+          "__all__ = (\"MarkdownIt\", \"rename_symbol\")\n"
+        ]
+      ],
+      [
+        4,
+        5,
+        [
+          "from .main import MarkdownIt, rename_symbol\n"
+        ]
+      ]
+    ],
+    "markdown_it/main.py": [
+      [
+        2,
+        2,
+        [
+          "import re\n"
+        ]
+      ],
+      [
+        12,
+        12,
+        [
+          "from .rules_core.normalize import NEWLINES_RE\n"
+        ]
+      ],
+      [
+        355,
+        355,
+        [
+          "\n",
+          "\n",
+          "def _reference_suffixes(\n",
+          "    tokens: list[Token], label: str, offset: int = 0\n",
+          ") -> Iterable[tuple[int, int]]:\n",
+          "    \"\"\"Yield ranges following the displayed text, relative to the inline block.\"\"\"\n",
+          "    for token in tokens:\n",
+          "        # Image descriptions are parsed separately, with their own local offsets.\n",
+          "        if token.type == \"image\" and token.children:\n",
+          "            yield from _reference_suffixes(\n",
+          "                token.children, label, offset + token.meta[\"content_start\"]\n",
+          "            )\n",
+          "        if token.meta.get(\"label\") == label:\n",
+          "            start, end = token.meta[\"reference_suffix\"]\n",
+          "            yield offset + start, offset + end\n",
+          "\n",
+          "\n",
+          "_BRACKETS = re.compile(r\"[\\[\\]]\")\n",
+          "\n",
+          "\n",
+          "def plan_rename(source: str, old: str, new: str) -> list[list[Any]]:\n",
+          "    \"\"\"Plan minimal CommonMark reference edits in original character offsets.\"\"\"\n",
+          "    md = MarkdownIt(\n",
+          "        \"commonmark\",\n",
+          "        {\n",
+          "            \"inline_definitions\": True,\n",
+          "            \"store_labels\": True,\n",
+          "            \"store_reference_positions\": True,\n",
+          "        },\n",
+          "    )\n",
+          "    label = utils.normalizeReference(old)\n",
+          "    lines = [0, *(match.end() for match in NEWLINES_RE.finditer(source)), len(source)]\n",
+          "    edits: list[list[Any]] = []\n",
+          "\n",
+          "    for token in md.parse(source):\n",
+          "        if not token.map:\n",
+          "            continue\n",
+          "        first, last = token.map\n",
+          "        if token.type == \"definition\" and token.meta[\"id\"] == label:\n",
+          "            word = token.meta[\"label\"].strip()\n",
+          "            start = source.index(word, lines[first], lines[last])\n",
+          "            edits.append([start, start + len(word), new])\n",
+          "        elif token.type == \"inline\" and token.children:\n",
+          "            suffixes = list(_reference_suffixes(token.children, label))\n",
+          "            if not suffixes:\n",
+          "                continue\n",
+          "\n",
+          "            # Block parsing removes container markers and normalizes line endings,\n",
+          "            # but preserves every bracket (even escaped ones) in the same order.\n",
+          "            brackets = {\n",
+          "                local.start(): original.start()\n",
+          "                for local, original in zip(\n",
+          "                    _BRACKETS.finditer(token.content),\n",
+          "                    _BRACKETS.finditer(source, lines[first], lines[last]),\n",
+          "                )\n",
+          "            }\n",
+          "            for start, end in suffixes:\n",
+          "                if start == end:  # shortcut\n",
+          "                    pos = brackets[start - 1] + 1\n",
+          "                    edits.append([pos, pos, f\"[{new}]\"])\n",
+          "                else:  # full or collapsed\n",
+          "                    word = token.content[start + 1 : end - 1].strip()\n",
+          "                    pos = source.index(word, brackets[start] + 1, brackets[end - 1])\n",
+          "                    edits.append([pos, pos + len(word), new])\n",
+          "\n",
+          "    # A link opens before its nested images but its suffix comes after them.\n",
+          "    return sorted(edits)\n",
+          "\n",
+          "\n",
+          "def rename_symbol(source: str, old: str, new: str) -> str:\n",
+          "    \"\"\"Rename a reference without reformatting the surrounding Markdown.\"\"\"\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in plan_rename(source, old, new):\n",
+          "        parts.extend((source[cursor:start], replacement))\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return \"\".join(parts)\n"
+        ]
+      ]
+    ],
+    "markdown_it/rules_inline/image.py": [
+      [
+        145,
+        145,
+        [
+          "        if state.md.options.get(\"store_reference_positions\", False):\n",
+          "            token.meta[\"reference_suffix\"] = (labelEnd + 1, pos)\n",
+          "            token.meta[\"content_start\"] = labelStart\n",
+          "\n"
+        ]
+      ]
+    ],
+    "markdown_it/rules_inline/link.py": [
+      [
+        142,
+        142,
+        [
+          "        if state.md.options.get(\"store_reference_positions\", False):\n",
+          "            token.meta[\"reference_suffix\"] = (labelEnd + 1, pos)\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/markdown_it/__init__.py\n+++ b/markdown_it/__init__.py\n@@ -1,5 +1,5 @@\n \"\"\"A Python port of Markdown-It\"\"\"\n-__all__ = (\"MarkdownIt\",)\n+__all__ = (\"MarkdownIt\", \"rename_symbol\")\n __version__ = \"3.0.0\"\n \n-from .main import MarkdownIt\n+from .main import MarkdownIt, rename_symbol\n--- a/markdown_it/main.py\n+++ b/markdown_it/main.py\n@@ -1,5 +1,6 @@\n from __future__ import annotations\n \n+import re\n from collections.abc import Callable, Generator, Iterable, Mapping, MutableMapping\n from contextlib import contextmanager\n from typing import Any, Literal, overload\n@@ -10,6 +11,7 @@\n from .parser_core import ParserCore\n from .parser_inline import ParserInline\n from .renderer import RendererHTML, RendererProtocol\n+from .rules_core.normalize import NEWLINES_RE\n from .rules_core.state_core import StateCore\n from .token import Token\n from .utils import EnvType, OptionsDict, OptionsType, PresetType\n@@ -353,3 +355,81 @@\n             ~~~~~~~~~~~\n         \"\"\"\n         return normalize_url.normalizeLinkText(link)\n+\n+\n+def _reference_suffixes(\n+    tokens: list[Token], label: str, offset: int = 0\n+) -> Iterable[tuple[int, int]]:\n+    \"\"\"Yield ranges following the displayed text, relative to the inline block.\"\"\"\n+    for token in tokens:\n+        # Image descriptions are parsed separately, with their own local offsets.\n+        if token.type == \"image\" and token.children:\n+            yield from _reference_suffixes(\n+                token.children, label, offset + token.meta[\"content_start\"]\n+            )\n+        if token.meta.get(\"label\") == label:\n+            start, end = token.meta[\"reference_suffix\"]\n+            yield offset + start, offset + end\n+\n+\n+_BRACKETS = re.compile(r\"[\\[\\]]\")\n+\n+\n+def plan_rename(source: str, old: str, new: str) -> list[list[Any]]:\n+    \"\"\"Plan minimal CommonMark reference edits in original character offsets.\"\"\"\n+    md = MarkdownIt(\n+        \"commonmark\",\n+        {\n+            \"inline_definitions\": True,\n+            \"store_labels\": True,\n+            \"store_reference_positions\": True,\n+        },\n+    )\n+    label = utils.normalizeReference(old)\n+    lines = [0, *(match.end() for match in NEWLINES_RE.finditer(source)), len(source)]\n+    edits: list[list[Any]] = []\n+\n+    for token in md.parse(source):\n+        if not token.map:\n+            continue\n+        first, last = token.map\n+        if token.type == \"definition\" and token.meta[\"id\"] == label:\n+            word = token.meta[\"label\"].strip()\n+            start = source.index(word, lines[first], lines[last])\n+            edits.append([start, start + len(word), new])\n+        elif token.type == \"inline\" and token.children:\n+            suffixes = list(_reference_suffixes(token.children, label))\n+            if not suffixes:\n+                continue\n+\n+            # Block parsing removes container markers and normalizes line endings,\n+            # but preserves every bracket (even escaped ones) in the same order.\n+            brackets = {\n+                local.start(): original.start()\n+                for local, original in zip(\n+                    _BRACKETS.finditer(token.content),\n+                    _BRACKETS.finditer(source, lines[first], lines[last]),\n+                )\n+            }\n+            for start, end in suffixes:\n+                if start == end:  # shortcut\n+                    pos = brackets[start - 1] + 1\n+                    edits.append([pos, pos, f\"[{new}]\"])\n+                else:  # full or collapsed\n+                    word = token.content[start + 1 : end - 1].strip()\n+                    pos = source.index(word, brackets[start] + 1, brackets[end - 1])\n+                    edits.append([pos, pos + len(word), new])\n+\n+    # A link opens before its nested images but its suffix comes after them.\n+    return sorted(edits)\n+\n+\n+def rename_symbol(source: str, old: str, new: str) -> str:\n+    \"\"\"Rename a reference without reformatting the surrounding Markdown.\"\"\"\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in plan_rename(source, old, new):\n+        parts.extend((source[cursor:start], replacement))\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return \"\".join(parts)\n--- a/markdown_it/rules_inline/image.py\n+++ b/markdown_it/rules_inline/image.py\n@@ -143,6 +143,10 @@\n         if label and state.md.options.get(\"store_labels\", False):\n             token.meta[\"label\"] = label\n \n+        if state.md.options.get(\"store_reference_positions\", False):\n+            token.meta[\"reference_suffix\"] = (labelEnd + 1, pos)\n+            token.meta[\"content_start\"] = labelStart\n+\n     state.pos = pos\n     state.posMax = max\n     return True\n--- a/markdown_it/rules_inline/link.py\n+++ b/markdown_it/rules_inline/link.py\n@@ -140,6 +140,9 @@\n         if label and state.md.options.get(\"store_labels\", False):\n             token.meta[\"label\"] = label\n \n+        if state.md.options.get(\"store_reference_positions\", False):\n+            token.meta[\"reference_suffix\"] = (labelEnd + 1, pos)\n+\n         state.linkLevel += 1\n         state.md.inline.tokenize(state)\n         state.linkLevel -= 1\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:06:21+00:00",
+  "id": "markdown_it-2",
+  "job": "markdown_it",
+  "prompt": "cc868c851cf314986ce6a5f593536ea7ef39433f1f365ae0b716f83b80ce79e4",
+  "seconds": 88.112,
+  "started": "2026-12-26T05:04:52+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 11
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 240657,
+    "input_tokens": 260324,
+    "output_tokens": 2839,
+    "reasoning_output_tokens": 384
+  }
+}

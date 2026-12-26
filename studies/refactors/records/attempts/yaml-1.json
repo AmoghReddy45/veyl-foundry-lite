@@ -1,0 +1,107 @@
+{
+  "changes": {
+    "lib/yaml/__init__.py": [
+      [
+        49,
+        49,
+        [
+          "\n",
+          "def rename_symbol(source, old, new):\n",
+          "    \"\"\"Rename job keys while preserving all surrounding YAML text.\"\"\"\n",
+          "    from .parser import plan_rename\n",
+          "\n",
+          "    edits = plan_rename(source, old, new)\n",
+          "    if not edits:\n",
+          "        return source\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in edits:\n",
+          "        parts.extend((source[cursor:start], replacement))\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return ''.join(parts)\n"
+        ]
+      ]
+    ],
+    "lib/yaml/parser.py": [
+      [
+        61,
+        62,
+        [
+          "__all__ = ['Parser', 'ParserError', 'plan_rename']\n"
+        ]
+      ],
+      [
+        70,
+        70,
+        [
+          "\n",
+          "def plan_rename(source, old, new):\n",
+          "    \"\"\"Return [start, end, replacement] edits for physical job keys.\"\"\"\n",
+          "    from . import parse\n",
+          "\n",
+          "    edits = []\n",
+          "    # Each frame describes the next child of a collection. Advance mappings\n",
+          "    # when a child starts, so a nested value consumes just one position.\n",
+          "    stack = []\n",
+          "    for event in parse(source):\n",
+          "        if isinstance(event, CollectionEndEvent):\n",
+          "            stack.pop()\n",
+          "            continue\n",
+          "        if not isinstance(event, NodeEvent):\n",
+          "            continue\n",
+          "\n",
+          "        position = stack[-1] if stack else 'root'\n",
+          "        key = None\n",
+          "        if isinstance(event, ScalarEvent) and event.style in (None, \"'\", '\"'):\n",
+          "            key = event.value\n",
+          "\n",
+          "        if position == 'root_key':\n",
+          "            stack[-1] = 'jobs' if key == 'jobs' else 'root_value'\n",
+          "        elif position in ('jobs', 'root_value') and len(stack) == 1:\n",
+          "            stack[-1] = 'root_key'\n",
+          "        elif position == 'job_key':\n",
+          "            stack[-1] = 'job_value'\n",
+          "            if key == old:\n",
+          "                # The start mark can include tags and anchors. Count back\n",
+          "                # from the scalar end, excluding any closing quote.\n",
+          "                end = event.end_mark.index - (1 if event.style else 0)\n",
+          "                edits.append([end - len(old), end, new])\n",
+          "        elif position == 'job_value':\n",
+          "            stack[-1] = 'job_key'\n",
+          "\n",
+          "        if isinstance(event, MappingStartEvent):\n",
+          "            if position == 'root':\n",
+          "                stack.append('root_key')\n",
+          "            elif position == 'jobs':\n",
+          "                stack.append('job_key')\n",
+          "            else:\n",
+          "                stack.append('ignore')\n",
+          "        elif isinstance(event, SequenceStartEvent):\n",
+          "            stack.append('jobs' if position == 'jobs' else 'ignore')\n",
+          "    return edits\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/lib/yaml/__init__.py\n+++ b/lib/yaml/__init__.py\n@@ -47,6 +47,21 @@\n             yield loader.get_event()\n     finally:\n         loader.dispose()\n+\n+def rename_symbol(source, old, new):\n+    \"\"\"Rename job keys while preserving all surrounding YAML text.\"\"\"\n+    from .parser import plan_rename\n+\n+    edits = plan_rename(source, old, new)\n+    if not edits:\n+        return source\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in edits:\n+        parts.extend((source[cursor:start], replacement))\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return ''.join(parts)\n \n def compose(stream, Loader=Loader):\n     \"\"\"\n--- a/lib/yaml/parser.py\n+++ b/lib/yaml/parser.py\n@@ -59,7 +59,7 @@\n # flow_sequence_entry: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START KEY }\n # flow_mapping_entry: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START KEY }\n \n-__all__ = ['Parser', 'ParserError']\n+__all__ = ['Parser', 'ParserError', 'plan_rename']\n \n from .error import MarkedYAMLError\n from .tokens import *\n@@ -68,6 +68,51 @@\n \n class ParserError(MarkedYAMLError):\n     pass\n+\n+def plan_rename(source, old, new):\n+    \"\"\"Return [start, end, replacement] edits for physical job keys.\"\"\"\n+    from . import parse\n+\n+    edits = []\n+    # Each frame describes the next child of a collection. Advance mappings\n+    # when a child starts, so a nested value consumes just one position.\n+    stack = []\n+    for event in parse(source):\n+        if isinstance(event, CollectionEndEvent):\n+            stack.pop()\n+            continue\n+        if not isinstance(event, NodeEvent):\n+            continue\n+\n+        position = stack[-1] if stack else 'root'\n+        key = None\n+        if isinstance(event, ScalarEvent) and event.style in (None, \"'\", '\"'):\n+            key = event.value\n+\n+        if position == 'root_key':\n+            stack[-1] = 'jobs' if key == 'jobs' else 'root_value'\n+        elif position in ('jobs', 'root_value') and len(stack) == 1:\n+            stack[-1] = 'root_key'\n+        elif position == 'job_key':\n+            stack[-1] = 'job_value'\n+            if key == old:\n+                # The start mark can include tags and anchors. Count back\n+                # from the scalar end, excluding any closing quote.\n+                end = event.end_mark.index - (1 if event.style else 0)\n+                edits.append([end - len(old), end, new])\n+        elif position == 'job_value':\n+            stack[-1] = 'job_key'\n+\n+        if isinstance(event, MappingStartEvent):\n+            if position == 'root':\n+                stack.append('root_key')\n+            elif position == 'jobs':\n+                stack.append('job_key')\n+            else:\n+                stack.append('ignore')\n+        elif isinstance(event, SequenceStartEvent):\n+            stack.append('jobs' if position == 'jobs' else 'ignore')\n+    return edits\n \n class Parser:\n     # Since writing a recursive-descendant parser is a straightforward task, we\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:03:09+00:00",
+  "id": "yaml-1",
+  "job": "yaml",
+  "prompt": "8900094f385aed285e0050b9d67f0acf80cb8e4929c1fa5f21d96a971d19bf91",
+  "seconds": 50.079,
+  "started": "2026-12-26T05:02:19+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 79229,
+    "input_tokens": 88590,
+    "output_tokens": 1560,
+    "reasoning_output_tokens": 136
+  }
+}

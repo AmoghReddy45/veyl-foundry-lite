@@ -1,0 +1,178 @@
+{
+  "changes": {
+    "tinycss2/__init__.py": [
+      [
+        18,
+        18,
+        [
+          "\n",
+          "\n",
+          "def rename_symbol(source, old, new):\n",
+          "    \"\"\"Rename a CSS class while preserving all other stylesheet text.\"\"\"\n",
+          "    from .parser import plan_rename\n",
+          "\n",
+          "    parts = []\n",
+          "    cursor = 0\n",
+          "    for start, end, replacement in plan_rename(source, old, new):\n",
+          "        parts.append(source[cursor:start])\n",
+          "        parts.append(replacement)\n",
+          "        cursor = end\n",
+          "    parts.append(source[cursor:])\n",
+          "    return ''.join(parts)\n"
+        ]
+      ]
+    ],
+    "tinycss2/parser.py": [
+      [
+        0,
+        0,
+        [
+          "import re\n",
+          "from bisect import bisect_left\n"
+        ]
+      ],
+      [
+        3,
+        4,
+        [
+          "from .tokenizer import _parse_component_value_list, parse_component_value_list\n"
+        ]
+      ],
+      [
+        528,
+        528,
+        [
+          "\n",
+          "\n",
+          "def _selector_symbols(tokens):\n",
+          "    \"\"\"Yield class identifiers and nesting selectors in source order.\"\"\"\n",
+          "    previous = None\n",
+          "    for token in tokens:\n",
+          "        if token == '&' or (previous == '.' and token.type == 'ident'):\n",
+          "            yield token\n",
+          "        elif previous == ':' and token.type == 'function':\n",
+          "            if token.lower_name in ('is', 'not', 'where', 'has'):\n",
+          "                yield from _selector_symbols(token.arguments)\n",
+          "            elif token.lower_name in ('nth-child', 'nth-last-child'):\n",
+          "                arguments = iter(token.arguments)\n",
+          "                for argument in arguments:\n",
+          "                    if argument.type == 'ident' and argument.lower_value == 'of':\n",
+          "                        yield from _selector_symbols(arguments)\n",
+          "                        break\n",
+          "        previous = token\n",
+          "\n",
+          "\n",
+          "def _supports_selectors(tokens):\n",
+          "    \"\"\"Find selector() tests, excluding parenthesized declarations.\"\"\"\n",
+          "    for token in tokens:\n",
+          "        if token.type == 'function' and token.lower_name == 'selector':\n",
+          "            yield token.arguments\n",
+          "        elif token.type == '() block':\n",
+          "            contents = iter(token.content)\n",
+          "            first = _next_significant(contents)\n",
+          "            if (first and first.type == 'ident' and\n",
+          "                    _next_significant(contents) == ':'):\n",
+          "                continue\n",
+          "            yield from _supports_selectors(token.content)\n",
+          "\n",
+          "\n",
+          "def _nested_rules(content):\n",
+          "    tokens = iter(content)\n",
+          "    for token in tokens:\n",
+          "        if token.type == 'at-keyword':\n",
+          "            yield _consume_at_rule(token, tokens)\n",
+          "        elif token.type == 'ident' and token.value.startswith('--'):\n",
+          "            # Custom property values can contain any number of {} blocks.\n",
+          "            _consume_remnants(tokens, nested=True)\n",
+          "        elif token.type != 'whitespace' and token != ';':\n",
+          "            yield _consume_blocks_content(token, tokens)\n",
+          "\n",
+          "\n",
+          "def _class_identifiers(rules, nested=False):\n",
+          "    for rule in rules:\n",
+          "        if rule.type == 'qualified-rule':\n",
+          "            symbols = list(_selector_symbols(rule.prelude))\n",
+          "            if nested and '&' not in symbols:\n",
+          "                continue\n",
+          "            yield from (token for token in symbols if token.type == 'ident')\n",
+          "            yield from _class_identifiers(_nested_rules(rule.content), nested=True)\n",
+          "        elif rule.type == 'at-rule' and rule.content is not None:\n",
+          "            if rule.lower_at_keyword == 'supports':\n",
+          "                for selector in _supports_selectors(rule.prelude):\n",
+          "                    for token in _selector_symbols(selector):\n",
+          "                        if token.type == 'ident':\n",
+          "                            yield token\n",
+          "            if rule.lower_at_keyword in ('media', 'supports'):\n",
+          "                parse = _nested_rules if nested else parse_rule_list\n",
+          "                yield from _class_identifiers(parse(rule.content), nested)\n",
+          "\n",
+          "\n",
+          "def plan_rename(source, old, new):\n",
+          "    \"\"\"Return ordered [start, end, replacement] edits for a CSS class.\n",
+          "\n",
+          "    Offsets are half-open character ranges in the original stylesheet.\n",
+          "    \"\"\"\n",
+          "    spans = {}\n",
+          "    tokens = _parse_component_value_list(source, skip_comments=True, ident_spans=spans)\n",
+          "    # Only CRLF normalization changes length. Locate each collapsed newline\n",
+          "    # in tokenizer coordinates, including those inside hex escapes.\n",
+          "    newlines = [\n",
+          "        match.start() - i for i, match in enumerate(re.finditer(r'\\r\\n', source))]\n",
+          "\n",
+          "    def original_offset(position):\n",
+          "        return position + bisect_left(newlines, position)\n",
+          "\n",
+          "    edits = []\n",
+          "    for token in _class_identifiers(parse_stylesheet(tokens)):\n",
+          "        if token.value == old:\n",
+          "            start, end = spans[token]\n",
+          "            edits.append([original_offset(start), original_offset(end), new])\n",
+          "    return edits\n"
+        ]
+      ]
+    ],
+    "tinycss2/tokenizer.py": [
+      [
+        29,
+        29,
+        [
+          "    return _parse_component_value_list(css, skip_comments)\n",
+          "\n",
+          "\n",
+          "def _parse_component_value_list(css, skip_comments, ident_spans=None):\n",
+          "    \"\"\"Optionally record identifier spans in the preprocessed input.\"\"\"\n"
+        ]
+      ],
+      [
+        69,
+        70,
+        [
+          "                token = IdentToken(line, column, value)\n",
+          "                tokens.append(token)\n",
+          "                if ident_spans is not None:\n",
+          "                    ident_spans[token] = token_start_pos, pos\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tinycss2/__init__.py\n+++ b/tinycss2/__init__.py\n@@ -16,3 +16,17 @@\n from .tokenizer import parse_component_value_list  # noqa\n \n VERSION = __version__ = '1.4.0'\n+\n+\n+def rename_symbol(source, old, new):\n+    \"\"\"Rename a CSS class while preserving all other stylesheet text.\"\"\"\n+    from .parser import plan_rename\n+\n+    parts = []\n+    cursor = 0\n+    for start, end, replacement in plan_rename(source, old, new):\n+        parts.append(source[cursor:start])\n+        parts.append(replacement)\n+        cursor = end\n+    parts.append(source[cursor:])\n+    return ''.join(parts)\n--- a/tinycss2/parser.py\n+++ b/tinycss2/parser.py\n@@ -1,7 +1,9 @@\n+import re\n+from bisect import bisect_left\n from itertools import chain\n \n from .ast import AtRule, Declaration, ParseError, QualifiedRule\n-from .tokenizer import parse_component_value_list\n+from .tokenizer import _parse_component_value_list, parse_component_value_list\n \n \n def _to_token_iterator(input, skip_comments=False):\n@@ -526,3 +528,89 @@\n             return _rule_error(prelude[-1], 'EOF')\n     return QualifiedRule(\n         first_token.source_line, first_token.source_column, prelude, block.content)\n+\n+\n+def _selector_symbols(tokens):\n+    \"\"\"Yield class identifiers and nesting selectors in source order.\"\"\"\n+    previous = None\n+    for token in tokens:\n+        if token == '&' or (previous == '.' and token.type == 'ident'):\n+            yield token\n+        elif previous == ':' and token.type == 'function':\n+            if token.lower_name in ('is', 'not', 'where', 'has'):\n+                yield from _selector_symbols(token.arguments)\n+            elif token.lower_name in ('nth-child', 'nth-last-child'):\n+                arguments = iter(token.arguments)\n+                for argument in arguments:\n+                    if argument.type == 'ident' and argument.lower_value == 'of':\n+                        yield from _selector_symbols(arguments)\n+                        break\n+        previous = token\n+\n+\n+def _supports_selectors(tokens):\n+    \"\"\"Find selector() tests, excluding parenthesized declarations.\"\"\"\n+    for token in tokens:\n+        if token.type == 'function' and token.lower_name == 'selector':\n+            yield token.arguments\n+        elif token.type == '() block':\n+            contents = iter(token.content)\n+            first = _next_significant(contents)\n+            if (first and first.type == 'ident' and\n+                    _next_significant(contents) == ':'):\n+                continue\n+            yield from _supports_selectors(token.content)\n+\n+\n+def _nested_rules(content):\n+    tokens = iter(content)\n+    for token in tokens:\n+        if token.type == 'at-keyword':\n+            yield _consume_at_rule(token, tokens)\n+        elif token.type == 'ident' and token.value.startswith('--'):\n+            # Custom property values can contain any number of {} blocks.\n+            _consume_remnants(tokens, nested=True)\n+        elif token.type != 'whitespace' and token != ';':\n+            yield _consume_blocks_content(token, tokens)\n+\n+\n+def _class_identifiers(rules, nested=False):\n+    for rule in rules:\n+        if rule.type == 'qualified-rule':\n+            symbols = list(_selector_symbols(rule.prelude))\n+            if nested and '&' not in symbols:\n+                continue\n+            yield from (token for token in symbols if token.type == 'ident')\n+            yield from _class_identifiers(_nested_rules(rule.content), nested=True)\n+        elif rule.type == 'at-rule' and rule.content is not None:\n+            if rule.lower_at_keyword == 'supports':\n+                for selector in _supports_selectors(rule.prelude):\n+                    for token in _selector_symbols(selector):\n+                        if token.type == 'ident':\n+                            yield token\n+            if rule.lower_at_keyword in ('media', 'supports'):\n+                parse = _nested_rules if nested else parse_rule_list\n+                yield from _class_identifiers(parse(rule.content), nested)\n+\n+\n+def plan_rename(source, old, new):\n+    \"\"\"Return ordered [start, end, replacement] edits for a CSS class.\n+\n+    Offsets are half-open character ranges in the original stylesheet.\n+    \"\"\"\n+    spans = {}\n+    tokens = _parse_component_value_list(source, skip_comments=True, ident_spans=spans)\n+    # Only CRLF normalization changes length. Locate each collapsed newline\n+    # in tokenizer coordinates, including those inside hex escapes.\n+    newlines = [\n+        match.start() - i for i, match in enumerate(re.finditer(r'\\r\\n', source))]\n+\n+    def original_offset(position):\n+        return position + bisect_left(newlines, position)\n+\n+    edits = []\n+    for token in _class_identifiers(parse_stylesheet(tokens)):\n+        if token.value == old:\n+            start, end = spans[token]\n+            edits.append([original_offset(start), original_offset(end), new])\n+    return edits\n--- a/tinycss2/tokenizer.py\n+++ b/tinycss2/tokenizer.py\n@@ -27,6 +27,11 @@\n     :returns: A list of :term:`component values`.\n \n     \"\"\"\n+    return _parse_component_value_list(css, skip_comments)\n+\n+\n+def _parse_component_value_list(css, skip_comments, ident_spans=None):\n+    \"\"\"Optionally record identifier spans in the preprocessed input.\"\"\"\n     css = (css.replace('\\0', '\\uFFFD')\n            # This turns out to be faster than a regexp:\n            .replace('\\r\\n', '\\n').replace('\\r', '\\n').replace('\\f', '\\n'))\n@@ -67,7 +72,10 @@\n         elif _is_ident_start(css, pos):\n             value, pos = _consume_ident(css, pos)\n             if not css.startswith('(', pos):  # Not a function\n-                tokens.append(IdentToken(line, column, value))\n+                token = IdentToken(line, column, value)\n+                tokens.append(token)\n+                if ident_spans is not None:\n+                    ident_spans[token] = token_start_pos, pos\n                 continue\n             pos += 1  # Skip the '('\n             if ascii_lower(value) == 'url':\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T05:05:50+00:00",
+  "id": "tinycss2-2",
+  "job": "tinycss2",
+  "prompt": "0ba9c6241dc8ced437c7be9851c39edbe95d18725c43f0200989c20f1da6665f",
+  "seconds": 93.45,
+  "started": "2026-12-26T05:04:16+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 9,
+    "file_change": 3
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 245949,
+    "input_tokens": 264796,
+    "output_tokens": 3034,
+    "reasoning_output_tokens": 509
+  }
+}
