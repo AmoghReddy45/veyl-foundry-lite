@@ -1,0 +1,7 @@
+{
+  "client-parents.json": "4c6da5b64a25411f323877807ea3e042b9eb248a4c6115878deead608dd0f5eb",
+  "clients.py": "4cb12bfbcaef43a021e643effb75fa5385b1d245ef502c67a7f9c80b4b3003a6",
+  "receipt.json": "27abd58961ed98bdac6e7f37e094964da66d7a7514bbe4703590b01a380fe215",
+  "records/manifest.json": "32957631dbed0d4ad1febcac186c1948cecc7ff05731043404c22e77eb0be1ad",
+  "roundtrip.py": "b944870bdad1fb1a8b1badcd57fb9abdcae1f9ef196f28b1cb02da87253f77ba"
+}
