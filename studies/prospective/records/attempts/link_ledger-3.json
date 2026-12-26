@@ -1,0 +1,116 @@
+{
+  "changes": {
+    "markdown_it/parser_core.py": [
+      [
+        45,
+        45,
+        [
+          "\n",
+          "        if state.md.options.link_ledger:\n",
+          "            _apply_link_ledger(state)\n",
+          "        else:\n",
+          "            state.env.pop(\"link_ledger\", None)\n",
+          "\n",
+          "\n",
+          "def _apply_link_ledger(state: StateCore) -> None:\n",
+          "    \"\"\"Number destinations in document order after all inline transformations.\"\"\"\n",
+          "    options = state.md.options\n",
+          "    refs: dict[str, str] = {}\n",
+          "    for block_token in state.tokens:\n",
+          "        if block_token.type != \"inline\":\n",
+          "            continue\n",
+          "        for token in block_token.children or []:\n",
+          "            if token.type == \"link_open\":\n",
+          "                target = token.attrGet(\"href\")\n",
+          "            elif token.type == \"image\" and options.ledger_images:\n",
+          "                target = token.attrGet(\"src\")\n",
+          "            else:\n",
+          "                continue\n",
+          "            if not isinstance(target, str):\n",
+          "                continue\n",
+          "            url = target.partition(\"#\")[0]\n",
+          "            if not url:\n",
+          "                continue\n",
+          "            if url not in refs:\n",
+          "                refs[url] = str(options.ledger_start + len(refs))\n",
+          "            token.attrSet(\"data-ref\", refs[url])\n",
+          "    state.env[\"link_ledger\"] = list(refs)\n"
+        ]
+      ]
+    ],
+    "markdown_it/utils.py": [
+      [
+        12,
+        13,
+        [
+          "class _LedgerOptions(TypedDict, total=False):\n",
+          "    link_ledger: bool\n",
+          "    ledger_images: bool\n",
+          "    ledger_start: int\n",
+          "\n",
+          "\n",
+          "class OptionsType(_LedgerOptions):\n"
+        ]
+      ],
+      [
+        52,
+        52,
+        [
+          "        self._options.setdefault(\"link_ledger\", False)\n",
+          "        self._options.setdefault(\"ledger_images\", False)\n",
+          "        self._options.setdefault(\"ledger_start\", 1)\n"
+        ]
+      ],
+      [
+        100,
+        100,
+        [
+          "\n",
+          "    @property\n",
+          "    def link_ledger(self) -> bool:\n",
+          "        return self._options[\"link_ledger\"]\n",
+          "\n",
+          "    @link_ledger.setter\n",
+          "    def link_ledger(self, value: bool) -> None:\n",
+          "        self._options[\"link_ledger\"] = value\n",
+          "\n",
+          "    @property\n",
+          "    def ledger_images(self) -> bool:\n",
+          "        return self._options[\"ledger_images\"]\n",
+          "\n",
+          "    @ledger_images.setter\n",
+          "    def ledger_images(self, value: bool) -> None:\n",
+          "        self._options[\"ledger_images\"] = value\n",
+          "\n",
+          "    @property\n",
+          "    def ledger_start(self) -> int:\n",
+          "        return self._options[\"ledger_start\"]\n",
+          "\n",
+          "    @ledger_start.setter\n",
+          "    def ledger_start(self, value: int) -> None:\n",
+          "        self._options[\"ledger_start\"] = value\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/markdown_it/parser_core.py\n+++ b/markdown_it/parser_core.py\n@@ -43,3 +43,33 @@\n         \"\"\"Executes core chain rules.\"\"\"\n         for rule in self.ruler.getRules(\"\"):\n             rule(state)\n+\n+        if state.md.options.link_ledger:\n+            _apply_link_ledger(state)\n+        else:\n+            state.env.pop(\"link_ledger\", None)\n+\n+\n+def _apply_link_ledger(state: StateCore) -> None:\n+    \"\"\"Number destinations in document order after all inline transformations.\"\"\"\n+    options = state.md.options\n+    refs: dict[str, str] = {}\n+    for block_token in state.tokens:\n+        if block_token.type != \"inline\":\n+            continue\n+        for token in block_token.children or []:\n+            if token.type == \"link_open\":\n+                target = token.attrGet(\"href\")\n+            elif token.type == \"image\" and options.ledger_images:\n+                target = token.attrGet(\"src\")\n+            else:\n+                continue\n+            if not isinstance(target, str):\n+                continue\n+            url = target.partition(\"#\")[0]\n+            if not url:\n+                continue\n+            if url not in refs:\n+                refs[url] = str(options.ledger_start + len(refs))\n+            token.attrSet(\"data-ref\", refs[url])\n+    state.env[\"link_ledger\"] = list(refs)\n--- a/markdown_it/utils.py\n+++ b/markdown_it/utils.py\n@@ -10,7 +10,13 @@\n \"\"\"\n \n \n-class OptionsType(TypedDict):\n+class _LedgerOptions(TypedDict, total=False):\n+    link_ledger: bool\n+    ledger_images: bool\n+    ledger_start: int\n+\n+\n+class OptionsType(_LedgerOptions):\n     \"\"\"Options for parsing.\"\"\"\n \n     maxNesting: int\n@@ -50,6 +56,9 @@\n \n     def __init__(self, options: OptionsType) -> None:\n         self._options = cast(OptionsType, dict(options))\n+        self._options.setdefault(\"link_ledger\", False)\n+        self._options.setdefault(\"ledger_images\", False)\n+        self._options.setdefault(\"ledger_start\", 1)\n \n     def __getitem__(self, key: str) -> Any:\n         return self._options[key]  # type: ignore[literal-required]\n@@ -98,6 +107,30 @@\n     @linkify.setter\n     def linkify(self, value: bool) -> None:\n         self._options[\"linkify\"] = value\n+\n+    @property\n+    def link_ledger(self) -> bool:\n+        return self._options[\"link_ledger\"]\n+\n+    @link_ledger.setter\n+    def link_ledger(self, value: bool) -> None:\n+        self._options[\"link_ledger\"] = value\n+\n+    @property\n+    def ledger_images(self) -> bool:\n+        return self._options[\"ledger_images\"]\n+\n+    @ledger_images.setter\n+    def ledger_images(self, value: bool) -> None:\n+        self._options[\"ledger_images\"] = value\n+\n+    @property\n+    def ledger_start(self) -> int:\n+        return self._options[\"ledger_start\"]\n+\n+    @ledger_start.setter\n+    def ledger_start(self, value: int) -> None:\n+        self._options[\"ledger_start\"] = value\n \n     @property\n     def typographer(self) -> bool:\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:39:31+00:00",
+  "id": "link_ledger-3",
+  "job": "link_ledger",
+  "prompt": "d841eeb70f1f5d94926392672f99e6952357bac63f1cb1685976ceb70c6548f1",
+  "seconds": 58.479,
+  "started": "2026-12-26T03:38:32+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 7,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 145605,
+    "input_tokens": 159536,
+    "output_tokens": 2154,
+    "reasoning_output_tokens": 65
+  }
+}

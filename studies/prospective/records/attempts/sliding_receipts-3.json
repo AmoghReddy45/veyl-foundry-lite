@@ -1,0 +1,94 @@
+{
+  "changes": {
+    "more_itertools/more.py": [
+      [
+        123,
+        123,
+        [
+          "    'receipt_window',\n"
+        ]
+      ],
+      [
+        4539,
+        4539,
+        [
+          "def receipt_window(iterable, *, horizon, key, retract):\n",
+          "    \"\"\"Yield (index, item) for deliveries whose key hasn't appeared in the\n",
+          "    previous *horizon* input positions. Suppressed deliveries refresh the\n",
+          "    window. Retractions forget their key and None clears the window.\n",
+          "    \"\"\"\n",
+          "    if horizon < 0:\n",
+          "        raise ValueError('horizon must be non-negative')\n",
+          "\n",
+          "    return _receipt_window(iterable, horizon, key, retract)\n",
+          "\n",
+          "\n",
+          "def _receipt_window(iterable, horizon, key, retract):\n",
+          "    latest = {}\n",
+          "    pending = deque()\n",
+          "    unhashable = deque()\n",
+          "\n",
+          "    for i, item in enumerate(iterable):\n",
+          "        if item is None:\n",
+          "            latest.clear()\n",
+          "            pending.clear()\n",
+          "            unhashable.clear()\n",
+          "            continue\n",
+          "\n",
+          "        while pending and i - pending[0][0] > horizon:\n",
+          "            index, old_key = pending.popleft()\n",
+          "            # A newer delivery may have refreshed this key.\n",
+          "            if latest.get(old_key) == index:\n",
+          "                del latest[old_key]\n",
+          "        while unhashable and i - unhashable[0][0] > horizon:\n",
+          "            unhashable.popleft()\n",
+          "\n",
+          "        k = key(item)\n",
+          "        withdrawn = bool(retract(item))\n",
+          "        try:\n",
+          "            previous = latest.get(k)\n",
+          "        except TypeError:\n",
+          "            for pos, (previous, value) in enumerate(unhashable):\n",
+          "                if value == k:\n",
+          "                    del unhashable[pos]\n",
+          "                    break\n",
+          "            else:\n",
+          "                previous = None\n",
+          "            if not withdrawn:\n",
+          "                unhashable.append((i, k))\n",
+          "        else:\n",
+          "            if withdrawn:\n",
+          "                latest.pop(k, None)\n",
+          "            else:\n",
+          "                latest[k] = i\n",
+          "                pending.append((i, k))\n",
+          "\n",
+          "        if not withdrawn and previous is None:\n",
+          "            yield i, item\n",
+          "\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -121,6 +121,7 @@\n     'powerset_of_sets',\n     'product_index',\n     'raise_',\n+    'receipt_window',\n     'repeat_each',\n     'repeat_last',\n     'replace',\n@@ -4537,6 +4538,61 @@\n         window.append(k)\n \n \n+def receipt_window(iterable, *, horizon, key, retract):\n+    \"\"\"Yield (index, item) for deliveries whose key hasn't appeared in the\n+    previous *horizon* input positions. Suppressed deliveries refresh the\n+    window. Retractions forget their key and None clears the window.\n+    \"\"\"\n+    if horizon < 0:\n+        raise ValueError('horizon must be non-negative')\n+\n+    return _receipt_window(iterable, horizon, key, retract)\n+\n+\n+def _receipt_window(iterable, horizon, key, retract):\n+    latest = {}\n+    pending = deque()\n+    unhashable = deque()\n+\n+    for i, item in enumerate(iterable):\n+        if item is None:\n+            latest.clear()\n+            pending.clear()\n+            unhashable.clear()\n+            continue\n+\n+        while pending and i - pending[0][0] > horizon:\n+            index, old_key = pending.popleft()\n+            # A newer delivery may have refreshed this key.\n+            if latest.get(old_key) == index:\n+                del latest[old_key]\n+        while unhashable and i - unhashable[0][0] > horizon:\n+            unhashable.popleft()\n+\n+        k = key(item)\n+        withdrawn = bool(retract(item))\n+        try:\n+            previous = latest.get(k)\n+        except TypeError:\n+            for pos, (previous, value) in enumerate(unhashable):\n+                if value == k:\n+                    del unhashable[pos]\n+                    break\n+            else:\n+                previous = None\n+            if not withdrawn:\n+                unhashable.append((i, k))\n+        else:\n+            if withdrawn:\n+                latest.pop(k, None)\n+            else:\n+                latest[k] = i\n+                pending.append((i, k))\n+\n+        if not withdrawn and previous is None:\n+            yield i, item\n+\n+\n def duplicates_everseen(iterable, key=None):\n     \"\"\"Yield duplicate elements after their first appearance.\n \n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:38:31+00:00",
+  "id": "sliding_receipts-3",
+  "job": "sliding_receipts",
+  "prompt": "59f25f4bfe07c5eb0f291405391e07585d6327157048b1b5ad206ce302379651",
+  "seconds": 52.962,
+  "started": "2026-12-26T03:37:38+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 3
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 105481,
+    "input_tokens": 114190,
+    "output_tokens": 1995,
+    "reasoning_output_tokens": 185
+  }
+}

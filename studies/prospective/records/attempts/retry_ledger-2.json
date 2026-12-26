@@ -1,0 +1,105 @@
+{
+  "changes": {
+    "src/requests/__init__.py": [
+      [
+        163,
+        164,
+        [
+          "from .api import delete, get, head, options, patch, post, put, request, retry_ledger\n"
+        ]
+      ]
+    ],
+    "src/requests/api.py": [
+      [
+        157,
+        157,
+        [
+          "\n",
+          "\n",
+          "def retry_ledger(response, *, budget, limit=30):\n",
+          "    \"\"\"Plan offline retry waits for a response and its history.\"\"\"\n",
+          "    return response.retry_ledger(budget=budget, limit=limit)\n"
+        ]
+      ]
+    ],
+    "src/requests/models.py": [
+      [
+        14,
+        14,
+        [
+          "from itertools import chain\n"
+        ]
+      ],
+      [
+        783,
+        783,
+        [
+          "    def retry_ledger(self, *, budget, limit=30):\n",
+          "        \"\"\"Plan retry waits in seconds across history and this response.\n",
+          "\n",
+          "        Return the accepted waits, total seconds spent, and the stopping\n",
+          "        status, \"budget\", or None if the entire sequence was processed.\n",
+          "        \"\"\"\n",
+          "        if budget < 0 or limit < 0:\n",
+          "            raise ValueError(\"budget and limit must be non-negative\")\n",
+          "\n",
+          "        waits = []\n",
+          "        spent = 0\n",
+          "        stop = None\n",
+          "        backoff = 1\n",
+          "        for response in chain(self.history, (self,)):\n",
+          "            status = response.status_code\n",
+          "            if 300 <= status < 400:\n",
+          "                backoff = 1\n",
+          "                continue\n",
+          "            if status not in (429, 502, 503, 504):\n",
+          "                stop = status\n",
+          "                break\n",
+          "\n",
+          "            header = response.headers.get(\"Retry-After\", \"\")\n",
+          "            if isinstance(header, bytes):\n",
+          "                header = header.decode(\"latin-1\")\n",
+          "            header = header.strip() if isinstance(header, str) else \"\"\n",
+          "            wait = backoff\n",
+          "            if header.isascii() and header.isdigit():\n",
+          "                # Stop parsing at the cap even for very long decimal headers.\n",
+          "                wait = 0\n",
+          "                for digit in header:\n",
+          "                    wait = wait * 10 + int(digit)\n",
+          "                    if wait >= limit:\n",
+          "                        break\n",
+          "            wait = min(wait, limit)\n",
+          "            if spent + wait > budget:\n",
+          "                stop = \"budget\"\n",
+          "                break\n",
+          "            waits.append(wait)\n",
+          "            spent += wait\n",
+          "            backoff = min(backoff * 2, limit)\n",
+          "\n",
+          "        return {\"waits\": waits, \"spent\": spent, \"stop\": stop}\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/requests/__init__.py\n+++ b/src/requests/__init__.py\n@@ -161,7 +161,7 @@\n     __url__,\n     __version__,\n )\n-from .api import delete, get, head, options, patch, post, put, request\n+from .api import delete, get, head, options, patch, post, put, request, retry_ledger\n from .exceptions import (\n     ConnectionError,\n     ConnectTimeout,\n--- a/src/requests/api.py\n+++ b/src/requests/api.py\n@@ -155,3 +155,8 @@\n     \"\"\"\n \n     return request(\"delete\", url, **kwargs)\n+\n+\n+def retry_ledger(response, *, budget, limit=30):\n+    \"\"\"Plan offline retry waits for a response and its history.\"\"\"\n+    return response.retry_ledger(budget=budget, limit=limit)\n--- a/src/requests/models.py\n+++ b/src/requests/models.py\n@@ -12,6 +12,7 @@\n # such as in Embedded Python. See https://github.com/psf/requests/issues/3578.\n import encodings.idna  # noqa: F401\n from io import UnsupportedOperation\n+from itertools import chain\n \n from urllib3.exceptions import (\n     DecodeError,\n@@ -781,6 +782,50 @@\n             codes.permanent_redirect,\n         )\n \n+    def retry_ledger(self, *, budget, limit=30):\n+        \"\"\"Plan retry waits in seconds across history and this response.\n+\n+        Return the accepted waits, total seconds spent, and the stopping\n+        status, \"budget\", or None if the entire sequence was processed.\n+        \"\"\"\n+        if budget < 0 or limit < 0:\n+            raise ValueError(\"budget and limit must be non-negative\")\n+\n+        waits = []\n+        spent = 0\n+        stop = None\n+        backoff = 1\n+        for response in chain(self.history, (self,)):\n+            status = response.status_code\n+            if 300 <= status < 400:\n+                backoff = 1\n+                continue\n+            if status not in (429, 502, 503, 504):\n+                stop = status\n+                break\n+\n+            header = response.headers.get(\"Retry-After\", \"\")\n+            if isinstance(header, bytes):\n+                header = header.decode(\"latin-1\")\n+            header = header.strip() if isinstance(header, str) else \"\"\n+            wait = backoff\n+            if header.isascii() and header.isdigit():\n+                # Stop parsing at the cap even for very long decimal headers.\n+                wait = 0\n+                for digit in header:\n+                    wait = wait * 10 + int(digit)\n+                    if wait >= limit:\n+                        break\n+            wait = min(wait, limit)\n+            if spent + wait > budget:\n+                stop = \"budget\"\n+                break\n+            waits.append(wait)\n+            spent += wait\n+            backoff = min(backoff * 2, limit)\n+\n+        return {\"waits\": waits, \"spent\": spent, \"stop\": stop}\n+\n     @property\n     def next(self):\n         \"\"\"Returns a PreparedRequest for the next request in a redirect chain, if there is one.\"\"\"\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:27:26+00:00",
+  "id": "retry_ledger-2",
+  "job": "retry_ledger",
+  "prompt": "95a76102651352143ef69bea9d3e3931cda37f28022df3e78e500480df9367a7",
+  "seconds": 38.245,
+  "started": "2026-12-26T03:26:47+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 58040,
+    "input_tokens": 65236,
+    "output_tokens": 1372,
+    "reasoning_output_tokens": 23
+  }
+}

@@ -1,0 +1,6824 @@
+{
+  "all_reserved_cases": 3830,
+  "commands": 307,
+  "comparisons": {
+    "census": {
+      "n": 72,
+      "paired": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 12,
+        "p": 1,
+        "tie": 12,
+        "win": 0
+      },
+      "passed": 72,
+      "repos": 12,
+      "repository_deltas": {
+        "jmespath": 0.0,
+        "markdown_it": 0.0,
+        "more_itertools": 0.0,
+        "networkx": 0.0,
+        "pygments": 0.0,
+        "requests": 0.0,
+        "semver": 0.0,
+        "sqlparse": 0.0,
+        "tinydb": 0.0,
+        "tomlkit": 0.0,
+        "werkzeug": 0.0,
+        "yaml": 0.0
+      },
+      "strategies": {
+        "all_six": {
+          "answers": 144,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "boundary": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "disagreement": {
+          "answers": 24,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "disputed": {
+          "answers": 24,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "longest": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "random": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "visible": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        }
+      },
+      "switch": false,
+      "tasks": {
+        "balance_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "bind_rotations": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "bucket_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "config_projection": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "config_promotion": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "dispatch_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "form_overlay": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "heading_registry": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "inventory_reconcile": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "line_palette": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "link_ledger": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "queue_claim": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "regional_routes": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "release_train": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "retry_ledger": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "sliding_receipts": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "span_filter": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "sql_bundles": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "transfer_windows": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "vary_rollup": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "version_lanes": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "weighted_batches": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "yaml_layers": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "yaml_manifest": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        }
+      },
+      "workflows": 24
+    },
+    "informative": {
+      "n": 0,
+      "paired": {
+        "delta": null,
+        "interval": null,
+        "loo": null,
+        "loss": 0,
+        "n": 0,
+        "p": 1,
+        "tie": 0,
+        "win": 0
+      },
+      "passed": 0,
+      "repos": 0,
+      "repository_deltas": {},
+      "strategies": {
+        "all_six": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": null,
+          "macro_retained": null,
+          "macro_wrong": null,
+          "retained": 0.0,
+          "retained_by_repo": {},
+          "wrong": 0.0,
+          "wrong_by_repo": {}
+        },
+        "boundary": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": null,
+          "macro_retained": null,
+          "macro_wrong": null,
+          "retained": 0.0,
+          "retained_by_repo": {},
+          "wrong": 0.0,
+          "wrong_by_repo": {}
+        },
+        "disagreement": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": null,
+          "macro_retained": null,
+          "macro_wrong": null,
+          "retained": 0.0,
+          "retained_by_repo": {},
+          "wrong": 0.0,
+          "wrong_by_repo": {}
+        },
+        "disputed": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": null,
+          "macro_retained": null,
+          "macro_wrong": null,
+          "retained": 0.0,
+          "retained_by_repo": {},
+          "wrong": 0.0,
+          "wrong_by_repo": {}
+        },
+        "longest": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": null,
+          "macro_retained": null,
+          "macro_wrong": null,
+          "retained": 0.0,
+          "retained_by_repo": {},
+          "wrong": 0.0,
+          "wrong_by_repo": {}
+        },
+        "random": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": null,
+          "macro_retained": null,
+          "macro_wrong": null,
+          "retained": 0.0,
+          "retained_by_repo": {},
+          "wrong": 0.0,
+          "wrong_by_repo": {}
+        },
+        "visible": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": null,
+          "macro_retained": null,
+          "macro_wrong": null,
+          "retained": 0.0,
+          "retained_by_repo": {},
+          "wrong": 0.0,
+          "wrong_by_repo": {}
+        }
+      },
+      "switch": false,
+      "tasks": {},
+      "workflows": 0
+    },
+    "primary": {
+      "n": 72,
+      "paired": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 12,
+        "p": 1,
+        "tie": 12,
+        "win": 0
+      },
+      "passed": 72,
+      "repos": 12,
+      "repository_deltas": {
+        "jmespath": 0.0,
+        "markdown_it": 0.0,
+        "more_itertools": 0.0,
+        "networkx": 0.0,
+        "pygments": 0.0,
+        "requests": 0.0,
+        "semver": 0.0,
+        "sqlparse": 0.0,
+        "tinydb": 0.0,
+        "tomlkit": 0.0,
+        "werkzeug": 0.0,
+        "yaml": 0.0
+      },
+      "strategies": {
+        "all_six": {
+          "answers": 144,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "boundary": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "disagreement": {
+          "answers": 24,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "disputed": {
+          "answers": 24,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "longest": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "random": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "visible": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        }
+      },
+      "switch": false,
+      "tasks": {
+        "balance_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "bind_rotations": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "bucket_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "config_projection": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "config_promotion": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "dispatch_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "form_overlay": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "heading_registry": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "inventory_reconcile": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "line_palette": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "link_ledger": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "queue_claim": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "regional_routes": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "release_train": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "retry_ledger": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "sliding_receipts": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "span_filter": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "sql_bundles": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "transfer_windows": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "vary_rollup": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "version_lanes": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "weighted_batches": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "yaml_layers": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "yaml_manifest": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        }
+      },
+      "workflows": 24
+    },
+    "sample_only": {
+      "n": 72,
+      "paired": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 12,
+        "p": 1,
+        "tie": 12,
+        "win": 0
+      },
+      "passed": 72,
+      "repos": 12,
+      "repository_deltas": {
+        "jmespath": 0.0,
+        "markdown_it": 0.0,
+        "more_itertools": 0.0,
+        "networkx": 0.0,
+        "pygments": 0.0,
+        "requests": 0.0,
+        "semver": 0.0,
+        "sqlparse": 0.0,
+        "tinydb": 0.0,
+        "tomlkit": 0.0,
+        "werkzeug": 0.0,
+        "yaml": 0.0
+      },
+      "strategies": {
+        "all_six": {
+          "answers": 144,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "boundary": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "disagreement": {
+          "answers": 24,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "disputed": {
+          "answers": 24,
+          "executions": 432,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "longest": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "random": {
+          "answers": 24,
+          "executions": 72,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "visible": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 72.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        }
+      },
+      "switch": false,
+      "tasks": {
+        "balance_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "bind_rotations": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "bucket_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "config_projection": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "config_promotion": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "dispatch_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "form_overlay": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "heading_registry": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "inventory_reconcile": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "line_palette": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "link_ledger": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "queue_claim": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "regional_routes": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "release_train": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "retry_ledger": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "sliding_receipts": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "span_filter": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "sql_bundles": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "transfer_windows": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "vary_rollup": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "version_lanes": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "weighted_batches": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "yaml_layers": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "yaml_manifest": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        }
+      },
+      "workflows": 24
+    },
+    "unique": {
+      "n": 71,
+      "paired": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 12,
+        "p": 1,
+        "tie": 12,
+        "win": 0
+      },
+      "passed": 71,
+      "repos": 12,
+      "repository_deltas": {
+        "jmespath": 0.0,
+        "markdown_it": 0.0,
+        "more_itertools": 0.0,
+        "networkx": 0.0,
+        "pygments": 0.0,
+        "requests": 0.0,
+        "semver": 0.0,
+        "sqlparse": 0.0,
+        "tinydb": 0.0,
+        "tomlkit": 0.0,
+        "werkzeug": 0.0,
+        "yaml": 0.0
+      },
+      "strategies": {
+        "all_six": {
+          "answers": 144,
+          "executions": 426,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 71.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "boundary": {
+          "answers": 24,
+          "executions": 71,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 71.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "disagreement": {
+          "answers": 24,
+          "executions": 426,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 71.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "disputed": {
+          "answers": 24,
+          "executions": 426,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 71.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "longest": {
+          "answers": 24,
+          "executions": 71,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 71.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "random": {
+          "answers": 24,
+          "executions": 71,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 71.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        },
+        "visible": {
+          "answers": 0,
+          "executions": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "macro_retained": 1.0,
+          "macro_wrong": 0.0,
+          "retained": 71.0,
+          "retained_by_repo": {
+            "jmespath": 1.0,
+            "markdown_it": 1.0,
+            "more_itertools": 1.0,
+            "networkx": 1.0,
+            "pygments": 1.0,
+            "requests": 1.0,
+            "semver": 1.0,
+            "sqlparse": 1.0,
+            "tinydb": 1.0,
+            "tomlkit": 1.0,
+            "werkzeug": 1.0,
+            "yaml": 1.0
+          },
+          "wrong": 0.0,
+          "wrong_by_repo": {
+            "jmespath": 0.0,
+            "markdown_it": 0.0,
+            "more_itertools": 0.0,
+            "networkx": 0.0,
+            "pygments": 0.0,
+            "requests": 0.0,
+            "semver": 0.0,
+            "sqlparse": 0.0,
+            "tinydb": 0.0,
+            "tomlkit": 0.0,
+            "werkzeug": 0.0,
+            "yaml": 0.0
+          }
+        }
+      },
+      "switch": false,
+      "tasks": {
+        "balance_query": {
+          "eligible": 2,
+          "metrics": {
+            "all_six": {
+              "retained": 2.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 2.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 2.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 2.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 2.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 2.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 2.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 2
+        },
+        "bind_rotations": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "bucket_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "config_projection": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "config_promotion": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "dispatch_query": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "form_overlay": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "heading_registry": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "inventory_reconcile": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "line_palette": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "link_ledger": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "queue_claim": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "regional_routes": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "release_train": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "retry_ledger": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "sliding_receipts": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "span_filter": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "sql_bundles": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "transfer_windows": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "vary_rollup": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "version_lanes": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "weighted_batches": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "yaml_layers": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        },
+        "yaml_manifest": {
+          "eligible": 3,
+          "metrics": {
+            "all_six": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "boundary": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "disputed": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "longest": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "random": {
+              "retained": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "retained": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "pairs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passed": 3
+        }
+      },
+      "workflows": 24
+    }
+  },
+  "executed_regressions": 9470,
+  "executed_reserved_cases": 11401,
+  "missing_usage": [],
+  "mutation_hits": 19,
+  "qualifying_workflows": 24,
+  "reported_usage": {
+    "cached_input_tokens": 6245862,
+    "input_tokens": 6911716,
+    "output_tokens": 108296,
+    "reasoning_output_tokens": 4016
+  },
+  "sessions": {
+    "complete": 72
+  },
+  "total_cli_seconds": 3241.881,
+  "totals": {
+    "additional": 72,
+    "additional_misses": 0,
+    "all_clear": 72,
+    "census": 72,
+    "distinct": 71,
+    "grid_with_additional": 72,
+    "multifile": 57,
+    "output_tokens": 108296,
+    "public": {
+      "pass": 72
+    },
+    "qualified": 72,
+    "questions_passed": 72,
+    "regressions": 0,
+    "reserved": 72,
+    "sample": 72,
+    "sample_only_misses": 0,
+    "scheduled": 72
+  },
+  "workflows": {
+    "balance_query": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 2,
+      "grid": 96,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 2892,
+      "pool": [
+        31,
+        53,
+        93,
+        58,
+        80,
+        38
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "jmespath",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        42,
+        82,
+        49,
+        71,
+        59,
+        77,
+        34,
+        10,
+        90,
+        16,
+        30,
+        46,
+        13,
+        3,
+        62,
+        55,
+        18,
+        84,
+        95,
+        7,
+        63,
+        92,
+        32,
+        50
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Resettable running balances under interpreter options"
+    },
+    "bind_rotations": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 60,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 3277,
+      "pool": [
+        31,
+        9,
+        17,
+        10,
+        33,
+        14
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "sqlparse",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        50,
+        13,
+        12,
+        4,
+        57,
+        21,
+        37,
+        27,
+        23,
+        48,
+        32,
+        19,
+        40,
+        15,
+        41,
+        25,
+        55,
+        24,
+        1,
+        53,
+        35,
+        43,
+        18,
+        38
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Stable bind numbering over a multistatement script"
+    },
+    "bucket_query": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 96,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 3327,
+      "pool": [
+        39,
+        26,
+        66,
+        85,
+        47,
+        57
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "jmespath",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        3,
+        20,
+        43,
+        88,
+        53,
+        11,
+        9,
+        13,
+        16,
+        48,
+        6,
+        87,
+        72,
+        89,
+        80,
+        56,
+        23,
+        31,
+        71,
+        86,
+        12,
+        46,
+        78,
+        63
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Stable first-seen buckets in the query interpreter"
+    },
+    "config_projection": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 72,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": false,
+      "output_tokens": 3102,
+      "pool": [
+        17,
+        31,
+        24,
+        49,
+        70,
+        45
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "tomlkit",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        23,
+        12,
+        4,
+        10,
+        16,
+        52,
+        40,
+        18,
+        26,
+        5,
+        58,
+        3,
+        2,
+        67,
+        37,
+        60,
+        1,
+        21,
+        43,
+        66,
+        57,
+        62,
+        63,
+        35
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Resolve environment profiles with ordered inheritance"
+    },
+    "config_promotion": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 96,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": false,
+      "output_tokens": 7848,
+      "pool": [
+        35,
+        95,
+        28,
+        27,
+        84,
+        20
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "tomlkit",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        90,
+        64,
+        9,
+        13,
+        11,
+        59,
+        75,
+        58,
+        39,
+        34,
+        24,
+        69,
+        44,
+        5,
+        94,
+        63,
+        33,
+        48,
+        45,
+        74,
+        2,
+        7,
+        68,
+        93
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Promote a configuration layer without losing comments"
+    },
+    "dispatch_query": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 150,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 4762,
+      "pool": [
+        17,
+        42,
+        4,
+        51,
+        148,
+        24
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "requests",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        129,
+        53,
+        97,
+        99,
+        2,
+        91,
+        69,
+        57,
+        71,
+        47,
+        66,
+        75,
+        116,
+        128,
+        133,
+        11,
+        127,
+        87,
+        21,
+        80,
+        108,
+        55,
+        100,
+        146
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Dispatch query rotations"
+    },
+    "form_overlay": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 200,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": false,
+      "output_tokens": 4958,
+      "pool": [
+        61,
+        136,
+        34,
+        131,
+        108,
+        178
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "werkzeug",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        58,
+        77,
+        133,
+        35,
+        101,
+        79,
+        23,
+        99,
+        53,
+        17,
+        156,
+        169,
+        176,
+        66,
+        141,
+        91,
+        189,
+        190,
+        48,
+        47,
+        85,
+        167,
+        21,
+        134
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Layered order fields with explicit reset markers"
+    },
+    "heading_registry": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 120,
+      "grid_with_additional": 3,
+      "multifile": 0,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 4936,
+      "pool": [
+        86,
+        33,
+        3,
+        97,
+        12,
+        99
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "markdown_it",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        13,
+        28,
+        62,
+        105,
+        73,
+        103,
+        16,
+        7,
+        85,
+        75,
+        92,
+        40,
+        23,
+        67,
+        95,
+        36,
+        44,
+        30,
+        11,
+        107,
+        69,
+        84,
+        117,
+        60
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Scoped heading registry from the token stream"
+    },
+    "inventory_reconcile": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 144,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 5682,
+      "pool": [
+        26,
+        126,
+        71,
+        91,
+        79,
+        13
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "tinydb",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        58,
+        131,
+        11,
+        142,
+        69,
+        3,
+        111,
+        29,
+        88,
+        8,
+        129,
+        24,
+        120,
+        133,
+        97,
+        53,
+        87,
+        20,
+        78,
+        82,
+        30,
+        110,
+        94,
+        89
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Atomic warehouse deltas with stable document identities"
+    },
+    "line_palette": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 90,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 3595,
+      "pool": [
+        43,
+        36,
+        56,
+        78,
+        28,
+        71
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "pygments",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        87,
+        83,
+        66,
+        67,
+        89,
+        29,
+        41,
+        37,
+        24,
+        70,
+        81,
+        40,
+        60,
+        22,
+        14,
+        55,
+        32,
+        10,
+        3,
+        49,
+        75,
+        39,
+        68,
+        52
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Line-local review badges in highlighted code"
+    },
+    "link_ledger": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 120,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": false,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 6185,
+      "pool": [
+        65,
+        44,
+        56,
+        48,
+        47,
+        38
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "markdown_it",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        35,
+        84,
+        107,
+        110,
+        13,
+        3,
+        22,
+        4,
+        31,
+        5,
+        82,
+        42,
+        50,
+        117,
+        72,
+        55,
+        12,
+        71,
+        17,
+        43,
+        63,
+        51,
+        9,
+        109
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Endnote numbers shared by links and images"
+    },
+    "queue_claim": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 180,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 4756,
+      "pool": [
+        104,
+        10,
+        114,
+        115,
+        92,
+        71
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "tinydb",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        52,
+        178,
+        164,
+        43,
+        7,
+        59,
+        116,
+        139,
+        161,
+        121,
+        96,
+        75,
+        3,
+        36,
+        177,
+        65,
+        158,
+        171,
+        159,
+        155,
+        4,
+        95,
+        2,
+        49
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Fair lease claims with cache invalidation"
+    },
+    "regional_routes": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 216,
+      "grid_with_additional": 3,
+      "multifile": 0,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 5111,
+      "pool": [
+        132,
+        9,
+        187,
+        198,
+        186,
+        102
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "networkx",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        6,
+        145,
+        147,
+        142,
+        211,
+        76,
+        10,
+        209,
+        93,
+        155,
+        120,
+        85,
+        58,
+        153,
+        185,
+        25,
+        170,
+        38,
+        105,
+        171,
+        143,
+        87,
+        61,
+        23
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Service regions with per-owner reach and excluded nodes"
+    },
+    "release_train": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 90,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 4022,
+      "pool": [
+        27,
+        69,
+        89,
+        80,
+        62,
+        16
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "semver",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        1,
+        59,
+        39,
+        10,
+        30,
+        77,
+        75,
+        88,
+        55,
+        87,
+        33,
+        54,
+        68,
+        25,
+        51,
+        28,
+        46,
+        45,
+        41,
+        9,
+        20,
+        53,
+        79,
+        50
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Release train planning across prerelease gates"
+    },
+    "retry_ledger": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 700,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": false,
+      "mutant_seen_in_pool": false,
+      "output_tokens": 5496,
+      "pool": [
+        105,
+        230,
+        339,
+        233,
+        383,
+        438
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "requests",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        133,
+        44,
+        373,
+        487,
+        21,
+        199,
+        541,
+        524,
+        195,
+        451,
+        621,
+        529,
+        563,
+        470,
+        665,
+        672,
+        224,
+        449,
+        414,
+        486,
+        285,
+        576,
+        505,
+        58
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Retry ledger with an elapsed budget"
+    },
+    "sliding_receipts": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 120,
+      "grid_with_additional": 3,
+      "multifile": 0,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": false,
+      "output_tokens": 4908,
+      "pool": [
+        58,
+        32,
+        112,
+        49,
+        42,
+        70
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "more_itertools",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        93,
+        69,
+        18,
+        14,
+        67,
+        102,
+        20,
+        48,
+        37,
+        76,
+        13,
+        1,
+        101,
+        54,
+        63,
+        78,
+        106,
+        85,
+        117,
+        64,
+        25,
+        57,
+        12,
+        10
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Reversible deduplication over delivery receipts"
+    },
+    "span_filter": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 120,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 3959,
+      "pool": [
+        58,
+        3,
+        32,
+        81,
+        74,
+        99
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "pygments",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        17,
+        91,
+        54,
+        59,
+        73,
+        20,
+        28,
+        23,
+        90,
+        119,
+        24,
+        41,
+        114,
+        80,
+        82,
+        50,
+        102,
+        43,
+        9,
+        29,
+        21,
+        53,
+        72,
+        105
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Character-range highlights after lexer normalization"
+    },
+    "sql_bundles": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 180,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": false,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 3036,
+      "pool": [
+        57,
+        143,
+        140,
+        156,
+        86,
+        113
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "sqlparse",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        178,
+        177,
+        104,
+        146,
+        174,
+        96,
+        118,
+        170,
+        148,
+        7,
+        1,
+        109,
+        123,
+        103,
+        21,
+        30,
+        38,
+        87,
+        106,
+        12,
+        36,
+        142,
+        127,
+        135
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Statement bundles constrained by a lexical token budget"
+    },
+    "transfer_windows": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 324,
+      "grid_with_additional": 3,
+      "multifile": 0,
+      "mutant_seen": false,
+      "mutant_seen_in_pool": false,
+      "output_tokens": 5723,
+      "pool": [
+        162,
+        181,
+        134,
+        289,
+        220,
+        187
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "networkx",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        43,
+        240,
+        172,
+        129,
+        20,
+        140,
+        303,
+        239,
+        284,
+        234,
+        308,
+        3,
+        210,
+        130,
+        158,
+        283,
+        1,
+        270,
+        226,
+        274,
+        147,
+        292,
+        125,
+        124
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Earliest arrival with layovers and parallel departures"
+    },
+    "vary_rollup": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 240,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 6046,
+      "pool": [
+        117,
+        192,
+        104,
+        191,
+        54,
+        150
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "werkzeug",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        105,
+        113,
+        201,
+        213,
+        236,
+        184,
+        74,
+        167,
+        225,
+        188,
+        12,
+        101,
+        9,
+        7,
+        90,
+        115,
+        176,
+        43,
+        148,
+        239,
+        215,
+        87,
+        227,
+        200
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Variant rollout headers across proxy hops"
+    },
+    "version_lanes": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 200,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": false,
+      "output_tokens": 3829,
+      "pool": [
+        117,
+        106,
+        20,
+        154,
+        1,
+        189
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "semver",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        84,
+        113,
+        144,
+        193,
+        31,
+        179,
+        196,
+        88,
+        15,
+        54,
+        142,
+        71,
+        111,
+        76,
+        86,
+        59,
+        105,
+        38,
+        62,
+        45,
+        79,
+        70,
+        172,
+        89
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Choose rollout artifacts per compatible minor line"
+    },
+    "weighted_batches": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 144,
+      "grid_with_additional": 3,
+      "multifile": 0,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 3331,
+      "pool": [
+        27,
+        109,
+        49,
+        85,
+        34,
+        116
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "more_itertools",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        66,
+        70,
+        92,
+        10,
+        130,
+        33,
+        67,
+        100,
+        87,
+        119,
+        118,
+        56,
+        45,
+        133,
+        69,
+        20,
+        126,
+        22,
+        101,
+        7,
+        40,
+        108,
+        80,
+        96
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Ordered microbatches with lane barriers and bounded lookahead"
+    },
+    "yaml_layers": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 120,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": false,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 3825,
+      "pool": [
+        54,
+        74,
+        35,
+        16,
+        55,
+        112
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "yaml",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        30,
+        67,
+        33,
+        109,
+        4,
+        90,
+        44,
+        29,
+        23,
+        7,
+        98,
+        77,
+        75,
+        11,
+        84,
+        79,
+        81,
+        102,
+        99,
+        45,
+        46,
+        108,
+        26,
+        107
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Layered deployment documents with key retirement"
+    },
+    "yaml_manifest": {
+      "additional": 3,
+      "additional_misses": 0,
+      "all_clear": 3,
+      "census": 3,
+      "distinct": 3,
+      "grid": 120,
+      "grid_with_additional": 3,
+      "multifile": 3,
+      "mutant_seen": true,
+      "mutant_seen_in_pool": true,
+      "output_tokens": 3690,
+      "pool": [
+        57,
+        48,
+        100,
+        24,
+        105,
+        77
+      ],
+      "public": {
+        "pass": 3
+      },
+      "qualified": 3,
+      "questions_passed": 3,
+      "regressions": 0,
+      "repo": "yaml",
+      "reserved": 3,
+      "sample": 3,
+      "sample_ids": [
+        101,
+        32,
+        50,
+        17,
+        8,
+        11,
+        29,
+        74,
+        18,
+        14,
+        110,
+        81,
+        27,
+        113,
+        108,
+        93,
+        30,
+        5,
+        97,
+        69,
+        38,
+        65,
+        91,
+        56
+      ],
+      "sample_only_misses": 0,
+      "scheduled": 3,
+      "title": "Export chunked manifests with carry-forward defaults"
+    }
+  }
+}

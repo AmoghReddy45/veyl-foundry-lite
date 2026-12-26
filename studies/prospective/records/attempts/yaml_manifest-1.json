@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "lib/yaml/__init__.py": [
+      [
+        262,
+        262,
+        [
+          "def safe_dump_manifest(records, stream=None, *, size=2, defaults=None):\n",
+          "    \"\"\"Write a safe YAML manifest or return its text if no stream is given.\"\"\"\n",
+          "    output = io.StringIO() if stream is None else stream\n",
+          "    dumper = SafeDumper(output)\n",
+          "    try:\n",
+          "        dumper.dump_manifest(records, size=size, defaults=defaults)\n",
+          "    finally:\n",
+          "        dumper.dispose()\n",
+          "    if stream is None:\n",
+          "        return output.getvalue()\n",
+          "\n"
+        ]
+      ]
+    ],
+    "lib/yaml/dumper.py": [
+      [
+        44,
+        44,
+        [
+          "    def dump_manifest(self, records, *, size=2, defaults=None):\n",
+          "        \"\"\"Open, write and close a stream of batched manifest records.\"\"\"\n",
+          "        if size <= 0:\n",
+          "            raise ValueError(\"size must be positive\")\n",
+          "\n",
+          "        current = {} if defaults is None else dict(defaults)\n",
+          "        current.pop('_carry', None)\n",
+          "        self.open()\n",
+          "        self.use_explicit_start = True\n",
+          "        self.sort_keys = False\n",
+          "        self.ignore_aliases = lambda data: True\n",
+          "\n",
+          "        offset = 0\n",
+          "        items = []\n",
+          "        for record in records:\n",
+          "            item = current.copy()\n",
+          "            for key, value in record.items():\n",
+          "                if key == '_carry':\n",
+          "                    continue\n",
+          "                if value is None:\n",
+          "                    item.pop(key, None)\n",
+          "                else:\n",
+          "                    item[key] = value\n",
+          "            for key in record.get('_carry', ()):\n",
+          "                if key in item:\n",
+          "                    current[key] = item[key]\n",
+          "                else:\n",
+          "                    current.pop(key, None)\n",
+          "\n",
+          "            items.append(item)\n",
+          "            if len(items) == size:\n",
+          "                self.represent({'offset': offset, 'items': items})\n",
+          "                offset += len(items)\n",
+          "                items = []\n",
+          "        if items:\n",
+          "            self.represent({'offset': offset, 'items': items})\n",
+          "        self.close()\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/lib/yaml/__init__.py\n+++ b/lib/yaml/__init__.py\n@@ -260,6 +260,17 @@\n     \"\"\"\n     return dump_all(documents, stream, Dumper=SafeDumper, **kwds)\n \n+def safe_dump_manifest(records, stream=None, *, size=2, defaults=None):\n+    \"\"\"Write a safe YAML manifest or return its text if no stream is given.\"\"\"\n+    output = io.StringIO() if stream is None else stream\n+    dumper = SafeDumper(output)\n+    try:\n+        dumper.dump_manifest(records, size=size, defaults=defaults)\n+    finally:\n+        dumper.dispose()\n+    if stream is None:\n+        return output.getvalue()\n+\n def safe_dump(data, stream=None, **kwds):\n     \"\"\"\n     Serialize a Python object into a YAML stream.\n--- a/lib/yaml/dumper.py\n+++ b/lib/yaml/dumper.py\n@@ -42,6 +42,44 @@\n                 default_flow_style=default_flow_style, sort_keys=sort_keys)\n         Resolver.__init__(self)\n \n+    def dump_manifest(self, records, *, size=2, defaults=None):\n+        \"\"\"Open, write and close a stream of batched manifest records.\"\"\"\n+        if size <= 0:\n+            raise ValueError(\"size must be positive\")\n+\n+        current = {} if defaults is None else dict(defaults)\n+        current.pop('_carry', None)\n+        self.open()\n+        self.use_explicit_start = True\n+        self.sort_keys = False\n+        self.ignore_aliases = lambda data: True\n+\n+        offset = 0\n+        items = []\n+        for record in records:\n+            item = current.copy()\n+            for key, value in record.items():\n+                if key == '_carry':\n+                    continue\n+                if value is None:\n+                    item.pop(key, None)\n+                else:\n+                    item[key] = value\n+            for key in record.get('_carry', ()):\n+                if key in item:\n+                    current[key] = item[key]\n+                else:\n+                    current.pop(key, None)\n+\n+            items.append(item)\n+            if len(items) == size:\n+                self.represent({'offset': offset, 'items': items})\n+                offset += len(items)\n+                items = []\n+        if items:\n+            self.represent({'offset': offset, 'items': items})\n+        self.close()\n+\n class Dumper(Emitter, Serializer, Representer, Resolver):\n \n     def __init__(self, stream,\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:20:53+00:00",
+  "id": "yaml_manifest-1",
+  "job": "yaml_manifest",
+  "prompt": "7d2d408987da686034742d57e017930dc8d7cf0bdb007858fc2ea843b53546e3",
+  "seconds": 33.739,
+  "started": "2026-12-26T03:20:19+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 64856,
+    "input_tokens": 74004,
+    "output_tokens": 1171,
+    "reasoning_output_tokens": 26
+  }
+}

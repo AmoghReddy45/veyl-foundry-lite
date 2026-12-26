@@ -1,0 +1,470 @@
+{
+  "curve": {
+    "0": {
+      "expected_misses": 0.0,
+      "logical_executions": 0
+    },
+    "1": {
+      "expected_misses": 0.0,
+      "logical_executions": 72
+    },
+    "12": {
+      "expected_misses": 0.0,
+      "logical_executions": 864
+    },
+    "24": {
+      "expected_misses": 0.0,
+      "logical_executions": 1728
+    },
+    "3": {
+      "expected_misses": 0.0,
+      "logical_executions": 216
+    },
+    "48": {
+      "expected_misses": 0.0,
+      "logical_executions": 3456
+    },
+    "6": {
+      "expected_misses": 0.0,
+      "logical_executions": 432
+    },
+    "96": {
+      "expected_misses": 0.0,
+      "logical_executions": 6549
+    }
+  },
+  "rows": {
+    "balance_query-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "balance_query-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "balance_query-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "bind_rotations-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 53,
+      "tests_for_95pct": null
+    },
+    "bind_rotations-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 53,
+      "tests_for_95pct": null
+    },
+    "bind_rotations-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 53,
+      "tests_for_95pct": null
+    },
+    "bucket_query-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "bucket_query-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "bucket_query-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "config_projection-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 65,
+      "tests_for_95pct": null
+    },
+    "config_projection-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 65,
+      "tests_for_95pct": null
+    },
+    "config_projection-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 65,
+      "tests_for_95pct": null
+    },
+    "config_promotion-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "config_promotion-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "config_promotion-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 89,
+      "tests_for_95pct": null
+    },
+    "dispatch_query-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 143,
+      "tests_for_95pct": null
+    },
+    "dispatch_query-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 143,
+      "tests_for_95pct": null
+    },
+    "dispatch_query-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 143,
+      "tests_for_95pct": null
+    },
+    "form_overlay-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 193,
+      "tests_for_95pct": null
+    },
+    "form_overlay-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 193,
+      "tests_for_95pct": null
+    },
+    "form_overlay-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 193,
+      "tests_for_95pct": null
+    },
+    "heading_registry-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "heading_registry-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "heading_registry-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "inventory_reconcile-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 137,
+      "tests_for_95pct": null
+    },
+    "inventory_reconcile-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 137,
+      "tests_for_95pct": null
+    },
+    "inventory_reconcile-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 137,
+      "tests_for_95pct": null
+    },
+    "line_palette-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 83,
+      "tests_for_95pct": null
+    },
+    "line_palette-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 83,
+      "tests_for_95pct": null
+    },
+    "line_palette-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 83,
+      "tests_for_95pct": null
+    },
+    "link_ledger-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "link_ledger-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "link_ledger-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "queue_claim-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 173,
+      "tests_for_95pct": null
+    },
+    "queue_claim-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 173,
+      "tests_for_95pct": null
+    },
+    "queue_claim-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 173,
+      "tests_for_95pct": null
+    },
+    "regional_routes-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 209,
+      "tests_for_95pct": null
+    },
+    "regional_routes-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 209,
+      "tests_for_95pct": null
+    },
+    "regional_routes-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 209,
+      "tests_for_95pct": null
+    },
+    "release_train-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 83,
+      "tests_for_95pct": null
+    },
+    "release_train-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 83,
+      "tests_for_95pct": null
+    },
+    "release_train-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 83,
+      "tests_for_95pct": null
+    },
+    "retry_ledger-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 693,
+      "tests_for_95pct": null
+    },
+    "retry_ledger-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 693,
+      "tests_for_95pct": null
+    },
+    "retry_ledger-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 693,
+      "tests_for_95pct": null
+    },
+    "sliding_receipts-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "sliding_receipts-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "sliding_receipts-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "span_filter-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "span_filter-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "span_filter-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "sql_bundles-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 173,
+      "tests_for_95pct": null
+    },
+    "sql_bundles-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 173,
+      "tests_for_95pct": null
+    },
+    "sql_bundles-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 173,
+      "tests_for_95pct": null
+    },
+    "transfer_windows-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 317,
+      "tests_for_95pct": null
+    },
+    "transfer_windows-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 317,
+      "tests_for_95pct": null
+    },
+    "transfer_windows-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 317,
+      "tests_for_95pct": null
+    },
+    "vary_rollup-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 233,
+      "tests_for_95pct": null
+    },
+    "vary_rollup-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 233,
+      "tests_for_95pct": null
+    },
+    "vary_rollup-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 233,
+      "tests_for_95pct": null
+    },
+    "version_lanes-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 193,
+      "tests_for_95pct": null
+    },
+    "version_lanes-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 193,
+      "tests_for_95pct": null
+    },
+    "version_lanes-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 193,
+      "tests_for_95pct": null
+    },
+    "weighted_batches-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 137,
+      "tests_for_95pct": null
+    },
+    "weighted_batches-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 137,
+      "tests_for_95pct": null
+    },
+    "weighted_batches-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 137,
+      "tests_for_95pct": null
+    },
+    "yaml_layers-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "yaml_layers-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "yaml_layers-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "yaml_manifest-1": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "yaml_manifest-2": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    },
+    "yaml_manifest-3": {
+      "actual_sampling_miss": false,
+      "failures": 0,
+      "population": 113,
+      "tests_for_95pct": null
+    }
+  }
+}

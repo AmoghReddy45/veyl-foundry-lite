@@ -1,0 +1,97 @@
+{
+  "changes": {
+    "networkx/algorithms/shortest_paths/weighted.py": [
+      [
+        21,
+        21,
+        [
+          "    \"dispatch_regions\",\n"
+        ]
+      ],
+      [
+        884,
+        884,
+        [
+          "\n",
+          "\n",
+          "@nx._dispatchable(preserve_edge_attrs=True)\n",
+          "def dispatch_regions(G, depots, *, radius=None, closed=()):\n",
+          "    \"\"\"Return the distance and all nearest depots for each node in G.\n",
+          "\n",
+          "    Paths run outward from each depot. Edge costs are nonnegative and\n",
+          "    read from the 'cost' attribute, defaulting to 1.\n",
+          "\n",
+          "    Parameters\n",
+          "    ----------\n",
+          "    G : NetworkX graph\n",
+          "    depots : iterable of nodes\n",
+          "        Depots in tie-breaking order. Missing and repeated nodes are ignored.\n",
+          "    radius : number, optional\n",
+          "        Maximum distance from a depot, inclusive.\n",
+          "    closed : iterable of nodes, optional\n",
+          "        Nodes excluded from all routes, including depot locations.\n",
+          "\n",
+          "    Returns\n",
+          "    -------\n",
+          "    dict\n",
+          "        Each node in graph order maps to a pair containing its minimum\n",
+          "        distance and a list of tied depots in input order. Nodes without\n",
+          "        an eligible route map to (None, []).\n",
+          "    \"\"\"\n",
+          "    closed = set(closed)\n",
+          "    sources = dict.fromkeys(d for d in depots if d in G and d not in closed)\n",
+          "    if radius is not None and radius < 0:\n",
+          "        return {v: (None, []) for v in G}\n",
+          "\n",
+          "    cost = _weight_function(G, \"cost\")\n",
+          "\n",
+          "    def weight(u, v, data):\n",
+          "        return None if v in closed else cost(u, v, data)\n",
+          "\n",
+          "    pred = {d: [] for d in sources}\n",
+          "    dist = _dijkstra_multisource(G, sources, weight, pred=pred, cutoff=radius)\n",
+          "    result = {v: (dist.get(v), []) for v in G}\n",
+          "\n",
+          "    # Zero-cost edges can add predecessors after a node is settled.\n",
+          "    # Follow the complete shortest-path graph once per tied depot.\n",
+          "    successors = {v: [] for v in dist}\n",
+          "    for v, parents in pred.items():\n",
+          "        for u in parents:\n",
+          "            successors[u].append(v)\n",
+          "\n",
+          "    for depot in sources:\n",
+          "        seen = {depot}\n",
+          "        stack = [depot]\n",
+          "        while stack:\n",
+          "            u = stack.pop()\n",
+          "            result[u][1].append(depot)\n",
+          "            for v in successors[u]:\n",
+          "                if v not in seen:\n",
+          "                    seen.add(v)\n",
+          "                    stack.append(v)\n",
+          "    return result\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/networkx/algorithms/shortest_paths/weighted.py\n+++ b/networkx/algorithms/shortest_paths/weighted.py\n@@ -19,6 +19,7 @@\n     \"multi_source_dijkstra\",\n     \"multi_source_dijkstra_path\",\n     \"multi_source_dijkstra_path_length\",\n+    \"dispatch_regions\",\n     \"all_pairs_dijkstra\",\n     \"all_pairs_dijkstra_path\",\n     \"all_pairs_dijkstra_path_length\",\n@@ -882,6 +883,64 @@\n     # The optional predecessor and path dictionaries can be accessed\n     # by the caller via the pred and paths objects passed as arguments.\n     return dist\n+\n+\n+@nx._dispatchable(preserve_edge_attrs=True)\n+def dispatch_regions(G, depots, *, radius=None, closed=()):\n+    \"\"\"Return the distance and all nearest depots for each node in G.\n+\n+    Paths run outward from each depot. Edge costs are nonnegative and\n+    read from the 'cost' attribute, defaulting to 1.\n+\n+    Parameters\n+    ----------\n+    G : NetworkX graph\n+    depots : iterable of nodes\n+        Depots in tie-breaking order. Missing and repeated nodes are ignored.\n+    radius : number, optional\n+        Maximum distance from a depot, inclusive.\n+    closed : iterable of nodes, optional\n+        Nodes excluded from all routes, including depot locations.\n+\n+    Returns\n+    -------\n+    dict\n+        Each node in graph order maps to a pair containing its minimum\n+        distance and a list of tied depots in input order. Nodes without\n+        an eligible route map to (None, []).\n+    \"\"\"\n+    closed = set(closed)\n+    sources = dict.fromkeys(d for d in depots if d in G and d not in closed)\n+    if radius is not None and radius < 0:\n+        return {v: (None, []) for v in G}\n+\n+    cost = _weight_function(G, \"cost\")\n+\n+    def weight(u, v, data):\n+        return None if v in closed else cost(u, v, data)\n+\n+    pred = {d: [] for d in sources}\n+    dist = _dijkstra_multisource(G, sources, weight, pred=pred, cutoff=radius)\n+    result = {v: (dist.get(v), []) for v in G}\n+\n+    # Zero-cost edges can add predecessors after a node is settled.\n+    # Follow the complete shortest-path graph once per tied depot.\n+    successors = {v: [] for v in dist}\n+    for v, parents in pred.items():\n+        for u in parents:\n+            successors[u].append(v)\n+\n+    for depot in sources:\n+        seen = {depot}\n+        stack = [depot]\n+        while stack:\n+            u = stack.pop()\n+            result[u][1].append(depot)\n+            for v in successors[u]:\n+                if v not in seen:\n+                    seen.add(v)\n+                    stack.append(v)\n+    return result\n \n \n @nx._dispatchable(edge_attrs=\"weight\")\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:26:30+00:00",
+  "id": "regional_routes-2",
+  "job": "regional_routes",
+  "prompt": "a26f01cc2751917c619151da82199482d54c7b5e8f90344c142285cca904eba2",
+  "seconds": 49.601,
+  "started": "2026-12-26T03:25:40+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 81600,
+    "input_tokens": 89118,
+    "output_tokens": 1763,
+    "reasoning_output_tokens": 18
+  }
+}

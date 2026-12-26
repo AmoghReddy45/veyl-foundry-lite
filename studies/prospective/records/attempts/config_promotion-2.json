@@ -1,0 +1,138 @@
+{
+  "changes": {
+    "tomlkit/__init__.py": [
+      [
+        20,
+        20,
+        [
+          "from tomlkit.api import promote_keys\n"
+        ]
+      ],
+      [
+        50,
+        50,
+        [
+          "    \"promote_keys\",\n"
+        ]
+      ]
+    ],
+    "tomlkit/api.py": [
+      [
+        62,
+        62,
+        [
+          "\n",
+          "\n",
+          "def promote_keys(\n",
+          "    doc: TOMLDocument, source: str, target: str, *, conflict: str = \"keep\"\n",
+          ") -> TOMLDocument:\n",
+          "    \"\"\"Copy the document and move direct string, integer and boolean fields.\"\"\"\n",
+          "    return doc.promote_keys(source, target, conflict=conflict)\n"
+        ]
+      ]
+    ],
+    "tomlkit/toml_document.py": [
+      [
+        0,
+        0,
+        [
+          "from __future__ import annotations\n",
+          "\n",
+          "from copy import deepcopy\n",
+          "\n"
+        ]
+      ],
+      [
+        1,
+        1,
+        [
+          "from tomlkit.items import Bool\n",
+          "from tomlkit.items import Integer\n",
+          "from tomlkit.items import String\n",
+          "from tomlkit.items import Table\n"
+        ]
+      ],
+      [
+        7,
+        7,
+        [
+          "\n",
+          "    def promote_keys(\n",
+          "        self, source: str, target: str, *, conflict: str = \"keep\"\n",
+          "    ) -> TOMLDocument:\n",
+          "        \"\"\"Move direct strings, integers and booleans between tables in a copy.\n",
+          "\n",
+          "        On collision, keep the source field, replace the target field, or\n",
+          "        fail with ValueError, according to the conflict policy.\n",
+          "        \"\"\"\n",
+          "        if conflict not in (\"keep\", \"replace\", \"fail\"):\n",
+          "            raise ValueError(f\"Unknown conflict policy: {conflict!r}\")\n",
+          "        if source == target:\n",
+          "            raise ValueError(\"Source and target must be distinct tables\")\n",
+          "\n",
+          "        result = deepcopy(self)\n",
+          "\n",
+          "        # A top-level table can span several non-contiguous sections.\n",
+          "        def sections(name: str) -> list[Table]:\n",
+          "            tables = [\n",
+          "                value\n",
+          "                for key, value in result.body\n",
+          "                if key is not None and key.key == name and isinstance(value, Table)\n",
+          "            ]\n",
+          "            if not tables:\n",
+          "                raise ValueError(f\"Expected a top-level table: {name!r}\")\n",
+          "            return tables\n",
+          "\n",
+          "        sources = sections(source)\n",
+          "        targets = sections(target)\n",
+          "        destination = next((t for t in targets if not t.is_super_table()), targets[0])\n",
+          "        for table in sources:\n",
+          "            for key, value in table.value.body:\n",
+          "                if key is None or not isinstance(value, (String, Integer, Bool)):\n",
+          "                    continue\n",
+          "                matches = [t for t in targets if key.key in t]\n",
+          "                if matches:\n",
+          "                    if conflict == \"keep\":\n",
+          "                        continue\n",
+          "                    if conflict == \"fail\":\n",
+          "                        raise ValueError(f\"Key {key.key!r} already exists in {target!r}\")\n",
+          "                    for match in matches:\n",
+          "                        match.remove(key)\n",
+          "\n",
+          "                table.remove(key)\n",
+          "                # An unterminated final field may now precede another section.\n",
+          "                if \"\\n\" not in value.trivia.trail:\n",
+          "                    value.trivia.trail += \"\\n\"\n",
+          "                destination.raw_append(key, value)\n",
+          "\n",
+          "        # Dotted assignments leave no header behind when the last one moves.\n",
+          "        if all(t.is_super_table() and not t for t in sources):\n",
+          "            result.remove(source)\n",
+          "            result[source] = {}\n",
+          "\n",
+          "        return result\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tomlkit/__init__.py\n+++ b/tomlkit/__init__.py\n@@ -18,6 +18,7 @@\n from tomlkit.api import loads\n from tomlkit.api import nl\n from tomlkit.api import parse\n+from tomlkit.api import promote_keys\n from tomlkit.api import register_encoder\n from tomlkit.api import string\n from tomlkit.api import table\n@@ -48,6 +49,7 @@\n     \"loads\",\n     \"nl\",\n     \"parse\",\n+    \"promote_keys\",\n     \"string\",\n     \"table\",\n     \"time\",\n--- a/tomlkit/api.py\n+++ b/tomlkit/api.py\n@@ -62,6 +62,13 @@\n         raise TypeError(msg) from ex\n \n \n+def promote_keys(\n+    doc: TOMLDocument, source: str, target: str, *, conflict: str = \"keep\"\n+) -> TOMLDocument:\n+    \"\"\"Copy the document and move direct string, integer and boolean fields.\"\"\"\n+    return doc.promote_keys(source, target, conflict=conflict)\n+\n+\n def load(fp: IO[str] | IO[bytes]) -> TOMLDocument:\n     \"\"\"\n     Load toml document from a file-like object.\n--- a/tomlkit/toml_document.py\n+++ b/tomlkit/toml_document.py\n@@ -1,7 +1,70 @@\n+from __future__ import annotations\n+\n+from copy import deepcopy\n+\n from tomlkit.container import Container\n+from tomlkit.items import Bool\n+from tomlkit.items import Integer\n+from tomlkit.items import String\n+from tomlkit.items import Table\n \n \n class TOMLDocument(Container):\n     \"\"\"\n     A TOML document.\n     \"\"\"\n+\n+    def promote_keys(\n+        self, source: str, target: str, *, conflict: str = \"keep\"\n+    ) -> TOMLDocument:\n+        \"\"\"Move direct strings, integers and booleans between tables in a copy.\n+\n+        On collision, keep the source field, replace the target field, or\n+        fail with ValueError, according to the conflict policy.\n+        \"\"\"\n+        if conflict not in (\"keep\", \"replace\", \"fail\"):\n+            raise ValueError(f\"Unknown conflict policy: {conflict!r}\")\n+        if source == target:\n+            raise ValueError(\"Source and target must be distinct tables\")\n+\n+        result = deepcopy(self)\n+\n+        # A top-level table can span several non-contiguous sections.\n+        def sections(name: str) -> list[Table]:\n+            tables = [\n+                value\n+                for key, value in result.body\n+                if key is not None and key.key == name and isinstance(value, Table)\n+            ]\n+            if not tables:\n+                raise ValueError(f\"Expected a top-level table: {name!r}\")\n+            return tables\n+\n+        sources = sections(source)\n+        targets = sections(target)\n+        destination = next((t for t in targets if not t.is_super_table()), targets[0])\n+        for table in sources:\n+            for key, value in table.value.body:\n+                if key is None or not isinstance(value, (String, Integer, Bool)):\n+                    continue\n+                matches = [t for t in targets if key.key in t]\n+                if matches:\n+                    if conflict == \"keep\":\n+                        continue\n+                    if conflict == \"fail\":\n+                        raise ValueError(f\"Key {key.key!r} already exists in {target!r}\")\n+                    for match in matches:\n+                        match.remove(key)\n+\n+                table.remove(key)\n+                # An unterminated final field may now precede another section.\n+                if \"\\n\" not in value.trivia.trail:\n+                    value.trivia.trail += \"\\n\"\n+                destination.raw_append(key, value)\n+\n+        # Dotted assignments leave no header behind when the last one moves.\n+        if all(t.is_super_table() and not t for t in sources):\n+            result.remove(source)\n+            result[source] = {}\n+\n+        return result\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:28:35+00:00",
+  "id": "config_promotion-2",
+  "job": "config_promotion",
+  "prompt": "14ebc25b19f5a261a289a36e8bef0de59eac5debbc47fba9c6d67a28cebc6180",
+  "seconds": 67.689,
+  "started": "2026-12-26T03:27:27+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 8,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 168112,
+    "input_tokens": 183253,
+    "output_tokens": 2412,
+    "reasoning_output_tokens": 109
+  }
+}

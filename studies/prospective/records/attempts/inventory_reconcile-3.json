@@ -1,0 +1,121 @@
+{
+  "changes": {
+    "tinydb/database.py": [
+      [
+        3,
+        4,
+        [
+          "from typing import Dict, Hashable, Iterable, Iterator, List, Set, Tuple, Type\n"
+        ]
+      ],
+      [
+        133,
+        133,
+        [
+          "\n",
+          "    def apply_stock(\n",
+          "        self,\n",
+          "        changes: Iterable[Tuple[Hashable, int]],\n",
+          "        *,\n",
+          "        table_name: str = '_default',\n",
+          "        allow_debt: bool = False\n",
+          "    ) -> List[int]:\n",
+          "        \"\"\"Apply stock changes to the selected table in input order.\"\"\"\n",
+          "        return self.table(table_name).apply_stock(changes, allow_debt=allow_debt)\n"
+        ]
+      ]
+    ],
+    "tinydb/table.py": [
+      [
+        5,
+        5,
+        [
+          "from itertools import chain\n"
+        ]
+      ],
+      [
+        8,
+        8,
+        [
+          "    Hashable,\n"
+        ]
+      ],
+      [
+        223,
+        223,
+        [
+          "\n",
+          "    def apply_stock(\n",
+          "        self,\n",
+          "        changes: Iterable[Tuple[Hashable, int]],\n",
+          "        *,\n",
+          "        allow_debt: bool = False\n",
+          "    ) -> List[int]:\n",
+          "        \"\"\"Apply SKU deltas in order and return IDs in first-touch order.\n",
+          "\n",
+          "        Missing SKUs start at zero. Unless debt is allowed, any negative\n",
+          "        intermediate balance raises ValueError and leaves the batch unapplied.\n",
+          "        \"\"\"\n",
+          "        iterator = (change for change in changes)\n",
+          "        try:\n",
+          "            first = next(iterator)\n",
+          "        except StopIteration:\n",
+          "            return []\n",
+          "\n",
+          "        touched: List[int] = []\n",
+          "\n",
+          "        def updater(table: dict):\n",
+          "            ids = {doc['sku']: doc_id for doc_id, doc in table.items()}\n",
+          "            # Storage may share these documents with its cache. Stage balances\n",
+          "            # separately and defer ID allocation until the whole batch passes.\n",
+          "            balances: Dict[Hashable, int] = {}\n",
+          "            for sku, delta in chain((first,), iterator):\n",
+          "                if not isinstance(delta, int) or isinstance(delta, bool):\n",
+          "                    raise ValueError('Stock delta must be an integer')\n",
+          "                if sku not in balances:\n",
+          "                    balances[sku] = table[ids[sku]]['qty'] if sku in ids else 0\n",
+          "                balances[sku] += delta\n",
+          "                if balances[sku] < 0 and not allow_debt:\n",
+          "                    raise ValueError(f'Negative stock for SKU {sku!r}')\n",
+          "\n",
+          "            # Explicit IDs can be ahead of the cached counter, while removals\n",
+          "            # can leave the counter ahead of the largest remaining ID.\n",
+          "            next_id = max(self._next_id or 1, max(table, default=0) + 1)\n",
+          "            for sku, qty in balances.items():\n",
+          "                if sku in ids:\n",
+          "                    doc_id = ids[sku]\n",
+          "                    table[doc_id] = dict(table[doc_id], qty=qty)\n",
+          "                else:\n",
+          "                    doc_id = next_id\n",
+          "                    next_id += 1\n",
+          "                    table[doc_id] = {'sku': sku, 'qty': qty}\n",
+          "                touched.append(doc_id)\n",
+          "            self._next_id = next_id\n",
+          "\n",
+          "        self._update_table(updater)\n",
+          "        return touched\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tinydb/database.py\n+++ b/tinydb/database.py\n@@ -1,7 +1,7 @@\n \"\"\"\n This module contains the main component of TinyDB: the database.\n \"\"\"\n-from typing import Dict, Iterator, Set, Type\n+from typing import Dict, Hashable, Iterable, Iterator, List, Set, Tuple, Type\n \n from . import JSONStorage\n from .storages import Storage\n@@ -131,6 +131,16 @@\n         self._tables[name] = table\n \n         return table\n+\n+    def apply_stock(\n+        self,\n+        changes: Iterable[Tuple[Hashable, int]],\n+        *,\n+        table_name: str = '_default',\n+        allow_debt: bool = False\n+    ) -> List[int]:\n+        \"\"\"Apply stock changes to the selected table in input order.\"\"\"\n+        return self.table(table_name).apply_stock(changes, allow_debt=allow_debt)\n \n     def tables(self) -> Set[str]:\n         \"\"\"\n--- a/tinydb/table.py\n+++ b/tinydb/table.py\n@@ -3,9 +3,11 @@\n data in TinyDB.\n \"\"\"\n \n+from itertools import chain\n from typing import (\n     Callable,\n     Dict,\n+    Hashable,\n     Iterable,\n     Iterator,\n     List,\n@@ -221,6 +223,56 @@\n         self._update_table(updater)\n \n         return doc_ids\n+\n+    def apply_stock(\n+        self,\n+        changes: Iterable[Tuple[Hashable, int]],\n+        *,\n+        allow_debt: bool = False\n+    ) -> List[int]:\n+        \"\"\"Apply SKU deltas in order and return IDs in first-touch order.\n+\n+        Missing SKUs start at zero. Unless debt is allowed, any negative\n+        intermediate balance raises ValueError and leaves the batch unapplied.\n+        \"\"\"\n+        iterator = (change for change in changes)\n+        try:\n+            first = next(iterator)\n+        except StopIteration:\n+            return []\n+\n+        touched: List[int] = []\n+\n+        def updater(table: dict):\n+            ids = {doc['sku']: doc_id for doc_id, doc in table.items()}\n+            # Storage may share these documents with its cache. Stage balances\n+            # separately and defer ID allocation until the whole batch passes.\n+            balances: Dict[Hashable, int] = {}\n+            for sku, delta in chain((first,), iterator):\n+                if not isinstance(delta, int) or isinstance(delta, bool):\n+                    raise ValueError('Stock delta must be an integer')\n+                if sku not in balances:\n+                    balances[sku] = table[ids[sku]]['qty'] if sku in ids else 0\n+                balances[sku] += delta\n+                if balances[sku] < 0 and not allow_debt:\n+                    raise ValueError(f'Negative stock for SKU {sku!r}')\n+\n+            # Explicit IDs can be ahead of the cached counter, while removals\n+            # can leave the counter ahead of the largest remaining ID.\n+            next_id = max(self._next_id or 1, max(table, default=0) + 1)\n+            for sku, qty in balances.items():\n+                if sku in ids:\n+                    doc_id = ids[sku]\n+                    table[doc_id] = dict(table[doc_id], qty=qty)\n+                else:\n+                    doc_id = next_id\n+                    next_id += 1\n+                    table[doc_id] = {'sku': sku, 'qty': qty}\n+                touched.append(doc_id)\n+            self._next_id = next_id\n+\n+        self._update_table(updater)\n+        return touched\n \n     def all(self) -> List[Document]:\n         \"\"\"\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:35:32+00:00",
+  "id": "inventory_reconcile-3",
+  "job": "inventory_reconcile",
+  "prompt": "f1d98f82bf19e1f98afaa58633f9a5e703dd3251cf8dceaab434c9327d3aef9a",
+  "seconds": 61.464,
+  "started": "2026-12-26T03:34:30+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 3
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 141775,
+    "input_tokens": 156676,
+    "output_tokens": 2168,
+    "reasoning_output_tokens": 289
+  }
+}

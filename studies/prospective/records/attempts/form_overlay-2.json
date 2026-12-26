@@ -1,0 +1,81 @@
+{
+  "changes": {
+    "src/werkzeug/datastructures/structures.py": [
+      [
+        416,
+        416,
+        [
+          "\n",
+          "    def fold_fields(\n",
+          "        self: MultiDict[K, str],\n",
+          "        overlay: MultiDict[K, str],\n",
+          "        *,\n",
+          "        marker: str = \"~\",\n",
+          "        take: int = 2,\n",
+          "    ) -> MultiDict[K, str]:\n",
+          "        \"\"\"Return a new dict with the last `take` distinct values per key.\n",
+          "\n",
+          "        In the overlay, a marker clears earlier values for the key and\n",
+          "        a doubled marker adds one literal marker.\n",
+          "        \"\"\"\n",
+          "        if take < 0:\n",
+          "            raise ValueError(\"take must be non-negative\")\n",
+          "\n",
+          "        result = MultiDict[K, str]()\n",
+          "        if take == 0:\n",
+          "            return result\n",
+          "\n",
+          "        fields = dict(self.lists())\n",
+          "        escaped = marker * 2\n",
+          "\n",
+          "        for key, value in overlay.items(multi=True):\n",
+          "            values = fields.setdefault(key, [])\n",
+          "            if value == marker:\n",
+          "                values.clear()\n",
+          "            else:\n",
+          "                values.append(marker if value == escaped else value)\n",
+          "\n",
+          "        for key, values in fields.items():\n",
+          "            if values:\n",
+          "                # Scanning backwards keeps the last occurrence of each value.\n",
+          "                latest = list(dict.fromkeys(reversed(values)))[:take]\n",
+          "                result.setlist(key, latest[::-1])\n",
+          "\n",
+          "        return result\n"
+        ]
+      ]
+    ],
+    "src/werkzeug/wrappers/request.py": [
+      [
+        447,
+        447,
+        [
+          "    def fold_fields(self, *, marker: str = \"~\", take: int = 2) -> MultiDict[str, str]:\n",
+          "        \"\"\"Fold form fields over query arguments with :meth:`MultiDict.fold_fields`.\"\"\"\n",
+          "        return self.args.fold_fields(self.form, marker=marker, take=take)\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/werkzeug/datastructures/structures.py\n+++ b/src/werkzeug/datastructures/structures.py\n@@ -414,6 +414,43 @@\n         if flat:\n             return dict(self.items())\n         return dict(self.lists())\n+\n+    def fold_fields(\n+        self: MultiDict[K, str],\n+        overlay: MultiDict[K, str],\n+        *,\n+        marker: str = \"~\",\n+        take: int = 2,\n+    ) -> MultiDict[K, str]:\n+        \"\"\"Return a new dict with the last `take` distinct values per key.\n+\n+        In the overlay, a marker clears earlier values for the key and\n+        a doubled marker adds one literal marker.\n+        \"\"\"\n+        if take < 0:\n+            raise ValueError(\"take must be non-negative\")\n+\n+        result = MultiDict[K, str]()\n+        if take == 0:\n+            return result\n+\n+        fields = dict(self.lists())\n+        escaped = marker * 2\n+\n+        for key, value in overlay.items(multi=True):\n+            values = fields.setdefault(key, [])\n+            if value == marker:\n+                values.clear()\n+            else:\n+                values.append(marker if value == escaped else value)\n+\n+        for key, values in fields.items():\n+            if values:\n+                # Scanning backwards keeps the last occurrence of each value.\n+                latest = list(dict.fromkeys(reversed(values)))[:take]\n+                result.setlist(key, latest[::-1])\n+\n+        return result\n \n     def update(  # type: ignore[override]\n         self,\n--- a/src/werkzeug/wrappers/request.py\n+++ b/src/werkzeug/wrappers/request.py\n@@ -444,6 +444,10 @@\n         \"\"\"\n         self._load_form_data()\n         return self.form\n+\n+    def fold_fields(self, *, marker: str = \"~\", take: int = 2) -> MultiDict[str, str]:\n+        \"\"\"Fold form fields over query arguments with :meth:`MultiDict.fold_fields`.\"\"\"\n+        return self.args.fold_fields(self.form, marker=marker, take=take)\n \n     @cached_property\n     def values(self) -> CombinedMultiDict[str, str]:\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:30:06+00:00",
+  "id": "form_overlay-2",
+  "job": "form_overlay",
+  "prompt": "ede56d31ec747709da9b6b89e555af52239810acc85f14b87ef6a28482c9f18f",
+  "seconds": 48.709,
+  "started": "2026-12-26T03:29:17+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 81262,
+    "input_tokens": 88771,
+    "output_tokens": 1704,
+    "reasoning_output_tokens": 60
+  }
+}

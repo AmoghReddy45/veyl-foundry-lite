@@ -1,0 +1,108 @@
+{
+  "changes": {
+    "networkx/algorithms/shortest_paths/generic.py": [
+      [
+        8,
+        8,
+        [
+          "from heapq import heappop, heappush\n"
+        ]
+      ],
+      [
+        19,
+        19,
+        [
+          "    \"window_path\",\n"
+        ]
+      ],
+      [
+        20,
+        20,
+        [
+          "\n",
+          "\n",
+          "@nx._dispatchable(preserve_edge_attrs=True)\n",
+          "def window_path(G, source, target, *, start=0, transfer=0, deadline=None):\n",
+          "    \"\"\"Return the earliest arrival time and a simple path of nodes.\n",
+          "\n",
+          "    Each directed edge has an integer `depart` time and a nonnegative\n",
+          "    integer `duration`. Edges marked `cancelled` are ignored. The first\n",
+          "    departure must be at or after `start`. Later departures must be at\n",
+          "    least `transfer` time units after arrival. Waiting is allowed.\n",
+          "\n",
+          "    Arrival by `deadline` is inclusive. Ties favor fewer edges, then the\n",
+          "    lexicographically smallest sequence of string nodes.\n",
+          "\n",
+          "    Raises\n",
+          "    ------\n",
+          "    NodeNotFound\n",
+          "        If either endpoint is missing.\n",
+          "    NetworkXNoPath\n",
+          "        If no path meets the time constraints.\n",
+          "    \"\"\"\n",
+          "    for node in (source, target):\n",
+          "        if node not in G:\n",
+          "            raise nx.NodeNotFound(f\"Node {node} not found in graph\")\n",
+          "\n",
+          "    queue = [(start, 0, (source,))]\n",
+          "    best_prefix = {}\n",
+          "    result = None\n",
+          "    while queue:\n",
+          "        arrival, hops, path = heappop(queue)\n",
+          "        u = path[-1]\n",
+          "        if u == target:\n",
+          "            if deadline is None or arrival <= deadline:\n",
+          "                if transfer >= 0:\n",
+          "                    return arrival, list(path)\n",
+          "                candidate = (arrival, hops, path)\n",
+          "                if result is None or candidate < result:\n",
+          "                    result = candidate\n",
+          "            continue\n",
+          "\n",
+          "        # With nonnegative transfers, prefixes pop in arrival order.\n",
+          "        # A later prefix can improve a shared connection only by winning\n",
+          "        # a tie-break. Any cycle formed by substituting an earlier prefix\n",
+          "        # can be removed and replaced by waiting, saving edges.\n",
+          "        if transfer >= 0:\n",
+          "            rank = (hops, path)\n",
+          "            if u in best_prefix and best_prefix[u] <= rank:\n",
+          "                continue\n",
+          "            best_prefix[u] = rank\n",
+          "\n",
+          "        ready = arrival + transfer if hops else start\n",
+          "        for _, v, data in G.edges(u, data=True):\n",
+          "            if data.get(\"cancelled\") or data[\"depart\"] < ready or v in path:\n",
+          "                continue\n",
+          "            end = data[\"depart\"] + data[\"duration\"]\n",
+          "            if transfer >= 0 and deadline is not None and end > deadline:\n",
+          "                continue\n",
+          "            heappush(queue, (end, hops + 1, path + (v,)))\n",
+          "\n",
+          "    if result is not None:\n",
+          "        return result[0], list(result[2])\n",
+          "    raise nx.NetworkXNoPath(f\"No feasible path from {source} to {target}\")\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/networkx/algorithms/shortest_paths/generic.py\n+++ b/networkx/algorithms/shortest_paths/generic.py\n@@ -6,6 +6,7 @@\n \"\"\"\n \n import warnings\n+from heapq import heappop, heappush\n \n import networkx as nx\n \n@@ -17,7 +18,70 @@\n     \"shortest_path_length\",\n     \"average_shortest_path_length\",\n     \"has_path\",\n+    \"window_path\",\n ]\n+\n+\n+@nx._dispatchable(preserve_edge_attrs=True)\n+def window_path(G, source, target, *, start=0, transfer=0, deadline=None):\n+    \"\"\"Return the earliest arrival time and a simple path of nodes.\n+\n+    Each directed edge has an integer `depart` time and a nonnegative\n+    integer `duration`. Edges marked `cancelled` are ignored. The first\n+    departure must be at or after `start`. Later departures must be at\n+    least `transfer` time units after arrival. Waiting is allowed.\n+\n+    Arrival by `deadline` is inclusive. Ties favor fewer edges, then the\n+    lexicographically smallest sequence of string nodes.\n+\n+    Raises\n+    ------\n+    NodeNotFound\n+        If either endpoint is missing.\n+    NetworkXNoPath\n+        If no path meets the time constraints.\n+    \"\"\"\n+    for node in (source, target):\n+        if node not in G:\n+            raise nx.NodeNotFound(f\"Node {node} not found in graph\")\n+\n+    queue = [(start, 0, (source,))]\n+    best_prefix = {}\n+    result = None\n+    while queue:\n+        arrival, hops, path = heappop(queue)\n+        u = path[-1]\n+        if u == target:\n+            if deadline is None or arrival <= deadline:\n+                if transfer >= 0:\n+                    return arrival, list(path)\n+                candidate = (arrival, hops, path)\n+                if result is None or candidate < result:\n+                    result = candidate\n+            continue\n+\n+        # With nonnegative transfers, prefixes pop in arrival order.\n+        # A later prefix can improve a shared connection only by winning\n+        # a tie-break. Any cycle formed by substituting an earlier prefix\n+        # can be removed and replaced by waiting, saving edges.\n+        if transfer >= 0:\n+            rank = (hops, path)\n+            if u in best_prefix and best_prefix[u] <= rank:\n+                continue\n+            best_prefix[u] = rank\n+\n+        ready = arrival + transfer if hops else start\n+        for _, v, data in G.edges(u, data=True):\n+            if data.get(\"cancelled\") or data[\"depart\"] < ready or v in path:\n+                continue\n+            end = data[\"depart\"] + data[\"duration\"]\n+            if transfer >= 0 and deadline is not None and end > deadline:\n+                continue\n+            heappush(queue, (end, hops + 1, path + (v,)))\n+\n+    if result is not None:\n+        return result[0], list(result[2])\n+    raise nx.NetworkXNoPath(f\"No feasible path from {source} to {target}\")\n \n \n @nx._dispatchable\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:22:28+00:00",
+  "id": "transfer_windows-1",
+  "job": "transfer_windows",
+  "prompt": "99b5c05bf8561741f1c770176d32c2be519495282b6defa9f276c69fa7605270",
+  "seconds": 57.048,
+  "started": "2026-12-26T03:21:31+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 87945,
+    "input_tokens": 96483,
+    "output_tokens": 2029,
+    "reasoning_output_tokens": 117
+  }
+}

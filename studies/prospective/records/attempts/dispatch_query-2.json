@@ -1,0 +1,81 @@
+{
+  "changes": {
+    "src/requests/models.py": [
+      [
+        14,
+        14,
+        [
+          "from urllib.parse import parse_qsl\n"
+        ]
+      ],
+      [
+        391,
+        391,
+        [
+          "\n",
+          "    def rotate_query(self, changes, *, protect=()):\n",
+          "        \"\"\"Return a copy with changed query keys grouped at their first position.\"\"\"\n",
+          "        protected = set(protect)\n",
+          "        replacements = {}\n",
+          "        for key, value in changes:\n",
+          "            if key in protected:\n",
+          "                continue\n",
+          "            group = replacements.setdefault(key, [])\n",
+          "            if value is None:\n",
+          "                group.clear()\n",
+          "            else:\n",
+          "                group.append((key, value))\n",
+          "\n",
+          "        parts = urlsplit(self.url)\n",
+          "        pairs = []\n",
+          "        for key, value in parse_qsl(parts.query, keep_blank_values=True):\n",
+          "            if key in replacements:\n",
+          "                pairs.extend(replacements[key])\n",
+          "                # Keep the key to suppress subsequent occurrences.\n",
+          "                replacements[key].clear()\n",
+          "            else:\n",
+          "                pairs.append((key, value))\n",
+          "\n",
+          "        for group in replacements.values():\n",
+          "            pairs.extend(group)\n",
+          "\n",
+          "        rotated = self.copy()\n",
+          "        rotated.url = parts._replace(query=urlencode(pairs)).geturl()\n",
+          "        return rotated\n"
+        ]
+      ]
+    ],
+    "src/requests/sessions.py": [
+      [
+        499,
+        499,
+        [
+          "    def prepare_rotated(self, request, changes, *, protect=()):\n",
+          "        \"\"\"Apply session settings before rotating the prepared request's query.\"\"\"\n",
+          "        return self.prepare_request(request).rotate_query(changes, protect=protect)\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/requests/models.py\n+++ b/src/requests/models.py\n@@ -12,6 +12,7 @@\n # such as in Embedded Python. See https://github.com/psf/requests/issues/3578.\n import encodings.idna  # noqa: F401\n from io import UnsupportedOperation\n+from urllib.parse import parse_qsl\n \n from urllib3.exceptions import (\n     DecodeError,\n@@ -390,6 +391,36 @@\n         p._body_position = self._body_position\n         return p\n \n+    def rotate_query(self, changes, *, protect=()):\n+        \"\"\"Return a copy with changed query keys grouped at their first position.\"\"\"\n+        protected = set(protect)\n+        replacements = {}\n+        for key, value in changes:\n+            if key in protected:\n+                continue\n+            group = replacements.setdefault(key, [])\n+            if value is None:\n+                group.clear()\n+            else:\n+                group.append((key, value))\n+\n+        parts = urlsplit(self.url)\n+        pairs = []\n+        for key, value in parse_qsl(parts.query, keep_blank_values=True):\n+            if key in replacements:\n+                pairs.extend(replacements[key])\n+                # Keep the key to suppress subsequent occurrences.\n+                replacements[key].clear()\n+            else:\n+                pairs.append((key, value))\n+\n+        for group in replacements.values():\n+            pairs.extend(group)\n+\n+        rotated = self.copy()\n+        rotated.url = parts._replace(query=urlencode(pairs)).geturl()\n+        return rotated\n+\n     def prepare_method(self, method):\n         \"\"\"Prepares the given HTTP method.\"\"\"\n         self.method = method\n--- a/src/requests/sessions.py\n+++ b/src/requests/sessions.py\n@@ -496,6 +496,10 @@\n             hooks=merge_hooks(request.hooks, self.hooks),\n         )\n         return p\n+\n+    def prepare_rotated(self, request, changes, *, protect=()):\n+        \"\"\"Apply session settings before rotating the prepared request's query.\"\"\"\n+        return self.prepare_request(request).rotate_query(changes, protect=protect)\n \n     def request(\n         self,\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:31:58+00:00",
+  "id": "dispatch_query-2",
+  "job": "dispatch_query",
+  "prompt": "d58997c74f4d2226faf55ceab15920c846253d56cf3c849c359212b42dadd697",
+  "seconds": 110.978,
+  "started": "2026-12-26T03:30:07+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 86797,
+    "input_tokens": 94663,
+    "output_tokens": 1490,
+    "reasoning_output_tokens": 27
+  }
+}

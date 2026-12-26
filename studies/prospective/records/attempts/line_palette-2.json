@@ -1,0 +1,96 @@
+{
+  "changes": {
+    "pygments/__init__.py": [
+      [
+        31,
+        32,
+        [
+          "__all__ = ['lex', 'palette_lex', 'format', 'highlight']\n"
+        ]
+      ],
+      [
+        49,
+        49,
+        [
+          "\n",
+          "\n",
+          "def palette_lex(code, lexer, **options):\n",
+          "    \"\"\"Apply linepalette after the lexer's existing filters for this stream.\"\"\"\n",
+          "    from pygments.filters import get_filter_by_name\n",
+          "    palette = get_filter_by_name('linepalette', **options)\n",
+          "    return palette.filter(lexer, lex(code, lexer))\n"
+        ]
+      ]
+    ],
+    "pygments/filters/__init__.py": [
+      [
+        14,
+        15,
+        [
+          "    Generic, string_to_tokentype\n"
+        ]
+      ],
+      [
+        714,
+        714,
+        [
+          "class LinePaletteFilter(Filter):\n",
+          "    \"\"\"Emphasize the first `perline` names matching `words` on each line.\"\"\"\n",
+          "\n",
+          "    def __init__(self, **options):\n",
+          "        super().__init__(**options)\n",
+          "        words = get_list_opt(options, 'words', [])\n",
+          "        self.ignorecase = get_bool_opt(options, 'ignorecase', False)\n",
+          "        self.words = set(map(str.casefold, words)) if self.ignorecase else set(words)\n",
+          "        limit = options.get('perline', 1)\n",
+          "        if isinstance(limit, str):\n",
+          "            limit = get_int_opt(options, 'perline')\n",
+          "        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 0:\n",
+          "            raise OptionError('perline must be a nonnegative integer')\n",
+          "        self.perline = limit\n",
+          "\n",
+          "    def filter(self, lexer, stream):\n",
+          "        remaining = self.perline\n",
+          "        for ttype, value in stream:\n",
+          "            if remaining and ttype in Name:\n",
+          "                key = value.casefold() if self.ignorecase else value\n",
+          "                if key in self.words:\n",
+          "                    ttype = Generic.Emph\n",
+          "                    remaining -= 1\n",
+          "            if '\\n' in value:\n",
+          "                remaining = self.perline\n",
+          "            yield ttype, value\n",
+          "\n",
+          "\n"
+        ]
+      ],
+      [
+        934,
+        934,
+        [
+          "    'linepalette':    LinePaletteFilter,\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/pygments/__init__.py\n+++ b/pygments/__init__.py\n@@ -29,7 +29,7 @@\n __version__ = '2.19.2'\n __docformat__ = 'restructuredtext'\n \n-__all__ = ['lex', 'format', 'highlight']\n+__all__ = ['lex', 'palette_lex', 'format', 'highlight']\n \n \n def lex(code, lexer):\n@@ -47,6 +47,13 @@\n             raise TypeError('lex() argument must be a lexer instance, '\n                             'not a class')\n         raise\n+\n+\n+def palette_lex(code, lexer, **options):\n+    \"\"\"Apply linepalette after the lexer's existing filters for this stream.\"\"\"\n+    from pygments.filters import get_filter_by_name\n+    palette = get_filter_by_name('linepalette', **options)\n+    return palette.filter(lexer, lex(code, lexer))\n \n \n def format(tokens, formatter, outfile=None):  # pylint: disable=redefined-builtin\n--- a/pygments/filters/__init__.py\n+++ b/pygments/filters/__init__.py\n@@ -12,7 +12,7 @@\n import re\n \n from pygments.token import String, Comment, Keyword, Name, Error, Whitespace, \\\n-    string_to_tokentype\n+    Generic, string_to_tokentype\n from pygments.filter import Filter\n from pygments.util import get_list_opt, get_int_opt, get_bool_opt, \\\n     get_choice_opt, ClassNotFound, OptionError\n@@ -712,6 +712,34 @@\n                 yield ttype, value\n \n \n+class LinePaletteFilter(Filter):\n+    \"\"\"Emphasize the first `perline` names matching `words` on each line.\"\"\"\n+\n+    def __init__(self, **options):\n+        super().__init__(**options)\n+        words = get_list_opt(options, 'words', [])\n+        self.ignorecase = get_bool_opt(options, 'ignorecase', False)\n+        self.words = set(map(str.casefold, words)) if self.ignorecase else set(words)\n+        limit = options.get('perline', 1)\n+        if isinstance(limit, str):\n+            limit = get_int_opt(options, 'perline')\n+        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 0:\n+            raise OptionError('perline must be a nonnegative integer')\n+        self.perline = limit\n+\n+    def filter(self, lexer, stream):\n+        remaining = self.perline\n+        for ttype, value in stream:\n+            if remaining and ttype in Name:\n+                key = value.casefold() if self.ignorecase else value\n+                if key in self.words:\n+                    ttype = Generic.Emph\n+                    remaining -= 1\n+            if '\\n' in value:\n+                remaining = self.perline\n+            yield ttype, value\n+\n+\n class NameHighlightFilter(Filter):\n     \"\"\"Highlight a normal Name (and Name.*) token with a different token type.\n \n@@ -932,6 +960,7 @@\n     'codetagify':     CodeTagFilter,\n     'keywordcase':    KeywordCaseFilter,\n     'highlight':      NameHighlightFilter,\n+    'linepalette':    LinePaletteFilter,\n     'raiseonerror':   RaiseOnErrorTokenFilter,\n     'whitespace':     VisibleWhitespaceFilter,\n     'gobble':         GobbleFilter,\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:28:07+00:00",
+  "id": "line_palette-2",
+  "job": "line_palette",
+  "prompt": "fc4e7ad51cbf15eb05f8d794e93cbb5134eedff74a8fa0317f923e836b41bdcb",
+  "seconds": 39.16,
+  "started": "2026-12-26T03:27:27+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 80645,
+    "input_tokens": 89990,
+    "output_tokens": 1382,
+    "reasoning_output_tokens": 28
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "changes": {
+    "tomlkit/__init__.py": [
+      [
+        21,
+        21,
+        [
+          "from tomlkit.api import resolve_profile\n"
+        ]
+      ],
+      [
+        50,
+        50,
+        [
+          "    \"resolve_profile\",\n"
+        ]
+      ]
+    ],
+    "tomlkit/api.py": [
+      [
+        7,
+        7,
+        [
+          "from typing import Any\n"
+        ]
+      ],
+      [
+        98,
+        98,
+        [
+          "\n",
+          "\n",
+          "def resolve_profile(\n",
+          "    doc: TOMLDocument, name: str, *, strict: bool = True\n",
+          ") -> dict[str, Any]:\n",
+          "    \"\"\"Resolve a named profile from the document's top-level profiles table.\"\"\"\n",
+          "    return doc.resolve_profile(name, strict=strict)\n"
+        ]
+      ]
+    ],
+    "tomlkit/toml_document.py": [
+      [
+        0,
+        0,
+        [
+          "from __future__ import annotations\n",
+          "\n",
+          "from typing import Any\n",
+          "\n"
+        ]
+      ],
+      [
+        7,
+        7,
+        [
+          "\n",
+          "    def resolve_profile(self, name: str, *, strict: bool = True) -> dict[str, Any]:\n",
+          "        \"\"\"Merge parents in order, then apply removals and explicit fields.\"\"\"\n",
+          "        profiles = self.get(\"profiles\", {})\n",
+          "        active: set[str] = set()\n",
+          "\n",
+          "        def resolve(current: str) -> dict[str, Any]:\n",
+          "            if current in active:\n",
+          "                raise ValueError(\"cycle\")\n",
+          "            if current not in profiles:\n",
+          "                if strict:\n",
+          "                    raise KeyError(current)\n",
+          "                return {}\n",
+          "\n",
+          "            fields = profiles[current].unwrap()\n",
+          "            result = {}\n",
+          "            active.add(current)\n",
+          "            for parent in fields.pop(\"extends\", []):\n",
+          "                result.update(resolve(parent))\n",
+          "            active.remove(current)\n",
+          "\n",
+          "            for key in fields.pop(\"unset\", []):\n",
+          "                result.pop(key, None)\n",
+          "            result.update(fields)\n",
+          "            return result\n",
+          "\n",
+          "        return resolve(name)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tomlkit/__init__.py\n+++ b/tomlkit/__init__.py\n@@ -19,6 +19,7 @@\n from tomlkit.api import nl\n from tomlkit.api import parse\n from tomlkit.api import register_encoder\n+from tomlkit.api import resolve_profile\n from tomlkit.api import string\n from tomlkit.api import table\n from tomlkit.api import time\n@@ -48,6 +49,7 @@\n     \"loads\",\n     \"nl\",\n     \"parse\",\n+    \"resolve_profile\",\n     \"string\",\n     \"table\",\n     \"time\",\n--- a/tomlkit/api.py\n+++ b/tomlkit/api.py\n@@ -5,6 +5,7 @@\n \n from collections.abc import Mapping\n from typing import IO\n+from typing import Any\n from typing import Iterable\n from typing import TypeVar\n \n@@ -98,6 +99,13 @@\n     return TOMLDocument()\n \n \n+def resolve_profile(\n+    doc: TOMLDocument, name: str, *, strict: bool = True\n+) -> dict[str, Any]:\n+    \"\"\"Resolve a named profile from the document's top-level profiles table.\"\"\"\n+    return doc.resolve_profile(name, strict=strict)\n+\n+\n # Items\n def integer(raw: str | int) -> Integer:\n     \"\"\"Create an integer item from a number or string.\"\"\"\n--- a/tomlkit/toml_document.py\n+++ b/tomlkit/toml_document.py\n@@ -1,3 +1,7 @@\n+from __future__ import annotations\n+\n+from typing import Any\n+\n from tomlkit.container import Container\n \n \n@@ -5,3 +9,30 @@\n     \"\"\"\n     A TOML document.\n     \"\"\"\n+\n+    def resolve_profile(self, name: str, *, strict: bool = True) -> dict[str, Any]:\n+        \"\"\"Merge parents in order, then apply removals and explicit fields.\"\"\"\n+        profiles = self.get(\"profiles\", {})\n+        active: set[str] = set()\n+\n+        def resolve(current: str) -> dict[str, Any]:\n+            if current in active:\n+                raise ValueError(\"cycle\")\n+            if current not in profiles:\n+                if strict:\n+                    raise KeyError(current)\n+                return {}\n+\n+            fields = profiles[current].unwrap()\n+            result = {}\n+            active.add(current)\n+            for parent in fields.pop(\"extends\", []):\n+                result.update(resolve(parent))\n+            active.remove(current)\n+\n+            for key in fields.pop(\"unset\", []):\n+                result.pop(key, None)\n+            result.update(fields)\n+            return result\n+\n+        return resolve(name)\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:40:02+00:00",
+  "id": "config_projection-3",
+  "job": "config_projection",
+  "prompt": "5b1e23d9ab3a7e908b904d70d167bb5fb18ba5f0b4d7f1a8c16a885cd3fb7ca6",
+  "seconds": 30.179,
+  "started": "2026-12-26T03:39:32+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 53038,
+    "input_tokens": 58956,
+    "output_tokens": 1015,
+    "reasoning_output_tokens": 10
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "changes": {
+    "more_itertools/more.py": [
+      [
+        3,
+        4,
+        [
+          "from collections import Counter, OrderedDict, defaultdict, deque, abc\n"
+        ]
+      ],
+      [
+        123,
+        123,
+        [
+          "    'receipt_window',\n"
+        ]
+      ],
+      [
+        4539,
+        4539,
+        [
+          "def receipt_window(iterable, *, horizon, key, retract):\n",
+          "    \"\"\"Yield (index, item) for keys absent from the previous *horizon* positions.\n",
+          "\n",
+          "    Every normal delivery refreshes its key, even when suppressed.\n",
+          "    Retractions forget their key and None clears all keys. Both consume\n",
+          "    a position without yielding.\n",
+          "    \"\"\"\n",
+          "    if horizon < 0:\n",
+          "        raise ValueError('horizon must be non-negative')\n",
+          "\n",
+          "    def generate():\n",
+          "        recent = OrderedDict()\n",
+          "        unhashable = []\n",
+          "        for i, item in enumerate(iterable):\n",
+          "            if item is None:\n",
+          "                recent.clear()\n",
+          "                unhashable.clear()\n",
+          "                continue\n",
+          "\n",
+          "            # Both collections are ordered by most recent delivery.\n",
+          "            cutoff = i - horizon\n",
+          "            while recent and next(iter(recent.values())) < cutoff:\n",
+          "                recent.popitem(last=False)\n",
+          "            while unhashable and unhashable[0][1] < cutoff:\n",
+          "                unhashable.pop(0)\n",
+          "\n",
+          "            k = key(item)\n",
+          "            is_retraction = bool(retract(item))\n",
+          "            try:\n",
+          "                hash(k)\n",
+          "            except TypeError:\n",
+          "                previous = None\n",
+          "                for j, (other, index) in enumerate(unhashable):\n",
+          "                    if other == k:\n",
+          "                        previous = index\n",
+          "                        del unhashable[j]\n",
+          "                        break\n",
+          "                if not is_retraction:\n",
+          "                    unhashable.append((k, i))\n",
+          "            else:\n",
+          "                previous = recent.pop(k, None)\n",
+          "                if not is_retraction:\n",
+          "                    recent[k] = i\n",
+          "\n",
+          "            if not is_retraction and previous is None:\n",
+          "                yield i, item\n",
+          "\n",
+          "    return generate()\n",
+          "\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -1,7 +1,7 @@\n import math\n import warnings\n \n-from collections import Counter, defaultdict, deque, abc\n+from collections import Counter, OrderedDict, defaultdict, deque, abc\n from collections.abc import Sequence\n from contextlib import suppress\n from functools import cached_property, partial, reduce, wraps\n@@ -121,6 +121,7 @@\n     'powerset_of_sets',\n     'product_index',\n     'raise_',\n+    'receipt_window',\n     'repeat_each',\n     'repeat_last',\n     'replace',\n@@ -4537,6 +4538,56 @@\n         window.append(k)\n \n \n+def receipt_window(iterable, *, horizon, key, retract):\n+    \"\"\"Yield (index, item) for keys absent from the previous *horizon* positions.\n+\n+    Every normal delivery refreshes its key, even when suppressed.\n+    Retractions forget their key and None clears all keys. Both consume\n+    a position without yielding.\n+    \"\"\"\n+    if horizon < 0:\n+        raise ValueError('horizon must be non-negative')\n+\n+    def generate():\n+        recent = OrderedDict()\n+        unhashable = []\n+        for i, item in enumerate(iterable):\n+            if item is None:\n+                recent.clear()\n+                unhashable.clear()\n+                continue\n+\n+            # Both collections are ordered by most recent delivery.\n+            cutoff = i - horizon\n+            while recent and next(iter(recent.values())) < cutoff:\n+                recent.popitem(last=False)\n+            while unhashable and unhashable[0][1] < cutoff:\n+                unhashable.pop(0)\n+\n+            k = key(item)\n+            is_retraction = bool(retract(item))\n+            try:\n+                hash(k)\n+            except TypeError:\n+                previous = None\n+                for j, (other, index) in enumerate(unhashable):\n+                    if other == k:\n+                        previous = index\n+                        del unhashable[j]\n+                        break\n+                if not is_retraction:\n+                    unhashable.append((k, i))\n+            else:\n+                previous = recent.pop(k, None)\n+                if not is_retraction:\n+                    recent[k] = i\n+\n+            if not is_retraction and previous is None:\n+                yield i, item\n+\n+    return generate()\n+\n+\n def duplicates_everseen(iterable, key=None):\n     \"\"\"Yield duplicate elements after their first appearance.\n \n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:24:09+00:00",
+  "id": "sliding_receipts-1",
+  "job": "sliding_receipts",
+  "prompt": "59f25f4bfe07c5eb0f291405391e07585d6327157048b1b5ad206ce302379651",
+  "seconds": 41.842,
+  "started": "2026-12-26T03:23:27+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 87376,
+    "input_tokens": 95041,
+    "output_tokens": 1425,
+    "reasoning_output_tokens": 130
+  }
+}

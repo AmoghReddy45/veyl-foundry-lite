@@ -1,0 +1,76 @@
+{
+  "changes": {
+    "markdown_it/main.py": [
+      [
+        2,
+        2,
+        [
+          "import re\n"
+        ]
+      ],
+      [
+        29,
+        29,
+        [
+          "\n",
+          "\n",
+          "def _register_headings(tokens: list[Token], env: EnvType, depth: int) -> None:\n",
+          "    used = set(env.get(\"reserved_ids\", ()))\n",
+          "    heading_ids: list[str] = []\n",
+          "    next_suffix: dict[str, int] = {}\n",
+          "\n",
+          "    for index, heading in enumerate(tokens):\n",
+          "        if heading.type != \"heading_open\" or int(heading.tag[1:]) > depth:\n",
+          "            continue\n",
+          "\n",
+          "        inline = tokens[index + 1]\n",
+          "        label = \"\".join(\n",
+          "            child.content\n",
+          "            for child in inline.children or []\n",
+          "            if child.type in (\"text\", \"code_inline\")\n",
+          "        )\n",
+          "        base = re.sub(r\"[^a-z0-9]+\", \"-\", label.lower()).strip(\"-\") or \"section\"\n",
+          "        heading_id = base\n",
+          "        suffix = next_suffix.get(base, 2)\n",
+          "        while heading_id in used:\n",
+          "            heading_id = f\"{base}-{suffix}\"\n",
+          "            suffix += 1\n",
+          "        next_suffix[base] = suffix\n",
+          "        used.add(heading_id)\n",
+          "        heading.attrSet(\"id\", heading_id)\n",
+          "        heading_ids.append(heading_id)\n",
+          "\n",
+          "    env[\"heading_ids\"] = heading_ids\n"
+        ]
+      ],
+      [
+        276,
+        276,
+        [
+          "        if self.options.get(\"heading_registry\"):\n",
+          "            _register_headings(state.tokens, env, self.options.get(\"heading_depth\", 6))\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/markdown_it/main.py\n+++ b/markdown_it/main.py\n@@ -1,5 +1,6 @@\n from __future__ import annotations\n \n+import re\n from collections.abc import Callable, Generator, Iterable, Mapping, MutableMapping\n from contextlib import contextmanager\n from typing import Any, Literal, overload\n@@ -29,6 +30,35 @@\n }\n \n \n+def _register_headings(tokens: list[Token], env: EnvType, depth: int) -> None:\n+    used = set(env.get(\"reserved_ids\", ()))\n+    heading_ids: list[str] = []\n+    next_suffix: dict[str, int] = {}\n+\n+    for index, heading in enumerate(tokens):\n+        if heading.type != \"heading_open\" or int(heading.tag[1:]) > depth:\n+            continue\n+\n+        inline = tokens[index + 1]\n+        label = \"\".join(\n+            child.content\n+            for child in inline.children or []\n+            if child.type in (\"text\", \"code_inline\")\n+        )\n+        base = re.sub(r\"[^a-z0-9]+\", \"-\", label.lower()).strip(\"-\") or \"section\"\n+        heading_id = base\n+        suffix = next_suffix.get(base, 2)\n+        while heading_id in used:\n+            heading_id = f\"{base}-{suffix}\"\n+            suffix += 1\n+        next_suffix[base] = suffix\n+        used.add(heading_id)\n+        heading.attrSet(\"id\", heading_id)\n+        heading_ids.append(heading_id)\n+\n+    env[\"heading_ids\"] = heading_ids\n+\n+\n class MarkdownIt:\n     def __init__(\n         self,\n@@ -274,6 +304,8 @@\n             raise TypeError(f\"Input data should be a string, not {type(src)}\")\n         state = StateCore(src, self, env)\n         self.core.process(state)\n+        if self.options.get(\"heading_registry\"):\n+            _register_headings(state.tokens, env, self.options.get(\"heading_depth\", 6))\n         return state.tokens\n \n     def render(self, src: str, env: EnvType | None = None) -> Any:\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:25:02+00:00",
+  "id": "heading_registry-1",
+  "job": "heading_registry",
+  "prompt": "dd0324b1e8c61f116b7fc6286c3c9bbb9ee4c86e6a079db43b1e9f781a813bf8",
+  "seconds": 45.938,
+  "started": "2026-12-26T03:24:16+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 99541,
+    "input_tokens": 108099,
+    "output_tokens": 1592,
+    "reasoning_output_tokens": 9
+  }
+}
