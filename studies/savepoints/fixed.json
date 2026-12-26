@@ -1,0 +1,162 @@
+{
+  "cases": {
+    "bigrams": [
+      193,
+      211,
+      31
+    ],
+    "longest_distinct": [
+      211,
+      193,
+      199
+    ]
+  },
+  "hold_out_fault": {
+    "branch": {
+      "bigrams": 0,
+      "longest_distinct": 0,
+      "maximum": 30,
+      "mean": 2.5,
+      "minimum": 0,
+      "subsets": 1728,
+      "uniform": 6.002459
+    },
+    "busy": {
+      "bigrams": 0,
+      "longest_distinct": 0,
+      "maximum": 30,
+      "mean": 3.552632,
+      "minimum": 0,
+      "subsets": 1216,
+      "uniform": 9.522595
+    },
+    "capacity": {
+      "bigrams": 30,
+      "longest_distinct": 30,
+      "maximum": 30,
+      "mean": 6.666667,
+      "minimum": 0,
+      "subsets": 648,
+      "uniform": 12.178486
+    },
+    "exception": {
+      "bigrams": 30,
+      "longest_distinct": 30,
+      "maximum": 30,
+      "mean": 10.0,
+      "minimum": 0,
+      "subsets": 720,
+      "uniform": 18.553785
+    },
+    "nested": {
+      "bigrams": 0,
+      "longest_distinct": 0,
+      "maximum": 30,
+      "mean": 0.28125,
+      "minimum": 0,
+      "subsets": 15360,
+      "uniform": 2.100398
+    },
+    "zero": {
+      "bigrams": 0,
+      "longest_distinct": 0,
+      "maximum": 30,
+      "mean": 30.0,
+      "minimum": 30,
+      "subsets": 144,
+      "uniform": 11.145589
+    }
+  },
+  "hold_out_project": {
+    "click": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 5.893769
+    },
+    "markdown_it": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 5.893769
+    },
+    "networkx": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 6.006894
+    },
+    "pygments": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 5.893769
+    },
+    "requests": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 5.893769
+    },
+    "rich": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 6.006894
+    },
+    "sqlparse": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 6.006894
+    },
+    "tinydb": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 6.006894
+    },
+    "tomlkit": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 5.893769
+    },
+    "werkzeug": {
+      "bigrams": 6,
+      "longest_distinct": 6,
+      "maximum": 18,
+      "mean": 18.0,
+      "minimum": 18,
+      "subsets": 144,
+      "uniform": 6.006894
+    }
+  }
+}

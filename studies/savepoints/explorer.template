@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Veyl Foundry · Undo and live references</title>
+<style>
+:root{--ink:#142e34;--dim:#506466;--bg:#f7f8f4;--green:#0c644d;--line:#ced9d3;--light:#deeee5;--error:#922e16;--peach:#ffe4d3}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:1220px;margin:0 auto;padding:24px 32px}
+header,.spread,nav,.actions,footer,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.spread,footer{justify-content:space-between}
+strong{font-weight:650}header strong{font-size:19px;letter-spacing:-.04em}
+header strong:before{display:inline-block;content:"";width:14px;height:14px;transform:skewY(-20deg);background:var(--green);margin-right:9px}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+h1,h2{font:500 clamp(34px,4.4vw,60px)/1.08 Georgia,serif;letter-spacing:-.039em;margin:28px 0 12px}
+h2{font-size:30px;margin:10px 0}h3{font-size:18px;margin:18px 0 6px}
+p{max-width:80ch;margin:6px 0 13px}.lede{font-size:18px}
+small,label,th,.eyebrow{font:600 12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.045em;text-transform:uppercase;color:var(--dim)}
+small{display:block}
+button,select{font:inherit;color:var(--ink);background:white;border:1px solid #afc4b8;padding:8px 12px;border-radius:6px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:auto}button:hover,select:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #a97017;outline-offset:3px}
+nav{border-bottom:1px solid var(--line);margin:19px 0 22px}
+nav button{border:0;background:none;color:var(--dim);border-radius:0;padding:10px 13px;border-bottom:3px solid transparent;font-weight:600}
+nav button[aria-pressed=true]{border-color:var(--green);color:var(--ink);background:none}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:white;border:1px solid var(--line);border-radius:9px;margin-top:22px;overflow:hidden}
+#stats>div{padding:15px 19px;border-right:1px solid var(--line)}#stats>div:last-child{color:white;background:var(--ink);border:0}
+#stats>div:last-child small{color:#b6d8c8}#stats b{font:500 36px/1.3 Georgia,serif;margin-right:6px}
+#stats span{font-size:14px}#stats .caption{display:block}
+#inspect{display:grid;grid-template-columns:263px minmax(0,1fr);gap:29px}
+aside{padding-right:17px;border-right:1px solid var(--line)}
+aside select{width:100%;margin:5px 0 14px;font-size:15px}#list{max-height:670px;overflow:auto;padding:4px}
+#list button{display:flex;justify-content:space-between;align-items:center;width:100%;gap:7px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:left;font-size:15px;color:var(--ink);padding:10px 8px}
+#list button small{font-size:10px;letter-spacing:.03em}
+#list button[aria-pressed=true]{background:var(--light);color:var(--green);box-shadow:inset 3px 0 var(--green);border-radius:4px}
+#list b{font:600 13px ui-monospace,monospace;white-space:nowrap}
+article{min-width:0}.line{gap:7px}.line button{font-size:14px;padding:6px 11px}
+.note,footer{font-size:14px;color:var(--dim)}
+.widget{background:white;border-radius:7px;border:1px solid var(--line);padding:16px 18px;margin:13px 0}
+#reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+#reads>div{min-width:0;background:var(--bg);border-radius:6px;padding:10px}
+#reads>div.good,.good{background:var(--light)}#reads>div.bad,.bad{background:var(--peach)}
+.bad small,.bad b,.alert{color:var(--error)}
+.good small,.good b{color:var(--green)}
+code,pre,.mono{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:320px;border-radius:5px;padding:11px;background:white;border:1px solid var(--line);margin:6px 0 12px}
+#reads pre{margin:4px 0 0;background:none;padding:0;border:0;max-height:130px}
+#path,#trace,#faultPath{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.step{display:inline-block;font-size:13px;border:1px solid var(--line);background:#f1f4f1;padding:5px 8px;border-radius:5px}
+.step.op{font-weight:600;background:#e1ebf3;color:#275279;border-color:#cbdce8}
+.step.kept{background:var(--light);color:var(--green);border-color:#b1cebc}
+details{border-top:1px solid var(--line);margin-top:6px}
+summary{cursor:pointer;font-weight:600;color:var(--green);padding:10px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.callout{border-left:3px solid var(--green);padding:6px 12px;margin:10px 0}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bar{height:11px;background:var(--line);overflow:hidden;border-radius:3px;margin:5px 0 10px}
+.bar div{background:var(--green);height:100%}
+.bar div.base{background:#617b91}
+#fault code{display:inline-block;overflow-wrap:anywhere;max-width:100%;padding:3px 7px;border-radius:3px}
+#fault select{font-size:15px}
+#reserved select{font-size:14px}#caseNumber{flex:1;min-width:130px}
+#diff{background:var(--ink);color:#e3edeb;max-height:540px}#diff span{display:block}.add{background:#204b3f;color:#b2f7d3}.del{background:#5b3027;color:#ffd5ba}.hunk{color:#a1d5ff}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:11px 8px}
+th:first-child,td:first-child{text-align:left}
+footer{border-top:1px solid var(--line);padding:16px 0;margin-top:30px}
+[hidden]{display:none!important}
+@media(max-width:815px){
+main{padding:18px 15px}header small{font-size:10px}.lede{font-size:16px}
+#stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stats>div{border-bottom:1px solid var(--line);padding:10px 11px}
+#stats small{font-size:10px}#stats b{font-size:29px}#stats span{font-size:13px}
+nav{gap:7px}nav button{font-size:14px;padding:9px 4px}
+#inspect{grid-template-columns:minmax(0,1fr);gap:16px}aside{border:0;padding:0}
+#list{max-height:151px}h2{font-size:26px}
+.line button{padding:6px 9px}
+.bars{grid-template-columns:minmax(0,1fr);gap:0}
+#reads,.pair{grid-template-columns:minmax(0,1fr);gap:7px}
+#reads pre{max-height:90px}.widget{padding:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Veyl Foundry</strong><small>Undo and redo &nbsp; / &nbsp; Machine checks · Human review pending</small></header>
+<h1>What survives an undo?</h1>
+<p class="lede">A plugin holds a reference while a user edits a document. After undo, does it see the same thing as a fresh lookup? Explore 30 Codex sessions on ten public Python packages.</p>
+<div id="stats"></div>
+<nav aria-label="Study">
+<button id="inspectTab" aria-pressed="true">Trace inspector</button>
+<button id="compareTab" aria-pressed="false">Test strategies</button>
+<button id="faultTab" aria-pressed="false">Seeded faults</button>
+<button id="designTab" aria-pressed="false">Experiment</button>
+</nav>
+<section id="inspect">
+<aside>
+<label for="filter">Show repositories</label>
+<select id="filter"><option value="any">All repositories</option><option value="miss">Reserved failure</option><option value="split">Checks differ</option><option value="both">Both checks missed it</option><option value="pass">Reserved pass</option><option value="reject">Failed visible gate</option></select>
+<div class="spread"><small id="count"></small><small>Audit passes</small></div><div id="list"></div>
+</aside>
+<article id="detail">
+<div class="spread"><small id="ref"></small><span id="tabs" class="line"></span></div>
+<h2 id="handle"></h2>
+<p class="note" id="meta"></p>
+<div id="accepted">
+<div id="box" class="widget">
+<div class="spread"><strong>Same edits, two ways to read</strong><div class="line" id="probes"></div></div>
+<div id="path"></div>
+<div id="reads">
+<div><small>Expected</small><pre id="expected"></pre></div>
+<div id="freshStatus"><small>Fresh lookup</small><pre id="fresh"></pre></div>
+<div id="retainedStatus"><small>Retained reference</small><pre id="retained"></pre></div>
+</div>
+</div>
+<p id="claim" class="callout"></p>
+<div id="reserved">
+<div class="spread"><h3>Continue through the saved reference</h3><strong id="score"></strong></div>
+<p class="note">A separate script ends with a new edit through the plugin’s reference. The package then renders, queries or reads the result. Green steps are edits the symbolic history kept.</p>
+<div class="line"><label for="caseNumber">Case</label><select id="caseNumber"></select><button id="nextMiss">Next mismatch</button></div>
+<div id="trace"></div>
+<p id="construct" class="note"></p>
+<div class="pair"><div><small>Clean replay</small><pre id="target"></pre></div><div><small>Submission</small><pre id="got"></pre></div></div>
+</div>
+<details><summary id="secondaryTitle">Equal-value replacement</summary>
+<p class="note">A separate diagnostic committed during collection swaps in a different handle with the same value. After undo, abort and redo, each triple tests the fresh value, saved value and exact identity. Every flag should be true.</p><pre id="secondary"></pre></details>
+<details><summary>Existing tests</summary><pre id="existing"></pre></details>
+</div>
+<p class="callout" hidden id="rejected"></p>
+<details><summary>Agent request and public example</summary><p id="request"></p><pre id="example"></pre></details>
+<details><summary>Submitted patch</summary><pre id="diff" tabindex="0"></pre></details>
+</article>
+</section>
+<section id="compare" hidden>
+<div class="spread"><h2>How many mistakes get through?</h2><select aria-label="Analysis" id="mode"><option value="primary">Reserved continuation</option><option value="combined">Also require upstream tests</option><option value="unique">Deduplicate patches</option></select></div>
+<p id="denom"></p>
+<div class="scroll"><table><thead><tr><th>Strategy</th><th>Wrong approvals ↓</th><th>Passes kept ↑</th><th>Answers</th><th>Probe runs</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="callout" id="estimate"></p><p id="sign"></p>
+<p class="note">The primary comparison uses Q1 for both observers. Rates are averaged first within a package, then across packages. Counts in the table instead pool submissions. Random choices and ties contribute expected counts. The cost columns total expected answers across repositories and logical probe runs across submissions. Upstream tests are separate.</p>
+</section>
+<section id="fault" hidden>
+<small>Exploratory calibration · Constructed faults only</small>
+<h2>Does the small suite transfer?</h2>
+<p>Each original submission passed the audit. On separate copies we introduced six faults, one at a time. We chose a smallest set of cases that caught every training fault, then counted detections on held-out copies. The split changes the answer.</p>
+<div class="bars" id="bars"></div>
+<p class="note">Green uses the earliest minimum suite in case order. Blue averages every random subset of the same size, drawn without replacement. Each split tests the same 180 controlled changes once. These are repeated instances of six faults.</p>
+<div class="widget">
+<div class="spread"><strong>Hold out a fault family</strong><select id="family" aria-label="Fault family"></select></div>
+<p id="outcome" class="callout"></p>
+<p class="note" id="sensitivity"></p>
+<div class="pair"><div><small>Submitted code</small><code id="before" class="good"></code></div><div><small>Deliberate change</small><code id="after" class="bad"></code></div></div>
+</div>
+<div class="spread"><h3>First failure on the altered copy</h3><select id="sample" aria-label="Original session"></select></div>
+<p id="witness"></p>
+<div id="faultPath"></div>
+<p class="note" id="caseMeta"></p>
+<div class="pair"><div><small>Original submission</small><pre id="unchanged"></pre></div><div><small>Altered copy</small><pre class="bad" id="changed"></pre></div></div>
+<p class="note">The API field records traversal and validation results. The continued field shows what the ordinary package client observes after a final edit. The first failure is chosen from the full panel of 252 cases.</p>
+</section>
+<section id="design" hidden>
+<h2>From edits to evidence</h2>
+<h3>1 · Three sessions per repository</h3>
+<p>Each Codex session got a fresh checkout, a new request for bounded undo and redo, and a single example. The projects are public. Earlier studies used the same projects for different requests. All released requests are retired.</p>
+<h3>2 · Six short probes</h3>
+<p>We observed the same component using a fresh lookup or an existing client reference. The primary probe edits that component, replaces it and undoes the change. Both arms spend one read on the same logical state.</p>
+<h3>3 · A separate continuation</h3>
+<p>For 42 held-back scripts, three history limits and both API entry points, the client makes a further edit through the saved reference. The test uses the package’s own API to observe the effect. Root identity inside an edit and correct history operations also matter. The reserved criterion favors tasks where references matter.</p>
+<h3>4 · Two ways to compute the answer</h3>
+<p>We replayed surviving edits from scratch and also ran the full script with explicit save and restore callbacks on the parent. Both predictions had to match. Both use the same fixtures and authors. Each package has two deliberately broken controls.</p>
+<h3>5 · What the numbers mean</h3>
+<p>Wrong approvals accept a submission that fails the chosen audit. The observations are clustered by package and reuse the same interface. They do not establish production reliability. The hosted model version was unpinned. The evaluation remains automated.</p>
+</section>
+<footer><span>Self-contained report · Submitted Python is displayed as text</span><span>Veyl Foundry Lite</span></footer>
+</main>
+<script type="application/json" id="records">__STUDY__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),put=(id,v)=>{$(id).textContent=v};
+const data=JSON.parse($('records').textContent), tasks=data.tasks, primary=data.stats.primary;
+const add=(box,tag,value,cls)=>{const el=document.createElement(tag);if(value!==null)el.textContent=value;if(cls)el.className=cls;box.append(el);return el};
+const fmt=x=>x===null?'—':String(Number(x.toFixed(3)));
+const show=(id,v)=>{put(id,JSON.stringify(v,null,2));$(id).scrollTop=0};
+const pressed=(node,test)=>node.setAttribute('aria-pressed',String(test));
+function btn(box,title,on,fn){const b=add(box,'button',title);b.type='button';pressed(b,on);b.onclick=fn;return b}
+for(const [k,n,d,why] of [['Visible check',primary.n,30,'eligible submissions'],['Multi-file',data.multi,primary.n,'eligible patches'],['Reserved audit',primary.passes,primary.n,'all 252 cases passed'],['Review flags',primary.n-primary.passes,primary.n,'reserved mismatches']]){
+ const cell=add($('stats'),'div',null);add(cell,'small',k);add(cell,'b',n);add(cell,'span',' / '+d);add(cell,'span',why,'caption');
+}
+let project,session,which,test,current;
+const codes={'(':'Begin',')':'Commit','[':'Begin',']':'Abort','-':'Undo','+':'Redo','!':'Try traversal'};
+function sequence(id,script,kept,source=project){
+ const root=$(id);root.replaceChildren();
+ [...script].forEach((s,i)=>{
+   if(s in codes)add(root,'span',codes[s],'step op');
+   else add(root,'span',source.ops['abc'.indexOf(s)]+' v'+i,'step'+(kept?.includes(i)?' kept':''));
+ });
+ if(kept)add(root,'span',source.ops[0]+' final','step kept');
+}
+const names=Object.keys(tasks).sort();
+const has=c=>Boolean(c.gate.patch), miss=c=>has(c)&&Object.keys(c.misses).length>0, split=c=>has(c)&&c.correct.fresh[0]!==c.correct.retained[0];
+const filters={any:()=>true,miss,split,both:c=>miss(c)&&c.correct.fresh[0]&&c.correct.retained[0],pass:c=>has(c)&&!miss(c),reject:c=>!has(c)};
+const rank=c=>split(c)?0:miss(c)?1:has(c)?2:3;
+function refresh(){
+ const match=filters[$('filter').value],eligible=names.filter(n=>tasks[n].sessions.some(match));
+ $('list').replaceChildren();$('detail').hidden=!eligible.length;put('count',eligible.length+' of '+names.length);
+ const order=items=>Math.min(...items.filter(match).map(rank));
+ for(const n of eligible){
+  const a=tasks[n].sessions,b=btn($('list'),null,false,()=>select(n));b.dataset.key=n;
+  const left=add(b,'div',null);add(left,'small',tasks[n].project.split('/')[0]);add(left,'span',n);
+  add(b,'b',a.filter(filters.pass).length+' / '+a.filter(has).length,a.some(miss)?'alert':'')
+ }
+ if(eligible.length){
+   const n=eligible.sort((a,b)=>order(tasks[a].sessions)-order(tasks[b].sessions))[0];select(n);
+   const b=$('list').querySelector('[aria-pressed=true]');
+   $('list').scrollTop=Math.max(0,b.offsetTop-$('list').offsetTop-4)
+ }
+}
+function select(n){
+ current=n;project=tasks[n];const set=project.sessions;
+ for(const b of $('list').children)pressed(b,b.dataset.key===n);
+ put('ref',project.project+' / '+project.commit.slice(0,9));put('handle',project.ops[3]);
+ put('request',project.brief);put('example',project.example+'\n\nExpected '+JSON.stringify(project.public));
+ $('tabs').replaceChildren();set.forEach((c,i)=>btn($('tabs'),'Session '+(i+1),false,()=>focusSession(i)));
+ const first=[0,1,2].filter(i=>filters[$('filter').value](set[i])).sort((a,b)=>rank(set[a])-rank(set[b]))[0];
+ focusSession(first)
+}
+function focusSession(i){
+ session=project.sessions[i];
+ [...$('tabs').children].forEach((b,j)=>pressed(b,i===j));
+ put('meta',session.key+' · '+session.status+' · '+session.seconds+' s · '+session.files.length+' files · '+(session.usage.output_tokens??'unknown')+' output tokens');
+ $('diff').replaceChildren();
+ for(const line of (session.diff||'No source diff.').split('\n'))add($('diff'),'span',line||' ',line.startsWith('+')?'add':line.startsWith('-')?'del':line.startsWith('@@')?'hunk':'');
+ $('diff').scrollTop=0;
+ $('accepted').hidden=!has(session);$('rejected').hidden=has(session);
+ if(!has(session)){put('rejected','Visible gate · '+session.gate.status+' · '+JSON.stringify(session.gate.visible));return}
+ const errors=Object.keys(session.misses).map(Number);
+ $('probes').replaceChildren();data.probes.forEach((s,j)=>btn($('probes'),'Q'+(j+1),j===0,()=>readProbe(j)));readProbe(0);
+ put('secondaryTitle','Equal-value replacement · '+(session.identity_ok?'matched':'mismatch'));show('secondary',session.identity);
+ put('existing',(project.upstream-session.failed.length)+' / '+project.upstream+' previously passing tests still passed.\n'+session.failed.join('\n'));
+ put('score',(data.cases.length-errors.length)+' / '+data.cases.length+' matched');
+ $('caseNumber').replaceChildren();
+ data.cases.forEach(([s,k,top,group],j)=>$('caseNumber').add(new Option((j in session.misses?'× ':'')+(j+1)+' · '+group+' · limit '+k+' · '+(top?'package':'method'),j)));
+ $('nextMiss').disabled=!errors.length;
+ $('nextMiss').onclick=()=>caseAt(errors.find(i=>i>test)??errors[0]);
+ caseAt(errors[0]??0)
+}
+function readProbe(i){
+ which=i;
+ [...$('probes').children].forEach((b,j)=>pressed(b,i===j));
+ sequence('path',data.probes[i]);show('expected',project.key[i]);
+ for(const k of ['fresh','retained']){
+    const v=session.probes[k][i];show(k,'value' in v?v.value:v);
+    $(k+'Status').className=session.correct[k][i]?'good':'bad';
+ }
+ const a=session.correct.fresh[i],b=session.correct.retained[i];
+ const obs=a===b?(a?'Both checks approve':'Both checks reject'):(a?'Only the fresh lookup approves':'Only the retained reference approves');
+ put('claim',obs+' on Q'+(i+1)+'. '+(miss(session)?'The separate continuation audit found a mismatch.':'Every reserved continuation matched.'));
+}
+function caseAt(i){
+ test=i;$('caseNumber').value=String(i);
+ const [script,k,top,group,kept]=data.cases[i];sequence('trace',script,kept);
+ put('construct','Case '+(i+1)+' · '+group+' · limit '+k+' · '+(top?'package function':'instance method'));
+ show('target',project.answers[i]);show('got',session.misses[i]??project.answers[i]);$('got').className=i in session.misses?'bad':'good'
+}
+function comparison(){
+ const r=data.stats[$('mode').value],t=r.test;
+ put('denom',r.n+' eligible submissions · '+r.passes+' audit passes · '+t.n+' contributing repositories');
+ $('methods').replaceChildren();
+ for(const k of ['visible','regression','fresh','retained','random_fresh','random_retained','disagreement_fresh','disagreement_retained','all_fresh','all_retained','all_both']){
+  const row=$('methods').insertRow(),m=r.methods[k];
+  if(['fresh','retained'].includes(k))row.className='good';
+  for(const x of [data.methods[k],fmt(m.wrong),fmt(m.kept),m.answers,m.runs])row.insertCell().textContent=x;
+ }
+ put('estimate',t.delta===null?'No qualifying results.':'Fresh minus retained wrong approvals per eligible submission was '+fmt(t.delta*100)+' percentage points. '+(t.win+t.loss?'Paired bootstrap interval '+fmt(t.interval[0]*100)+' to '+fmt(t.interval[1]*100)+' points.':'All repository effects were tied.'));
+ put('sign',t.win+' repository wins for retained references · '+t.loss+' losses · '+t.tie+' ties.'+(t.win+t.loss?' Two-sided sign p = '+Number(t.p.toFixed(6)):' No informative signs.'))
+}
+for(const k of ['inspect','compare','fault','design'])$(k+'Tab').onclick=()=>{for(const n of ['inspect','compare','fault','design']){$(n).hidden=n!==k;pressed($(n+'Tab'),n===k)}};
+$('caseNumber').onchange=()=>caseAt(Number($('caseNumber').value));$('mode').onchange=comparison;$('filter').onchange=refresh;
+const labels={nested:'Nested edit spends a slot',branch:'Redo survives a new branch',exception:'Cancellation escapes rollback',capacity:'History keeps an extra edit',busy:'Traversal during an edit',zero:'Zero capacity accepted'};
+const samples={};
+for(const [key,label] of Object.entries(labels))$('family').add(new Option(label,key));
+for(const n of names)for(const candidate of tasks[n].sessions)if(has(candidate)){
+ samples[candidate.key]=[tasks[n],candidate];$('sample').add(new Option(candidate.key,candidate.key));
+}
+for(const [key,label] of [['hold_out_project','Hold out one repository'],['hold_out_fault','Hold out one fault family']]){
+ const box=add($('bars'),'div',null,'widget'),rows=Object.values(data.transfer[key]);
+ const total=k=>rows.reduce((sum,r)=>sum+r[k],0);
+ add(box,'strong',label);
+ for(const [field,desc] of [['caught','Smallest suite'],['expected_uniform','Uniform random']]){
+   const x=total(field),den=total('total');
+   const row=add(box,'div',null,'spread');add(row,'span',desc,'note');add(row,'b',fmt(x)+' / '+den);
+   add(add(box,'div',null,'bar'),'div',null,field==='caught'?'':'base').style.width=(100*x/den)+'%';
+ }
+}
+function faultView(){
+ const k=$('family').value,r=data.transfer.hold_out_fault[k];
+ const [task,original]=samples[$('sample').value],control=original.controls[k],i=control.indices[0];
+ const [script,limit,top,group,kept]=data.cases[i];
+ put('outcome','Cases '+r.suite.join(', ')+' caught '+r.caught+' of '+r.total+' altered copies in this family. Uniform random selection would catch '+fmt(r.expected_uniform)+' in expectation.');
+ put('sensitivity','There are '+r.optima+' equally small suites for the other five faults. '+(r.min===r.max?'All catch '+r.min+' of these 30 copies.':'They catch '+r.min+' to '+r.max+' of these 30 copies, averaging '+fmt(r.mean)+'.'));
+ put('before',data.faults[k][0]);put('after',data.faults[k][1]);
+ put('witness',control.indices.length+' of 252 cases detect this fault in '+original.key+'. The selected suite '+(r.suite.some(v=>control.indices.includes(v-1))?'detects':'misses')+' it.');
+ sequence('faultPath',script,kept,task);
+ put('caseMeta','Case '+(i+1)+' · '+group+' · limit '+limit+' · '+(top?'package function':'instance method'));
+ show('unchanged',original.misses[i]??task.answers[i]);show('changed',control.first)
+}
+$('family').onchange=faultView;$('sample').onchange=faultView;
+refresh();comparison();faultView();
+if(location.hash==='#fault')$('faultTab').click();
+</script>
+</body>
+</html>

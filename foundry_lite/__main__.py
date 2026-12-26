@@ -33,7 +33,20 @@ def dispatch(argv: list[str] | None = None) -> int:
     export_parser.add_argument("--task", required=True)
     export_parser.add_argument("--output", required=True)
 
+    compare_parser = subparsers.add_parser(
+        "compare", help="compare two strategies on paired audit observations"
+    )
+    compare_parser.add_argument("csv", help="one row per eligible submission")
+    compare_parser.add_argument("--baseline", required=True, help="baseline approval column")
+    compare_parser.add_argument("--candidate", required=True, help="alternative approval column")
+    compare_parser.add_argument("--json", action="store_true", help="machine-readable summary")
+
     args = parser.parse_args(argv)
+    if args.action == "compare":
+        from .paired import compare, show
+
+        print(show(compare(args.csv, args.baseline, args.candidate), args.json))
+        return 0
     if args.action == "run":
         task = load_task(args.task)
         result = execute_task(

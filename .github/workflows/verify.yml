@@ -58,6 +58,21 @@ jobs:
           python draw_sensitivity.py
           python tables.py --check
           python viewer.py --check
+      - name: Verify paired live-reference study and CLI without running submissions
+        working-directory: studies/savepoints
+        run: |
+          python -m unittest -v test_history.py
+          python history_report.py
+          python recount.py --cli
+          python identity_panel.py
+          python roundtrip.py
+          python mutation.py
+          python transfer.py
+          python fixed_budget.py
+          python history_tables.py --check
+          python explorer.py --check
+          foundry-lite compare records/paired.csv --baseline fresh --candidate retained
+          foundry-lite compare records/unreviewed.csv --baseline fresh --candidate retained --json
       - name: Regrade both outcomes and rebuild with existing output
         run: |
           foundry-lite run --task examples/pipeline-replay-public --expect-fail
@@ -66,7 +81,7 @@ jobs:
           foundry-lite regrade --run out/latest
           python -m pip wheel --no-deps . --wheel-dir dist
   commitments:
-    if: github.head_ref == 'foundry-prospective-workflows'
+    if: github.head_ref == 'foundry-prospective-workflows' || github.head_ref == 'foundry-savepoint-trial'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -77,6 +92,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python studies/prospective/history.py
+      - run: python studies/savepoints/ledger.py
   moov:
     runs-on: ubuntu-latest
     timeout-minutes: 45

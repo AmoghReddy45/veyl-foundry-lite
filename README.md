@@ -1,5 +1,26 @@
 # Veyl Foundry Lite
 
+Foundry tests the graders used to evaluate coding agents. You can inspect individual submissions, replay a failure and compare two testing strategies on the same cases.
+
+**Three tests caught all 180 seeded faults across held-out repositories.** When we held out entire kinds of faults instead, the smallest-suite rule caught just 45. We made those changes on separate copies of 30 real Codex patches. All 30 originals passed, so the experiment cannot rank the strategies on naturally occurring failures.
+
+[**Inspect the controlled comparison**](studies/savepoints/TRANSFER.md) · [Read the 30-session follow-up](studies/savepoints/README.md) · [Explore offline after cloning](studies/savepoints/index.html#fault) · [Reproduce](studies/savepoints/METHODS.md)
+
+Across two separate panels, Codex ran **102 sessions on 34 newly written requests across 14 public projects**. We committed the designs before collection and the probe decisions before the reserved audits. The tasks were withheld until collection ended. Exposure to public source code is possible. Human review remains pending.
+
+## Compare two graders locally
+
+Use Python 3.11–3.13. This comparison reads a CSV without running agent code or calling a model.
+
+```sh
+python3 -m pip install .
+foundry-lite compare studies/savepoints/records/paired.csv --baseline fresh --candidate retained
+```
+
+The [comparison guide](docs/paired.md) shows how to use your own data, weight repositories equally and bound results while labels are pending.
+
+## What did the first 72 submissions miss?
+
 **A reference solution can reward the wrong behavior.** Three Codex patches passed every original test for a new Requests feature. A later check registered a hook on a copy. One patch also changed the original request. The reference made the same mistake under the broader reading of the contract. Using it as the answer key would have rejected the two patches that isolated the hook.
 
 [**Read the 72-session experiment**](studies/prospective/README.md) · [Inspect the before and after results](studies/prospective/isolation.json) · [Compare seven testing strategies](studies/prospective/TABLES.md) · [Reproduce the run](studies/prospective/METHODS.md)

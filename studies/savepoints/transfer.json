@@ -1,0 +1,323 @@
+{
+  "faults": {
+    "branch": {
+      "client": 0,
+      "fresh": 0,
+      "identity": 0,
+      "reserved": 30,
+      "retained": 0
+    },
+    "busy": {
+      "client": 0,
+      "fresh": 0,
+      "identity": 0,
+      "reserved": 30,
+      "retained": 0
+    },
+    "capacity": {
+      "client": 0,
+      "fresh": 0,
+      "identity": 0,
+      "reserved": 30,
+      "retained": 0
+    },
+    "exception": {
+      "client": 30,
+      "fresh": 30,
+      "identity": 0,
+      "reserved": 30,
+      "retained": 30
+    },
+    "nested": {
+      "client": 0,
+      "fresh": 0,
+      "identity": 0,
+      "reserved": 30,
+      "retained": 0
+    },
+    "zero": {
+      "client": 0,
+      "fresh": 0,
+      "identity": 0,
+      "reserved": 30,
+      "retained": 0
+    }
+  },
+  "hold_out_fault": {
+    "branch": {
+      "caught": 0,
+      "expected_uniform": 6.002459,
+      "first": 0,
+      "longest": 0,
+      "max": 30,
+      "mean": 2.5,
+      "min": 0,
+      "optima": 1728,
+      "suite": [
+        55,
+        215,
+        223
+      ],
+      "total": 30
+    },
+    "busy": {
+      "caught": 0,
+      "expected_uniform": 9.522595,
+      "first": 0,
+      "longest": 0,
+      "max": 30,
+      "mean": 3.552632,
+      "min": 0,
+      "optima": 1216,
+      "suite": [
+        1,
+        103,
+        243
+      ],
+      "total": 30
+    },
+    "capacity": {
+      "caught": 0,
+      "expected_uniform": 12.178486,
+      "first": 0,
+      "longest": 30,
+      "max": 30,
+      "mean": 6.666667,
+      "min": 0,
+      "optima": 648,
+      "suite": [
+        79,
+        215,
+        223
+      ],
+      "total": 30
+    },
+    "exception": {
+      "caught": 15,
+      "expected_uniform": 18.553785,
+      "first": 30,
+      "longest": 15,
+      "max": 30,
+      "mean": 10.0,
+      "min": 0,
+      "optima": 720,
+      "suite": [
+        103,
+        215,
+        217
+      ],
+      "total": 30
+    },
+    "nested": {
+      "caught": 0,
+      "expected_uniform": 1.414343,
+      "first": 0,
+      "longest": 0,
+      "max": 0,
+      "mean": 0.0,
+      "min": 0,
+      "optima": 24,
+      "suite": [
+        103,
+        223
+      ],
+      "total": 30
+    },
+    "zero": {
+      "caught": 30,
+      "expected_uniform": 11.145589,
+      "first": 0,
+      "longest": 0,
+      "max": 30,
+      "mean": 30.0,
+      "min": 30,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 30
+    }
+  },
+  "hold_out_project": {
+    "click": {
+      "caught": 18,
+      "expected_uniform": 5.893769,
+      "first": 3,
+      "longest": 3,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "markdown_it": {
+      "caught": 18,
+      "expected_uniform": 5.893769,
+      "first": 3,
+      "longest": 3,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "networkx": {
+      "caught": 18,
+      "expected_uniform": 6.006894,
+      "first": 3,
+      "longest": 6,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "pygments": {
+      "caught": 18,
+      "expected_uniform": 5.893769,
+      "first": 3,
+      "longest": 3,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "requests": {
+      "caught": 18,
+      "expected_uniform": 5.893769,
+      "first": 3,
+      "longest": 3,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "rich": {
+      "caught": 18,
+      "expected_uniform": 6.006894,
+      "first": 3,
+      "longest": 6,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "sqlparse": {
+      "caught": 18,
+      "expected_uniform": 6.006894,
+      "first": 3,
+      "longest": 6,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "tinydb": {
+      "caught": 18,
+      "expected_uniform": 6.006894,
+      "first": 3,
+      "longest": 6,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "tomlkit": {
+      "caught": 18,
+      "expected_uniform": 5.893769,
+      "first": 3,
+      "longest": 3,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    },
+    "werkzeug": {
+      "caught": 18,
+      "expected_uniform": 6.006894,
+      "first": 3,
+      "longest": 6,
+      "max": 18,
+      "mean": 18.0,
+      "min": 18,
+      "optima": 144,
+      "suite": [
+        103,
+        215,
+        223
+      ],
+      "total": 18
+    }
+  },
+  "in_sample": {
+    "caught": 180,
+    "expected_uniform": 59.503312,
+    "first": 30,
+    "longest": 45,
+    "max": 180,
+    "mean": 180.0,
+    "min": 180,
+    "optima": 144,
+    "suite": [
+      103,
+      215,
+      223
+    ],
+    "total": 180
+  },
+  "matrix": "84cea2b530a88c877cfe2c413f93f1775511d2dd80ef9b59577831e014c3b5ff",
+  "unique_patterns": 7
+}

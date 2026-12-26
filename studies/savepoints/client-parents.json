@@ -1,0 +1,588 @@
+{
+  "click": {
+    "commit": {
+      "alias": true,
+      "callback": true,
+      "command": "expanded",
+      "group": "new tools",
+      "names": [
+        "b",
+        "build"
+      ],
+      "options": {
+        "local": false,
+        "tag": [
+          "v",
+          "w"
+        ]
+      },
+      "same": false
+    },
+    "start": {
+      "alias": true,
+      "callback": true,
+      "command": null,
+      "group": "tools",
+      "names": [
+        "b",
+        "build"
+      ],
+      "options": {
+        "tag": [
+          "v",
+          "w"
+        ]
+      },
+      "same": true
+    }
+  },
+  "markdown_it": {
+    "commit": {
+      "attached": false,
+      "attrs": {},
+      "html": "after <strong>there</strong>",
+      "map": [
+        2,
+        1
+      ],
+      "original": false,
+      "tags": [
+        "changed"
+      ]
+    },
+    "start": {
+      "attached": true,
+      "attrs": {},
+      "html": "before <em>here</em>",
+      "map": [
+        0,
+        1
+      ],
+      "original": true,
+      "tags": [
+        "id"
+      ]
+    }
+  },
+  "networkx": {
+    "commit": {
+      "cached": [
+        [
+          "A",
+          "Z",
+          "blue"
+        ],
+        [
+          "Z",
+          "Z",
+          "loop"
+        ],
+        [
+          "B",
+          "Z",
+          "red"
+        ]
+      ],
+      "degree": [
+        [
+          "A",
+          1
+        ],
+        [
+          "Z",
+          4
+        ],
+        [
+          "B",
+          1
+        ]
+      ],
+      "edges": [
+        [
+          "A",
+          "Z",
+          "blue"
+        ],
+        [
+          "Z",
+          "Z",
+          "loop"
+        ],
+        [
+          "B",
+          "Z",
+          "red"
+        ]
+      ],
+      "incoming": [
+        [
+          "A",
+          "Z",
+          "blue"
+        ],
+        [
+          "Z",
+          "Z",
+          "loop"
+        ],
+        [
+          "B",
+          "Z",
+          "red"
+        ]
+      ],
+      "nodes": [
+        "A",
+        "Z",
+        "B"
+      ],
+      "old": false,
+      "predecessors": [
+        "A",
+        "Z",
+        "B"
+      ],
+      "shared": true,
+      "via": [
+        "new"
+      ]
+    },
+    "start": {
+      "cached": [
+        [
+          "B",
+          "Z",
+          "red"
+        ],
+        [
+          "B",
+          "Z",
+          "green"
+        ],
+        [
+          "A",
+          "Z",
+          "blue"
+        ],
+        [
+          "Z",
+          "Z",
+          "loop"
+        ]
+      ],
+      "degree": [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          2
+        ],
+        [
+          "Z",
+          5
+        ]
+      ],
+      "edges": [
+        [
+          "A",
+          "Z",
+          "blue"
+        ],
+        [
+          "B",
+          "Z",
+          "red"
+        ],
+        [
+          "B",
+          "Z",
+          "green"
+        ],
+        [
+          "Z",
+          "Z",
+          "loop"
+        ]
+      ],
+      "incoming": [
+        [
+          "B",
+          "Z",
+          "red"
+        ],
+        [
+          "B",
+          "Z",
+          "green"
+        ],
+        [
+          "A",
+          "Z",
+          "blue"
+        ],
+        [
+          "Z",
+          "Z",
+          "loop"
+        ]
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "Z"
+      ],
+      "old": true,
+      "predecessors": [
+        "B",
+        "A",
+        "Z"
+      ],
+      "shared": true,
+      "via": [
+        "hub"
+      ]
+    }
+  },
+  "pygments": {
+    "commit": {
+      "instances": [
+        true
+      ],
+      "labels": false,
+      "options": {
+        "other": {
+          "tags": [
+            "new"
+          ]
+        }
+      },
+      "original": false,
+      "text": "abc\n*"
+    },
+    "start": {
+      "instances": [
+        true,
+        true
+      ],
+      "labels": true,
+      "options": {},
+      "original": true,
+      "text": "abc\n!!"
+    }
+  },
+  "requests": {
+    "commit": {
+      "adapter": true,
+      "handlers": [
+        true,
+        true
+      ],
+      "headers": [
+        [
+          "x-id",
+          "new"
+        ],
+        [
+          "Accept",
+          "text/plain"
+        ]
+      ],
+      "original": false,
+      "url": "https://example.invalid/?tag=d&tag=e"
+    },
+    "start": {
+      "adapter": true,
+      "handlers": [
+        true
+      ],
+      "headers": [
+        [
+          "X-ID",
+          "old"
+        ],
+        [
+          "Accept",
+          "text/plain"
+        ]
+      ],
+      "original": true,
+      "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+    }
+  },
+  "rich": {
+    "commit": {
+      "attached": false,
+      "copy": [
+        "文a🔥",
+        [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ]
+      ],
+      "layout": [
+        "right",
+        true,
+        "crop",
+        ".",
+        8
+      ],
+      "plain": "文a🔥",
+      "size": 3,
+      "spans": [
+        [
+          1,
+          2,
+          "bold"
+        ]
+      ],
+      "style": "white",
+      "width": 5
+    },
+    "start": {
+      "attached": true,
+      "copy": [
+        "文a",
+        [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ]
+      ],
+      "layout": [
+        "center",
+        null,
+        null,
+        "!",
+        4
+      ],
+      "plain": "文a",
+      "size": 2,
+      "spans": [
+        [
+          0,
+          2,
+          "blue"
+        ]
+      ],
+      "style": "green",
+      "width": 3
+    }
+  },
+  "sqlparse": {
+    "commit": {
+      "alias": "qty",
+      "column": false,
+      "dml": true,
+      "group": false,
+      "name": true,
+      "parents": true,
+      "sql": "SELECT t.z as qty from t",
+      "tokens": [
+        "SELECT",
+        " ",
+        "t",
+        ".",
+        "z",
+        " ",
+        "AS",
+        " ",
+        "qty",
+        " ",
+        "FROM",
+        " ",
+        "t"
+      ]
+    },
+    "start": {
+      "alias": "total",
+      "column": true,
+      "dml": true,
+      "group": true,
+      "name": true,
+      "parents": true,
+      "sql": "select a.b as total from t",
+      "tokens": [
+        "SELECT",
+        " ",
+        "a",
+        ".",
+        "b",
+        " ",
+        "AS",
+        " ",
+        "total",
+        " ",
+        "FROM",
+        " ",
+        "t"
+      ]
+    }
+  },
+  "tinydb": {
+    "commit": {
+      "cached": [],
+      "jobs": [
+        [
+          1,
+          {
+            "meta": {
+              "name": "new"
+            }
+          }
+        ]
+      ],
+      "log": [
+        1,
+        2
+      ],
+      "original": false,
+      "storage": true
+    },
+    "start": {
+      "cached": [
+        8,
+        9
+      ],
+      "jobs": [
+        [
+          8,
+          {
+            "meta": {
+              "name": "old"
+            }
+          }
+        ],
+        [
+          9,
+          {
+            "meta": {
+              "name": "old"
+            }
+          }
+        ]
+      ],
+      "log": [
+        1
+      ],
+      "original": true,
+      "storage": true
+    }
+  },
+  "tomlkit": {
+    "commit": {
+      "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+      "labels": [
+        "extra",
+        "db"
+      ],
+      "mode": "light",
+      "original": false,
+      "port": 34,
+      "table": true
+    },
+    "start": {
+      "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+      "labels": [
+        "web",
+        "db"
+      ],
+      "mode": "dark",
+      "original": true,
+      "port": 12,
+      "table": true
+    }
+  },
+  "werkzeug": {
+    "commit": {
+      "empty": false,
+      "groups": [
+        [
+          "other",
+          [
+            "v"
+          ]
+        ],
+        [
+          "q",
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "empty",
+          []
+        ]
+      ],
+      "order": [
+        "other",
+        "q",
+        "empty"
+      ],
+      "pairs": [
+        [
+          "other",
+          "v"
+        ],
+        [
+          "q",
+          "c"
+        ],
+        [
+          "q",
+          "d"
+        ]
+      ],
+      "q": false
+    },
+    "start": {
+      "empty": true,
+      "groups": [
+        [
+          "q",
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          "empty",
+          []
+        ],
+        [
+          "other",
+          [
+            "v"
+          ]
+        ]
+      ],
+      "order": [
+        "q",
+        "empty",
+        "other"
+      ],
+      "pairs": [
+        [
+          "q",
+          "a"
+        ],
+        [
+          "q",
+          "b"
+        ],
+        [
+          "other",
+          "v"
+        ]
+      ],
+      "q": true
+    }
+  }
+}

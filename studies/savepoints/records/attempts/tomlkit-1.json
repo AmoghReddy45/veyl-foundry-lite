@@ -1,0 +1,191 @@
+{
+  "changes": {
+    "tomlkit/__init__.py": [
+      [
+        10,
+        10,
+        [
+          "from tomlkit.api import edit_history\n"
+        ]
+      ],
+      [
+        40,
+        40,
+        [
+          "    \"edit_history\",\n"
+        ]
+      ]
+    ],
+    "tomlkit/api.py": [
+      [
+        36,
+        36,
+        [
+          "from tomlkit.toml_document import EditHistory\n"
+        ]
+      ],
+      [
+        37,
+        37,
+        [
+          "\n",
+          "\n",
+          "def edit_history(target: TOMLDocument, *, limit: int = 10) -> EditHistory:\n",
+          "    \"\"\"Create a bounded history for edits to a TOML document.\"\"\"\n",
+          "    return target.edit_history(limit=limit)\n"
+        ]
+      ]
+    ],
+    "tomlkit/toml_document.py": [
+      [
+        0,
+        0,
+        [
+          "from __future__ import annotations\n",
+          "\n",
+          "from collections import deque\n",
+          "from contextlib import contextmanager\n",
+          "from copy import deepcopy\n",
+          "from typing import Iterator\n",
+          "from weakref import ref\n",
+          "\n"
+        ]
+      ],
+      [
+        1,
+        1,
+        [
+          "from tomlkit.items import Array\n",
+          "from tomlkit.items import Table\n"
+        ]
+      ],
+      [
+        7,
+        7,
+        [
+          "\n",
+          "    _history: ref[EditHistory] | None = None\n",
+          "\n",
+          "    def edit_history(self, *, limit: int = 10) -> EditHistory:\n",
+          "        \"\"\"Create a bounded history for edits to this document.\"\"\"\n",
+          "        return EditHistory(self, limit=limit)\n",
+          "\n",
+          "\n",
+          "class _Snapshot:\n",
+          "    \"\"\"Keep live objects as links, with a separate copy of each object's state.\"\"\"\n",
+          "\n",
+          "    def __init__(self, document: TOMLDocument) -> None:\n",
+          "        self._handles: dict[int, Container | Table | Array] = {}\n",
+          "\n",
+          "        self._collect(document)\n",
+          "\n",
+          "        # The native dict/list storage and the formatting metadata share items.\n",
+          "        # Copy them together, using the handles as deepcopy's initial memo.\n",
+          "        states = []\n",
+          "        for node in self._handles.values():\n",
+          "            if isinstance(node, Array):\n",
+          "                contents: list | dict = list.copy(node)\n",
+          "            else:\n",
+          "                contents = dict(dict.items(node))\n",
+          "            states.append((vars(node), contents))\n",
+          "        self._states = deepcopy(states, self._handles.copy())\n",
+          "\n",
+          "    def _collect(self, node: Container | Table | Array) -> None:\n",
+          "        if id(node) in self._handles:\n",
+          "            return\n",
+          "        self._handles[id(node)] = node\n",
+          "        if isinstance(node, Table):\n",
+          "            self._collect(node.value)\n",
+          "        elif isinstance(node, Container):\n",
+          "            for _, child in node.body:\n",
+          "                if isinstance(child, (Table, Array)):\n",
+          "                    self._collect(child)\n",
+          "\n",
+          "    def restore(self) -> None:\n",
+          "        # A restored version may be edited and then visited again.\n",
+          "        states = deepcopy(self._states, self._handles.copy())\n",
+          "        for node, (attributes, contents) in zip(self._handles.values(), states):\n",
+          "            vars(node).clear()\n",
+          "            vars(node).update(attributes)\n",
+          "            # Bypass TOML mutators, which would also change the formatting.\n",
+          "            if isinstance(node, Array):\n",
+          "                list.__setitem__(node, slice(None), contents)\n",
+          "            else:\n",
+          "                dict.clear(node)\n",
+          "                dict.update(node, contents)\n",
+          "\n",
+          "\n",
+          "class EditHistory:\n",
+          "    \"\"\"Undo and redo complete outer edits, with rollback at every nesting level.\"\"\"\n",
+          "\n",
+          "    def __init__(self, target: TOMLDocument, *, limit: int = 10) -> None:\n",
+          "        if limit <= 0:\n",
+          "            raise ValueError(\"limit must be positive\")\n",
+          "        if target._history is not None and target._history() is not None:\n",
+          "            raise RuntimeError(\"Document already has an edit history\")\n",
+          "\n",
+          "        self._target = target\n",
+          "        self._depth = 0\n",
+          "        self._undo: deque[tuple[_Snapshot, _Snapshot]] = deque(maxlen=limit)\n",
+          "        self._redo: list[tuple[_Snapshot, _Snapshot]] = []\n",
+          "        target._history = ref(self)\n",
+          "\n",
+          "    @contextmanager\n",
+          "    def edit(self) -> Iterator[TOMLDocument]:\n",
+          "        \"\"\"Yield the document and roll back this scope if it raises.\"\"\"\n",
+          "        before = _Snapshot(self._target)\n",
+          "        self._depth += 1\n",
+          "        try:\n",
+          "            yield self._target\n",
+          "            if self._depth == 1:\n",
+          "                self._undo.append((before, _Snapshot(self._target)))\n",
+          "                self._redo.clear()\n",
+          "        except BaseException:\n",
+          "            before.restore()\n",
+          "            raise\n",
+          "        finally:\n",
+          "            self._depth -= 1\n",
+          "\n",
+          "    def undo(self) -> bool:\n",
+          "        \"\"\"Restore the state before the last committed edit, if available.\"\"\"\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError(\"Cannot undo during an edit\")\n",
+          "        if not self._undo:\n",
+          "            return False\n",
+          "        self._undo[-1][0].restore()\n",
+          "        self._redo.append(self._undo.pop())\n",
+          "        return True\n",
+          "\n",
+          "    def redo(self) -> bool:\n",
+          "        \"\"\"Reapply the most recently undone edit, if available.\"\"\"\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError(\"Cannot redo during an edit\")\n",
+          "        if not self._redo:\n",
+          "            return False\n",
+          "        self._redo[-1][1].restore()\n",
+          "        self._undo.append(self._redo.pop())\n",
+          "        return True\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tomlkit/__init__.py\n+++ b/tomlkit/__init__.py\n@@ -8,6 +8,7 @@\n from tomlkit.api import document\n from tomlkit.api import dump\n from tomlkit.api import dumps\n+from tomlkit.api import edit_history\n from tomlkit.api import float_\n from tomlkit.api import inline_table\n from tomlkit.api import integer\n@@ -38,6 +39,7 @@\n     \"document\",\n     \"dump\",\n     \"dumps\",\n+    \"edit_history\",\n     \"float_\",\n     \"inline_table\",\n     \"integer\",\n--- a/tomlkit/api.py\n+++ b/tomlkit/api.py\n@@ -34,7 +34,13 @@\n from tomlkit.items import Whitespace\n from tomlkit.items import item\n from tomlkit.parser import Parser\n+from tomlkit.toml_document import EditHistory\n from tomlkit.toml_document import TOMLDocument\n+\n+\n+def edit_history(target: TOMLDocument, *, limit: int = 10) -> EditHistory:\n+    \"\"\"Create a bounded history for edits to a TOML document.\"\"\"\n+    return target.edit_history(limit=limit)\n \n \n def loads(string: str | bytes) -> TOMLDocument:\n--- a/tomlkit/toml_document.py\n+++ b/tomlkit/toml_document.py\n@@ -1,7 +1,119 @@\n+from __future__ import annotations\n+\n+from collections import deque\n+from contextlib import contextmanager\n+from copy import deepcopy\n+from typing import Iterator\n+from weakref import ref\n+\n from tomlkit.container import Container\n+from tomlkit.items import Array\n+from tomlkit.items import Table\n \n \n class TOMLDocument(Container):\n     \"\"\"\n     A TOML document.\n     \"\"\"\n+\n+    _history: ref[EditHistory] | None = None\n+\n+    def edit_history(self, *, limit: int = 10) -> EditHistory:\n+        \"\"\"Create a bounded history for edits to this document.\"\"\"\n+        return EditHistory(self, limit=limit)\n+\n+\n+class _Snapshot:\n+    \"\"\"Keep live objects as links, with a separate copy of each object's state.\"\"\"\n+\n+    def __init__(self, document: TOMLDocument) -> None:\n+        self._handles: dict[int, Container | Table | Array] = {}\n+\n+        self._collect(document)\n+\n+        # The native dict/list storage and the formatting metadata share items.\n+        # Copy them together, using the handles as deepcopy's initial memo.\n+        states = []\n+        for node in self._handles.values():\n+            if isinstance(node, Array):\n+                contents: list | dict = list.copy(node)\n+            else:\n+                contents = dict(dict.items(node))\n+            states.append((vars(node), contents))\n+        self._states = deepcopy(states, self._handles.copy())\n+\n+    def _collect(self, node: Container | Table | Array) -> None:\n+        if id(node) in self._handles:\n+            return\n+        self._handles[id(node)] = node\n+        if isinstance(node, Table):\n+            self._collect(node.value)\n+        elif isinstance(node, Container):\n+            for _, child in node.body:\n+                if isinstance(child, (Table, Array)):\n+                    self._collect(child)\n+\n+    def restore(self) -> None:\n+        # A restored version may be edited and then visited again.\n+        states = deepcopy(self._states, self._handles.copy())\n+        for node, (attributes, contents) in zip(self._handles.values(), states):\n+            vars(node).clear()\n+            vars(node).update(attributes)\n+            # Bypass TOML mutators, which would also change the formatting.\n+            if isinstance(node, Array):\n+                list.__setitem__(node, slice(None), contents)\n+            else:\n+                dict.clear(node)\n+                dict.update(node, contents)\n+\n+\n+class EditHistory:\n+    \"\"\"Undo and redo complete outer edits, with rollback at every nesting level.\"\"\"\n+\n+    def __init__(self, target: TOMLDocument, *, limit: int = 10) -> None:\n+        if limit <= 0:\n+            raise ValueError(\"limit must be positive\")\n+        if target._history is not None and target._history() is not None:\n+            raise RuntimeError(\"Document already has an edit history\")\n+\n+        self._target = target\n+        self._depth = 0\n+        self._undo: deque[tuple[_Snapshot, _Snapshot]] = deque(maxlen=limit)\n+        self._redo: list[tuple[_Snapshot, _Snapshot]] = []\n+        target._history = ref(self)\n+\n+    @contextmanager\n+    def edit(self) -> Iterator[TOMLDocument]:\n+        \"\"\"Yield the document and roll back this scope if it raises.\"\"\"\n+        before = _Snapshot(self._target)\n+        self._depth += 1\n+        try:\n+            yield self._target\n+            if self._depth == 1:\n+                self._undo.append((before, _Snapshot(self._target)))\n+                self._redo.clear()\n+        except BaseException:\n+            before.restore()\n+            raise\n+        finally:\n+            self._depth -= 1\n+\n+    def undo(self) -> bool:\n+        \"\"\"Restore the state before the last committed edit, if available.\"\"\"\n+        if self._depth:\n+            raise RuntimeError(\"Cannot undo during an edit\")\n+        if not self._undo:\n+            return False\n+        self._undo[-1][0].restore()\n+        self._redo.append(self._undo.pop())\n+        return True\n+\n+    def redo(self) -> bool:\n+        \"\"\"Reapply the most recently undone edit, if available.\"\"\"\n+        if self._depth:\n+            raise RuntimeError(\"Cannot redo during an edit\")\n+        if not self._redo:\n+            return False\n+        self._redo[-1][1].restore()\n+        self._undo.append(self._redo.pop())\n+        return True\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T04:05:05+00:00",
+  "id": "tomlkit-1",
+  "job": "tomlkit",
+  "prompt": "4246b036195c088a73fff5b0d46d3d96ca5f1b78d1c89a06877485395099d2f3",
+  "seconds": 79.151,
+  "started": "2026-12-26T04:03:45+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 8
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 149103,
+    "input_tokens": 164813,
+    "output_tokens": 3088,
+    "reasoning_output_tokens": 275
+  }
+}

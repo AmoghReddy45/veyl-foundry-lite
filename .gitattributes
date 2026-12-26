@@ -15,3 +15,10 @@ studies/prospective/records/** linguist-generated=true
 studies/prospective/index.html linguist-generated=true
 studies/prospective/controls.json linguist-generated=true
 studies/prospective/parents.json linguist-generated=true
+
+studies/savepoints/records/** linguist-generated=true
+studies/savepoints/calibration.json linguist-generated=true
+studies/savepoints/client-observations.json linguist-generated=true
+studies/savepoints/controls.json linguist-generated=true
+studies/savepoints/parents.json linguist-generated=true
+studies/savepoints/index.html linguist-generated=true

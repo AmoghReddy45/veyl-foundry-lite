@@ -1,0 +1,133 @@
+{
+  "changes": {
+    "sqlparse/__init__.py": [
+      [
+        19,
+        20,
+        [
+          "__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli',\n",
+          "           'edit_history']\n",
+          "\n",
+          "\n",
+          "def edit_history(target, *, limit=10):\n",
+          "    \"\"\"Create a bounded edit history for a statement.\"\"\"\n",
+          "    return target.edit_history(limit=limit)\n"
+        ]
+      ]
+    ],
+    "sqlparse/sql.py": [
+      [
+        10,
+        10,
+        [
+          "from collections import deque\n",
+          "from contextlib import contextmanager\n"
+        ]
+      ],
+      [
+        403,
+        403,
+        [
+          "class _StatementSnapshot:\n",
+          "    \"\"\"Keep the original token handles and freeze their state separately.\"\"\"\n",
+          "\n",
+          "    def __init__(self, statement):\n",
+          "        self._nodes = []\n",
+          "        pending = [statement]\n",
+          "        while pending:\n",
+          "            token = pending.pop()\n",
+          "            # Token slots hold immutable values and the parent handle.\n",
+          "            fields = tuple(getattr(token, name) for name in Token.__slots__)\n",
+          "            children = None\n",
+          "            if isinstance(token, TokenList):\n",
+          "                children = tuple(token.tokens)\n",
+          "                pending.extend(children)\n",
+          "            self._nodes.append((token, fields, children))\n",
+          "\n",
+          "    def restore(self):\n",
+          "        for token, fields, children in self._nodes:\n",
+          "            for name, value in zip(Token.__slots__, fields):\n",
+          "                setattr(token, name, value)\n",
+          "            if children is not None:\n",
+          "                token.tokens = list(children)\n",
+          "\n",
+          "\n",
+          "class _EditHistory:\n",
+          "    def __init__(self, statement, limit):\n",
+          "        if limit <= 0:\n",
+          "            raise ValueError('limit must be positive')\n",
+          "        self._statement = statement\n",
+          "        self._undo = deque(maxlen=limit)\n",
+          "        self._redo = []\n",
+          "        self._depth = 0\n",
+          "\n",
+          "    @contextmanager\n",
+          "    def edit(self):\n",
+          "        \"\"\"Roll back each failed scope and record only outer commits.\"\"\"\n",
+          "        before = _StatementSnapshot(self._statement)\n",
+          "        self._depth += 1\n",
+          "        try:\n",
+          "            yield self._statement\n",
+          "            if self._depth == 1:\n",
+          "                after = _StatementSnapshot(self._statement)\n",
+          "                self._undo.append((before, after))\n",
+          "                self._redo.clear()\n",
+          "        except BaseException:\n",
+          "            before.restore()\n",
+          "            raise\n",
+          "        finally:\n",
+          "            self._depth -= 1\n",
+          "\n",
+          "    def _move(self, source, destination, index):\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError('cannot undo or redo during an edit')\n",
+          "        if not source:\n",
+          "            return False\n",
+          "        source[-1][index].restore()\n",
+          "        destination.append(source.pop())\n",
+          "        return True\n",
+          "\n",
+          "    def undo(self):\n",
+          "        \"\"\"Restore the state before the last edit, if available.\"\"\"\n",
+          "        return self._move(self._undo, self._redo, 0)\n",
+          "\n",
+          "    def redo(self):\n",
+          "        \"\"\"Restore the state after the last undone edit, if available.\"\"\"\n",
+          "        return self._move(self._redo, self._undo, 1)\n",
+          "\n",
+          "\n"
+        ]
+      ],
+      [
+        405,
+        405,
+        [
+          "\n",
+          "    def edit_history(self, *, limit=10):\n",
+          "        \"\"\"Create a history retaining up to limit committed edits.\"\"\"\n",
+          "        return _EditHistory(self, limit)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/sqlparse/__init__.py\n+++ b/sqlparse/__init__.py\n@@ -17,7 +17,13 @@\n \n \n __version__ = '0.5.3'\n-__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli']\n+__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli',\n+           'edit_history']\n+\n+\n+def edit_history(target, *, limit=10):\n+    \"\"\"Create a bounded edit history for a statement.\"\"\"\n+    return target.edit_history(limit=limit)\n \n \n def parse(sql, encoding=None):\n--- a/sqlparse/sql.py\n+++ b/sqlparse/sql.py\n@@ -8,6 +8,8 @@\n \"\"\"This module contains classes representing syntactical elements of SQL.\"\"\"\n \n import re\n+from collections import deque\n+from contextlib import contextmanager\n \n from sqlparse import tokens as T\n from sqlparse.utils import imt, remove_quotes\n@@ -401,8 +403,80 @@\n                 return token.get_real_name() if real_name else token.get_name()\n \n \n+class _StatementSnapshot:\n+    \"\"\"Keep the original token handles and freeze their state separately.\"\"\"\n+\n+    def __init__(self, statement):\n+        self._nodes = []\n+        pending = [statement]\n+        while pending:\n+            token = pending.pop()\n+            # Token slots hold immutable values and the parent handle.\n+            fields = tuple(getattr(token, name) for name in Token.__slots__)\n+            children = None\n+            if isinstance(token, TokenList):\n+                children = tuple(token.tokens)\n+                pending.extend(children)\n+            self._nodes.append((token, fields, children))\n+\n+    def restore(self):\n+        for token, fields, children in self._nodes:\n+            for name, value in zip(Token.__slots__, fields):\n+                setattr(token, name, value)\n+            if children is not None:\n+                token.tokens = list(children)\n+\n+\n+class _EditHistory:\n+    def __init__(self, statement, limit):\n+        if limit <= 0:\n+            raise ValueError('limit must be positive')\n+        self._statement = statement\n+        self._undo = deque(maxlen=limit)\n+        self._redo = []\n+        self._depth = 0\n+\n+    @contextmanager\n+    def edit(self):\n+        \"\"\"Roll back each failed scope and record only outer commits.\"\"\"\n+        before = _StatementSnapshot(self._statement)\n+        self._depth += 1\n+        try:\n+            yield self._statement\n+            if self._depth == 1:\n+                after = _StatementSnapshot(self._statement)\n+                self._undo.append((before, after))\n+                self._redo.clear()\n+        except BaseException:\n+            before.restore()\n+            raise\n+        finally:\n+            self._depth -= 1\n+\n+    def _move(self, source, destination, index):\n+        if self._depth:\n+            raise RuntimeError('cannot undo or redo during an edit')\n+        if not source:\n+            return False\n+        source[-1][index].restore()\n+        destination.append(source.pop())\n+        return True\n+\n+    def undo(self):\n+        \"\"\"Restore the state before the last edit, if available.\"\"\"\n+        return self._move(self._undo, self._redo, 0)\n+\n+    def redo(self):\n+        \"\"\"Restore the state after the last undone edit, if available.\"\"\"\n+        return self._move(self._redo, self._undo, 1)\n+\n+\n class Statement(TokenList):\n     \"\"\"Represents a SQL statement.\"\"\"\n+\n+    def edit_history(self, *, limit=10):\n+        \"\"\"Create a history retaining up to limit committed edits.\"\"\"\n+        return _EditHistory(self, limit)\n \n     def get_type(self):\n         \"\"\"Returns the type of a statement.\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T04:07:08+00:00",
+  "id": "sqlparse-1",
+  "job": "sqlparse",
+  "prompt": "74301dae44eff4f1b614e54b394cca95982699402c1321487a2768687278cb6e",
+  "seconds": 43.042,
+  "started": "2026-12-26T04:06:25+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 71088,
+    "input_tokens": 82733,
+    "output_tokens": 1609,
+    "reasoning_output_tokens": 96
+  }
+}

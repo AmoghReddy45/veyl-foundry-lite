@@ -1,0 +1,6242 @@
+{
+  "019096ff89f01b20dab3c7e60017cc03593dfff4fec41ca3182894757ff94d74": {
+    "history": {
+      "abort": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "commit": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "propagated": true,
+      "redo": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "redo_ok": true,
+      "start": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "undo": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "start": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      }
+    }
+  },
+  "04bdea931aac43fa734e1d0d10a296d16157750600b976ce673bb5958f8aa201": {
+    "history": {
+      "abort": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "commit": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "undo": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "start": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      }
+    }
+  },
+  "080ca1d9e6e762ae0c12dffa024e78456a02d6f3d4057881ff805606643f16e5": {
+    "history": {
+      "abort": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "commit": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "undo": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "start": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      }
+    }
+  },
+  "13d36a04d2660b1e2ffd8a35e37ed59ff70f1c7268d74272bf63ff3e263e966d": {
+    "history": {
+      "abort": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "commit": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "propagated": true,
+      "redo": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "redo_ok": true,
+      "start": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "undo": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "start": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      }
+    }
+  },
+  "1b0edc4f5bca8c89180d3243175ec5776bfebf785d2b191b56fa625e20f5c39a": {
+    "history": {
+      "abort": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "commit": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "propagated": true,
+      "redo": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "redo_ok": true,
+      "start": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "undo": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "start": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      }
+    }
+  },
+  "21724b30eb9e776690c5bbb4dcc0da5f2e2bd3d297101281f0d174f8f316c2b6": {
+    "history": {
+      "abort": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "commit": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "propagated": true,
+      "redo": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "redo_ok": true,
+      "start": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "undo": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "start": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      }
+    }
+  },
+  "23166bc41ffc43849243b395a0e792f2c561043e1a464d8039f3a1880b37ea62": {
+    "history": {
+      "abort": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "commit": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "propagated": true,
+      "redo": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "redo_ok": true,
+      "start": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "undo": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "start": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      }
+    }
+  },
+  "27984035bf921f61dca3545357d1f199ea1a02392f8c60c1b9621c4de91fd188": {
+    "history": {
+      "abort": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "commit": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "propagated": true,
+      "redo": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "redo_ok": true,
+      "start": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "undo": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "start": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      }
+    }
+  },
+  "2bd8964121a9f7be1b82ef1c0e565656e20edc077bbf78a545332b6e4bf2cb18": {
+    "history": {
+      "abort": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "commit": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "propagated": true,
+      "redo": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "redo_ok": true,
+      "start": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "undo": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "start": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      }
+    }
+  },
+  "2cce9ee30eb45dd5a787614ece69cfec2306a473cb192f1d7ce738f495648152": {
+    "history": {
+      "abort": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "commit": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "propagated": true,
+      "redo": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "redo_ok": true,
+      "start": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "undo": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "start": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      }
+    }
+  },
+  "4373036a9f17fe106663bfb259721b5a30276a177485081a16fb570f9d611dfb": {
+    "history": {
+      "abort": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "commit": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "propagated": true,
+      "redo": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "redo_ok": true,
+      "start": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "undo": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "start": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      }
+    }
+  },
+  "4374a0ba1f592850398d8cc366a329daf47666df66a6a4e00767f3f2adfa7f33": {
+    "history": {
+      "abort": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "commit": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "propagated": true,
+      "redo": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "redo_ok": true,
+      "start": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "undo": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "start": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      }
+    }
+  },
+  "4a5853e9adce74766e464b4dee0405b76d731c33184880ed1ec9cacb5d8e0dbd": {
+    "history": {
+      "abort": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "commit": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "propagated": true,
+      "redo": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "redo_ok": true,
+      "start": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "undo": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "start": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      }
+    }
+  },
+  "4cf8a2dee97fe7bb47374ee2e64bb956cb02db8158a014376d5b9f1795f569cb": {
+    "history": {
+      "abort": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "commit": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "undo": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "start": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      }
+    }
+  },
+  "4e068adfe41b081ed93e25722c4d1e51e955a88bc91c4dbc46bb7dfc93c1995a": {
+    "history": {
+      "abort": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "commit": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "propagated": true,
+      "redo": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "redo_ok": true,
+      "start": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "undo": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "start": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      }
+    }
+  },
+  "570240fd47cf859d7ad0942d077e3b1004d444e7f034371527f8032b77c64e28": {
+    "history": {
+      "abort": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "commit": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "propagated": true,
+      "redo": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "redo_ok": true,
+      "start": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "undo": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "start": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      }
+    }
+  },
+  "5d672cc8b661f9ba0a3ea7b30fe70283c42d101368229a263c2abdb1118cfbae": {
+    "history": {
+      "abort": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "commit": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "propagated": true,
+      "redo": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "redo_ok": true,
+      "start": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "undo": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "cached": [],
+        "jobs": [
+          [
+            1,
+            {
+              "meta": {
+                "name": "new"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1,
+          2
+        ],
+        "original": false,
+        "storage": true
+      },
+      "start": {
+        "cached": [
+          8,
+          9
+        ],
+        "jobs": [
+          [
+            8,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ],
+          [
+            9,
+            {
+              "meta": {
+                "name": "old"
+              }
+            }
+          ]
+        ],
+        "log": [
+          1
+        ],
+        "original": true,
+        "storage": true
+      }
+    }
+  },
+  "6127e7618723d3702f9d66d839edafa5fe889081582f3092b68efd6920a71f72": {
+    "history": {
+      "abort": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "commit": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "undo": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "start": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      }
+    }
+  },
+  "62434d3eec87360399405fbb17e402cf5019cf7717927b2f74763f2d53672e08": {
+    "history": {
+      "abort": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "commit": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "undo": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "start": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      }
+    }
+  },
+  "6aa3b94bc669eeef0183a124c0d63782eae7ca73f3aa1d7b2cbe0a6353426607": {
+    "history": {
+      "abort": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "commit": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "undo": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "start": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      }
+    }
+  },
+  "71ed71029e5ea7c7b3961d10818094aeebc4eabce83d1260eaaf6cd742a8362a": {
+    "history": {
+      "abort": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "commit": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "undo": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "alias": "qty",
+        "column": false,
+        "dml": true,
+        "group": false,
+        "name": true,
+        "parents": true,
+        "sql": "SELECT t.z as qty from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "t",
+          ".",
+          "z",
+          " ",
+          "AS",
+          " ",
+          "qty",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      },
+      "start": {
+        "alias": "total",
+        "column": true,
+        "dml": true,
+        "group": true,
+        "name": true,
+        "parents": true,
+        "sql": "select a.b as total from t",
+        "tokens": [
+          "SELECT",
+          " ",
+          "a",
+          ".",
+          "b",
+          " ",
+          "AS",
+          " ",
+          "total",
+          " ",
+          "FROM",
+          " ",
+          "t"
+        ]
+      }
+    }
+  },
+  "a3776e4f14c9bed84388e278d91082c5e61f3037922d473f687a7b1aaddcbef2": {
+    "history": {
+      "abort": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "commit": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "propagated": true,
+      "redo": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "redo_ok": true,
+      "start": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "undo": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "alias": true,
+        "callback": true,
+        "command": "expanded",
+        "group": "new tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "local": false,
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": false
+      },
+      "start": {
+        "alias": true,
+        "callback": true,
+        "command": null,
+        "group": "tools",
+        "names": [
+          "b",
+          "build"
+        ],
+        "options": {
+          "tag": [
+            "v",
+            "w"
+          ]
+        },
+        "same": true
+      }
+    }
+  },
+  "a924d776a48f0094250e8774ea0faf27b77955119de8bfc98b3b33d511c86aeb": {
+    "history": {
+      "abort": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "commit": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "propagated": true,
+      "redo": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "redo_ok": true,
+      "start": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "undo": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "instances": [
+          true
+        ],
+        "labels": false,
+        "options": {
+          "other": {
+            "tags": [
+              "new"
+            ]
+          }
+        },
+        "original": false,
+        "text": "abc\n*"
+      },
+      "start": {
+        "instances": [
+          true,
+          true
+        ],
+        "labels": true,
+        "options": {},
+        "original": true,
+        "text": "abc\n!!"
+      }
+    }
+  },
+  "aa0b80e42059c7dc58dc3df5a425c445886c77efe01a9de2ad55e0e1b59c2a54": {
+    "history": {
+      "abort": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "commit": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "undo": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "attached": false,
+        "attrs": {},
+        "html": "after <strong>there</strong>",
+        "map": [
+          2,
+          1
+        ],
+        "original": false,
+        "tags": [
+          "changed"
+        ]
+      },
+      "start": {
+        "attached": true,
+        "attrs": {},
+        "html": "before <em>here</em>",
+        "map": [
+          0,
+          1
+        ],
+        "original": true,
+        "tags": [
+          "id"
+        ]
+      }
+    }
+  },
+  "b99d201bb1afef11e0df2cee5e1017949e3b690aa74a802753d6164aa2040e8c": {
+    "history": {
+      "abort": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "commit": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "propagated": true,
+      "redo": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "redo_ok": true,
+      "start": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "undo": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "start": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      }
+    }
+  },
+  "c52e48056814cc5e9d01cd25e0b9c01de2c3da7a7637ceb14708b680b5cca746": {
+    "history": {
+      "abort": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "commit": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "propagated": true,
+      "redo": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "redo_ok": true,
+      "start": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "undo": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "empty": false,
+        "groups": [
+          [
+            "other",
+            [
+              "v"
+            ]
+          ],
+          [
+            "q",
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ]
+        ],
+        "order": [
+          "other",
+          "q",
+          "empty"
+        ],
+        "pairs": [
+          [
+            "other",
+            "v"
+          ],
+          [
+            "q",
+            "c"
+          ],
+          [
+            "q",
+            "d"
+          ]
+        ],
+        "q": false
+      },
+      "start": {
+        "empty": true,
+        "groups": [
+          [
+            "q",
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            "empty",
+            []
+          ],
+          [
+            "other",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "order": [
+          "q",
+          "empty",
+          "other"
+        ],
+        "pairs": [
+          [
+            "q",
+            "a"
+          ],
+          [
+            "q",
+            "b"
+          ],
+          [
+            "other",
+            "v"
+          ]
+        ],
+        "q": true
+      }
+    }
+  },
+  "cd8db251d2fb1773654455fa95c9a109df7deb52f9a353ce5a4050654dadfddc": {
+    "history": {
+      "abort": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "commit": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "propagated": true,
+      "redo": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "redo_ok": true,
+      "start": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "undo": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "document": "[service]  # settings\nlabels = [\"extra\", \"db\"] # group\nport   =   34 # old\nregion = \"east\"\n[service.ui]\nmode = \"light\"",
+        "labels": [
+          "extra",
+          "db"
+        ],
+        "mode": "light",
+        "original": false,
+        "port": 34,
+        "table": true
+      },
+      "start": {
+        "document": "[service]  # settings\nlabels = [\n  \"web\", # keep\n  \"db\",\n] # group\nport   =   12 # old\n[service.ui]\nmode = \"dark\"",
+        "labels": [
+          "web",
+          "db"
+        ],
+        "mode": "dark",
+        "original": true,
+        "port": 12,
+        "table": true
+      }
+    }
+  },
+  "fa99c17d5d1618571ce2b3f7ca65e6b554524d445b5fb84ecd847628b1a12313": {
+    "history": {
+      "abort": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "commit": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "propagated": true,
+      "redo": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "redo_ok": true,
+      "start": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "undo": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "adapter": true,
+        "handlers": [
+          true,
+          true
+        ],
+        "headers": [
+          [
+            "x-id",
+            "new"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": false,
+        "url": "https://example.invalid/?tag=d&tag=e"
+      },
+      "start": {
+        "adapter": true,
+        "handlers": [
+          true
+        ],
+        "headers": [
+          [
+            "X-ID",
+            "old"
+          ],
+          [
+            "Accept",
+            "text/plain"
+          ]
+        ],
+        "original": true,
+        "url": "https://example.invalid/?tag=a&tag=b&q=ok"
+      }
+    }
+  },
+  "fdb57ee4d7ab8c357b8b3b156db1773f3be50a72afda7518f594e56eb01d1a15": {
+    "history": {
+      "abort": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "commit": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "propagated": true,
+      "redo": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "redo_ok": true,
+      "start": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "undo": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "attached": false,
+        "copy": [
+          "文a🔥",
+          [
+            [
+              1,
+              2,
+              "bold"
+            ]
+          ]
+        ],
+        "layout": [
+          "right",
+          true,
+          "crop",
+          ".",
+          8
+        ],
+        "plain": "文a🔥",
+        "size": 3,
+        "spans": [
+          [
+            1,
+            2,
+            "bold"
+          ]
+        ],
+        "style": "white",
+        "width": 5
+      },
+      "start": {
+        "attached": true,
+        "copy": [
+          "文a",
+          [
+            [
+              0,
+              2,
+              "blue"
+            ]
+          ]
+        ],
+        "layout": [
+          "center",
+          null,
+          null,
+          "!",
+          4
+        ],
+        "plain": "文a",
+        "size": 2,
+        "spans": [
+          [
+            0,
+            2,
+            "blue"
+          ]
+        ],
+        "style": "green",
+        "width": 3
+      }
+    }
+  },
+  "fef21ac373c4a6c08436304509063063f23d44e30aa5b0cf58539bdc395638a8": {
+    "history": {
+      "abort": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "commit": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "propagated": true,
+      "redo": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "redo_ok": true,
+      "start": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "undo": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      },
+      "undo_ok": true
+    },
+    "plain": {
+      "commit": {
+        "cached": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "Z",
+            4
+          ],
+          [
+            "B",
+            1
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "incoming": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "old": false,
+        "predecessors": [
+          "A",
+          "Z",
+          "B"
+        ],
+        "shared": true,
+        "via": [
+          "new"
+        ]
+      },
+      "start": {
+        "cached": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "degree": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ],
+        "edges": [
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "incoming": [
+          [
+            "B",
+            "Z",
+            "red"
+          ],
+          [
+            "B",
+            "Z",
+            "green"
+          ],
+          [
+            "A",
+            "Z",
+            "blue"
+          ],
+          [
+            "Z",
+            "Z",
+            "loop"
+          ]
+        ],
+        "nodes": [
+          "A",
+          "B",
+          "Z"
+        ],
+        "old": true,
+        "predecessors": [
+          "B",
+          "A",
+          "Z"
+        ],
+        "shared": true,
+        "via": [
+          "hub"
+        ]
+      }
+    }
+  }
+}

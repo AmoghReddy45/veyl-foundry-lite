@@ -1,0 +1,162 @@
+{
+  "changes": {
+    "markdown_it/__init__.py": [
+      [
+        1,
+        2,
+        [
+          "__all__ = (\"MarkdownIt\", \"edit_history\")\n"
+        ]
+      ],
+      [
+        5,
+        5,
+        [
+          "from .token import edit_history\n"
+        ]
+      ]
+    ],
+    "markdown_it/token.py": [
+      [
+        2,
+        3,
+        [
+          "from collections import deque\n",
+          "from collections.abc import Callable, Iterator, MutableMapping\n",
+          "from contextlib import contextmanager\n"
+        ]
+      ],
+      [
+        80,
+        80,
+        [
+          "\n",
+          "    def edit_history(self, *, limit: int = 10) -> EditHistory:\n",
+          "        \"\"\"Create a fresh undo/redo history for this token and its descendants.\"\"\"\n",
+          "        return edit_history(self, limit=limit)\n"
+        ]
+      ],
+      [
+        180,
+        180,
+        [
+          "\n",
+          "\n",
+          "class _Snapshot:\n",
+          "    \"\"\"Save each mutable object's immediate contents and its original identity.\n",
+          "\n",
+          "    Shallow copies preserve the links between objects. Saving every linked\n",
+          "    object separately also freezes its contents, even if it is later detached.\n",
+          "    \"\"\"\n",
+          "\n",
+          "    def __init__(self, target: Token) -> None:\n",
+          "        self._tokens: list[tuple[Token, dict[str, Any]]] = []\n",
+          "        self._dicts: list[tuple[dict[Any, Any], dict[Any, Any]]] = []\n",
+          "        self._lists: list[tuple[list[Any], list[Any]]] = []\n",
+          "        pending: list[Any] = [target]\n",
+          "        seen: set[int] = set()\n",
+          "        while pending:\n",
+          "            obj = pending.pop()\n",
+          "            if not isinstance(obj, (Token, dict, list)) or id(obj) in seen:\n",
+          "                continue\n",
+          "            seen.add(id(obj))\n",
+          "            if isinstance(obj, Token):\n",
+          "                fields = {f.name: getattr(obj, f.name) for f in dc.fields(obj)}\n",
+          "                self._tokens.append((obj, fields))\n",
+          "                pending.extend(fields.values())\n",
+          "            elif isinstance(obj, dict):\n",
+          "                self._dicts.append((obj, obj.copy()))\n",
+          "                pending.extend(obj.values())\n",
+          "            else:\n",
+          "                self._lists.append((obj, obj.copy()))\n",
+          "                pending.extend(obj)\n",
+          "\n",
+          "    def restore(self) -> None:\n",
+          "        for token, fields in self._tokens:\n",
+          "            for name, value in fields.items():\n",
+          "                setattr(token, name, value)\n",
+          "        for mapping, entries in self._dicts:\n",
+          "            mapping.clear()\n",
+          "            mapping.update(entries)\n",
+          "        for sequence, items in self._lists:\n",
+          "            sequence[:] = items\n",
+          "\n",
+          "\n",
+          "class EditHistory:\n",
+          "    \"\"\"Bounded history for a token tree managed by one history at a time.\"\"\"\n",
+          "\n",
+          "    def __init__(self, target: Token, *, limit: int = 10) -> None:\n",
+          "        if limit <= 0:\n",
+          "            raise ValueError(\"limit must be positive\")\n",
+          "        self._target = target\n",
+          "        self._undo: deque[tuple[_Snapshot, _Snapshot]] = deque(maxlen=limit)\n",
+          "        self._redo: list[tuple[_Snapshot, _Snapshot]] = []\n",
+          "        self._depth = 0\n",
+          "\n",
+          "    @contextmanager\n",
+          "    def edit(self) -> Iterator[Token]:\n",
+          "        \"\"\"Roll back on failure and record only successful outermost edits.\"\"\"\n",
+          "        before = _Snapshot(self._target)\n",
+          "        self._depth += 1\n",
+          "        try:\n",
+          "            yield self._target\n",
+          "            if self._depth == 1:\n",
+          "                self._undo.append((before, _Snapshot(self._target)))\n",
+          "                self._redo.clear()\n",
+          "        except BaseException:\n",
+          "            before.restore()\n",
+          "            raise\n",
+          "        finally:\n",
+          "            self._depth -= 1\n",
+          "\n",
+          "    def undo(self) -> bool:\n",
+          "        \"\"\"Restore the state before the last edit, if available.\"\"\"\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError(\"Cannot undo during an edit\")\n",
+          "        if not self._undo:\n",
+          "            return False\n",
+          "        entry = self._undo.pop()\n",
+          "        entry[0].restore()\n",
+          "        self._redo.append(entry)\n",
+          "        return True\n",
+          "\n",
+          "    def redo(self) -> bool:\n",
+          "        \"\"\"Restore the state after the last undone edit, if available.\"\"\"\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError(\"Cannot redo during an edit\")\n",
+          "        if not self._redo:\n",
+          "            return False\n",
+          "        entry = self._redo.pop()\n",
+          "        entry[1].restore()\n",
+          "        self._undo.append(entry)\n",
+          "        return True\n",
+          "\n",
+          "\n",
+          "def edit_history(target: Token, *, limit: int = 10) -> EditHistory:\n",
+          "    \"\"\"Create a fresh undo/redo history for a token tree.\"\"\"\n",
+          "    return EditHistory(target, limit=limit)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/markdown_it/__init__.py\n+++ b/markdown_it/__init__.py\n@@ -1,5 +1,6 @@\n \"\"\"A Python port of Markdown-It\"\"\"\n-__all__ = (\"MarkdownIt\",)\n+__all__ = (\"MarkdownIt\", \"edit_history\")\n __version__ = \"3.0.0\"\n \n from .main import MarkdownIt\n+from .token import edit_history\n--- a/markdown_it/token.py\n+++ b/markdown_it/token.py\n@@ -1,6 +1,8 @@\n from __future__ import annotations\n \n-from collections.abc import Callable, MutableMapping\n+from collections import deque\n+from collections.abc import Callable, Iterator, MutableMapping\n+from contextlib import contextmanager\n import dataclasses as dc\n from typing import Any, Literal\n import warnings\n@@ -78,6 +80,10 @@\n \n     def __post_init__(self) -> None:\n         self.attrs = convert_attrs(self.attrs)\n+\n+    def edit_history(self, *, limit: int = 10) -> EditHistory:\n+        \"\"\"Create a fresh undo/redo history for this token and its descendants.\"\"\"\n+        return edit_history(self, limit=limit)\n \n     def attrIndex(self, name: str) -> int:\n         warnings.warn(  # noqa: B028\n@@ -178,3 +184,98 @@\n         if token.children:\n             token.children = [cls.from_dict(c) for c in token.children]  # type: ignore[arg-type]\n         return token\n+\n+\n+class _Snapshot:\n+    \"\"\"Save each mutable object's immediate contents and its original identity.\n+\n+    Shallow copies preserve the links between objects. Saving every linked\n+    object separately also freezes its contents, even if it is later detached.\n+    \"\"\"\n+\n+    def __init__(self, target: Token) -> None:\n+        self._tokens: list[tuple[Token, dict[str, Any]]] = []\n+        self._dicts: list[tuple[dict[Any, Any], dict[Any, Any]]] = []\n+        self._lists: list[tuple[list[Any], list[Any]]] = []\n+        pending: list[Any] = [target]\n+        seen: set[int] = set()\n+        while pending:\n+            obj = pending.pop()\n+            if not isinstance(obj, (Token, dict, list)) or id(obj) in seen:\n+                continue\n+            seen.add(id(obj))\n+            if isinstance(obj, Token):\n+                fields = {f.name: getattr(obj, f.name) for f in dc.fields(obj)}\n+                self._tokens.append((obj, fields))\n+                pending.extend(fields.values())\n+            elif isinstance(obj, dict):\n+                self._dicts.append((obj, obj.copy()))\n+                pending.extend(obj.values())\n+            else:\n+                self._lists.append((obj, obj.copy()))\n+                pending.extend(obj)\n+\n+    def restore(self) -> None:\n+        for token, fields in self._tokens:\n+            for name, value in fields.items():\n+                setattr(token, name, value)\n+        for mapping, entries in self._dicts:\n+            mapping.clear()\n+            mapping.update(entries)\n+        for sequence, items in self._lists:\n+            sequence[:] = items\n+\n+\n+class EditHistory:\n+    \"\"\"Bounded history for a token tree managed by one history at a time.\"\"\"\n+\n+    def __init__(self, target: Token, *, limit: int = 10) -> None:\n+        if limit <= 0:\n+            raise ValueError(\"limit must be positive\")\n+        self._target = target\n+        self._undo: deque[tuple[_Snapshot, _Snapshot]] = deque(maxlen=limit)\n+        self._redo: list[tuple[_Snapshot, _Snapshot]] = []\n+        self._depth = 0\n+\n+    @contextmanager\n+    def edit(self) -> Iterator[Token]:\n+        \"\"\"Roll back on failure and record only successful outermost edits.\"\"\"\n+        before = _Snapshot(self._target)\n+        self._depth += 1\n+        try:\n+            yield self._target\n+            if self._depth == 1:\n+                self._undo.append((before, _Snapshot(self._target)))\n+                self._redo.clear()\n+        except BaseException:\n+            before.restore()\n+            raise\n+        finally:\n+            self._depth -= 1\n+\n+    def undo(self) -> bool:\n+        \"\"\"Restore the state before the last edit, if available.\"\"\"\n+        if self._depth:\n+            raise RuntimeError(\"Cannot undo during an edit\")\n+        if not self._undo:\n+            return False\n+        entry = self._undo.pop()\n+        entry[0].restore()\n+        self._redo.append(entry)\n+        return True\n+\n+    def redo(self) -> bool:\n+        \"\"\"Restore the state after the last undone edit, if available.\"\"\"\n+        if self._depth:\n+            raise RuntimeError(\"Cannot redo during an edit\")\n+        if not self._redo:\n+            return False\n+        entry = self._redo.pop()\n+        entry[1].restore()\n+        self._undo.append(entry)\n+        return True\n+\n+\n+def edit_history(target: Token, *, limit: int = 10) -> EditHistory:\n+    \"\"\"Create a fresh undo/redo history for a token tree.\"\"\"\n+    return EditHistory(target, limit=limit)\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T04:04:46+00:00",
+  "id": "markdown_it-1",
+  "job": "markdown_it",
+  "prompt": "c57f39a50832c5f267efc482a86a99d09ead3fbeb1845d9529a4f4ad084f5ad6",
+  "seconds": 60.561,
+  "started": "2026-12-26T04:03:45+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 115151,
+    "input_tokens": 126695,
+    "output_tokens": 2253,
+    "reasoning_output_tokens": 106
+  }
+}

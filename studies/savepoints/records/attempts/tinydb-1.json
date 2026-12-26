@@ -1,0 +1,159 @@
+{
+  "changes": {
+    "tinydb/__init__.py": [
+      [
+        28,
+        29,
+        [
+          "from .database import EditHistory, TinyDB\n"
+        ]
+      ],
+      [
+        31,
+        32,
+        [
+          "__all__ = ('TinyDB', 'Storage', 'JSONStorage', 'Query', 'where', 'edit_history')\n",
+          "\n",
+          "\n",
+          "def edit_history(target: TinyDB, *, limit: int = 10) -> EditHistory:\n",
+          "    \"\"\"Create a bounded edit history for an in-memory database.\"\"\"\n",
+          "    return target.edit_history(limit=limit)\n"
+        ]
+      ]
+    ],
+    "tinydb/database.py": [
+      [
+        3,
+        4,
+        [
+          "from collections import deque\n",
+          "from contextlib import contextmanager\n",
+          "from copy import deepcopy\n",
+          "from typing import (\n",
+          "    Any, Deque, Dict, Iterator, List, NamedTuple, Optional, Set, Tuple, Type\n",
+          ")\n"
+        ]
+      ],
+      [
+        6,
+        7,
+        [
+          "from .storages import MemoryStorage, Storage\n"
+        ]
+      ],
+      [
+        97,
+        97,
+        [
+          "\n",
+          "    def edit_history(self, *, limit: int = 10) -> 'EditHistory':\n",
+          "        \"\"\"Create a fresh history for this database using MemoryStorage.\"\"\"\n",
+          "        return EditHistory(self, limit=limit)\n"
+        ]
+      ],
+      [
+        274,
+        274,
+        [
+          "\n",
+          "\n",
+          "class _Snapshot(NamedTuple):\n",
+          "    data: Optional[Dict[str, Dict[str, Any]]]\n",
+          "    tables: Dict[str, Tuple[Table, Optional[int]]]\n",
+          "\n",
+          "\n",
+          "_Change = Tuple[_Snapshot, _Snapshot]\n",
+          "\n",
+          "\n",
+          "class EditHistory:\n",
+          "    \"\"\"Bounded undo and redo for edits to a single in-memory database.\"\"\"\n",
+          "\n",
+          "    def __init__(self, target: TinyDB, *, limit: int = 10) -> None:\n",
+          "        if limit <= 0:\n",
+          "            raise ValueError('limit must be positive')\n",
+          "        if not isinstance(target.storage, MemoryStorage):\n",
+          "            raise TypeError('Edit history requires MemoryStorage')\n",
+          "\n",
+          "        self._target = target\n",
+          "        self._storage = target.storage\n",
+          "        self._undo: Deque[_Change] = deque(maxlen=limit)\n",
+          "        self._redo: List[_Change] = []\n",
+          "        self._depth = 0\n",
+          "\n",
+          "    def _snapshot(self) -> _Snapshot:\n",
+          "        # Keep table identities, but capture their mutable counters by value.\n",
+          "        tables = {name: (table, table._next_id)\n",
+          "                  for name, table in self._target._tables.items()}\n",
+          "        return _Snapshot(deepcopy(self._storage.read()), tables)\n",
+          "\n",
+          "    def _restore(self, snapshot: _Snapshot) -> None:\n",
+          "        # A restored version may be edited and then visited again.\n",
+          "        self._storage.memory = deepcopy(snapshot.data)\n",
+          "        self._target._tables.clear()\n",
+          "        for name, (table, next_id) in snapshot.tables.items():\n",
+          "            table._next_id = next_id\n",
+          "            table.clear_cache()\n",
+          "            self._target._tables[name] = table\n",
+          "\n",
+          "    @contextmanager\n",
+          "    def edit(self) -> Iterator[TinyDB]:\n",
+          "        \"\"\"Roll back each failed scope and record only outer commits.\"\"\"\n",
+          "        before = self._snapshot()\n",
+          "        self._depth += 1\n",
+          "        try:\n",
+          "            yield self._target\n",
+          "            if self._depth == 1:\n",
+          "                self._undo.append((before, self._snapshot()))\n",
+          "                self._redo.clear()\n",
+          "        except BaseException:\n",
+          "            self._restore(before)\n",
+          "            raise\n",
+          "        finally:\n",
+          "            self._depth -= 1\n",
+          "\n",
+          "    def undo(self) -> bool:\n",
+          "        \"\"\"Restore the state before the latest committed edit, if any.\"\"\"\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError('Cannot undo during an edit')\n",
+          "        if not self._undo:\n",
+          "            return False\n",
+          "        change = self._undo.pop()\n",
+          "        self._restore(change[0])\n",
+          "        self._redo.append(change)\n",
+          "        return True\n",
+          "\n",
+          "    def redo(self) -> bool:\n",
+          "        \"\"\"Reapply the most recently undone edit, if any.\"\"\"\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError('Cannot redo during an edit')\n",
+          "        if not self._redo:\n",
+          "            return False\n",
+          "        change = self._redo.pop()\n",
+          "        self._restore(change[1])\n",
+          "        self._undo.append(change)\n",
+          "        return True\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tinydb/__init__.py\n+++ b/tinydb/__init__.py\n@@ -26,7 +26,12 @@\n \n from .queries import Query, where\n from .storages import Storage, JSONStorage\n-from .database import TinyDB\n+from .database import EditHistory, TinyDB\n from .version import __version__\n \n-__all__ = ('TinyDB', 'Storage', 'JSONStorage', 'Query', 'where')\n+__all__ = ('TinyDB', 'Storage', 'JSONStorage', 'Query', 'where', 'edit_history')\n+\n+\n+def edit_history(target: TinyDB, *, limit: int = 10) -> EditHistory:\n+    \"\"\"Create a bounded edit history for an in-memory database.\"\"\"\n+    return target.edit_history(limit=limit)\n--- a/tinydb/database.py\n+++ b/tinydb/database.py\n@@ -1,10 +1,15 @@\n \"\"\"\n This module contains the main component of TinyDB: the database.\n \"\"\"\n-from typing import Dict, Iterator, Set, Type\n+from collections import deque\n+from contextlib import contextmanager\n+from copy import deepcopy\n+from typing import (\n+    Any, Deque, Dict, Iterator, List, NamedTuple, Optional, Set, Tuple, Type\n+)\n \n from . import JSONStorage\n-from .storages import Storage\n+from .storages import MemoryStorage, Storage\n from .table import Table, Document\n from .utils import with_typehint\n \n@@ -95,6 +100,10 @@\n \n         self._opened = True\n         self._tables: Dict[str, Table] = {}\n+\n+    def edit_history(self, *, limit: int = 10) -> 'EditHistory':\n+        \"\"\"Create a fresh history for this database using MemoryStorage.\"\"\"\n+        return EditHistory(self, limit=limit)\n \n     def __repr__(self):\n         args = [\n@@ -272,3 +281,80 @@\n         Return an iterator for the default table's documents.\n         \"\"\"\n         return iter(self.table(self.default_table_name))\n+\n+\n+class _Snapshot(NamedTuple):\n+    data: Optional[Dict[str, Dict[str, Any]]]\n+    tables: Dict[str, Tuple[Table, Optional[int]]]\n+\n+\n+_Change = Tuple[_Snapshot, _Snapshot]\n+\n+\n+class EditHistory:\n+    \"\"\"Bounded undo and redo for edits to a single in-memory database.\"\"\"\n+\n+    def __init__(self, target: TinyDB, *, limit: int = 10) -> None:\n+        if limit <= 0:\n+            raise ValueError('limit must be positive')\n+        if not isinstance(target.storage, MemoryStorage):\n+            raise TypeError('Edit history requires MemoryStorage')\n+\n+        self._target = target\n+        self._storage = target.storage\n+        self._undo: Deque[_Change] = deque(maxlen=limit)\n+        self._redo: List[_Change] = []\n+        self._depth = 0\n+\n+    def _snapshot(self) -> _Snapshot:\n+        # Keep table identities, but capture their mutable counters by value.\n+        tables = {name: (table, table._next_id)\n+                  for name, table in self._target._tables.items()}\n+        return _Snapshot(deepcopy(self._storage.read()), tables)\n+\n+    def _restore(self, snapshot: _Snapshot) -> None:\n+        # A restored version may be edited and then visited again.\n+        self._storage.memory = deepcopy(snapshot.data)\n+        self._target._tables.clear()\n+        for name, (table, next_id) in snapshot.tables.items():\n+            table._next_id = next_id\n+            table.clear_cache()\n+            self._target._tables[name] = table\n+\n+    @contextmanager\n+    def edit(self) -> Iterator[TinyDB]:\n+        \"\"\"Roll back each failed scope and record only outer commits.\"\"\"\n+        before = self._snapshot()\n+        self._depth += 1\n+        try:\n+            yield self._target\n+            if self._depth == 1:\n+                self._undo.append((before, self._snapshot()))\n+                self._redo.clear()\n+        except BaseException:\n+            self._restore(before)\n+            raise\n+        finally:\n+            self._depth -= 1\n+\n+    def undo(self) -> bool:\n+        \"\"\"Restore the state before the latest committed edit, if any.\"\"\"\n+        if self._depth:\n+            raise RuntimeError('Cannot undo during an edit')\n+        if not self._undo:\n+            return False\n+        change = self._undo.pop()\n+        self._restore(change[0])\n+        self._redo.append(change)\n+        return True\n+\n+    def redo(self) -> bool:\n+        \"\"\"Reapply the most recently undone edit, if any.\"\"\"\n+        if self._depth:\n+            raise RuntimeError('Cannot redo during an edit')\n+        if not self._redo:\n+            return False\n+        change = self._redo.pop()\n+        self._restore(change[1])\n+        self._undo.append(change)\n+        return True\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T04:06:10+00:00",
+  "id": "tinydb-1",
+  "job": "tinydb",
+  "prompt": "dbd749c41abe8c68fae2ae5c2eaae8a105510f20d40e5f8f19d5f131e517c6a0",
+  "seconds": 63.802,
+  "started": "2026-12-26T04:05:06+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 119429,
+    "input_tokens": 131363,
+    "output_tokens": 2483,
+    "reasoning_output_tokens": 164
+  }
+}

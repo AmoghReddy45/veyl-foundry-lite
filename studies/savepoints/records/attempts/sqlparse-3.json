@@ -1,0 +1,135 @@
+{
+  "changes": {
+    "sqlparse/__init__.py": [
+      [
+        19,
+        20,
+        [
+          "__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli',\n",
+          "           'edit_history']\n",
+          "\n",
+          "\n",
+          "def edit_history(target, *, limit=10):\n",
+          "    \"\"\"Create a bounded undo/redo history for a statement.\"\"\"\n",
+          "    return target.edit_history(limit=limit)\n"
+        ]
+      ]
+    ],
+    "sqlparse/sql.py": [
+      [
+        10,
+        10,
+        [
+          "from collections import deque\n",
+          "from contextlib import contextmanager\n"
+        ]
+      ],
+      [
+        403,
+        403,
+        [
+          "def _snapshot(statement):\n",
+          "    # Keep the handles, but freeze their scalar fields and child order.\n",
+          "    state = []\n",
+          "    pending = [statement]\n",
+          "    while pending:\n",
+          "        token = pending.pop()\n",
+          "        fields = tuple(getattr(token, name) for name in Token.__slots__)\n",
+          "        children = None\n",
+          "        if isinstance(token, TokenList):\n",
+          "            children = tuple(token.tokens)\n",
+          "            pending.extend(children)\n",
+          "        state.append((token, fields, children))\n",
+          "    return state\n",
+          "\n",
+          "\n",
+          "def _restore(state):\n",
+          "    # Walk the saved handles directly, even if the current tree is incomplete.\n",
+          "    # Restore children first so group membership determines parent links\n",
+          "    # even for tokens added by direct list edits.\n",
+          "    for token, fields, children in reversed(state):\n",
+          "        for name, value in zip(Token.__slots__, fields):\n",
+          "            setattr(token, name, value)\n",
+          "        if children is not None:\n",
+          "            token.tokens = list(children)\n",
+          "            for child in children:\n",
+          "                child.parent = token\n",
+          "\n",
+          "\n",
+          "class _EditHistory:\n",
+          "    def __init__(self, target, limit):\n",
+          "        if limit <= 0:\n",
+          "            raise ValueError('limit must be positive')\n",
+          "        self._target = target\n",
+          "        self._undo = deque(maxlen=limit)\n",
+          "        self._redo = []\n",
+          "        self._depth = 0\n",
+          "\n",
+          "    @contextmanager\n",
+          "    def edit(self):\n",
+          "        \"\"\"Roll back each failed scope and record only outer commits.\"\"\"\n",
+          "        before = _snapshot(self._target)\n",
+          "        self._depth += 1\n",
+          "        try:\n",
+          "            yield self._target\n",
+          "            if self._depth == 1:\n",
+          "                self._undo.append((before, _snapshot(self._target)))\n",
+          "                self._redo.clear()\n",
+          "        except BaseException:\n",
+          "            _restore(before)\n",
+          "            raise\n",
+          "        finally:\n",
+          "            self._depth -= 1\n",
+          "\n",
+          "    def _move(self, source, destination, index):\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError('cannot undo or redo during an edit')\n",
+          "        if not source:\n",
+          "            return False\n",
+          "        entry = source.pop()\n",
+          "        _restore(entry[index])\n",
+          "        destination.append(entry)\n",
+          "        return True\n",
+          "\n",
+          "    def undo(self):\n",
+          "        return self._move(self._undo, self._redo, 0)\n",
+          "\n",
+          "    def redo(self):\n",
+          "        return self._move(self._redo, self._undo, 1)\n",
+          "\n",
+          "\n"
+        ]
+      ],
+      [
+        405,
+        405,
+        [
+          "\n",
+          "    def edit_history(self, *, limit=10):\n",
+          "        \"\"\"Create a fresh history for editing this statement.\"\"\"\n",
+          "        return _EditHistory(self, limit)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/sqlparse/__init__.py\n+++ b/sqlparse/__init__.py\n@@ -17,7 +17,13 @@\n \n \n __version__ = '0.5.3'\n-__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli']\n+__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli',\n+           'edit_history']\n+\n+\n+def edit_history(target, *, limit=10):\n+    \"\"\"Create a bounded undo/redo history for a statement.\"\"\"\n+    return target.edit_history(limit=limit)\n \n \n def parse(sql, encoding=None):\n--- a/sqlparse/sql.py\n+++ b/sqlparse/sql.py\n@@ -8,6 +8,8 @@\n \"\"\"This module contains classes representing syntactical elements of SQL.\"\"\"\n \n import re\n+from collections import deque\n+from contextlib import contextmanager\n \n from sqlparse import tokens as T\n from sqlparse.utils import imt, remove_quotes\n@@ -401,8 +403,82 @@\n                 return token.get_real_name() if real_name else token.get_name()\n \n \n+def _snapshot(statement):\n+    # Keep the handles, but freeze their scalar fields and child order.\n+    state = []\n+    pending = [statement]\n+    while pending:\n+        token = pending.pop()\n+        fields = tuple(getattr(token, name) for name in Token.__slots__)\n+        children = None\n+        if isinstance(token, TokenList):\n+            children = tuple(token.tokens)\n+            pending.extend(children)\n+        state.append((token, fields, children))\n+    return state\n+\n+\n+def _restore(state):\n+    # Walk the saved handles directly, even if the current tree is incomplete.\n+    # Restore children first so group membership determines parent links\n+    # even for tokens added by direct list edits.\n+    for token, fields, children in reversed(state):\n+        for name, value in zip(Token.__slots__, fields):\n+            setattr(token, name, value)\n+        if children is not None:\n+            token.tokens = list(children)\n+            for child in children:\n+                child.parent = token\n+\n+\n+class _EditHistory:\n+    def __init__(self, target, limit):\n+        if limit <= 0:\n+            raise ValueError('limit must be positive')\n+        self._target = target\n+        self._undo = deque(maxlen=limit)\n+        self._redo = []\n+        self._depth = 0\n+\n+    @contextmanager\n+    def edit(self):\n+        \"\"\"Roll back each failed scope and record only outer commits.\"\"\"\n+        before = _snapshot(self._target)\n+        self._depth += 1\n+        try:\n+            yield self._target\n+            if self._depth == 1:\n+                self._undo.append((before, _snapshot(self._target)))\n+                self._redo.clear()\n+        except BaseException:\n+            _restore(before)\n+            raise\n+        finally:\n+            self._depth -= 1\n+\n+    def _move(self, source, destination, index):\n+        if self._depth:\n+            raise RuntimeError('cannot undo or redo during an edit')\n+        if not source:\n+            return False\n+        entry = source.pop()\n+        _restore(entry[index])\n+        destination.append(entry)\n+        return True\n+\n+    def undo(self):\n+        return self._move(self._undo, self._redo, 0)\n+\n+    def redo(self):\n+        return self._move(self._redo, self._undo, 1)\n+\n+\n class Statement(TokenList):\n     \"\"\"Represents a SQL statement.\"\"\"\n+\n+    def edit_history(self, *, limit=10):\n+        \"\"\"Create a fresh history for editing this statement.\"\"\"\n+        return _EditHistory(self, limit)\n \n     def get_type(self):\n         \"\"\"Returns the type of a statement.\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T04:16:26+00:00",
+  "id": "sqlparse-3",
+  "job": "sqlparse",
+  "prompt": "74301dae44eff4f1b614e54b394cca95982699402c1321487a2768687278cb6e",
+  "seconds": 50.464,
+  "started": "2026-12-26T04:15:36+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 95145,
+    "input_tokens": 104553,
+    "output_tokens": 1862,
+    "reasoning_output_tokens": 155
+  }
+}

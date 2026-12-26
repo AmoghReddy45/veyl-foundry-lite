@@ -97,5 +97,20 @@
       ".gitattributes"
     ],
     "note": "24 newly authored changes on 12 pinned public projects. Includes 72 Codex attempt records, submitted changes, answer keys, audit observations, replay scripts and notices. Does not include private logs, coordinator maps, upstream checkouts or human judgments. Released tasks are retired."
+  },
+  "savepoint_trial": {
+    "base": "75adfd5e9ab4dc13a2bd0d78857e88522467ae61",
+    "scope": [
+      "studies/savepoints",
+      "foundry_lite/paired.py",
+      "foundry_lite/__main__.py",
+      "tests/test_paired.py",
+      "docs/paired.md",
+      "docs/public_evidence.md",
+      "README.md",
+      ".github/workflows/verify.yml",
+      ".gitattributes"
+    ],
+    "note": "New requests on ten previously studied public packages. Includes signed-in CLI attempt metadata, submitted diffs, paired observations, automated outcomes, controls and a reusable comparison command. No private histories, coordinator keys, raw agent logs or human labels. Tasks retired after release."
   }
 }
