@@ -1,0 +1,26 @@
+{
+  "outcome": {
+    "detail": {
+      "at": "parser.py:274",
+      "error": "AttributeError: module 'jinja2.nodes' has no attribute 'Comment'"
+    },
+    "diff": "--- a/src/jinja2/compiler.py\n+++ b/src/jinja2/compiler.py\n@@ -747,6 +747,7 @@\n             self.outdent(1 + (not self.has_known_extends))\n \n         # at this point we now have the blocks collected and can visit them too.\n+        # at this point we now have the blocks collected and can visit them too.\n         for name, block in self.blocks.items():\n             self.writeline(\n                 f\"{self.func('block_' + name)}(context, missing=missing{envenv}):\",\n@@ -766,6 +767,11 @@\n             if \"super\" in undeclared:\n                 ref = block_frame.symbols.declare_parameter(\"super\")\n                 self.writeline(f\"{ref} = context.super({name!r}, block_{name})\")\n+            if block.required:\n+                self.writeline(f\"if {name!r} not in context.blocks:\")\n+                self.indent()\n+                self.writeline(f\"raise TemplateRuntimeError(f\\\"Required block {name!r} not found\\\")\")\n+                self.outdent()\n             block_frame.symbols.analyze_node(block)\n             block_frame.block = name\n             self.enter_frame(block_frame)\n--- a/src/jinja2/nodes.py\n+++ b/src/jinja2/nodes.py\n@@ -342,7 +342,7 @@\n class Block(Stmt):\n     \"\"\"A node that represents a block.\"\"\"\n \n-    fields = (\"name\", \"body\", \"scoped\")\n+    fields = (\"name\", \"body\", \"scoped\", \"required\")\n \n \n class Include(Stmt):\n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -255,6 +255,7 @@\n         node = nodes.Block(lineno=next(self.stream).lineno)\n         node.name = self.stream.expect(\"name\").value\n         node.scoped = self.stream.skip_if(\"name:scoped\")\n+        node.required = self.stream.skip_if(\"name:required\")\n \n         # common problem people encounter when switching from django\n         # to jinja.  we do not support hyphens in block names, so let's\n@@ -267,6 +268,18 @@\n \n         node.body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n         self.stream.skip_if(\"name:\" + node.name)\n+\n+        if node.required:\n+            for item in node.body:\n+                if not isinstance(item, (nodes.Output, nodes.Comment, nodes.Mark)):\n+                    self.fail(\"Required blocks may only contain whitespace and comments\")\n+                elif isinstance(item, nodes.Output):\n+                    for n in item.nodes:\n+                        if not isinstance(n, nodes.TemplateData):\n+                            self.fail(\"Required blocks may only contain whitespace and comments\")\n+                        elif n.data.strip():\n+                            self.fail(\"Required blocks may only contain whitespace and comments\")\n+\n         return node\n \n     def parse_extends(self):\n",
+    "files": [
+      "src/jinja2/compiler.py",
+      "src/jinja2/nodes.py",
+      "src/jinja2/parser.py"
+    ],
+    "status": "error"
+  },
+  "prior": "22ac63031733f711c7dce65fc11aa217a36bb6535f3f1dea7eb0c583ba1b5ba7",
+  "stream": {
+    "generated": 30,
+    "input": 2557,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "0d05fd6ba53207c66483cb9628e970431c3316107f47b3cd3e1e0ecea0ec3bb3",
+    "seconds": 5.044,
+    "seed": 215206,
+    "text": "@@ C 274 274\n                if not isinstance(item, (nodes.Output, nodes.Comment, nodes.Mark)):\n@@ END"
+  }
+}

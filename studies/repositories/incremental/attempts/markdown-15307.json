@@ -1,0 +1,27 @@
+{
+  "outcome": {
+    "detail": {
+      "at": "serializers.py:60",
+      "error": "TypeError: cannot serialize None (type NoneType)"
+    },
+    "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -54,7 +54,8 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n+\n \n \n _scanner = re.Scanner([\n--- a/markdown/extensions/fenced_code.py\n+++ b/markdown/extensions/fenced_code.py\n@@ -184,7 +184,8 @@\n             elif k == 'hl_lines':\n                 configs[k] = parse_hl_lines(v)\n             elif k in self.bool_options:\n-                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n+                configs[k] = v\n+\n             else:\n                 configs[k] = v\n         return id, classes, configs\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -164,11 +164,15 @@\n                         v = v.text\n                     else:\n                         v = _escape_attrib_html(v)\n-                    if k == v and format == 'html':\n+                    if v is None:\n+                        # bare attribute\n+                        write(f\" {k}\")\n+                    elif k == v and format == 'html':\n                         # handle boolean attributes\n                         write(f\" {v}\")\n                     else:\n                         write(f' {k}=\"{v}\"')\n+\n             if namespace_uri:\n                 write(f' xmlns=\"{_escape_attrib(namespace_uri)}\"')\n             if format == \"xhtml\" and tag.lower() in HTML_EMPTY:\n--- a/markdown/treeprocessors.py\n+++ b/markdown/treeprocessors.py\n@@ -480,4 +480,5 @@\n                 elem.tail = self.unescape(elem.tail)\n             # Unescape attribute values\n             for key, value in elem.items():\n-                elem.set(key, self.unescape(value))\n+                if value is not None:\n+                    elem.set(key, self.unescape(value))\n",
+    "files": [
+      "markdown/extensions/attr_list.py",
+      "markdown/extensions/fenced_code.py",
+      "markdown/serializers.py",
+      "markdown/treeprocessors.py"
+    ],
+    "status": "error"
+  },
+  "prior": "b941bb30e1d2b665d1e89379791f0609d89b876c23c41e8535c17c2c8cf3b924",
+  "stream": {
+    "generated": 42,
+    "input": 3283,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "fafc077165f2e41e49942e1e093f898ac48caeb3b0c5717d71ac8c9e0c2b6ea9",
+    "seconds": 6.517,
+    "seed": 215307,
+    "text": "@@ D 482 483\n            for key, value in elem.items():\n                if value is not None:\n                    elem.set(key, self.unescape(value))\n@@ END"
+  }
+}

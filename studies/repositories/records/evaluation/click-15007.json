@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "outside the supplied ranges: @@ C 211 212",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 591
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              2,
+              "Error: No such command 'deply'. Did you mean deploy?"
+            ]
+          },
+          "diff": "--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -34,7 +34,8 @@\n from .exceptions import FileError as FileError\n from .exceptions import MissingParameter as MissingParameter\n from .exceptions import NoSuchOption as NoSuchOption\n-from .exceptions import UsageError as UsageError\n+from .exceptions import NoSuchOption as NoSuchOption\n+from .exceptions import NoSuchCommand as NoSuchCommand\n from .formatting import HelpFormatter as HelpFormatter\n from .formatting import wrap_text as wrap_text\n from .globals import get_current_context as get_current_context\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -29,6 +29,7 @@\n from .exceptions import Exit\n from .exceptions import MissingParameter\n from .exceptions import NoArgsIsHelpError\n+from .exceptions import NoSuchCommand\n from .exceptions import UsageError\n from .formatting import HelpFormatter\n from .formatting import join_options\n@@ -1957,8 +1958,12 @@\n         if cmd is None and not ctx.resilient_parsing:\n             if _split_opt(cmd_name)[0]:\n                 self.parse_args(ctx, args)\n-            ctx.fail(_(\"No such command {name!r}.\").format(name=original_cmd_name))\n-        return cmd_name if cmd else None, cmd, args[1:]\n+            from difflib import get_close_matches\n+\n+            possibilities = get_close_matches(\n+                original_cmd_name, list(self.commands.keys())\n+            )\n+            raise NoSuchCommand(original_cmd_name, possibilities, ctx)\n \n     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:\n         \"\"\"Return a list of completions for the incomplete value. Looks\n--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -2,6 +2,7 @@\n \n import collections.abc as cabc\n import typing as t\n+import difflib\n from gettext import gettext as _\n from gettext import ngettext\n \n@@ -237,11 +238,39 @@\n         possibility_str = \", \".join(sorted(self.possibilities))\n         suggest = ngettext(\n             \"Did you mean {possibility}?\",\n-            \"(Possible options: {possibilities})\",\n+            \"(Did you mean one of: {possibilities}?)\",\n             len(self.possibilities),\n         ).format(possibility=possibility_str, possibilities=possibility_str)\n         return f\"{self.message} {suggest}\"\n-\n+class NoSuchCommand(UsageError):\n+    \"\"\"Raised if click attempted to handle a command that does not\n+    exist.\n+\n+    .. versionadded:: 8.1\n+    \"\"\"\n+\n+    def __init__(\n+        self,\n+        command_name: str,\n+        possibilities: cabc.Sequence[str] | None = None,\n+        ctx: Context | None = None,\n+    ) -> None:\n+        message = _(\"No such command {name!r}.\").format(name=command_name)\n+        super().__init__(message, ctx)\n+        self.command_name = command_name\n+        self.possibilities = possibilities\n+\n+    def format_message(self) -> str:\n+        if not self.possibilities:\n+            return self.message\n+\n+        possibility_str = \", \".join(sorted(self.possibilities))\n+        suggest = ngettext(\n+            \"Did you mean {possibility}?\",\n+            \"(Did you mean one of: {possibilities}?)\",\n+            len(self.possibilities),\n+        ).format(possibility=possibility_str, possibilities=possibility_str)\n+        return f\"{self.message} {suggest}\"\n \n class BadOptionUsage(UsageError):\n     \"\"\"Raised if an option is generally supplied but the use of the option\n--- a/src/click/parser.py\n+++ b/src/click/parser.py\n@@ -360,9 +360,7 @@\n         self, opt: str, explicit_value: str | None, state: _ParsingState\n     ) -> None:\n         if opt not in self._long_opt:\n-            from difflib import get_close_matches\n-\n-            possibilities = get_close_matches(opt, self._long_opt)\n+            possibilities = difflib.get_close_matches(opt, self._long_opt)\n             raise NoSuchOption(opt, possibilities=possibilities, ctx=self.ctx)\n \n         option = self._long_opt[opt]\n",
+          "files": [
+            "src/click/__init__.py",
+            "src/click/core.py",
+            "src/click/exceptions.py",
+            "src/click/parser.py"
+          ],
+          "status": "reject"
+        },
+        "stream": 1,
+        "tokens": 591
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "outside the supplied ranges: @@ C 211 212",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 591
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": [
+              2,
+              "Error: No such command 'deply'. Did you mean deploy?"
+            ]
+          },
+          "diff": "--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -34,7 +34,8 @@\n from .exceptions import FileError as FileError\n from .exceptions import MissingParameter as MissingParameter\n from .exceptions import NoSuchOption as NoSuchOption\n-from .exceptions import UsageError as UsageError\n+from .exceptions import NoSuchOption as NoSuchOption\n+from .exceptions import NoSuchCommand as NoSuchCommand\n from .formatting import HelpFormatter as HelpFormatter\n from .formatting import wrap_text as wrap_text\n from .globals import get_current_context as get_current_context\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -29,6 +29,7 @@\n from .exceptions import Exit\n from .exceptions import MissingParameter\n from .exceptions import NoArgsIsHelpError\n+from .exceptions import NoSuchCommand\n from .exceptions import UsageError\n from .formatting import HelpFormatter\n from .formatting import join_options\n@@ -1957,8 +1958,12 @@\n         if cmd is None and not ctx.resilient_parsing:\n             if _split_opt(cmd_name)[0]:\n                 self.parse_args(ctx, args)\n-            ctx.fail(_(\"No such command {name!r}.\").format(name=original_cmd_name))\n-        return cmd_name if cmd else None, cmd, args[1:]\n+            from difflib import get_close_matches\n+\n+            possibilities = get_close_matches(\n+                original_cmd_name, list(self.commands.keys())\n+            )\n+            raise NoSuchCommand(original_cmd_name, possibilities, ctx)\n \n     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:\n         \"\"\"Return a list of completions for the incomplete value. Looks\n--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -2,6 +2,7 @@\n \n import collections.abc as cabc\n import typing as t\n+import difflib\n from gettext import gettext as _\n from gettext import ngettext\n \n@@ -237,11 +238,39 @@\n         possibility_str = \", \".join(sorted(self.possibilities))\n         suggest = ngettext(\n             \"Did you mean {possibility}?\",\n-            \"(Possible options: {possibilities})\",\n+            \"(Did you mean one of: {possibilities}?)\",\n             len(self.possibilities),\n         ).format(possibility=possibility_str, possibilities=possibility_str)\n         return f\"{self.message} {suggest}\"\n-\n+class NoSuchCommand(UsageError):\n+    \"\"\"Raised if click attempted to handle a command that does not\n+    exist.\n+\n+    .. versionadded:: 8.1\n+    \"\"\"\n+\n+    def __init__(\n+        self,\n+        command_name: str,\n+        possibilities: cabc.Sequence[str] | None = None,\n+        ctx: Context | None = None,\n+    ) -> None:\n+        message = _(\"No such command {name!r}.\").format(name=command_name)\n+        super().__init__(message, ctx)\n+        self.command_name = command_name\n+        self.possibilities = possibilities\n+\n+    def format_message(self) -> str:\n+        if not self.possibilities:\n+            return self.message\n+\n+        possibility_str = \", \".join(sorted(self.possibilities))\n+        suggest = ngettext(\n+            \"Did you mean {possibility}?\",\n+            \"(Did you mean one of: {possibilities}?)\",\n+            len(self.possibilities),\n+        ).format(possibility=possibility_str, possibilities=possibility_str)\n+        return f\"{self.message} {suggest}\"\n \n class BadOptionUsage(UsageError):\n     \"\"\"Raised if an option is generally supplied but the use of the option\n--- a/src/click/parser.py\n+++ b/src/click/parser.py\n@@ -360,9 +360,7 @@\n         self, opt: str, explicit_value: str | None, state: _ParsingState\n     ) -> None:\n         if opt not in self._long_opt:\n-            from difflib import get_close_matches\n-\n-            possibilities = get_close_matches(opt, self._long_opt)\n+            possibilities = difflib.get_close_matches(opt, self._long_opt)\n             raise NoSuchOption(opt, possibilities=possibilities, ctx=self.ctx)\n \n         option = self._long_opt[opt]\n",
+          "files": [
+            "src/click/__init__.py",
+            "src/click/core.py",
+            "src/click/exceptions.py",
+            "src/click/parser.py"
+          ],
+          "status": "reject"
+        },
+        "stream": 1,
+        "tokens": 591
+      }
+    ]
+  },
+  "job": "click",
+  "seed": 15007,
+  "streams": [
+    {
+      "generated": 591,
+      "input": 2892,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "849f83df23659ddc42fc6b52e7b2d21dd65f9ccd16d4edc34aed90f0c6700772",
+      "seconds": 26.267,
+      "seed": 15007,
+      "text": "@@ A 37 37\nfrom .exceptions import NoSuchOption as NoSuchOption\nfrom .exceptions import NoSuchCommand as NoSuchCommand\n@@ B 32 32\nfrom .exceptions import NoSuchCommand\nfrom .exceptions import UsageError\n@@ B 1957 1961\n        if cmd is None and not ctx.resilient_parsing:\n            if _split_opt(cmd_name)[0]:\n                self.parse_args(ctx, args)\n            from difflib import get_close_matches\n\n            possibilities = get_close_matches(\n                original_cmd_name, list(self.commands.keys())\n            )\n            raise NoSuchCommand(original_cmd_name, possibilities, ctx)\n@@ C 5 5\nimport difflib\nfrom gettext import gettext as _\n@@ C 211 212\nclass NoSuchCommand(UsageError):\n    \"\"\"Raised if click attempted to handle a command that does not\n    exist.\n\n    .. versionadded:: 8.1\n    \"\"\"\n\n    def __init__(\n        self,\n        command_name: str,\n        possibilities: cabc.Sequence[str] | None = None,\n        ctx: Context | None = None,\n    ) -> None:\n        message = _(\"No such command {name!r}.\").format(name=command_name)\n        super().__init__(message, ctx)\n        self.command_name = command_name\n        self.possibilities = possibilities\n\n    def format_message(self) -> str:\n        if not self.possibilities:\n            return self.message\n\n        possibility_str = \", \".join(sorted(self.possibilities))\n        suggest = ngettext(\n            \"Did you mean {possibility}?\",\n            \"(Did you mean one of: {possibilities}?)\",\n            len(self.possibilities),\n        ).format(possibility=possibility_str, possibilities=possibility_str)\n        return f\"{self.message} {suggest}\"\n\n\n@@ C 233 243\n    def format_message(self) -> str:\n        if not self.possibilities:\n            return self.message\n\n        possibility_str = \", \".join(sorted(self.possibilities))\n        suggest = ngettext(\n            \"Did you mean {possibility}?\",\n            \"(Did you mean one of: {possibilities}?)\",\n            len(self.possibilities),\n        ).format(possibility=possibility_str, possibilities=possibility_str)\n        return f\"{self.message} {suggest}\"\n@@ D 362 366\n        if opt not in self._long_opt:\n            possibilities = difflib.get_close_matches(opt, self._long_opt)\n            raise NoSuchOption(opt, possibilities=possibilities, ctx=self.ctx)\n@@ END"
+    },
+    {
+      "generated": 591,
+      "input": 3545,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "755a81678edbc7cd16b3c18a3c0c8d3535482a88ebf5188fe186da4139c2f708",
+      "seconds": 27.761,
+      "seed": 115007,
+      "text": "@@ A 37 37\nfrom .exceptions import NoSuchOption as NoSuchOption\nfrom .exceptions import NoSuchCommand as NoSuchCommand\n@@ B 32 32\nfrom .exceptions import NoSuchCommand\nfrom .exceptions import UsageError\n@@ B 1957 1961\n        if cmd is None and not ctx.resilient_parsing:\n            if _split_opt(cmd_name)[0]:\n                self.parse_args(ctx, args)\n            from difflib import get_close_matches\n\n            possibilities = get_close_matches(\n                original_cmd_name, list(self.commands.keys())\n            )\n            raise NoSuchCommand(original_cmd_name, possibilities, ctx)\n@@ C 5 5\nimport difflib\nfrom gettext import gettext as _\n@@ C 244 244\nclass NoSuchCommand(UsageError):\n    \"\"\"Raised if click attempted to handle a command that does not\n    exist.\n\n    .. versionadded:: 8.1\n    \"\"\"\n\n    def __init__(\n        self,\n        command_name: str,\n        possibilities: cabc.Sequence[str] | None = None,\n        ctx: Context | None = None,\n    ) -> None:\n        message = _(\"No such command {name!r}.\").format(name=command_name)\n        super().__init__(message, ctx)\n        self.command_name = command_name\n        self.possibilities = possibilities\n\n    def format_message(self) -> str:\n        if not self.possibilities:\n            return self.message\n\n        possibility_str = \", \".join(sorted(self.possibilities))\n        suggest = ngettext(\n            \"Did you mean {possibility}?\",\n            \"(Did you mean one of: {possibilities}?)\",\n            len(self.possibilities),\n        ).format(possibility=possibility_str, possibilities=possibility_str)\n        return f\"{self.message} {suggest}\"\n@@ C 233 243\n    def format_message(self) -> str:\n        if not self.possibilities:\n            return self.message\n\n        possibility_str = \", \".join(sorted(self.possibilities))\n        suggest = ngettext(\n            \"Did you mean {possibility}?\",\n            \"(Did you mean one of: {possibilities}?)\",\n            len(self.possibilities),\n        ).format(possibility=possibility_str, possibilities=possibility_str)\n        return f\"{self.message} {suggest}\"\n@@ D 362 366\n        if opt not in self._long_opt:\n            possibilities = difflib.get_close_matches(opt, self._long_opt)\n            raise NoSuchOption(opt, possibilities=possibilities, ctx=self.ctx)\n@@ END"
+    }
+  ]
+}

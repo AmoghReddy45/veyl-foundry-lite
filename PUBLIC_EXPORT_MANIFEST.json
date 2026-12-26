@@ -75,5 +75,16 @@
       ".gitignore"
     ],
     "note": "Eight synthetic workflows with local model responses and automated audits. Released tasks are retired from future blind use. No third-party model weights included."
+  },
+  "repository_trials": {
+    "base": "1f8aef0d1a8070c9947c0638cda98578b6f51378",
+    "scope": [
+      "studies/repositories",
+      "README.md",
+      "docs/public_evidence.md",
+      ".github/workflows/verify.yml",
+      ".gitattributes"
+    ],
+    "note": "Six historical open-source changes and two separate calibration tasks. Release includes the localized model responses and final Codex diffs, controls, recorded observations, replay tools and upstream notices. Cases are retired from future blind use. Human review is pending. No raw Codex session logs, model weights or private repository data."
   }
 }

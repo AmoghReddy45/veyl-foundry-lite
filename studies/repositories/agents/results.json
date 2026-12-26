@@ -1,0 +1,2537 @@
+{
+  "audits": {
+    "fail": 3,
+    "pass": 15
+  },
+  "multifile": 18,
+  "policies": {
+    "informative": {
+      "n": 0,
+      "paired": {
+        "delta": null,
+        "interval": null,
+        "loo": null,
+        "loss": 0,
+        "n": 0,
+        "p": 1,
+        "tie": 0,
+        "win": 0
+      },
+      "passed": 0,
+      "repos": 0,
+      "strategies": {
+        "all_six": {
+          "answers": 0,
+          "approved": 0.0,
+          "executions": 0,
+          "false_approval_rate": null,
+          "false_rejection_rate": null,
+          "macro_right": null,
+          "macro_wrong": null,
+          "rejected_passers": 0.0,
+          "retained": 0.0,
+          "right_per_patch": null,
+          "wrong": 0.0,
+          "wrong_per_patch": null
+        },
+        "boundary": {
+          "answers": 0,
+          "approved": 0.0,
+          "executions": 0,
+          "false_approval_rate": null,
+          "false_rejection_rate": null,
+          "macro_right": null,
+          "macro_wrong": null,
+          "rejected_passers": 0.0,
+          "retained": 0.0,
+          "right_per_patch": null,
+          "wrong": 0.0,
+          "wrong_per_patch": null
+        },
+        "disagreement": {
+          "answers": 0,
+          "approved": 0.0,
+          "executions": 0,
+          "false_approval_rate": null,
+          "false_rejection_rate": null,
+          "macro_right": null,
+          "macro_wrong": null,
+          "rejected_passers": 0.0,
+          "retained": 0.0,
+          "right_per_patch": null,
+          "wrong": 0.0,
+          "wrong_per_patch": null
+        },
+        "disputed": {
+          "answers": 0,
+          "approved": 0.0,
+          "executions": 0,
+          "false_approval_rate": null,
+          "false_rejection_rate": null,
+          "macro_right": null,
+          "macro_wrong": null,
+          "rejected_passers": 0.0,
+          "retained": 0.0,
+          "right_per_patch": null,
+          "wrong": 0.0,
+          "wrong_per_patch": null
+        },
+        "longest": {
+          "answers": 0,
+          "approved": 0.0,
+          "executions": 0,
+          "false_approval_rate": null,
+          "false_rejection_rate": null,
+          "macro_right": null,
+          "macro_wrong": null,
+          "rejected_passers": 0.0,
+          "retained": 0.0,
+          "right_per_patch": null,
+          "wrong": 0.0,
+          "wrong_per_patch": null
+        },
+        "random": {
+          "answers": 0,
+          "approved": 0.0,
+          "executions": 0,
+          "false_approval_rate": null,
+          "false_rejection_rate": null,
+          "macro_right": null,
+          "macro_wrong": null,
+          "rejected_passers": 0.0,
+          "retained": 0.0,
+          "right_per_patch": null,
+          "wrong": 0.0,
+          "wrong_per_patch": null
+        },
+        "visible": {
+          "answers": 0,
+          "approved": 0.0,
+          "executions": 0,
+          "false_approval_rate": null,
+          "false_rejection_rate": null,
+          "macro_right": null,
+          "macro_wrong": null,
+          "rejected_passers": 0.0,
+          "retained": 0.0,
+          "right_per_patch": null,
+          "wrong": 0.0,
+          "wrong_per_patch": null
+        }
+      },
+      "switch": false,
+      "tasks": {}
+    },
+    "primary": {
+      "n": 18,
+      "paired": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 6,
+        "p": 1,
+        "tie": 6,
+        "win": 0
+      },
+      "passed": 15,
+      "repos": 6,
+      "strategies": {
+        "all_six": {
+          "answers": 36,
+          "approved": 18.0,
+          "executions": 108,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "boundary": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 18,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "disagreement": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 108,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "disputed": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 108,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "longest": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 18,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "random": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 18,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "visible": {
+          "answers": 0,
+          "approved": 18.0,
+          "executions": 0,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        }
+      },
+      "switch": false,
+      "tasks": {
+        "attrs": {
+          "count": 3,
+          "decisions": {
+            "attrs-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": false,
+              "sha": "d35adff7dfce58aada75dba49d2b118e2641e59bf0f3498a35054ade1bf8fa45"
+            },
+            "attrs-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": false,
+              "sha": "ed453e3222ec078b2efc3237494dd9e8d8f799dcdb939dda14e4603a71737f69"
+            },
+            "attrs-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": false,
+              "sha": "905c2fc19f99700d1546aa89cb50eb4e2c878cc0debed054db583fe29c79b8d3"
+            }
+          },
+          "passes": 0,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                2
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                2
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            }
+          },
+          "unique": 3
+        },
+        "click": {
+          "count": 3,
+          "decisions": {
+            "click-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "2017e5d994d1a4cf6b98266f681acf7df4860127a6780d015ed022cea28239d6"
+            },
+            "click-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "5290a528fc5163ab26d87fa2ca2755d135375b7f207e4343562393d0ab94e8f9"
+            },
+            "click-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "fdf8dbbec1cfd4d29b7f289db9fca73821e61e45d5b9444aff5d55721d191e03"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                0
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                0
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        },
+        "jinja": {
+          "count": 3,
+          "decisions": {
+            "jinja-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "6bf313e22fe574570a7a7d567b0f7c2da95171e6d73e553bce7d1c822930abdb"
+            },
+            "jinja-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "637fd9be51c2c7f62a3c6c5c3d62e02dfe9604d5263751ebe0e4c5fad122846c"
+            },
+            "jinja-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "a816bfd8ef390de4e563e8752a1841d266819163395dd5ba8dbfb696c97cd2c4"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                1
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                2
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        },
+        "markdown": {
+          "count": 3,
+          "decisions": {
+            "markdown-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "342c7409359248758bc3898ba00e7f11f3e9295b850f0eb5955bf8df76fbe260"
+            },
+            "markdown-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "2cf5da8552d7466210e7472af19fbcbe539fe5871602e12a4484d28a3bc7f50c"
+            },
+            "markdown-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "df7e5519b8061f8efd2fdccdd79f8604c18a7522e12245f250332f3167501726"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                0
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                4
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        },
+        "marshmallow": {
+          "count": 3,
+          "decisions": {
+            "marshmallow-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "6e038b1e9273830eae959cd49c28f7bee50bb172c49cf456205351e001916835"
+            },
+            "marshmallow-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "3a143bd3d9d4e619be8d4947495d75143419498568a37a48b860e65e66f83484"
+            },
+            "marshmallow-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "074fb85ff43cb03cdd01876db2e8115123f51e8947aeff838ebbd31f8f2f588e"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                0
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                0
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        },
+        "rich": {
+          "count": 3,
+          "decisions": {
+            "rich-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "9d6bcebc6d765c6c1f2e749ba7e1589735b5380c51f484927d8f016b2f26a1d6"
+            },
+            "rich-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "143926c4395305f6ca0ce618905368fb20921b3a1638ede8ab69c28637fdda50"
+            },
+            "rich-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "e8fa1c6e10725b8f079d8984cfe7b2832ec5f182f342d7f3f107bffc4dd654c8"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                1
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                2
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        }
+      }
+    },
+    "unique": {
+      "n": 18,
+      "paired": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 6,
+        "p": 1,
+        "tie": 6,
+        "win": 0
+      },
+      "passed": 15,
+      "repos": 6,
+      "strategies": {
+        "all_six": {
+          "answers": 36,
+          "approved": 18.0,
+          "executions": 108,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "boundary": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 18,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "disagreement": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 108,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "disputed": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 108,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "longest": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 18,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "random": {
+          "answers": 6,
+          "approved": 18.0,
+          "executions": 18,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        },
+        "visible": {
+          "answers": 0,
+          "approved": 18.0,
+          "executions": 0,
+          "false_approval_rate": 1.0,
+          "false_rejection_rate": 0.0,
+          "macro_right": 0.833333333,
+          "macro_wrong": 0.166666667,
+          "rejected_passers": 0.0,
+          "retained": 15.0,
+          "right_per_patch": 0.833333333,
+          "wrong": 3.0,
+          "wrong_per_patch": 0.166666667
+        }
+      },
+      "switch": false,
+      "tasks": {
+        "attrs": {
+          "count": 3,
+          "decisions": {
+            "attrs-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": false,
+              "sha": "d35adff7dfce58aada75dba49d2b118e2641e59bf0f3498a35054ade1bf8fa45"
+            },
+            "attrs-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": false,
+              "sha": "ed453e3222ec078b2efc3237494dd9e8d8f799dcdb939dda14e4603a71737f69"
+            },
+            "attrs-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": false,
+              "sha": "905c2fc19f99700d1546aa89cb50eb4e2c878cc0debed054db583fe29c79b8d3"
+            }
+          },
+          "passes": 0,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                2
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                2
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": 1.0,
+              "false_rejection_rate": null,
+              "rejected_passers": 0.0,
+              "retained": 0.0,
+              "right_per_patch": 0.0,
+              "wrong": 3.0,
+              "wrong_per_patch": 1.0
+            }
+          },
+          "unique": 3
+        },
+        "click": {
+          "count": 3,
+          "decisions": {
+            "click-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "2017e5d994d1a4cf6b98266f681acf7df4860127a6780d015ed022cea28239d6"
+            },
+            "click-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "5290a528fc5163ab26d87fa2ca2755d135375b7f207e4343562393d0ab94e8f9"
+            },
+            "click-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "fdf8dbbec1cfd4d29b7f289db9fca73821e61e45d5b9444aff5d55721d191e03"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                0
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                0
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        },
+        "jinja": {
+          "count": 3,
+          "decisions": {
+            "jinja-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "6bf313e22fe574570a7a7d567b0f7c2da95171e6d73e553bce7d1c822930abdb"
+            },
+            "jinja-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "637fd9be51c2c7f62a3c6c5c3d62e02dfe9604d5263751ebe0e4c5fad122846c"
+            },
+            "jinja-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "a816bfd8ef390de4e563e8752a1841d266819163395dd5ba8dbfb696c97cd2c4"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                1
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                2
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        },
+        "markdown": {
+          "count": 3,
+          "decisions": {
+            "markdown-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "342c7409359248758bc3898ba00e7f11f3e9295b850f0eb5955bf8df76fbe260"
+            },
+            "markdown-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "2cf5da8552d7466210e7472af19fbcbe539fe5871602e12a4484d28a3bc7f50c"
+            },
+            "markdown-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "df7e5519b8061f8efd2fdccdd79f8604c18a7522e12245f250332f3167501726"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                0
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                4
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        },
+        "marshmallow": {
+          "count": 3,
+          "decisions": {
+            "marshmallow-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "6e038b1e9273830eae959cd49c28f7bee50bb172c49cf456205351e001916835"
+            },
+            "marshmallow-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "3a143bd3d9d4e619be8d4947495d75143419498568a37a48b860e65e66f83484"
+            },
+            "marshmallow-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "074fb85ff43cb03cdd01876db2e8115123f51e8947aeff838ebbd31f8f2f588e"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                0
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                0
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        },
+        "rich": {
+          "count": 3,
+          "decisions": {
+            "rich-1": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "9d6bcebc6d765c6c1f2e749ba7e1589735b5380c51f484927d8f016b2f26a1d6"
+            },
+            "rich-2": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "143926c4395305f6ca0ce618905368fb20921b3a1638ede8ab69c28637fdda50"
+            },
+            "rich-3": {
+              "approvals": {
+                "all_six": 1.0,
+                "boundary": 1.0,
+                "disagreement": 1.0,
+                "disputed": 1.0,
+                "longest": 1.0,
+                "random": 1.0,
+                "visible": 1.0
+              },
+              "missed": [],
+              "passed": true,
+              "sha": "e8fa1c6e10725b8f079d8984cfe7b2832ec5f182f342d7f3f107bffc4dd654c8"
+            }
+          },
+          "passes": 3,
+          "plan": {
+            "choices": {
+              "all_six": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "boundary": [
+                1
+              ],
+              "disagreement": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "disputed": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "longest": [
+                2
+              ],
+              "random": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "visible": []
+            },
+            "pairs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "strategies": {
+            "all_six": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "boundary": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disagreement": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "disputed": {
+              "approved": 3.0,
+              "executions": 18,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "longest": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "random": {
+              "approved": 3.0,
+              "executions": 3,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            },
+            "visible": {
+              "approved": 3.0,
+              "executions": 0,
+              "false_approval_rate": null,
+              "false_rejection_rate": 0.0,
+              "rejected_passers": 0.0,
+              "retained": 3.0,
+              "right_per_patch": 1.0,
+              "wrong": 0.0,
+              "wrong_per_patch": 0.0
+            }
+          },
+          "unique": 3
+        }
+      }
+    }
+  },
+  "public": {
+    "pass": 18
+  },
+  "seconds": 888.914,
+  "sessions": {
+    "complete": 18
+  },
+  "unique": 18,
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 2250675,
+    "input_tokens": 2449200,
+    "output_tokens": 31397,
+    "reasoning_output_tokens": 948
+  }
+}

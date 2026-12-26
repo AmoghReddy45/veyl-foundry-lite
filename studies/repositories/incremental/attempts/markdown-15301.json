@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "incomplete patch, missing @@ END",
+    "status": "invalid"
+  },
+  "prior": "7616f68a3bf64b80072f2a642e276a806990e3a70a5396b45a482d79ec7d9752",
+  "stream": {
+    "generated": 40,
+    "input": 3303,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "471fe274b951838733c34ac95440875644ce575736c2decc7be4724ca53c411c",
+    "seconds": 6.668,
+    "seed": 215301,
+    "text": "@@ D 482 483\n            for key, value in elem.items():\n                if value is not None:\n                    elem.set(key, self.unescape(value))"
+  }
+}

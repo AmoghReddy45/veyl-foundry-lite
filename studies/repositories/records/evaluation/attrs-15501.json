@@ -1,0 +1,64 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 859
+      },
+      {
+        "outcome": {
+          "detail": "src/attr/_make.py line 213: unmatched ')' ())",
+          "status": "invalid"
+        },
+        "stream": 1,
+        "tokens": 861
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 859
+      },
+      {
+        "outcome": {
+          "detail": "src/attr/_make.py line 213: unmatched ')' ())",
+          "status": "invalid"
+        },
+        "stream": 1,
+        "tokens": 861
+      }
+    ]
+  },
+  "job": "attrs",
+  "seed": 15501,
+  "streams": [
+    {
+      "generated": 859,
+      "input": 5071,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "7133a17818a8600b01dae162d75e6018dacc8c7d50612d415ae7a3f9e3c22a0b",
+      "seconds": 37.277,
+      "seed": 15501,
+      "text": "@@ A 106 122\ndef attrib(\n    default=NOTHING,\n    validator=None,\n    repr=True,\n    cmp=None,\n    hash=None,\n    init=True,\n    metadata=None,\n    type=None,\n    converter=None,\n    factory=None,\n    kw_only=False,\n    eq=None,\n    order=None,\n    on_setattr=None,\n    alias=None,\n    force_kw_only=False,\n):\n@@ A 209 209\n        alias=alias,\n        force_kw_only=force_kw_only,\n    )\n@@ A 376 377\ndef _transform_attrs(\n    cls, these, auto_attribs, kw_only, collect_by_mro, field_transformer, force_kw_only\n) -> _Attributes:\n@@ A 445 447\n    if kw_only:\n        own_attrs = [a.evolve(kw_only=True) for a in own_attrs]\n        base_attrs = [a.evolve(kw_only=True) for a in base_attrs]\n    elif force_kw_only:\n        own_attrs = [a.evolve(kw_only=True) for a in own_attrs]\n        base_attrs = [a.evolve(kw_only=True) for a in base_attrs]\n    else:\n        own_attrs = [\n            a.evolve(kw_only=True)\n            for a in own_attrs\n            if a.kw_only is True\n        ]\n        base_attrs = [\n            a.evolve(kw_only=True)\n            for a in base_attrs\n            if a.kw_only is True\n        ]\n@@ A 677 677\n        field_transformer,\n        force_kw_only,\n    ):\n@@ A 679 686\n        attrs, base_attrs, base_map = _transform_attrs(\n            cls,\n            these,\n            auto_attribs,\n            kw_only,\n            collect_by_mro,\n            field_transformer,\n            force_kw_only,\n        )\n@@ A 1343 1343\n    kw_only=False,\n    force_kw_only=False,\n@@ A 1466 1472\n            kw_only,\n            cache_hash,\n            is_exc,\n            collect_by_mro,\n            on_setattr,\n            has_own_setattr,\n            field_transformer,\n            force_kw_only,\n        )\n@@ A 2519 2544\n    @classmethod\n    def from_counting_attr(cls, name: str, ca: _CountingAttr, type=None):\n        # type holds the annotated value. deal with conflicts:\n        if type is None:\n            type = ca.type\n        elif ca.type is not None:\n            msg = f\"Type annotation and type argument cannot both be present for '{name}'.\"\n            raise ValueError(msg)\n        return cls(\n            name,\n            ca._default,\n            ca._validator,\n            ca.repr,\n            None,\n            ca.hash,\n            ca.init,\n            False,\n            ca.metadata,\n            type,\n            ca.converter,\n            ca.kw_only,\n            ca.eq,\n            ca.eq_key,\n            ca.order,\n            ca.order_key,\n            ca.on_setattr,\n            ca.alias,\n            ca.force_kw_only,\n        )\n@@ B 36 36\n    kw_only=False,\n    force_kw_only=False,\n@@ B 358 358\n            kw_only=kw_only,\n            force_kw_only=force_kw_only,\n@@ B 427 427\n    kw_only=False,\n    force_kw_only=False,\n@@ B 590 590\n        kw_only=kw_only,\n        force_kw_only=force_kw_only,\n    )"
+    },
+    {
+      "generated": 861,
+      "input": 5983,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "8d0bd80f93c77e998757343ea7b17db92dfbdf7c944e624ddfc0ab8eb732ee3a",
+      "seconds": 39.323,
+      "seed": 115501,
+      "text": "@@ A 106 122\ndef attrib(\n    default=NOTHING,\n    validator=None,\n    repr=True,\n    cmp=None,\n    hash=None,\n    init=True,\n    metadata=None,\n    type=None,\n    converter=None,\n    factory=None,\n    kw_only=False,\n    eq=None,\n    order=None,\n    on_setattr=None,\n    alias=None,\n    force_kw_only=False,\n):\n@@ A 209 209\n        alias=alias,\n        force_kw_only=force_kw_only,\n    )\n@@ A 376 377\ndef _transform_attrs(\n    cls, these, auto_attribs, kw_only, collect_by_mro, field_transformer, force_kw_only\n) -> _Attributes:\n@@ A 445 447\n    if kw_only:\n        own_attrs = [a.evolve(kw_only=True) for a in own_attrs]\n        base_attrs = [a.evolve(kw_only=True) for a in base_attrs]\n    elif force_kw_only:\n        own_attrs = [a.evolve(kw_only=True) for a in own_attrs]\n        base_attrs = [a.evolve(kw_only=True) for a in base_attrs]\n    else:\n        own_attrs = [\n            a.evolve(kw_only=True)\n            for a in own_attrs\n            if a.kw_only is True\n        ]\n        base_attrs = [\n            a.evolve(kw_only=True)\n            for a in base_attrs\n            if a.kw_only is True\n        ]\n@@ A 677 677\n        field_transformer,\n        force_kw_only,\n    ):\n@@ A 679 686\n        attrs, base_attrs, base_map = _transform_attrs(\n            cls,\n            these,\n            auto_attribs,\n            kw_only,\n            collect_by_mro,\n            field_transformer,\n            force_kw_only,\n        )\n@@ A 1343 1343\n    kw_only=False,\n    force_kw_only=False,\n@@ A 1466 1472\n            kw_only,\n            cache_hash,\n            is_exc,\n            collect_by_mro,\n            on_setattr,\n            has_own_setattr,\n            field_transformer,\n            force_kw_only,\n        )\n@@ A 2519 2544\n    @classmethod\n    def from_counting_attr(cls, name: str, ca: _CountingAttr, type=None):\n        # type holds the annotated value. deal with conflicts:\n        if type is None:\n            type = ca.type\n        elif ca.type is not None:\n            msg = f\"Type annotation and type argument cannot both be present for '{name}'.\"\n            raise ValueError(msg)\n        return cls(\n            name,\n            ca._default,\n            ca._validator,\n            ca.repr,\n            None,\n            ca.hash,\n            ca.init,\n            False,\n            ca.metadata,\n            type,\n            ca.converter,\n            ca.kw_only,\n            ca.eq,\n            ca.eq_key,\n            ca.order,\n            ca.order_key,\n            ca.on_setattr,\n            ca.alias,\n            ca.force_kw_only,\n        )\n@@ B 36 36\n    kw_only=False,\n    force_kw_only=False,\n@@ B 358 358\n            kw_only=kw_only,\n            force_kw_only=force_kw_only,\n@@ B 427 427\n    kw_only=False,\n    force_kw_only=False,\n@@ B 590 590\n        kw_only=kw_only,\n        force_kw_only=force_kw_only,\n    )\n@@ END"
+    }
+  ]
+}

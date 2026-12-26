@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "no change to source",
+    "status": "invalid"
+  },
+  "prior": "4d07932ab34dbc1e9b4088db11a3bd11cbe19ace29391b1dde0df6967a94e17f",
+  "stream": {
+    "generated": 36,
+    "input": 2431,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "506335cdb305c0c88957448d615be2d6ec41f0fe55a2b3df803585bd15ee405a",
+    "seconds": 5.253,
+    "seed": 215207,
+    "text": "@@ A 768 768\n                self.writeline(f\"yield from context.blocks[{name!r}][0]({context})\")\n@@ END"
+  }
+}

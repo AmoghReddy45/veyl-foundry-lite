@@ -1,0 +1,53 @@
+{
+  "added": [
+    {
+      "outcome": {
+        "detail": {
+          "result": "<p><a href=\"book\">notes</a></p>"
+        },
+        "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -54,7 +54,8 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n+\n \n \n _scanner = re.Scanner([\n@@ -190,9 +191,9 @@\n                     elem.set('class', '{} {}'.format(cls, v))\n                 else:\n                     elem.set('class', v)\n-            else:\n                 # assign attribute `k` with `v`\n                 elem.set(self.sanitize_name(k), v)\n+\n         # The text that we initially over-matched will be put back.\n         return remainder\n \n--- a/markdown/extensions/fenced_code.py\n+++ b/markdown/extensions/fenced_code.py\n@@ -185,8 +185,11 @@\n                 configs[k] = parse_hl_lines(v)\n             elif k in self.bool_options:\n                 configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n+            elif k == 'download':\n+                configs[k] = v\n             else:\n                 configs[k] = v\n+\n         return id, classes, configs\n \n     def _escape(self, txt: str) -> str:\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -46,6 +46,14 @@\n from __future__ import annotations\n \n from xml.etree.ElementTree import ProcessingInstruction\n+from xml.etree.ElementTree import Comment, ElementTree, Element, QName, HTML_EMPTY\n+HTML_BOOLEAN = frozenset({\n+    'allowfullscreen', 'async', 'autofocus', 'autoplay', 'checked', 'controls',\n+    'default', 'defer', 'disabled', 'formnovalidate', 'hidden', 'inert', 'ismap',\n+    'itemscope', 'loop', 'multiple', 'muted', 'nomodule', 'novalidate', 'open',\n+    'playsinline', 'readonly', 'required', 'reversed', 'selected'\n+})\n+\n from xml.etree.ElementTree import Comment, ElementTree, Element, QName, HTML_EMPTY\n import re\n from collections import deque\n@@ -164,11 +172,15 @@\n                         v = v.text\n                     else:\n                         v = _escape_attrib_html(v)\n-                    if k == v and format == 'html':\n+                    if k == v and format == 'html' and k.lower() in HTML_BOOLEAN:\n                         # handle boolean attributes\n                         write(f\" {v}\")\n+                    elif v is None:\n+                        # bare attribute\n+                        write(f\" {k}\")\n                     else:\n                         write(f' {k}=\"{v}\"')\n+\n             if namespace_uri:\n                 write(f' xmlns=\"{_escape_attrib(namespace_uri)}\"')\n             if format == \"xhtml\" and tag.lower() in HTML_EMPTY:\n",
+        "files": [
+          "markdown/extensions/attr_list.py",
+          "markdown/extensions/fenced_code.py",
+          "markdown/serializers.py"
+        ],
+        "status": "reject"
+      },
+      "stream": {
+        "generated": 430,
+        "input": 4137,
+        "max_tokens": 2048,
+        "prefix": null,
+        "prompt": "37d008d2f745c0eb2c25be25dfe2884c764decba4ab29b4ff73ca592e673c228",
+        "seconds": 22.174,
+        "seed": 215304,
+        "text": "@@ A 52 57\ndef _handle_word(s, t):\n    if t.startswith('.'):\n        return '.', t[1:]\n    if t.startswith('#'):\n        return 'id', t[1:]\n    return t, None\n\n@@ A 193 195\n                # assign attribute `k` with `v`\n                elem.set(self.sanitize_name(k), v)\n\n@@ B 186 189\n            elif k in self.bool_options:\n                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n            elif k == 'download':\n                configs[k] = v\n            else:\n                configs[k] = v\n\n@@ C 48 48\nfrom xml.etree.ElementTree import ProcessingInstruction\nfrom xml.etree.ElementTree import Comment, ElementTree, Element, QName, HTML_EMPTY\nHTML_BOOLEAN = frozenset({\n    'allowfullscreen', 'async', 'autofocus', 'autoplay', 'checked', 'controls',\n    'default', 'defer', 'disabled', 'formnovalidate', 'hidden', 'inert', 'ismap',\n    'itemscope', 'loop', 'multiple', 'muted', 'nomodule', 'novalidate', 'open',\n    'playsinline', 'readonly', 'required', 'reversed', 'selected'\n})\n\n@@ C 165 171\n                    else:\n                        v = _escape_attrib_html(v)\n                    if k == v and format == 'html' and k.lower() in HTML_BOOLEAN:\n                        # handle boolean attributes\n                        write(f\" {v}\")\n                    elif v is None:\n                        # bare attribute\n                        write(f\" {k}\")\n                    else:\n                        write(f' {k}=\"{v}\"')\n\n@@ D 482 483\n            for key, value in elem.items():\n                elem.set(key, self.unescape(value))\n@@ END"
+      }
+    },
+    {
+      "outcome": {
+        "detail": {
+          "result": "<p><a href=\"book\">notes</a></p>"
+        },
+        "diff": "--- a/markdown/extensions/attr_list.py\n+++ b/markdown/extensions/attr_list.py\n@@ -54,7 +54,8 @@\n         return '.', t[1:]\n     if t.startswith('#'):\n         return 'id', t[1:]\n-    return t, t\n+    return t, None\n+\n \n \n _scanner = re.Scanner([\n@@ -190,9 +191,9 @@\n                     elem.set('class', '{} {}'.format(cls, v))\n                 else:\n                     elem.set('class', v)\n-            else:\n                 # assign attribute `k` with `v`\n                 elem.set(self.sanitize_name(k), v)\n+\n         # The text that we initially over-matched will be put back.\n         return remainder\n \n--- a/markdown/extensions/fenced_code.py\n+++ b/markdown/extensions/fenced_code.py\n@@ -185,8 +185,11 @@\n                 configs[k] = parse_hl_lines(v)\n             elif k in self.bool_options:\n                 configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n+            elif k == 'download':\n+                configs[k] = v\n             else:\n                 configs[k] = v\n+\n         return id, classes, configs\n \n     def _escape(self, txt: str) -> str:\n--- a/markdown/serializers.py\n+++ b/markdown/serializers.py\n@@ -46,6 +46,14 @@\n from __future__ import annotations\n \n from xml.etree.ElementTree import ProcessingInstruction\n+from xml.etree.ElementTree import Comment, ElementTree, Element, QName, HTML_EMPTY\n+HTML_BOOLEAN = frozenset({\n+    'allowfullscreen', 'async', 'autofocus', 'autoplay', 'checked', 'controls',\n+    'default', 'defer', 'disabled', 'formnovalidate', 'hidden', 'inert', 'ismap',\n+    'itemscope', 'loop', 'multiple', 'muted', 'nomodule', 'novalidate', 'open',\n+    'playsinline', 'readonly', 'required', 'reversed', 'selected'\n+})\n+\n from xml.etree.ElementTree import Comment, ElementTree, Element, QName, HTML_EMPTY\n import re\n from collections import deque\n@@ -164,11 +172,15 @@\n                         v = v.text\n                     else:\n                         v = _escape_attrib_html(v)\n-                    if k == v and format == 'html':\n+                    if k == v and format == 'html' and k.lower() in HTML_BOOLEAN:\n                         # handle boolean attributes\n                         write(f\" {v}\")\n+                    elif v is None:\n+                        # bare attribute\n+                        write(f\" {k}\")\n                     else:\n                         write(f' {k}=\"{v}\"')\n+\n             if namespace_uri:\n                 write(f' xmlns=\"{_escape_attrib(namespace_uri)}\"')\n             if format == \"xhtml\" and tag.lower() in HTML_EMPTY:\n",
+        "files": [
+          "markdown/extensions/attr_list.py",
+          "markdown/extensions/fenced_code.py",
+          "markdown/serializers.py"
+        ],
+        "status": "reject"
+      },
+      "stream": {
+        "generated": 430,
+        "input": 4630,
+        "max_tokens": 2048,
+        "prefix": null,
+        "prompt": "d265f10aa4953abf4972716247fe32b9748c2abd1e91f215ecf2a867820e42d9",
+        "seconds": 22.97,
+        "seed": 315304,
+        "text": "@@ A 52 57\ndef _handle_word(s, t):\n    if t.startswith('.'):\n        return '.', t[1:]\n    if t.startswith('#'):\n        return 'id', t[1:]\n    return t, None\n\n@@ A 193 195\n                # assign attribute `k` with `v`\n                elem.set(self.sanitize_name(k), v)\n\n@@ B 186 189\n            elif k in self.bool_options:\n                configs[k] = parseBoolValue(v, fail_on_errors=False, preserve_none=True)\n            elif k == 'download':\n                configs[k] = v\n            else:\n                configs[k] = v\n\n@@ C 48 48\nfrom xml.etree.ElementTree import ProcessingInstruction\nfrom xml.etree.ElementTree import Comment, ElementTree, Element, QName, HTML_EMPTY\nHTML_BOOLEAN = frozenset({\n    'allowfullscreen', 'async', 'autofocus', 'autoplay', 'checked', 'controls',\n    'default', 'defer', 'disabled', 'formnovalidate', 'hidden', 'inert', 'ismap',\n    'itemscope', 'loop', 'multiple', 'muted', 'nomodule', 'novalidate', 'open',\n    'playsinline', 'readonly', 'required', 'reversed', 'selected'\n})\n\n@@ C 165 171\n                    else:\n                        v = _escape_attrib_html(v)\n                    if k == v and format == 'html' and k.lower() in HTML_BOOLEAN:\n                        # handle boolean attributes\n                        write(f\" {v}\")\n                    elif v is None:\n                        # bare attribute\n                        write(f\" {k}\")\n                    else:\n                        write(f' {k}=\"{v}\"')\n\n@@ D 482 483\n            for key, value in elem.items():\n                elem.set(key, self.unescape(value))\n@@ END"
+      }
+    }
+  ],
+  "prior": "435a5f849185f51f6118a3b7b583a989431f69d7e6406e5221202cfcdbd8079d"
+}

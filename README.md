@@ -1,6 +1,14 @@
 # Veyl Foundry Lite
 
-**Which extra test should a reviewer pay for?** Two local coding agents submitted 48 solutions to eight new workflows. Seventeen passed the visible tests. Four of those failed a separate audit.
+**Can the tests tell a good repair from a bad one?** Seven agent patches passed all 114 reserved Rich tests but rejected a required keyword. In another repository, three patches failed nine tests each because of the order of arguments in two private helpers. Naming the arguments in the test calls cleared every failure without changing the patches.
+
+[**Read the six-repository study**](studies/repositories/README.md) · [Inspect the attrs discrepancy](studies/repositories/ATTRS.md) · [Open the offline explorer after cloning](studies/repositories/index.html) · [Replay the evidence](studies/repositories/METHODS.md)
+
+In 18 full-checkout Codex sessions, all 18 multi-file submissions passed the visible checks and 15 passed the updated upstream modules. In 48 separate paired local trials, increasing the response limit from 900 to 2,048 tokens left qualification at 12. Two additional repair turns raised it to 17, with eight passing the upstream audit under every budget. The studies use different tools and inputs. Human adjudication is pending.
+
+## Which extra test should a reviewer pay for?
+
+Two local coding agents submitted 48 solutions to eight new workflows. Seventeen passed the visible tests. Four of those failed a separate audit.
 
 [**Read the paired study**](studies/workflows/README.md) · [Inspect all 48 submissions](studies/workflows/attempts.csv) · [Recompute the results](studies/workflows/METHODS.md)
 

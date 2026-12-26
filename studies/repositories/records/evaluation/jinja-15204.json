@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": {
+            "result": "syntax"
+          },
+          "diff": "--- a/src/jinja2/compiler.py\n+++ b/src/jinja2/compiler.py\n@@ -742,6 +742,11 @@\n                     f\"{loop} event in parent_template.root_render_func(context):\"\n                 )\n                 self.indent()\n+                if block.required:\n+                    self.writeline(f\"if {name!r} not in context.blocks:\")\n+                    self.indent()\n+                    self.writeline(\"raise TemplateRuntimeError(f\\\"Required block {name!r} not found\\\")\")\n+                    self.outdent()\n                 self.writeline(\"yield event\")\n                 self.outdent()\n             self.outdent(1 + (not self.has_known_extends))\n--- a/src/jinja2/nodes.py\n+++ b/src/jinja2/nodes.py\n@@ -342,7 +342,7 @@\n class Block(Stmt):\n     \"\"\"A node that represents a block.\"\"\"\n \n-    fields = (\"name\", \"body\", \"scoped\")\n+    fields = (\"name\", \"body\", \"scoped\", \"required\")\n \n \n class Include(Stmt):\n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -255,6 +255,7 @@\n         node = nodes.Block(lineno=next(self.stream).lineno)\n         node.name = self.stream.expect(\"name\").value\n         node.scoped = self.stream.skip_if(\"name:scoped\")\n+        node.required = self.stream.skip_if(\"name:required\")\n \n         # common problem people encounter when switching from django\n         # to jinja.  we do not support hyphens in block names, so let's\n@@ -265,8 +266,17 @@\n                 \" contain hyphens, use an underscore instead.\"\n             )\n \n-        node.body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        if node.required:\n+            for item in body:\n+                if not isinstance(item, nodes.Output) or item.nodes:\n+                    self.fail(\"Required blocks may only contain whitespace and comments\")\n+                for node_item in item.nodes:\n+                    if not isinstance(node_item, nodes.TemplateData):\n+                        self.fail(\"Required blocks may only contain whitespace and comments\")\n+\n         self.stream.skip_if(\"name:\" + node.name)\n+        node.body = body\n         return node\n \n     def parse_extends(self):\n",
+          "files": [
+            "src/jinja2/compiler.py",
+            "src/jinja2/nodes.py",
+            "src/jinja2/parser.py"
+          ],
+          "status": "reject"
+        },
+        "stream": 0,
+        "tokens": 417
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": "before after"
+          },
+          "diff": "--- a/src/jinja2/compiler.py\n+++ b/src/jinja2/compiler.py\n@@ -742,6 +742,11 @@\n                     f\"{loop} event in parent_template.root_render_func(context):\"\n                 )\n                 self.indent()\n+                if block.required:\n+                    self.writeline(f\"if {name!r} not in context.blocks:\")\n+                    self.indent()\n+                    self.writeline(\"raise TemplateRuntimeError(f\\\"Required block {name!r} not found\\\")\")\n+                    self.outdent()\n                 self.writeline(\"yield event\")\n                 self.outdent()\n             self.outdent(1 + (not self.has_known_extends))\n--- a/src/jinja2/nodes.py\n+++ b/src/jinja2/nodes.py\n@@ -342,7 +342,7 @@\n class Block(Stmt):\n     \"\"\"A node that represents a block.\"\"\"\n \n-    fields = (\"name\", \"body\", \"scoped\")\n+    fields = (\"name\", \"body\", \"scoped\", \"required\")\n \n \n class Include(Stmt):\n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -255,6 +255,7 @@\n         node = nodes.Block(lineno=next(self.stream).lineno)\n         node.name = self.stream.expect(\"name\").value\n         node.scoped = self.stream.skip_if(\"name:scoped\")\n+        node.required = self.stream.skip_if(\"name:required\")\n \n         # common problem people encounter when switching from django\n         # to jinja.  we do not support hyphens in block names, so let's\n@@ -265,8 +266,18 @@\n                 \" contain hyphens, use an underscore instead.\"\n             )\n \n-        node.body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        if node.required:\n+            for item in body:\n+                if isinstance(item, nodes.Output):\n+                    for node_item in item.nodes:\n+                        if not isinstance(node_item, nodes.TemplateData):\n+                            self.fail(\"Required blocks may only contain whitespace and comments\")\n+                elif not isinstance(item, (nodes.Comment,)):\n+                    self.fail(\"Required blocks may only contain whitespace and comments\")\n+\n         self.stream.skip_if(\"name:\" + node.name)\n+        node.body = body\n         return node\n \n     def parse_extends(self):\n",
+          "files": [
+            "src/jinja2/compiler.py",
+            "src/jinja2/nodes.py",
+            "src/jinja2/parser.py"
+          ],
+          "status": "reject"
+        },
+        "stream": 1,
+        "tokens": 402
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": {
+            "result": "syntax"
+          },
+          "diff": "--- a/src/jinja2/compiler.py\n+++ b/src/jinja2/compiler.py\n@@ -742,6 +742,11 @@\n                     f\"{loop} event in parent_template.root_render_func(context):\"\n                 )\n                 self.indent()\n+                if block.required:\n+                    self.writeline(f\"if {name!r} not in context.blocks:\")\n+                    self.indent()\n+                    self.writeline(\"raise TemplateRuntimeError(f\\\"Required block {name!r} not found\\\")\")\n+                    self.outdent()\n                 self.writeline(\"yield event\")\n                 self.outdent()\n             self.outdent(1 + (not self.has_known_extends))\n--- a/src/jinja2/nodes.py\n+++ b/src/jinja2/nodes.py\n@@ -342,7 +342,7 @@\n class Block(Stmt):\n     \"\"\"A node that represents a block.\"\"\"\n \n-    fields = (\"name\", \"body\", \"scoped\")\n+    fields = (\"name\", \"body\", \"scoped\", \"required\")\n \n \n class Include(Stmt):\n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -255,6 +255,7 @@\n         node = nodes.Block(lineno=next(self.stream).lineno)\n         node.name = self.stream.expect(\"name\").value\n         node.scoped = self.stream.skip_if(\"name:scoped\")\n+        node.required = self.stream.skip_if(\"name:required\")\n \n         # common problem people encounter when switching from django\n         # to jinja.  we do not support hyphens in block names, so let's\n@@ -265,8 +266,17 @@\n                 \" contain hyphens, use an underscore instead.\"\n             )\n \n-        node.body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        if node.required:\n+            for item in body:\n+                if not isinstance(item, nodes.Output) or item.nodes:\n+                    self.fail(\"Required blocks may only contain whitespace and comments\")\n+                for node_item in item.nodes:\n+                    if not isinstance(node_item, nodes.TemplateData):\n+                        self.fail(\"Required blocks may only contain whitespace and comments\")\n+\n         self.stream.skip_if(\"name:\" + node.name)\n+        node.body = body\n         return node\n \n     def parse_extends(self):\n",
+          "files": [
+            "src/jinja2/compiler.py",
+            "src/jinja2/nodes.py",
+            "src/jinja2/parser.py"
+          ],
+          "status": "reject"
+        },
+        "stream": 0,
+        "tokens": 417
+      },
+      {
+        "outcome": {
+          "detail": {
+            "result": "before after"
+          },
+          "diff": "--- a/src/jinja2/compiler.py\n+++ b/src/jinja2/compiler.py\n@@ -742,6 +742,11 @@\n                     f\"{loop} event in parent_template.root_render_func(context):\"\n                 )\n                 self.indent()\n+                if block.required:\n+                    self.writeline(f\"if {name!r} not in context.blocks:\")\n+                    self.indent()\n+                    self.writeline(\"raise TemplateRuntimeError(f\\\"Required block {name!r} not found\\\")\")\n+                    self.outdent()\n                 self.writeline(\"yield event\")\n                 self.outdent()\n             self.outdent(1 + (not self.has_known_extends))\n--- a/src/jinja2/nodes.py\n+++ b/src/jinja2/nodes.py\n@@ -342,7 +342,7 @@\n class Block(Stmt):\n     \"\"\"A node that represents a block.\"\"\"\n \n-    fields = (\"name\", \"body\", \"scoped\")\n+    fields = (\"name\", \"body\", \"scoped\", \"required\")\n \n \n class Include(Stmt):\n--- a/src/jinja2/parser.py\n+++ b/src/jinja2/parser.py\n@@ -255,6 +255,7 @@\n         node = nodes.Block(lineno=next(self.stream).lineno)\n         node.name = self.stream.expect(\"name\").value\n         node.scoped = self.stream.skip_if(\"name:scoped\")\n+        node.required = self.stream.skip_if(\"name:required\")\n \n         # common problem people encounter when switching from django\n         # to jinja.  we do not support hyphens in block names, so let's\n@@ -265,8 +266,18 @@\n                 \" contain hyphens, use an underscore instead.\"\n             )\n \n-        node.body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n+        if node.required:\n+            for item in body:\n+                if isinstance(item, nodes.Output):\n+                    for node_item in item.nodes:\n+                        if not isinstance(node_item, nodes.TemplateData):\n+                            self.fail(\"Required blocks may only contain whitespace and comments\")\n+                elif not isinstance(item, (nodes.Comment,)):\n+                    self.fail(\"Required blocks may only contain whitespace and comments\")\n+\n         self.stream.skip_if(\"name:\" + node.name)\n+        node.body = body\n         return node\n \n     def parse_extends(self):\n",
+          "files": [
+            "src/jinja2/compiler.py",
+            "src/jinja2/nodes.py",
+            "src/jinja2/parser.py"
+          ],
+          "status": "reject"
+        },
+        "stream": 1,
+        "tokens": 402
+      }
+    ]
+  },
+  "job": "jinja",
+  "seed": 15204,
+  "streams": [
+    {
+      "generated": 417,
+      "input": 2194,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "0da2dce9ae7619f647333ca1e5c7ad8ffd49caa5b0c94baf405fdc43ec2b6ea5",
+      "seconds": 17.889,
+      "seed": 15204,
+      "text": "@@ A 745 745\n                if block.required:\n                    self.writeline(f\"if {name!r} not in context.blocks:\")\n                    self.indent()\n                    self.writeline(\"raise TemplateRuntimeError(f\\\"Required block {name!r} not found\\\")\")\n                    self.outdent()\n                self.writeline(\"yield event\")\n@@ A 750 750\n        for name, block in self.blocks.items():\n@@ B 345 345\n    fields = (\"name\", \"body\", \"scoped\", \"required\")\n@@ C 254 270\n    def parse_block(self):\n        node = nodes.Block(lineno=next(self.stream).lineno)\n        node.name = self.stream.expect(\"name\").value\n        node.scoped = self.stream.skip_if(\"name:scoped\")\n        node.required = self.stream.skip_if(\"name:required\")\n\n        # common problem people encounter when switching from django\n        # to jinja.  we do not support hyphens in block names, so let's\n        # raise a nicer error message in that case.\n        if self.stream.current.type == \"sub\":\n            self.fail(\n                \"Block names in Jinja have to be valid Python identifiers and may not\"\n                \" contain hyphens, use an underscore instead.\"\n            )\n\n        body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n        if node.required:\n            for item in body:\n                if not isinstance(item, nodes.Output) or item.nodes:\n                    self.fail(\"Required blocks may only contain whitespace and comments\")\n                for node_item in item.nodes:\n                    if not isinstance(node_item, nodes.TemplateData):\n                        self.fail(\"Required blocks may only contain whitespace and comments\")\n\n        self.stream.skip_if(\"name:\" + node.name)\n        node.body = body\n        return node\n@@ END"
+    },
+    {
+      "generated": 402,
+      "input": 2662,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "51be88b02b39411be9cc7997adf3bf8d5ca2e09258362d35787ea2b60c5a5bab",
+      "seconds": 17.861,
+      "seed": 115204,
+      "text": "@@ A 745 745\n                if block.required:\n                    self.writeline(f\"if {name!r} not in context.blocks:\")\n                    self.indent()\n                    self.writeline(\"raise TemplateRuntimeError(f\\\"Required block {name!r} not found\\\")\")\n                    self.outdent()\n                self.writeline(\"yield event\")\n@@ B 345 345\n    fields = (\"name\", \"body\", \"scoped\", \"required\")\n@@ C 254 270\n    def parse_block(self):\n        node = nodes.Block(lineno=next(self.stream).lineno)\n        node.name = self.stream.expect(\"name\").value\n        node.scoped = self.stream.skip_if(\"name:scoped\")\n        node.required = self.stream.skip_if(\"name:required\")\n\n        # common problem people encounter when switching from django\n        # to jinja.  we do not support hyphens in block names, so let's\n        # raise a nicer error message in that case.\n        if self.stream.current.type == \"sub\":\n            self.fail(\n                \"Block names in Jinja have to be valid Python identifiers and may not\"\n                \" contain hyphens, use an underscore instead.\"\n            )\n\n        body = self.parse_statements((\"name:endblock\",), drop_needle=True)\n        if node.required:\n            for item in body:\n                if isinstance(item, nodes.Output):\n                    for node_item in item.nodes:\n                        if not isinstance(node_item, nodes.TemplateData):\n                            self.fail(\"Required blocks may only contain whitespace and comments\")\n                elif not isinstance(item, (nodes.Comment,)):\n                    self.fail(\"Required blocks may only contain whitespace and comments\")\n\n        self.stream.skip_if(\"name:\" + node.name)\n        node.body = body\n        return node\n@@ END"
+    }
+  ]
+}

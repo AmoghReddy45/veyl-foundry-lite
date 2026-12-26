@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "incomplete patch, missing @@ END",
+    "status": "invalid"
+  },
+  "prior": "fe1d8f8d36ab245a78633c83cc9645699db6c7f46b9b775c5581f1b08ccd8218",
+  "stream": {
+    "generated": 78,
+    "input": 3459,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "c52d813eb7ace6ecef859cb0b6ae7e43511c6e07a5ae2d81a729fa36f23c5319",
+    "seconds": 8.203,
+    "seed": 215304,
+    "text": "@@ A 194 195\n            # assign attribute `k` with `v`\n            elem.set(self.sanitize_name(k), v)\n@@ A 195 195\n            if k == 'download':\n                elem.set(k, v)\n            else:\n                elem.set(self.sanitize_name(k), v)"
+  }
+}

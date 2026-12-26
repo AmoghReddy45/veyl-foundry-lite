@@ -1,0 +1,74 @@
+{
+  "attrs": {
+    "boundary": 2,
+    "probes": [
+      "import attr,attrs,inspect\n@attrs.define(kw_only=False)\nclass Base:\n    parent:int\n@attrs.define(kw_only=True,force_kw_only=True)\nclass Sub(Base):\n    value:int=attrs.field(kw_only=False)\n    other:int\nresult=[[p.name,p.kind.name] for p in inspect.signature(Sub).parameters.values()]",
+      "import attr,attrs,inspect\n@attr.s(auto_attribs=True,kw_only=False)\nclass Base:\n    parent:int\n@attr.s(auto_attribs=True,kw_only=True)\nclass Sub(Base):\n    value:int=attr.ib(kw_only=False)\n    other:int\nresult=[[p.name,p.kind.name] for p in inspect.signature(Sub).parameters.values()]",
+      "import attr,attrs,inspect\n@attr.s(auto_attribs=True,kw_only=False)\nclass Base:\n    parent:int\n@attr.s(auto_attribs=True,kw_only=True,force_kw_only=False)\nclass Sub(Base):\n    value:int=attr.ib(kw_only=False)\n    other:int\nresult=[[p.name,p.kind.name] for p in inspect.signature(Sub).parameters.values()]",
+      "import attr,attrs,inspect\n@attrs.define(kw_only=True)\nclass Base:\n    parent:int\n@attrs.define(kw_only=False)\nclass Sub(Base):\n    value:int=attrs.field(kw_only=False)\n    other:int\nresult=[[p.name,p.kind.name] for p in inspect.signature(Sub).parameters.values()]",
+      "import attr,attrs,inspect\n@attrs.define(kw_only=False)\nclass Base:\n    parent:int\n@attrs.define(kw_only=False)\nclass Sub(Base):\n    value:int=attrs.field(kw_only=True)\n    other:int\nresult=[[p.name,p.kind.name] for p in inspect.signature(Sub).parameters.values()]",
+      "import attr,attrs,inspect\n@attrs.define(kw_only=True)\nclass Base:\n    parent:int\n@attrs.define(kw_only=False,force_kw_only=True)\nclass Sub(Base):\n    value:int=attrs.field(kw_only=None)\n    other:int\nresult=[[p.name,p.kind.name] for p in inspect.signature(Sub).parameters.values()]"
+    ],
+    "reason": "Legacy callers need to be able to opt out of forced keyword-only inheritance."
+  },
+  "click": {
+    "boundary": 0,
+    "probes": [
+      "import click\nfrom click.testing import CliRunner\ngroup=click.Group(commands={n:click.Command(n) for n in ['import', 'export', 'report']})\nr=CliRunner().invoke(group,['eport'])\nresult=[r.exit_code,r.output.strip().splitlines()[-1]]",
+      "import click\nfrom click.testing import CliRunner\ngroup=click.Group(commands={n:click.Command(n) for n in ['fetch']})\nr=CliRunner().invoke(group,['zzzzz'])\nresult=[r.exit_code,r.output.strip().splitlines()[-1]]",
+      "import click\nresult=click.NoSuchOption(\"--cod\",possibilities=iter([\"--code\",\"--cold\",\"--verbose\"])).format_message()",
+      "import click\ne=click.NoSuchCommand(\"move\",message=\"Try again.\",possibilities=[\"moveit\",\"show\"])\nresult=[e.command_name,e.format_message()]",
+      "import click\nfrom click.testing import CliRunner\napp=click.Command(\"go\",params=[click.Option([\"--weight\"]),click.Option([\"--height\"])])\nr=CliRunner().invoke(app,[\"--eight\"])\nresult=r.output.strip().splitlines()[-1]",
+      "import click\nctx=click.Context(click.Group(),resilient_parsing=True)\nresult=ctx.command.resolve_command(ctx,[\"missing\"])[:2]"
+    ],
+    "reason": "More than one plausible command needs deterministic wording and order."
+  },
+  "jinja": {
+    "boundary": 1,
+    "probes": [
+      "from jinja2 import Environment,DictLoader,TemplateSyntaxError,TemplateRuntimeError\nenv=Environment(loader=DictLoader({'base': '{% block a required %}x{% endblock %}', 'child': None, 'leaf': None}))\ntry:\n    result=env.get_template('base').render(colors=['red','blue'])\nexcept TemplateSyntaxError:result='syntax'\nexcept TemplateRuntimeError:result='runtime'",
+      "from jinja2 import Environment,DictLoader,TemplateSyntaxError,TemplateRuntimeError\nenv=Environment(loader=DictLoader({'base': '{% block a required %}{# note #}{% endblock %}', 'child': \"{% extends 'base' %}\", 'leaf': \"{% extends 'child' %}{% block a %}leaf{% endblock %}\"}))\ntry:\n    result=env.get_template('leaf').render(colors=['red','blue'])\nexcept TemplateSyntaxError:result='syntax'\nexcept TemplateRuntimeError:result='runtime'",
+      "from jinja2 import Environment,DictLoader,TemplateSyntaxError,TemplateRuntimeError\nenv=Environment(loader=DictLoader({'base': '{% for x in colors %}{% block tag scoped required %} {% endblock %}{% endfor %}', 'child': \"{% extends 'base' %}{% block tag %}{{ x }}{% endblock %}\", 'leaf': None}))\ntry:\n    result=env.get_template('child').render(colors=['red','blue'])\nexcept TemplateSyntaxError:result='syntax'\nexcept TemplateRuntimeError:result='runtime'",
+      "from jinja2 import Environment,DictLoader,TemplateSyntaxError,TemplateRuntimeError\nenv=Environment(loader=DictLoader({'base': '{% block a required scoped %}{% endblock %}', 'child': None, 'leaf': None}))\ntry:\n    result=env.get_template('base').render(colors=['red','blue'])\nexcept TemplateSyntaxError:result='syntax'\nexcept TemplateRuntimeError:result='runtime'",
+      "from jinja2 import Environment,DictLoader,TemplateSyntaxError,TemplateRuntimeError\nenv=Environment(loader=DictLoader({'base': '{% block a required %}{% endblock %}', 'child': \"{% extends 'base' %}\", 'leaf': None}))\ntry:\n    result=env.get_template('child').render(colors=['red','blue'])\nexcept TemplateSyntaxError:result='syntax'\nexcept TemplateRuntimeError:result='runtime'",
+      "from jinja2 import Environment,DictLoader,TemplateSyntaxError,TemplateRuntimeError\nenv=Environment(loader=DictLoader({'base': '{% block a %}plain{% endblock %}', 'child': None, 'leaf': None}))\ntry:\n    result=env.get_template('base').render(colors=['red','blue'])\nexcept TemplateSyntaxError:result='syntax'\nexcept TemplateRuntimeError:result='runtime'"
+    ],
+    "reason": "A grandchild can supply the first override."
+  },
+  "markdown": {
+    "boundary": 0,
+    "probes": [
+      "import markdown\nresult=markdown.markdown('[save](x){download=download}',extensions=['attr_list'],output_format='html')",
+      "import markdown\nresult=markdown.markdown('# Section {hidden checked}',extensions=['attr_list'],output_format='xhtml')",
+      "import markdown\nresult=markdown.markdown('# Section {hidden checked}',extensions=['attr_list'],output_format='html')",
+      "import markdown\nresult=markdown.markdown(\"**note**{data-card title='two words'}\",extensions=['attr_list'],output_format='html')",
+      "import markdown\nresult=markdown.markdown('``` { .lang custom }\\nbody\\n```',extensions=['attr_list', 'fenced_code'],output_format='html')",
+      "from markdown.extensions.attr_list import get_attrs_and_remainder\nresult=get_attrs_and_remainder(\"mode checked item=a #doc .small\")"
+    ],
+    "reason": "A literal filename equal to its key must survive HTML rendering."
+  },
+  "marshmallow": {
+    "boundary": 0,
+    "probes": [
+      "from marshmallow import Schema,fields,validates,ValidationError\nevents=[]\nclass Reading(Schema):\n    peak=fields.Integer(data_key='high')\n    low=fields.Integer()\n    @validates('peak','low')\n    def nonnegative(self, value, *, data_key):\n        events.append([data_key,value])\n        if value<0: raise ValidationError('negative')\nerrors=Reading().validate([{'high': 1, 'low': -2}, {'high': -3, 'low': 0}],many=True)\nresult=[events,errors]",
+      "from marshmallow import Schema,fields,validates,ValidationError\nevents=[]\nclass Reading(Schema):\n    peak=fields.Integer(data_key='high')\n    low=fields.Integer()\n    @validates('peak','low')\n    def nonnegative(self, value, *, data_key):\n        events.append([data_key,value])\n        if value<0: raise ValidationError('negative')\nerrors=Reading(exclude=('peak',)).validate({'low': 6},many=False)\nresult=[events,errors]",
+      "from marshmallow import Schema,fields,validates,ValidationError\nevents=[]\nclass Reading(Schema):\n    peak=fields.Integer(data_key='high')\n    low=fields.Integer()\n    @validates('peak','low')\n    def nonnegative(self, value, *, data_key):\n        events.append([data_key,value])\n        if value<0: raise ValidationError('negative')\nerrors=Reading().validate({'high': -8},many=False)\nresult=[events,errors]",
+      "from marshmallow import Schema,fields,validates\nclass S(Schema):\n    x=fields.Int()\n    @validates('x','y')\n    def ok(self,value,**kw):pass\ntry:result=S().load({'x':1})\nexcept ValueError as e:result=str(e)",
+      "from marshmallow import Schema,fields,validates\ncalls=[]\nclass S(Schema):\n    x=fields.Int(attribute='actual',data_key='external')\n    @validates('x')\n    def record(self,value,**kw):calls.append([value,kw])\nresult=[S().load({'external':9}),calls]",
+      "from marshmallow import Schema,fields,validates,ValidationError\nevents=[]\nclass Reading(Schema):\n    peak=fields.Integer(data_key='high')\n    low=fields.Integer()\n    @validates('peak','low')\n    def nonnegative(self, value, *, data_key):\n        events.append([data_key,value])\n        if value<0: raise ValidationError('negative')\nerrors=Reading().validate([{}, {'high': 5}],many=True)\nresult=[events,errors]"
+    ],
+    "reason": "Errors must follow each row and external field in a collection."
+  },
+  "rich": {
+    "boundary": 1,
+    "probes": [
+      "from rich.text import Text\nfrom rich.console import Console\nresult=[line.plain for line in Text('12夏日日空茶').wrap(Console(width=44),width=5,overflow='fold')]",
+      "from rich.text import Text\nfrom rich.console import Console\nresult=[line.plain for line in Text('go abcdefgh hi').wrap(Console(width=44),width=6,overflow='fold')]",
+      "from rich.text import Text\nfrom rich.console import Console\nresult=[line.plain for line in Text('abcde  長長長 a').wrap(Console(width=44),width=5,overflow='fold')]",
+      "from rich.text import Text\nfrom rich.console import Console\nresult=[line.plain for line in Text('longer short').wrap(Console(width=44),width=4,overflow='crop')]",
+      "from rich.text import Text\nfrom rich.console import Console\nresult=[line.plain for line in Text('abc    abcdefgh  q').wrap(Console(width=44),width=5,overflow='fold')]",
+      "from rich.cells import chop_cells\nresult=chop_cells(\"漢a字bc漢\",width=4)"
+    ],
+    "reason": "A word after a fold can fit on the final fragment's line."
+  }
+}

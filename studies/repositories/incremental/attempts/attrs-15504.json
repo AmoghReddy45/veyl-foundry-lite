@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "incomplete patch, missing @@ END",
+    "status": "invalid"
+  },
+  "prior": "be241d6d7a67499ee831258fc224ee1a4d3010038bc067588f2a3590d9680171",
+  "stream": {
+    "generated": 66,
+    "input": 5370,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "8b9dba8974547ae62c9ee59883a5627504b00b234bf7de98db721db83b0c3ad6",
+    "seconds": 10.479,
+    "seed": 215504,
+    "text": "@@ A 692 699\n        attrs, base_attrs, base_map = _transform_attrs(\n            cls,\n            these,\n            auto_attribs,\n            kw_only,\n            collect_by_mro,\n            field_transformer,\n            force_kw_only,\n        )"
+  }
+}

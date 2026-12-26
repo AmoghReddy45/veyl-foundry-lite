@@ -1,0 +1,64 @@
+{
+  "arms": {
+    "extended": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 235
+      },
+      {
+        "outcome": {
+          "detail": "markdown/extensions/attr_list.py line 194: expected an indented block after 'else' statement on line 193 (else:)",
+          "status": "invalid"
+        },
+        "stream": 1,
+        "tokens": 237
+      }
+    ],
+    "short": [
+      {
+        "outcome": {
+          "detail": "incomplete patch, missing @@ END",
+          "status": "invalid"
+        },
+        "stream": 0,
+        "tokens": 235
+      },
+      {
+        "outcome": {
+          "detail": "markdown/extensions/attr_list.py line 194: expected an indented block after 'else' statement on line 193 (else:)",
+          "status": "invalid"
+        },
+        "stream": 1,
+        "tokens": 237
+      }
+    ]
+  },
+  "job": "markdown",
+  "seed": 15303,
+  "streams": [
+    {
+      "generated": 235,
+      "input": 3163,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "5c9612bc82231e6826550f1b3d65c34eda1e03da2fc84bc1f21e2e1832d16822",
+      "seconds": 12.7,
+      "seed": 15303,
+      "text": "@@ A 52 57\ndef _handle_word(s, t):\n    if t.startswith('.'):\n        return '.', t[1:]\n    if t.startswith('#'):\n        return 'id', t[1:]\n    return t, None\n@@ A 194 195\n            else:\n                elem.set(self.sanitize_name(k), v)\n@@ B 186 189\n            elif k in self.bool_options:\n                configs[k] = v\n            else:\n                configs[k] = v\n@@ C 165 171\n                    else:\n                        if v is None:\n                            write(f\" {k}\")\n                        else:\n                            v = _escape_attrib_html(v)\n                            if k == v and format == 'html':\n                                write(f\" {v}\")\n                            else:\n                                write(f' {k}=\"{v}\"')\n@@ C 174 175\n            if format == \"xhtml\" and tag.lower() in HTML_EMPTY:\n                write(\" />\")"
+    },
+    {
+      "generated": 237,
+      "input": 3451,
+      "max_tokens": 2048,
+      "prefix": null,
+      "prompt": "8654511217560a6118873a31d6584925bf7aaf582b1730b3cdbe509e26009bf4",
+      "seconds": 13.266,
+      "seed": 115303,
+      "text": "@@ A 52 57\ndef _handle_word(s, t):\n    if t.startswith('.'):\n        return '.', t[1:]\n    if t.startswith('#'):\n        return 'id', t[1:]\n    return t, None\n@@ A 194 195\n            else:\n                elem.set(self.sanitize_name(k), v)\n@@ B 186 189\n            elif k in self.bool_options:\n                configs[k] = v\n            else:\n                configs[k] = v\n@@ C 165 171\n                    else:\n                        if v is None:\n                            write(f\" {k}\")\n                        else:\n                            v = _escape_attrib_html(v)\n                            if k == v and format == 'html':\n                                write(f\" {v}\")\n                            else:\n                                write(f' {k}=\"{v}\"')\n@@ C 174 175\n            if format == \"xhtml\" and tag.lower() in HTML_EMPTY:\n                write(\" />\")\n@@ END"
+    }
+  ]
+}

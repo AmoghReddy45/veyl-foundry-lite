@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "src/jinja2/parser.py line 271: unexpected indent (for item in node.body:)",
+    "status": "invalid"
+  },
+  "prior": "f5b4808f007d81d105dc48906c87783e6e184ed6a36b855d329158acf1e70080",
+  "stream": {
+    "generated": 72,
+    "input": 2497,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "60888cc163a6cb6f1de2b526db544112b1cef2b80752efc9f4e98517db85b56f",
+    "seconds": 6.419,
+    "seed": 215205,
+    "text": "@@ C 271 271\n            for item in node.body:\n                if not isinstance(item, nodes.Output) and not isinstance(item, nodes.Comment) and not isinstance(item, nodes.Output):\n                    self.fail(\"Required block must only contain whitespace and comments\")\n@@ C 272 277\n@@ END"
+  }
+}

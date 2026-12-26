@@ -1,0 +1,220 @@
+{
+  "check": "00040a2afea0997302a53c68f5e56ffb7d16357b51a6554b4d07f1a5afa4d4b9",
+  "expected": {
+    "keyword": [
+      "A界",
+      "B"
+    ],
+    "legacy": false,
+    "names": [
+      "text",
+      "width"
+    ],
+    "position": false,
+    "positional": [
+      "A界",
+      "B"
+    ],
+    "width": true
+  },
+  "outcomes": {
+    "parent": {
+      "keyword": "TypeError",
+      "legacy": true,
+      "names": [
+        "text",
+        "max_size",
+        "position"
+      ],
+      "position": false,
+      "positional": [
+        "B界",
+        "A"
+      ],
+      "width": false
+    },
+    "rich-1": {
+      "keyword": [
+        "A界",
+        "B"
+      ],
+      "legacy": false,
+      "names": [
+        "text",
+        "width"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": true
+    },
+    "rich-15400": {
+      "keyword": "TypeError",
+      "legacy": true,
+      "names": [
+        "text",
+        "max_size"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": false
+    },
+    "rich-15401": {
+      "keyword": "TypeError",
+      "legacy": true,
+      "names": [
+        "text",
+        "max_size"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": false
+    },
+    "rich-15402": {
+      "keyword": "TypeError",
+      "legacy": true,
+      "names": [
+        "text",
+        "max_size"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": false
+    },
+    "rich-15403": {
+      "keyword": "TypeError",
+      "legacy": true,
+      "names": [
+        "text",
+        "max_size"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": false
+    },
+    "rich-15404": {
+      "keyword": "TypeError",
+      "legacy": true,
+      "names": [
+        "text",
+        "max_size"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": false
+    },
+    "rich-15405": {
+      "keyword": "TypeError",
+      "legacy": true,
+      "names": [
+        "text",
+        "max_size"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": false
+    },
+    "rich-15406": {
+      "keyword": [
+        "A界",
+        "B"
+      ],
+      "legacy": false,
+      "names": [
+        "text",
+        "width"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": true
+    },
+    "rich-15407": {
+      "keyword": "TypeError",
+      "legacy": true,
+      "names": [
+        "text",
+        "max_size"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": false
+    },
+    "rich-2": {
+      "keyword": [
+        "A界",
+        "B"
+      ],
+      "legacy": false,
+      "names": [
+        "text",
+        "width"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": true
+    },
+    "rich-3": {
+      "keyword": [
+        "A界",
+        "B"
+      ],
+      "legacy": false,
+      "names": [
+        "text",
+        "width"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": true
+    },
+    "target": {
+      "keyword": [
+        "A界",
+        "B"
+      ],
+      "legacy": false,
+      "names": [
+        "text",
+        "width"
+      ],
+      "position": false,
+      "positional": [
+        "A界",
+        "B"
+      ],
+      "width": true
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "attrs": {
+    "changed_paths": [
+      "changelog.d/1457.breaking.md",
+      "src/attr/__init__.pyi",
+      "src/attr/_make.py",
+      "src/attr/_next_gen.py",
+      "src/attrs/__init__.pyi",
+      "tests/test_make.py"
+    ],
+    "diff": "920eb72ca0e0092a865e97d5df3e2e39e1698d16dce24f370675cef5eab5430a",
+    "edits": "e9f165735a988d4133e464c6122cf629f686a3274040b0626bc582860f685d62",
+    "files": [
+      "src/attr/_make.py",
+      "src/attr/_next_gen.py"
+    ],
+    "omitted": {
+      "src/attr/_make.py": [
+        [
+          159,
+          159,
+          159,
+          162
+        ],
+        [
+          1420,
+          1420,
+          1433,
+          1437
+        ]
+      ],
+      "src/attr/_next_gen.py": [
+        [
+          216,
+          218,
+          217,
+          223
+        ],
+        [
+          245,
+          245,
+          250,
+          259
+        ],
+        [
+          321,
+          321,
+          335,
+          340
+        ],
+        [
+          552,
+          553,
+          573,
+          574
+        ],
+        [
+          554,
+          555,
+          575,
+          577
+        ],
+        [
+          574,
+          574,
+          596,
+          599
+        ]
+      ]
+    },
+    "skipped": [
+      "tests/test_make.py::TestAutoDetect::test_match_args_pre_310"
+    ],
+    "tests": 268
+  },
+  "click": {
+    "changed_paths": [
+      "CHANGES.rst",
+      "src/click/__init__.py",
+      "src/click/core.py",
+      "src/click/exceptions.py",
+      "src/click/parser.py",
+      "tests/test_commands.py",
+      "tests/test_options.py"
+    ],
+    "diff": "e6da9d48c1611575e06d16aa7c9effbdbd2d6bf5839258c42959060d936cbc51",
+    "edits": "07564c952ec436579cb74281044e62f2b675ffc46133dd5d753fb473d8151b25",
+    "files": [
+      "src/click/__init__.py",
+      "src/click/core.py",
+      "src/click/exceptions.py",
+      "src/click/parser.py"
+    ],
+    "omitted": {},
+    "skipped": [],
+    "tests": 642
+  },
+  "jinja": {
+    "changed_paths": [
+      "CHANGES.rst",
+      "docs/templates.rst",
+      "src/jinja2/compiler.py",
+      "src/jinja2/nodes.py",
+      "src/jinja2/parser.py",
+      "tests/test_idtracking.py",
+      "tests/test_inheritance.py"
+    ],
+    "diff": "00cbda7f56755eb187a56ea2b27a335c893d722cff254729f5e34e282549807b",
+    "edits": "79625649480dd0ef7c7fea30f1ed1f16c7ca26e3710e5ca4249a1443fd595290",
+    "files": [
+      "src/jinja2/compiler.py",
+      "src/jinja2/nodes.py",
+      "src/jinja2/parser.py"
+    ],
+    "omitted": {
+      "src/jinja2/parser.py": [
+        [
+          926,
+          927,
+          938,
+          938
+        ]
+      ]
+    },
+    "skipped": [],
+    "tests": 27
+  },
+  "markdown": {
+    "changed_paths": [
+      "docs/changelog.md",
+      "markdown/extensions/attr_list.py",
+      "markdown/extensions/fenced_code.py",
+      "markdown/serializers.py",
+      "markdown/treeprocessors.py",
+      "tests/extensions/attr_list.html",
+      "tests/extensions/attr_list.txt",
+      "tests/test_syntax/extensions/test_attr_list.py"
+    ],
+    "diff": "7ef4ef9f8eb0b7bdc7616f7f5af934f74dfcfecc4ec19170f0ed9350fc715617",
+    "edits": "cfac53494dfae124a3a924816b116ca41be4ce63033e7493d910eb0f02aa51de",
+    "files": [
+      "markdown/extensions/attr_list.py",
+      "markdown/extensions/fenced_code.py",
+      "markdown/serializers.py",
+      "markdown/treeprocessors.py"
+    ],
+    "omitted": {},
+    "skipped": [],
+    "tests": 27
+  },
+  "marshmallow": {
+    "changed_paths": [
+      "AUTHORS.rst",
+      "CHANGELOG.rst",
+      "docs/quickstart.rst",
+      "docs/upgrading.rst",
+      "src/marshmallow/decorators.py",
+      "src/marshmallow/schema.py",
+      "tests/test_context.py",
+      "tests/test_decorators.py",
+      "tests/test_schema.py"
+    ],
+    "diff": "c4fb51c4627ca3bba6fef43696ffbcb161480e5cdc45a0ffe5d3ba9152ed8b9a",
+    "edits": "89c2c77ee98de42942fd434fa9c0e5ff81a3d2c657525d9b9b283f3c600fc915",
+    "files": [
+      "src/marshmallow/decorators.py",
+      "src/marshmallow/schema.py"
+    ],
+    "omitted": {},
+    "skipped": [],
+    "tests": 257
+  },
+  "rich": {
+    "changed_paths": [
+      ".gitignore",
+      "CHANGELOG.md",
+      "rich/_wrap.py",
+      "rich/cells.py",
+      "tests/test_cells.py",
+      "tests/test_text.py"
+    ],
+    "diff": "ff2c4301ad986d27aa77d501760cd119fd8c600c9b165de3b260e022d8545d0a",
+    "edits": "116af0dc22e63cddc4de04989f1328fd0ab33bc025487a8fa32b330ce86e4499",
+    "files": [
+      "rich/_wrap.py",
+      "rich/cells.py"
+    ],
+    "omitted": {
+      "rich/_wrap.py": [
+        [
+          55,
+          56,
+          85,
+          93
+        ]
+      ]
+    },
+    "skipped": [],
+    "tests": 114
+  }
+}

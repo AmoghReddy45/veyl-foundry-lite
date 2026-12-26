@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "no change to source",
+    "status": "invalid"
+  },
+  "prior": "f1f70f6e67650f26411fc1038931ee082b970f0a51459d2b977b703661edc33b",
+  "stream": {
+    "generated": 123,
+    "input": 2014,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "5e97dff06c3c9d2b0b8a19b81b013eea9609dc39f6f62bfc1210a9d5401f224d",
+    "seconds": 8.04,
+    "seed": 215106,
+    "text": "@@ B 1143 1149\n                            validated_value = self._call_and_store(\n                                getter_func=validator,\n                                data=value,\n                                data_key=data_key,\n                                error_store=error_store,\n                                index=(idx if self.opts.index_errors else None),\n                            )\n@@ B 1158 1163\n                        validated_value = self._call_and_store(\n                            getter_func=validator,\n                            data=value,\n                            data_key=data_key,\n                            error_store=error_store,\n                        )\n@@ END"
+  }
+}

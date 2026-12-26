@@ -33,6 +33,17 @@ jobs:
           python studies/workflows/audit_check.py --check
           python studies/workflows/tables.py --check
           python studies/workflows/viewer.py --check
+      - name: Check paired repository repairs without executing model code
+        run: |
+          python -m unittest discover -s studies/repositories -p test_repositories.py -v
+          python studies/repositories/analysis.py
+          python studies/repositories/rich_diagnostic.py
+          python studies/repositories/attrs_diagnostic.py
+          python studies/repositories/parent_tests.py
+          python studies/repositories/agent_audit.py
+          python studies/repositories/check.py
+          python studies/repositories/stateful.py
+          python studies/repositories/viewer.py --check
       - name: Regrade both outcomes and rebuild with existing output
         run: |
           foundry-lite run --task examples/pipeline-replay-public --expect-fail

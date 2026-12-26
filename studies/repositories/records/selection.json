@@ -1,0 +1,1618 @@
+{
+  "outputs": {
+    "02c910149b6b18b47398687bf6e85299275604beaa8025f93f1b5dedd7fe6fa7": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: 'export', 'import', 'report'?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "result": "No such option: --cod (Did you mean one of: '--code', '--cold', '--verbose'?)"
+      },
+      {
+        "result": [
+          "move",
+          "Try again. (Did you mean one of: 'moveit', 'show'?)"
+        ]
+      },
+      {
+        "result": "Error: No such option: --eight (Did you mean one of: '--height', '--weight'?)"
+      },
+      {
+        "result": [
+          null,
+          null
+        ]
+      }
+    ],
+    "0906c25e6223ebc8723fb69550da1bd02935059a1176ca5c9e0a538f09ba3a8d": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "result": [
+          "漢a",
+          "字bc",
+          "漢"
+        ]
+      }
+    ],
+    "158511066cb35d739064b856e24132d1ebae7b2995feb53eb5ceba9f3894086d": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: 'export', 'import', 'report'?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "at": "exceptions.py:243",
+        "error": "TypeError: object of type 'list_iterator' has no len()"
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'message'"
+      },
+      {
+        "result": "Error: No such option: --eight (Possible options: --height, --weight)"
+      },
+      {
+        "result": [
+          null,
+          null
+        ]
+      }
+    ],
+    "162c0ecf220cfe0ec3f2dc2eaec6fbd5c88d04045ff60559289b6a19efa34ca4": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: chop_cells() got an unexpected keyword argument 'width'"
+      }
+    ],
+    "1676b9bd3d034bc1a88aef0fb01ca00729e2dd34b1286e718edea135fabbfbe7": [
+      {
+        "result": "<p><a download href=\"x\">save</a></p>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+      },
+      {
+        "at": "serializers.py:60",
+        "error": "TypeError: cannot serialize None (type NoneType)"
+      },
+      {
+        "result": [
+          [
+            [
+              "mode",
+              null
+            ],
+            [
+              "checked",
+              null
+            ],
+            [
+              "item",
+              "a"
+            ],
+            [
+              "id",
+              "doc"
+            ],
+            [
+              ".",
+              "small"
+            ]
+          ],
+          ""
+        ]
+      }
+    ],
+    "29c18d549a8a4462464991959abd74d9adc52e848f6ee290a07f711e9a3668d7": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: chop_cells() got an unexpected keyword argument 'width'"
+      }
+    ],
+    "30614d2a06336132084a69ddc16cf8d85111b7276ce14b4cd3a44a36364aba37": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: chop_cells() got an unexpected keyword argument 'width'"
+      }
+    ],
+    "49fc934413fba63a5c22208933fe916d17c1a7a5ec2c9e46b386e131d9d5efd9": [
+      {
+        "result": "<p><a download href=\"x\">save</a></p>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+      },
+      {
+        "result": "<pre><code class=\"language-lang\" custom=\"custom\">body\n</code></pre>"
+      },
+      {
+        "result": [
+          [
+            [
+              "mode",
+              null
+            ],
+            [
+              "checked",
+              null
+            ],
+            [
+              "item",
+              "a"
+            ],
+            [
+              "id",
+              "doc"
+            ],
+            [
+              ".",
+              "small"
+            ]
+          ],
+          ""
+        ]
+      }
+    ],
+    "4ff3064eb07a1ed1b67c46ab0669c213bf5c227e487dcde2f875e9c6e18e6a1b": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: export, import, report?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "at": "exceptions.py:241",
+        "error": "TypeError: object of type 'list_iterator' has no len()"
+      },
+      {
+        "result": [
+          "move",
+          "Try again. (Did you mean one of: moveit, show?)"
+        ]
+      },
+      {
+        "result": "Error: No such option '--eight'. (Did you mean one of: --height, --weight?)"
+      },
+      {
+        "result": [
+          null,
+          null
+        ]
+      }
+    ],
+    "5539b00464961e0c0e4dd171ca72037b515d0022647d4720acf4b19fea94e00a": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: chop_cells() got an unexpected keyword argument 'width'"
+      }
+    ],
+    "63812d543857169da3e3cc4e0221349c1d982c4d88ddbca0f611a3e35c29610c": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: 'export', 'import', 'report'?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "result": "No such option: --cod (Did you mean one of: '--code', '--cold', '--verbose'?)"
+      },
+      {
+        "result": [
+          "move",
+          "Try again. (Did you mean one of: 'moveit', 'show'?)"
+        ]
+      },
+      {
+        "result": "Error: No such option: --eight (Did you mean one of: '--height', '--weight'?)"
+      },
+      {
+        "result": [
+          null,
+          null
+        ]
+      }
+    ],
+    "6aeac7e980ae9af52b53dfe9684dfc6211e65523149dc1e043018ff83baa483d": [
+      {
+        "result": "<p><a download href=\"x\">save</a></p>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+      },
+      {
+        "result": "<pre><code class=\"language-lang\" custom=\"custom\">body\n</code></pre>"
+      },
+      {
+        "result": [
+          [
+            [
+              "mode",
+              "mode"
+            ],
+            [
+              "checked",
+              "checked"
+            ],
+            [
+              "item",
+              "a"
+            ],
+            [
+              "id",
+              "doc"
+            ],
+            [
+              ".",
+              "small"
+            ]
+          ],
+          ""
+        ]
+      }
+    ],
+    "77cc0c3e9c0dcce494dbd4d318c389777b3707ac91eb3edf26d8cc93cc631c5e": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: chop_cells() got an unexpected keyword argument 'width'"
+      }
+    ],
+    "977b4a31217e76217e8cde95c1310fd1f4013da5325fe4180719dc752f02bbed": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: export, import, report?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "at": "exceptions.py:241",
+        "error": "TypeError: object of type 'list_iterator' has no len()"
+      },
+      {
+        "result": [
+          "move",
+          "Try again. (Did you mean one of: moveit, show?)"
+        ]
+      },
+      {
+        "result": "Error: No such option '--eight'. (Did you mean one of: --height, --weight?)"
+      },
+      {
+        "result": [
+          null,
+          null
+        ]
+      }
+    ],
+    "9cae40d3bb4f64426f50e565caf30a0968c05e76b3f23798258a2536ec9bae09": [
+      {
+        "result": "<p><a download href=\"x\">save</a></p>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+      },
+      {
+        "result": "<pre><code class=\"language-lang\" custom=\"custom\">body\n</code></pre>"
+      },
+      {
+        "result": [
+          [
+            [
+              "mode",
+              null
+            ],
+            [
+              "checked",
+              null
+            ],
+            [
+              "item",
+              "a"
+            ],
+            [
+              "id",
+              "doc"
+            ],
+            [
+              ".",
+              "small"
+            ]
+          ],
+          ""
+        ]
+      }
+    ],
+    "d375b210898ad51072d92d7a3d500f7812c123eab46f129fa179f782d69b17fb": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: chop_cells() got an unexpected keyword argument 'width'"
+      }
+    ],
+    "e424bdef89d09ce9210e06fdf2a3bf0c5796bee76f957ac40d5290662f78aaad": [
+      {
+        "result": [
+          2,
+          "Error: No such command 'eport'. (Did you mean one of: export, import, report?)"
+        ]
+      },
+      {
+        "result": [
+          2,
+          "Error: No such command 'zzzzz'."
+        ]
+      },
+      {
+        "at": "exceptions.py:242",
+        "error": "TypeError: object of type 'list_iterator' has no len()"
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'message'"
+      },
+      {
+        "at": "probe:5",
+        "error": "IndexError: list index out of range"
+      },
+      {
+        "at": "probe:3",
+        "error": "TypeError: 'NoneType' object is not subscriptable"
+      }
+    ],
+    "eb4b5c9c010af4a6e5edb5b20b8a3f107cea1fca9ac297489258d33db9fd064c": [
+      {
+        "result": "<p><a download href=\"x\">save</a></p>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<h1 checked hidden>Section</h1>"
+      },
+      {
+        "result": "<p><strong data-card title=\"two words\">note</strong></p>"
+      },
+      {
+        "at": "serializers.py:60",
+        "error": "TypeError: cannot serialize None (type NoneType)"
+      },
+      {
+        "result": [
+          [
+            [
+              "mode",
+              null
+            ],
+            [
+              "checked",
+              null
+            ],
+            [
+              "item",
+              "a"
+            ],
+            [
+              "id",
+              "doc"
+            ],
+            [
+              ".",
+              "small"
+            ]
+          ],
+          ""
+        ]
+      }
+    ],
+    "f4e95393a40a2e7b0b295fa426e02a64e8c718c21c76e30c3f810e89db202f38": [
+      {
+        "result": [
+          "12夏",
+          "日日",
+          "空茶"
+        ]
+      },
+      {
+        "result": [
+          "go ",
+          "abcdef",
+          "gh hi"
+        ]
+      },
+      {
+        "result": [
+          "abcde",
+          "長長",
+          "長 a"
+        ]
+      },
+      {
+        "result": [
+          "long",
+          "shor"
+        ]
+      },
+      {
+        "result": [
+          "abc  ",
+          "abcde",
+          "fgh  ",
+          "q"
+        ]
+      },
+      {
+        "at": "probe:2",
+        "error": "TypeError: chop_cells() got an unexpected keyword argument 'width'"
+      }
+    ]
+  },
+  "plans": {
+    "continued": {
+      "attrs": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            2
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "click": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            4
+          ],
+          "disputed": [
+            0,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            0
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          4,
+          0,
+          3,
+          5,
+          6,
+          3
+        ]
+      },
+      "jinja": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            1
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "markdown": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            4
+          ],
+          "disputed": [
+            4,
+            5
+          ],
+          "longest": [
+            4
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          6,
+          4
+        ]
+      },
+      "marshmallow": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            0
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rich": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            1
+          ],
+          "disagreement": [
+            5
+          ],
+          "disputed": [
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      }
+    },
+    "extended": {
+      "attrs": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            2
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "click": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            3,
+            4
+          ],
+          "disputed": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "longest": [
+            0
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          2,
+          0,
+          2,
+          3,
+          3,
+          0
+        ]
+      },
+      "jinja": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            1
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "markdown": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            4
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "marshmallow": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            0
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rich": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            1
+          ],
+          "disagreement": [
+            5
+          ],
+          "disputed": [
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      }
+    },
+    "short": {
+      "attrs": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            2
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "click": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            3,
+            4
+          ],
+          "disputed": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "longest": [
+            0
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          2,
+          0,
+          2,
+          3,
+          3,
+          0
+        ]
+      },
+      "jinja": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            1
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "markdown": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            4
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "marshmallow": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            0
+          ],
+          "disagreement": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "disputed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "longest": [
+            0
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rich": {
+        "choices": {
+          "all_six": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boundary": [
+            1
+          ],
+          "disagreement": [
+            5
+          ],
+          "disputed": [
+            5
+          ],
+          "longest": [
+            2
+          ],
+          "random": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "visible": []
+        },
+        "pairs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      }
+    }
+  },
+  "trials": "10e9a209884ebb62e36f049fc523458e517cf4e5124ee66484b6984581c268f5"
+}

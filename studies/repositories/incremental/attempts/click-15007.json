@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "overlapping edits in src/click/exceptions.py",
+    "status": "invalid"
+  },
+  "prior": "e28a68261c0faa32fa77b81c50e0a7fd34748b8ed1e0c0274481ca54ef5f858b",
+  "stream": {
+    "generated": 174,
+    "input": 3373,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "6143f445406b9538c3279cff216363abc9827e5bbd3e2e6233ccc27def3b6890",
+    "seconds": 11.383,
+    "seed": 215007,
+    "text": "@@ C 258 258\n        message = _(\"No such command {name!r}.\").format(name=command_name)\n@@ C 263 273\n    def format_message(self) -> str:\n        if not self.possibilities:\n            return self.message\n\n        possibility_str = \", \".join(sorted(self.possibilities))\n        suggest = ngettext(\n            \"Did you mean {possibility}?\",\n            \"(Did you mean one of: {possibilities}?)\",\n            len(self.possibilities),\n        ).format(possibility=possibility_str, possibilities=possibility_str)\n        return f\"{self.message} {suggest}\"\n@@ C 273 273\n        return f\"{self.message} {suggest}\"\n@@ END"
+  }
+}

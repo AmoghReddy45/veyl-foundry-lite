@@ -1,0 +1,93 @@
+{
+  "changes": {
+    "rich/_wrap.py": [
+      [
+        3,
+        4,
+        []
+      ],
+      [
+        24,
+        26,
+        [
+          "    for start, end, word in words(text):\n",
+          "        stripped = word.rstrip()\n",
+          "        word_length = _cell_len(stripped)\n"
+        ]
+      ],
+      [
+        27,
+        33,
+        [
+          "            if start:\n",
+          "                append(start)\n",
+          "            line_position = 0\n"
+        ]
+      ],
+      [
+        34,
+        43,
+        [
+          "        if fold and word_length > width:\n",
+          "            # Keep trailing whitespace on the final line of the word.\n",
+          "            chunks = chop_cells(stripped, width)\n",
+          "            for chunk in chunks[:-1]:\n",
+          "                start += len(chunk)\n"
+        ]
+      ],
+      [
+        44,
+        45,
+        [
+          "            line_position = _cell_len(text[start:end])\n"
+        ]
+      ],
+      [
+        55,
+        56,
+        [
+          "    print(chop_cells(\"abcdefghijklmnopqrstuvwxyz\", 10))\n"
+        ]
+      ]
+    ],
+    "rich/cells.py": [
+      [
+        121,
+        144,
+        [
+          "def chop_cells(text: str, width: int) -> List[str]:\n",
+          "    \"\"\"Split text into chunks of at most width cells, keeping wide characters intact.\"\"\"\n",
+          "    lines: List[str] = []\n",
+          "    start = 0\n",
+          "    line_width = 0\n",
+          "    for index, character in enumerate(text):\n",
+          "        size = get_character_cell_size(character)\n",
+          "        if line_width and size and line_width + size > width:\n",
+          "            lines.append(text[start:index])\n",
+          "            start = index\n",
+          "            line_width = 0\n",
+          "        line_width += size\n",
+          "    lines.append(text[start:])\n",
+          "    return lines\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/rich/_wrap.py\n+++ b/rich/_wrap.py\n@@ -1,7 +1,6 @@\n import re\n from typing import Iterable, List, Tuple\n \n-from ._loop import loop_last\n from .cells import cell_len, chop_cells\n \n re_word = re.compile(r\"\\s*\\S+\\s*\")\n@@ -22,27 +21,21 @@\n     append = divides.append\n     line_position = 0\n     _cell_len = cell_len\n-    for start, _end, word in words(text):\n-        word_length = _cell_len(word.rstrip())\n+    for start, end, word in words(text):\n+        stripped = word.rstrip()\n+        word_length = _cell_len(stripped)\n         if line_position + word_length > width:\n-            if word_length > width:\n-                if fold:\n-                    chopped_words = chop_cells(word, max_size=width, position=0)\n-                    for last, line in loop_last(chopped_words):\n-                        if start:\n-                            append(start)\n+            if start:\n+                append(start)\n+            line_position = 0\n \n-                        if last:\n-                            line_position = _cell_len(line)\n-                        else:\n-                            start += len(line)\n-                else:\n-                    if start:\n-                        append(start)\n-                    line_position = _cell_len(word)\n-            elif line_position and start:\n+        if fold and word_length > width:\n+            # Keep trailing whitespace on the final line of the word.\n+            chunks = chop_cells(stripped, width)\n+            for chunk in chunks[:-1]:\n+                start += len(chunk)\n                 append(start)\n-                line_position = _cell_len(word)\n+            line_position = _cell_len(text[start:end])\n         else:\n             line_position += _cell_len(word)\n     return divides\n@@ -53,4 +46,4 @@\n \n     console = Console(width=10)\n     console.print(\"12345 abcdefghijklmnopqrstuvwyxzABCDEFGHIJKLMNOPQRSTUVWXYZ 12345\")\n-    print(chop_cells(\"abcdefghijklmnopqrstuvwxyz\", 10, position=2))\n+    print(chop_cells(\"abcdefghijklmnopqrstuvwxyz\", 10))\n--- a/rich/cells.py\n+++ b/rich/cells.py\n@@ -119,29 +119,20 @@\n             start = pos\n \n \n-# TODO: This is inefficient\n-# TODO: This might not work with CWJ type characters\n-def chop_cells(text: str, max_size: int, position: int = 0) -> List[str]:\n-    \"\"\"Break text in to equal (cell) length strings, returning the characters in reverse\n-    order\"\"\"\n-    _get_character_cell_size = get_character_cell_size\n-    characters = [\n-        (character, _get_character_cell_size(character)) for character in text\n-    ]\n-    total_size = position\n-    lines: List[List[str]] = [[]]\n-    append = lines[-1].append\n-\n-    for character, size in reversed(characters):\n-        if total_size + size > max_size:\n-            lines.append([character])\n-            append = lines[-1].append\n-            total_size = size\n-        else:\n-            total_size += size\n-            append(character)\n-\n-    return [\"\".join(line) for line in lines]\n+def chop_cells(text: str, width: int) -> List[str]:\n+    \"\"\"Split text into chunks of at most width cells, keeping wide characters intact.\"\"\"\n+    lines: List[str] = []\n+    start = 0\n+    line_width = 0\n+    for index, character in enumerate(text):\n+        size = get_character_cell_size(character)\n+        if line_width and size and line_width + size > width:\n+            lines.append(text[start:index])\n+            start = index\n+            line_width = 0\n+        line_width += size\n+    lines.append(text[start:])\n+    return lines\n \n \n if __name__ == \"__main__\":  # pragma: no cover\n",
+  "disallowed_changes": 0,
+  "id": "rich-2",
+  "job": "rich",
+  "prompt": "89664a610b23325ea5ecb07b42fe593b1219c2d07ba6f6c8f6038b117a58bad6",
+  "seconds": 34.948,
+  "status": "complete",
+  "tools": {
+    "command_execution": 5
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 70238,
+    "input_tokens": 78507,
+    "output_tokens": 1241,
+    "reasoning_output_tokens": 54
+  }
+}

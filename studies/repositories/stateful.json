@@ -1,0 +1,23 @@
+{
+  "design": "Exploratory third turn for all extended second-turn patches that compile, then error or return the wrong visible output. Compare replacing the entire edit with editing the working tree at the same repair seed and 2048-token ceiling. The working-tree prompt shows updated excerpts and the latest visible outcome. The rewrite has the full visible conversation and original excerpts. Count public passes, reserved passes and actual input and output tokens on those same pairs. Keep this separate from the primary runs, including the fourth turn. No candidate audits accessed at design.",
+  "implementation": "1a1bd690216f68ffb2c37950ba950ebb403fed6922f2180240fd343100aa0942",
+  "observed_public_ids": [
+    "attrs-15500",
+    "attrs-15501",
+    "click-15000",
+    "click-15001",
+    "click-15002",
+    "jinja-15200",
+    "jinja-15201",
+    "jinja-15202",
+    "markdown-15300",
+    "markdown-15301",
+    "markdown-15302",
+    "marshmallow-15100",
+    "marshmallow-15101",
+    "marshmallow-15102",
+    "rich-15400",
+    "rich-15401",
+    "rich-15402"
+  ]
+}

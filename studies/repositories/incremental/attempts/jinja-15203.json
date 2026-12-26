@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "detail": "incomplete patch, missing @@ END",
+    "status": "invalid"
+  },
+  "prior": "7c3d560ad83370bdcec2f585331350bcfc42b29d079af5e664efd0d090cb3087",
+  "stream": {
+    "generated": 162,
+    "input": 2404,
+    "max_tokens": 2048,
+    "prefix": null,
+    "prompt": "32c2878685585acd896037ba045df4bd87bb69dbd384eff377a177ba86ceee6c",
+    "seconds": 9.896,
+    "seed": 215203,
+    "text": "@@ A 800 808\n        if node.required:\n            self.writeline(\n                f\"if {context}.blocks.get({node.name!r}) is None:\", node\n            )\n            self.indent()\n            self.writeline(\n                f\"raise TemplateRuntimeError(f\\\"Required block {node.name!r} not found\\\")\"\n            )\n            self.outdent()\n            self.writeline(\"return\")\n            self.outdent()\n\n@@ C 258 258\n        node.required = False\n        if self.stream.skip_if(\"name:required\"):\n            node.required = True\n        else:\n            self.stream.push(self.stream.current)\n            self.stream.current = self.stream.stream[0]"
+  }
+}
