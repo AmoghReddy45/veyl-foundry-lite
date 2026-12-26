@@ -1,0 +1,149 @@
+{
+  "changes": {
+    "sqlparse/__init__.py": [
+      [
+        19,
+        20,
+        [
+          "__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli',\n",
+          "           'edit_history']\n",
+          "\n",
+          "\n",
+          "def edit_history(target, *, limit=10):\n",
+          "    \"\"\"Start a fresh undo/redo history for a statement.\"\"\"\n",
+          "    return target.edit_history(limit=limit)\n"
+        ]
+      ]
+    ],
+    "sqlparse/sql.py": [
+      [
+        10,
+        10,
+        [
+          "from collections import deque\n",
+          "from contextlib import contextmanager\n",
+          "from weakref import WeakValueDictionary\n"
+        ]
+      ],
+      [
+        406,
+        406,
+        [
+          "    def edit_history(self, *, limit=10):\n",
+          "        \"\"\"Start a fresh history, superseding any previous one.\"\"\"\n",
+          "        return _EditHistory(self, limit)\n",
+          "\n"
+        ]
+      ],
+      [
+        441,
+        441,
+        [
+          "\n",
+          "\n",
+          "def _snapshot(target):\n",
+          "    # Keep the handles themselves, but freeze their fields and child order.\n",
+          "    # Token fields are immutable values, canonical token types or parent links.\n",
+          "    state = []\n",
+          "    pending = [target]\n",
+          "    while pending:\n",
+          "        token = pending.pop()\n",
+          "        fields = tuple(getattr(token, name) for name in Token.__slots__)\n",
+          "        children = None\n",
+          "        if isinstance(token, TokenList):\n",
+          "            children = tuple(token.tokens)\n",
+          "            pending.extend(children)\n",
+          "        state.append((token, fields, children))\n",
+          "    return state\n",
+          "\n",
+          "\n",
+          "def _restore(state):\n",
+          "    for token, fields, children in state:\n",
+          "        for name, value in zip(Token.__slots__, fields):\n",
+          "            setattr(token, name, value)\n",
+          "        if children is not None:\n",
+          "            token.tokens = list(children)\n",
+          "\n",
+          "\n",
+          "class _EditHistory:\n",
+          "    \"\"\"Bounded statement history with a savepoint for each nested edit.\"\"\"\n",
+          "\n",
+          "    # Track ownership without keeping histories alive or modifying statements.\n",
+          "    _owners = WeakValueDictionary()\n",
+          "\n",
+          "    def __init__(self, target, limit):\n",
+          "        if not isinstance(limit, int) or limit <= 0:\n",
+          "            raise ValueError('limit must be a positive integer')\n",
+          "        self._target = target\n",
+          "        self._undo = deque(maxlen=limit)\n",
+          "        self._redo = []\n",
+          "        self._depth = 0\n",
+          "        owner = self._owners.get(id(target))\n",
+          "        if owner is not None and owner._depth:\n",
+          "            raise RuntimeError('Cannot replace history during an edit')\n",
+          "        self._owners[id(target)] = self\n",
+          "\n",
+          "    def _check_owner(self):\n",
+          "        if self._owners.get(id(self._target)) is not self:\n",
+          "            raise RuntimeError('Statement has a newer history')\n",
+          "\n",
+          "    @contextmanager\n",
+          "    def edit(self):\n",
+          "        \"\"\"Yield the statement and roll back this scope on failure.\"\"\"\n",
+          "        self._check_owner()\n",
+          "        before = _snapshot(self._target)\n",
+          "        self._depth += 1\n",
+          "        try:\n",
+          "            yield self._target\n",
+          "            if self._depth == 1:\n",
+          "                self._undo.append((before, _snapshot(self._target)))\n",
+          "                self._redo.clear()\n",
+          "        except BaseException:\n",
+          "            _restore(before)\n",
+          "            raise\n",
+          "        finally:\n",
+          "            self._depth -= 1\n",
+          "\n",
+          "    def _move(self, source, destination, index):\n",
+          "        self._check_owner()\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError('Cannot undo or redo during an edit')\n",
+          "        if not source:\n",
+          "            return False\n",
+          "        entry = source.pop()\n",
+          "        _restore(entry[index])\n",
+          "        destination.append(entry)\n",
+          "        return True\n",
+          "\n",
+          "    def undo(self):\n",
+          "        \"\"\"Restore the state before the last edit, if available.\"\"\"\n",
+          "        return self._move(self._undo, self._redo, 0)\n",
+          "\n",
+          "    def redo(self):\n",
+          "        \"\"\"Restore the state after the last undone edit, if available.\"\"\"\n",
+          "        return self._move(self._redo, self._undo, 1)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/sqlparse/__init__.py\n+++ b/sqlparse/__init__.py\n@@ -17,7 +17,13 @@\n \n \n __version__ = '0.5.3'\n-__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli']\n+__all__ = ['engine', 'filters', 'formatter', 'sql', 'tokens', 'cli',\n+           'edit_history']\n+\n+\n+def edit_history(target, *, limit=10):\n+    \"\"\"Start a fresh undo/redo history for a statement.\"\"\"\n+    return target.edit_history(limit=limit)\n \n \n def parse(sql, encoding=None):\n--- a/sqlparse/sql.py\n+++ b/sqlparse/sql.py\n@@ -8,6 +8,9 @@\n \"\"\"This module contains classes representing syntactical elements of SQL.\"\"\"\n \n import re\n+from collections import deque\n+from contextlib import contextmanager\n+from weakref import WeakValueDictionary\n \n from sqlparse import tokens as T\n from sqlparse.utils import imt, remove_quotes\n@@ -404,6 +407,10 @@\n class Statement(TokenList):\n     \"\"\"Represents a SQL statement.\"\"\"\n \n+    def edit_history(self, *, limit=10):\n+        \"\"\"Start a fresh history, superseding any previous one.\"\"\"\n+        return _EditHistory(self, limit)\n+\n     def get_type(self):\n         \"\"\"Returns the type of a statement.\n \n@@ -439,6 +446,89 @@\n \n         # Hmm, probably invalid syntax, so return unknown.\n         return 'UNKNOWN'\n+\n+\n+def _snapshot(target):\n+    # Keep the handles themselves, but freeze their fields and child order.\n+    # Token fields are immutable values, canonical token types or parent links.\n+    state = []\n+    pending = [target]\n+    while pending:\n+        token = pending.pop()\n+        fields = tuple(getattr(token, name) for name in Token.__slots__)\n+        children = None\n+        if isinstance(token, TokenList):\n+            children = tuple(token.tokens)\n+            pending.extend(children)\n+        state.append((token, fields, children))\n+    return state\n+\n+\n+def _restore(state):\n+    for token, fields, children in state:\n+        for name, value in zip(Token.__slots__, fields):\n+            setattr(token, name, value)\n+        if children is not None:\n+            token.tokens = list(children)\n+\n+\n+class _EditHistory:\n+    \"\"\"Bounded statement history with a savepoint for each nested edit.\"\"\"\n+\n+    # Track ownership without keeping histories alive or modifying statements.\n+    _owners = WeakValueDictionary()\n+\n+    def __init__(self, target, limit):\n+        if not isinstance(limit, int) or limit <= 0:\n+            raise ValueError('limit must be a positive integer')\n+        self._target = target\n+        self._undo = deque(maxlen=limit)\n+        self._redo = []\n+        self._depth = 0\n+        owner = self._owners.get(id(target))\n+        if owner is not None and owner._depth:\n+            raise RuntimeError('Cannot replace history during an edit')\n+        self._owners[id(target)] = self\n+\n+    def _check_owner(self):\n+        if self._owners.get(id(self._target)) is not self:\n+            raise RuntimeError('Statement has a newer history')\n+\n+    @contextmanager\n+    def edit(self):\n+        \"\"\"Yield the statement and roll back this scope on failure.\"\"\"\n+        self._check_owner()\n+        before = _snapshot(self._target)\n+        self._depth += 1\n+        try:\n+            yield self._target\n+            if self._depth == 1:\n+                self._undo.append((before, _snapshot(self._target)))\n+                self._redo.clear()\n+        except BaseException:\n+            _restore(before)\n+            raise\n+        finally:\n+            self._depth -= 1\n+\n+    def _move(self, source, destination, index):\n+        self._check_owner()\n+        if self._depth:\n+            raise RuntimeError('Cannot undo or redo during an edit')\n+        if not source:\n+            return False\n+        entry = source.pop()\n+        _restore(entry[index])\n+        destination.append(entry)\n+        return True\n+\n+    def undo(self):\n+        \"\"\"Restore the state before the last edit, if available.\"\"\"\n+        return self._move(self._undo, self._redo, 0)\n+\n+    def redo(self):\n+        \"\"\"Restore the state after the last undone edit, if available.\"\"\"\n+        return self._move(self._redo, self._undo, 1)\n \n \n class Identifier(NameAliasMixin, TokenList):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T04:09:57+00:00",
+  "id": "sqlparse-2",
+  "job": "sqlparse",
+  "prompt": "74301dae44eff4f1b614e54b394cca95982699402c1321487a2768687278cb6e",
+  "seconds": 57.77,
+  "started": "2026-12-26T04:08:59+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 129954,
+    "input_tokens": 142955,
+    "output_tokens": 2088,
+    "reasoning_output_tokens": 199
+  }
+}

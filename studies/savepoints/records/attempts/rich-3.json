@@ -1,0 +1,183 @@
+{
+  "changes": {
+    "rich/__init__.py": [
+      [
+        7,
+        8,
+        [
+          "__all__ = [\"get_console\", \"reconfigure\", \"print\", \"inspect\", \"print_json\", \"edit_history\"]\n"
+        ]
+      ],
+      [
+        11,
+        11,
+        [
+          "    from .text import EditHistory, Text\n"
+        ]
+      ],
+      [
+        20,
+        20,
+        [
+          "\n",
+          "\n",
+          "def edit_history(target: \"Text\", *, limit: int = 10) -> \"EditHistory\":\n",
+          "    \"\"\"Create a fresh undo and redo history for a Text instance.\"\"\"\n",
+          "    return target.edit_history(limit=limit)\n"
+        ]
+      ]
+    ],
+    "rich/text.py": [
+      [
+        1,
+        1,
+        [
+          "from collections import deque\n",
+          "from contextlib import contextmanager\n"
+        ]
+      ],
+      [
+        8,
+        8,
+        [
+          "    Deque,\n"
+        ]
+      ],
+      [
+        10,
+        10,
+        [
+          "    Iterator,\n"
+        ]
+      ],
+      [
+        164,
+        164,
+        [
+          "\n",
+          "    def edit_history(self, *, limit: int = 10) -> \"EditHistory\":\n",
+          "        \"\"\"Create a fresh history retaining up to `limit` completed edits.\"\"\"\n",
+          "        return EditHistory(self, limit=limit)\n"
+        ]
+      ],
+      [
+        1331,
+        1331,
+        [
+          "class _TextSnapshot(NamedTuple):\n",
+          "    plain: str\n",
+          "    style: StyleType\n",
+          "    justify: Optional[\"JustifyMethod\"]\n",
+          "    overflow: Optional[\"OverflowMethod\"]\n",
+          "    no_wrap: Optional[bool]\n",
+          "    end: str\n",
+          "    tab_size: Optional[int]\n",
+          "    span_list: List[Span]\n",
+          "    spans: Tuple[Span, ...]\n",
+          "\n",
+          "    @classmethod\n",
+          "    def capture(cls, text: Text) -> \"_TextSnapshot\":\n",
+          "        return cls(\n",
+          "            text.plain,\n",
+          "            text.style,\n",
+          "            text.justify,\n",
+          "            text.overflow,\n",
+          "            text.no_wrap,\n",
+          "            text.end,\n",
+          "            text.tab_size,\n",
+          "            text.spans,\n",
+          "            tuple(text.spans),\n",
+          "        )\n",
+          "\n",
+          "    def restore(self, text: Text) -> None:\n",
+          "        # Avoid trimming the outgoing spans or copying the saved list via setters.\n",
+          "        text._text[:] = [self.plain]\n",
+          "        text._length = len(self.plain)\n",
+          "        text.style = self.style\n",
+          "        text.justify = self.justify\n",
+          "        text.overflow = self.overflow\n",
+          "        text.no_wrap = self.no_wrap\n",
+          "        text.end = self.end\n",
+          "        text.tab_size = self.tab_size\n",
+          "        self.span_list[:] = self.spans\n",
+          "        text._spans = self.span_list\n",
+          "\n",
+          "\n",
+          "_Edit = Tuple[_TextSnapshot, _TextSnapshot]\n",
+          "\n",
+          "\n",
+          "class EditHistory:\n",
+          "    \"\"\"Bounded undo and redo for a single Text. Use one history per target at a time.\"\"\"\n",
+          "\n",
+          "    def __init__(self, target: Text, *, limit: int = 10) -> None:\n",
+          "        if limit <= 0:\n",
+          "            raise ValueError(\"limit must be positive\")\n",
+          "        self._target = target\n",
+          "        self._undo: Deque[_Edit] = deque(maxlen=limit)\n",
+          "        self._redo: List[_Edit] = []\n",
+          "        self._depth = 0\n",
+          "\n",
+          "    @contextmanager\n",
+          "    def edit(self) -> Iterator[Text]:\n",
+          "        \"\"\"Roll back a failed scope and record only successful outer edits.\"\"\"\n",
+          "        before = _TextSnapshot.capture(self._target)\n",
+          "        self._depth += 1\n",
+          "        try:\n",
+          "            yield self._target\n",
+          "            if self._depth == 1:\n",
+          "                self._undo.append((before, _TextSnapshot.capture(self._target)))\n",
+          "                self._redo.clear()\n",
+          "        except BaseException:\n",
+          "            before.restore(self._target)\n",
+          "            raise\n",
+          "        finally:\n",
+          "            self._depth -= 1\n",
+          "\n",
+          "    def undo(self) -> bool:\n",
+          "        \"\"\"Restore the state before the last edit, if available.\"\"\"\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError(\"Can't undo during an edit\")\n",
+          "        if not self._undo:\n",
+          "            return False\n",
+          "        entry = self._undo.pop()\n",
+          "        entry[0].restore(self._target)\n",
+          "        self._redo.append(entry)\n",
+          "        return True\n",
+          "\n",
+          "    def redo(self) -> bool:\n",
+          "        \"\"\"Restore the state after the last undone edit, if available.\"\"\"\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError(\"Can't redo during an edit\")\n",
+          "        if not self._redo:\n",
+          "            return False\n",
+          "        entry = self._redo.pop()\n",
+          "        entry[1].restore(self._target)\n",
+          "        self._undo.append(entry)\n",
+          "        return True\n",
+          "\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/rich/__init__.py\n+++ b/rich/__init__.py\n@@ -5,10 +5,11 @@\n \n from ._extension import load_ipython_extension  # noqa: F401\n \n-__all__ = [\"get_console\", \"reconfigure\", \"print\", \"inspect\", \"print_json\"]\n+__all__ = [\"get_console\", \"reconfigure\", \"print\", \"inspect\", \"print_json\", \"edit_history\"]\n \n if TYPE_CHECKING:\n     from .console import Console\n+    from .text import EditHistory, Text\n \n # Global console used by alternative print\n _console: Optional[\"Console\"] = None\n@@ -18,6 +19,11 @@\n except FileNotFoundError:\n     # Can happen if the cwd has been deleted\n     _IMPORT_CWD = \"\"\n+\n+\n+def edit_history(target: \"Text\", *, limit: int = 10) -> \"EditHistory\":\n+    \"\"\"Create a fresh undo and redo history for a Text instance.\"\"\"\n+    return target.edit_history(limit=limit)\n \n \n def get_console() -> \"Console\":\n--- a/rich/text.py\n+++ b/rich/text.py\n@@ -1,4 +1,6 @@\n import re\n+from collections import deque\n+from contextlib import contextmanager\n from functools import partial, reduce\n from math import gcd\n from operator import itemgetter\n@@ -6,8 +8,10 @@\n     TYPE_CHECKING,\n     Any,\n     Callable,\n+    Deque,\n     Dict,\n     Iterable,\n+    Iterator,\n     List,\n     NamedTuple,\n     Optional,\n@@ -162,6 +166,10 @@\n         self.tab_size = tab_size\n         self._spans: List[Span] = spans or []\n         self._length: int = len(sanitized_text)\n+\n+    def edit_history(self, *, limit: int = 10) -> \"EditHistory\":\n+        \"\"\"Create a fresh history retaining up to `limit` completed edits.\"\"\"\n+        return EditHistory(self, limit=limit)\n \n     def __len__(self) -> int:\n         return self._length\n@@ -1329,6 +1337,98 @@\n         return new_text\n \n \n+class _TextSnapshot(NamedTuple):\n+    plain: str\n+    style: StyleType\n+    justify: Optional[\"JustifyMethod\"]\n+    overflow: Optional[\"OverflowMethod\"]\n+    no_wrap: Optional[bool]\n+    end: str\n+    tab_size: Optional[int]\n+    span_list: List[Span]\n+    spans: Tuple[Span, ...]\n+\n+    @classmethod\n+    def capture(cls, text: Text) -> \"_TextSnapshot\":\n+        return cls(\n+            text.plain,\n+            text.style,\n+            text.justify,\n+            text.overflow,\n+            text.no_wrap,\n+            text.end,\n+            text.tab_size,\n+            text.spans,\n+            tuple(text.spans),\n+        )\n+\n+    def restore(self, text: Text) -> None:\n+        # Avoid trimming the outgoing spans or copying the saved list via setters.\n+        text._text[:] = [self.plain]\n+        text._length = len(self.plain)\n+        text.style = self.style\n+        text.justify = self.justify\n+        text.overflow = self.overflow\n+        text.no_wrap = self.no_wrap\n+        text.end = self.end\n+        text.tab_size = self.tab_size\n+        self.span_list[:] = self.spans\n+        text._spans = self.span_list\n+\n+\n+_Edit = Tuple[_TextSnapshot, _TextSnapshot]\n+\n+\n+class EditHistory:\n+    \"\"\"Bounded undo and redo for a single Text. Use one history per target at a time.\"\"\"\n+\n+    def __init__(self, target: Text, *, limit: int = 10) -> None:\n+        if limit <= 0:\n+            raise ValueError(\"limit must be positive\")\n+        self._target = target\n+        self._undo: Deque[_Edit] = deque(maxlen=limit)\n+        self._redo: List[_Edit] = []\n+        self._depth = 0\n+\n+    @contextmanager\n+    def edit(self) -> Iterator[Text]:\n+        \"\"\"Roll back a failed scope and record only successful outer edits.\"\"\"\n+        before = _TextSnapshot.capture(self._target)\n+        self._depth += 1\n+        try:\n+            yield self._target\n+            if self._depth == 1:\n+                self._undo.append((before, _TextSnapshot.capture(self._target)))\n+                self._redo.clear()\n+        except BaseException:\n+            before.restore(self._target)\n+            raise\n+        finally:\n+            self._depth -= 1\n+\n+    def undo(self) -> bool:\n+        \"\"\"Restore the state before the last edit, if available.\"\"\"\n+        if self._depth:\n+            raise RuntimeError(\"Can't undo during an edit\")\n+        if not self._undo:\n+            return False\n+        entry = self._undo.pop()\n+        entry[0].restore(self._target)\n+        self._redo.append(entry)\n+        return True\n+\n+    def redo(self) -> bool:\n+        \"\"\"Restore the state after the last undone edit, if available.\"\"\"\n+        if self._depth:\n+            raise RuntimeError(\"Can't redo during an edit\")\n+        if not self._redo:\n+            return False\n+        entry = self._redo.pop()\n+        entry[1].restore(self._target)\n+        self._undo.append(entry)\n+        return True\n+\n+\n if __name__ == \"__main__\":  # pragma: no cover\n     from rich.console import Console\n \n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T04:14:53+00:00",
+  "id": "rich-3",
+  "job": "rich",
+  "prompt": "cad92ff929f8b2e0fe0f98205f49a6354c83e8a7ef54ad98bca50073a6611e8b",
+  "seconds": 54.502,
+  "started": "2026-12-26T04:13:58+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 104385,
+    "input_tokens": 116093,
+    "output_tokens": 2144,
+    "reasoning_output_tokens": 53
+  }
+}

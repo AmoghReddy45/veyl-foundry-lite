@@ -1,0 +1,2099 @@
+{
+  "automated_label": "all reserved continuations matched",
+  "commands": 173,
+  "comparisons": {
+    "combined": {
+      "by_repository": {
+        "click": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "markdown_it": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "networkx": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "pygments": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "requests": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "rich": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "sqlparse": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "tinydb": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "tomlkit": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "werkzeug": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        }
+      },
+      "deltas": {
+        "click": 0.0,
+        "markdown_it": 0.0,
+        "networkx": 0.0,
+        "pygments": 0.0,
+        "requests": 0.0,
+        "rich": 0.0,
+        "sqlparse": 0.0,
+        "tinydb": 0.0,
+        "tomlkit": 0.0,
+        "werkzeug": 0.0
+      },
+      "methods": {
+        "all_both": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 360,
+          "wrong": 0.0
+        },
+        "all_fresh": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "all_retained": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "disagreement_fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "disagreement_retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "random_fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "random_retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "regression": {
+          "answers": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 0,
+          "wrong": 0.0
+        },
+        "retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 0,
+          "wrong": 0.0
+        }
+      },
+      "n": 30,
+      "passes": 30,
+      "switch": false,
+      "test": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 10,
+        "p": 1,
+        "tie": 10,
+        "win": 0
+      }
+    },
+    "primary": {
+      "by_repository": {
+        "click": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "markdown_it": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "networkx": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "pygments": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "requests": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "rich": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "sqlparse": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "tinydb": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "tomlkit": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "werkzeug": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        }
+      },
+      "deltas": {
+        "click": 0.0,
+        "markdown_it": 0.0,
+        "networkx": 0.0,
+        "pygments": 0.0,
+        "requests": 0.0,
+        "rich": 0.0,
+        "sqlparse": 0.0,
+        "tinydb": 0.0,
+        "tomlkit": 0.0,
+        "werkzeug": 0.0
+      },
+      "methods": {
+        "all_both": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 360,
+          "wrong": 0.0
+        },
+        "all_fresh": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "all_retained": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "disagreement_fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "disagreement_retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "random_fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "random_retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "regression": {
+          "answers": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 0,
+          "wrong": 0.0
+        },
+        "retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 0,
+          "wrong": 0.0
+        }
+      },
+      "n": 30,
+      "passes": 30,
+      "switch": false,
+      "test": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 10,
+        "p": 1,
+        "tie": 10,
+        "win": 0
+      }
+    },
+    "unique": {
+      "by_repository": {
+        "click": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "markdown_it": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "networkx": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "pygments": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "requests": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "rich": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "sqlparse": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "tinydb": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "tomlkit": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        },
+        "werkzeug": {
+          "methods": {
+            "all_both": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "all_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "disagreement_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_fresh": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "random_retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "regression": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "retained": {
+              "kept": 3.0,
+              "wrong": 0.0
+            },
+            "visible": {
+              "kept": 3.0,
+              "wrong": 0.0
+            }
+          },
+          "n": 3,
+          "passes": 3
+        }
+      },
+      "deltas": {
+        "click": 0.0,
+        "markdown_it": 0.0,
+        "networkx": 0.0,
+        "pygments": 0.0,
+        "requests": 0.0,
+        "rich": 0.0,
+        "sqlparse": 0.0,
+        "tinydb": 0.0,
+        "tomlkit": 0.0,
+        "werkzeug": 0.0
+      },
+      "methods": {
+        "all_both": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 360,
+          "wrong": 0.0
+        },
+        "all_fresh": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "all_retained": {
+          "answers": 60,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "disagreement_fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "disagreement_retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 180,
+          "wrong": 0.0
+        },
+        "fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "random_fresh": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "random_retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "regression": {
+          "answers": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 0,
+          "wrong": 0.0
+        },
+        "retained": {
+          "answers": 10,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 30,
+          "wrong": 0.0
+        },
+        "visible": {
+          "answers": 0,
+          "false_approval": null,
+          "false_rejection": 0.0,
+          "kept": 30.0,
+          "macro_kept": 1.0,
+          "macro_wrong": 0.0,
+          "runs": 0,
+          "wrong": 0.0
+        }
+      },
+      "n": 30,
+      "passes": 30,
+      "switch": false,
+      "test": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "loo": [
+          0.0,
+          0.0
+        ],
+        "loss": 0,
+        "n": 10,
+        "p": 1,
+        "tie": 10,
+        "win": 0
+      }
+    }
+  },
+  "distinct": 30,
+  "failed_families": {
+    "boundaries": 0,
+    "branch": 0,
+    "evict": 0,
+    "nested": 0,
+    "recover": 0,
+    "reuse": 0,
+    "savepoints": 0
+  },
+  "gates": {
+    "pass": 30
+  },
+  "graded": {
+    "click-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "click-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "click-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "markdown_it-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "markdown_it-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "markdown_it-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "networkx-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "networkx-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "networkx-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "pygments-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "pygments-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "pygments-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "requests-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "requests-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "requests-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "rich-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "rich-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "rich-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "sqlparse-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "sqlparse-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "sqlparse-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "tinydb-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "tinydb-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "tinydb-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "tomlkit-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "tomlkit-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "tomlkit-3": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "werkzeug-1": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "werkzeug-2": {
+      "failed_families": {},
+      "first_miss": null
+    },
+    "werkzeug-3": {
+      "failed_families": {},
+      "first_miss": null
+    }
+  },
+  "human": "pending",
+  "multifile": 30,
+  "observations": 7560,
+  "regression_executions": 6165,
+  "secondary_identity_mismatches": [],
+  "seconds": 1907.792,
+  "sessions": {
+    "complete": 30
+  },
+  "unreported": [],
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 3619406,
+    "input_tokens": 3968908,
+    "output_tokens": 72519,
+    "reasoning_output_tokens": 3989
+  }
+}

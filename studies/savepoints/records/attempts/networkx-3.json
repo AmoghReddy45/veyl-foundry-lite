@@ -1,0 +1,167 @@
+{
+  "changes": {
+    "networkx/classes/__init__.py": [
+      [
+        3,
+        4,
+        [
+          "from .multidigraph import MultiDiGraph, edit_history\n"
+        ]
+      ]
+    ],
+    "networkx/classes/multidigraph.py": [
+      [
+        2,
+        2,
+        [
+          "from collections import deque\n",
+          "from contextlib import contextmanager\n"
+        ]
+      ],
+      [
+        4,
+        4,
+        [
+          "from weakref import WeakValueDictionary\n"
+        ]
+      ],
+      [
+        19,
+        20,
+        [
+          "__all__ = [\"MultiDiGraph\", \"edit_history\"]\n",
+          "\n",
+          "\n",
+          "class _Snapshot:\n",
+          "    \"\"\"Save container contents separately from the handles that own them.\"\"\"\n",
+          "\n",
+          "    def __init__(self, target):\n",
+          "        self.roots = {\n",
+          "            name: getattr(target, name) for name in (\"graph\", \"_node\", \"_succ\", \"_pred\")\n",
+          "        }\n",
+          "        # A shallow copy keeps the original child handles and insertion order.\n",
+          "        # Save each mutable child in turn, including shared adjacency dictionaries.\n",
+          "        self.contents = []\n",
+          "        pending = list(self.roots.values())\n",
+          "        seen = set()\n",
+          "        while pending:\n",
+          "            obj = pending.pop()\n",
+          "            if not isinstance(obj, (dict, list)) or id(obj) in seen:\n",
+          "                continue\n",
+          "            seen.add(id(obj))\n",
+          "            self.contents.append((obj, obj.copy()))\n",
+          "            pending.extend(obj.values() if isinstance(obj, dict) else obj)\n",
+          "\n",
+          "    def restore(self, target):\n",
+          "        for obj, saved in self.contents:\n",
+          "            if isinstance(obj, dict):\n",
+          "                obj.clear()\n",
+          "                obj.update(saved)\n",
+          "            else:\n",
+          "                obj[:] = saved\n",
+          "        for name, root in self.roots.items():\n",
+          "            if getattr(target, name) is not root:\n",
+          "                setattr(target, name, root)\n",
+          "        nx._clear_cache(target)\n",
+          "\n",
+          "\n",
+          "class _EditHistory:\n",
+          "    def __init__(self, target, limit):\n",
+          "        self._target = target\n",
+          "        self._undo = deque(maxlen=limit)\n",
+          "        self._redo = []\n",
+          "        self._depth = 0\n",
+          "\n",
+          "    @contextmanager\n",
+          "    def edit(self):\n",
+          "        \"\"\"Yield the graph and roll back this scope if it raises.\"\"\"\n",
+          "        before = _Snapshot(self._target)\n",
+          "        self._depth += 1\n",
+          "        try:\n",
+          "            yield self._target\n",
+          "            if self._depth == 1:\n",
+          "                after = _Snapshot(self._target)\n",
+          "                self._undo.append((before, after))\n",
+          "                self._redo.clear()\n",
+          "                nx._clear_cache(self._target)\n",
+          "        except BaseException:\n",
+          "            before.restore(self._target)\n",
+          "            raise\n",
+          "        finally:\n",
+          "            self._depth -= 1\n",
+          "\n",
+          "    def _move(self, source, destination, index):\n",
+          "        if self._depth:\n",
+          "            raise RuntimeError(\"Cannot undo or redo during an edit\")\n",
+          "        if not source:\n",
+          "            return False\n",
+          "        pair = source[-1]\n",
+          "        pair[index].restore(self._target)\n",
+          "        destination.append(source.pop())\n",
+          "        return True\n",
+          "\n",
+          "    def undo(self):\n",
+          "        \"\"\"Restore the previous state, returning False if none is available.\"\"\"\n",
+          "        return self._move(self._undo, self._redo, 0)\n",
+          "\n",
+          "    def redo(self):\n",
+          "        \"\"\"Reapply an undone edit, returning False if none is available.\"\"\"\n",
+          "        return self._move(self._redo, self._undo, 1)\n",
+          "\n",
+          "\n",
+          "# Histories own their targets, but the registry must not keep either alive.\n",
+          "_histories = WeakValueDictionary()\n",
+          "\n",
+          "\n",
+          "def edit_history(target, *, limit=10):\n",
+          "    \"\"\"Return a bounded undo/redo history for a MultiDiGraph.\n",
+          "\n",
+          "    Use `with history.edit() as G` to group changes into one undoable edit.\n",
+          "    Nested edits roll back independently on error. Only the most recent\n",
+          "    `limit` successful outer edits are retained. Attribute values may be\n",
+          "    JSON-like scalars, lists and dictionaries.\n",
+          "\n",
+          "    A graph can have only one live history at a time.\n",
+          "    \"\"\"\n",
+          "    if not isinstance(limit, int) or limit <= 0:\n",
+          "        raise ValueError(\"limit must be a positive integer\")\n",
+          "    if id(target) in _histories:\n",
+          "        raise RuntimeError(\"This graph already has an edit history\")\n",
+          "    history = _EditHistory(target, limit)\n",
+          "    _histories[id(target)] = history\n",
+          "    return history\n"
+        ]
+      ],
+      [
+        363,
+        363,
+        [
+          "\n",
+          "    def edit_history(self, *, limit=10):\n",
+          "        \"\"\"Return a bounded undo/redo history. See :func:`networkx.edit_history`.\"\"\"\n",
+          "        return edit_history(self, limit=limit)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/networkx/classes/__init__.py\n+++ b/networkx/classes/__init__.py\n@@ -1,7 +1,7 @@\n from .graph import Graph\n from .digraph import DiGraph\n from .multigraph import MultiGraph\n-from .multidigraph import MultiDiGraph\n+from .multidigraph import MultiDiGraph, edit_history\n \n from .function import *\n from .graphviews import subgraph_view, reverse_view\n--- a/networkx/classes/multidigraph.py\n+++ b/networkx/classes/multidigraph.py\n@@ -1,7 +1,10 @@\n \"\"\"Base class for MultiDiGraph.\"\"\"\n \n+from collections import deque\n+from contextlib import contextmanager\n from copy import deepcopy\n from functools import cached_property\n+from weakref import WeakValueDictionary\n \n import networkx as nx\n from networkx import convert\n@@ -17,7 +20,107 @@\n )\n from networkx.exception import NetworkXError\n \n-__all__ = [\"MultiDiGraph\"]\n+__all__ = [\"MultiDiGraph\", \"edit_history\"]\n+\n+\n+class _Snapshot:\n+    \"\"\"Save container contents separately from the handles that own them.\"\"\"\n+\n+    def __init__(self, target):\n+        self.roots = {\n+            name: getattr(target, name) for name in (\"graph\", \"_node\", \"_succ\", \"_pred\")\n+        }\n+        # A shallow copy keeps the original child handles and insertion order.\n+        # Save each mutable child in turn, including shared adjacency dictionaries.\n+        self.contents = []\n+        pending = list(self.roots.values())\n+        seen = set()\n+        while pending:\n+            obj = pending.pop()\n+            if not isinstance(obj, (dict, list)) or id(obj) in seen:\n+                continue\n+            seen.add(id(obj))\n+            self.contents.append((obj, obj.copy()))\n+            pending.extend(obj.values() if isinstance(obj, dict) else obj)\n+\n+    def restore(self, target):\n+        for obj, saved in self.contents:\n+            if isinstance(obj, dict):\n+                obj.clear()\n+                obj.update(saved)\n+            else:\n+                obj[:] = saved\n+        for name, root in self.roots.items():\n+            if getattr(target, name) is not root:\n+                setattr(target, name, root)\n+        nx._clear_cache(target)\n+\n+\n+class _EditHistory:\n+    def __init__(self, target, limit):\n+        self._target = target\n+        self._undo = deque(maxlen=limit)\n+        self._redo = []\n+        self._depth = 0\n+\n+    @contextmanager\n+    def edit(self):\n+        \"\"\"Yield the graph and roll back this scope if it raises.\"\"\"\n+        before = _Snapshot(self._target)\n+        self._depth += 1\n+        try:\n+            yield self._target\n+            if self._depth == 1:\n+                after = _Snapshot(self._target)\n+                self._undo.append((before, after))\n+                self._redo.clear()\n+                nx._clear_cache(self._target)\n+        except BaseException:\n+            before.restore(self._target)\n+            raise\n+        finally:\n+            self._depth -= 1\n+\n+    def _move(self, source, destination, index):\n+        if self._depth:\n+            raise RuntimeError(\"Cannot undo or redo during an edit\")\n+        if not source:\n+            return False\n+        pair = source[-1]\n+        pair[index].restore(self._target)\n+        destination.append(source.pop())\n+        return True\n+\n+    def undo(self):\n+        \"\"\"Restore the previous state, returning False if none is available.\"\"\"\n+        return self._move(self._undo, self._redo, 0)\n+\n+    def redo(self):\n+        \"\"\"Reapply an undone edit, returning False if none is available.\"\"\"\n+        return self._move(self._redo, self._undo, 1)\n+\n+\n+# Histories own their targets, but the registry must not keep either alive.\n+_histories = WeakValueDictionary()\n+\n+\n+def edit_history(target, *, limit=10):\n+    \"\"\"Return a bounded undo/redo history for a MultiDiGraph.\n+\n+    Use `with history.edit() as G` to group changes into one undoable edit.\n+    Nested edits roll back independently on error. Only the most recent\n+    `limit` successful outer edits are retained. Attribute values may be\n+    JSON-like scalars, lists and dictionaries.\n+\n+    A graph can have only one live history at a time.\n+    \"\"\"\n+    if not isinstance(limit, int) or limit <= 0:\n+        raise ValueError(\"limit must be a positive integer\")\n+    if id(target) in _histories:\n+        raise RuntimeError(\"This graph already has an edit history\")\n+    history = _EditHistory(target, limit)\n+    _histories[id(target)] = history\n+    return history\n \n \n class MultiDiGraph(MultiGraph, DiGraph):\n@@ -361,6 +464,10 @@\n                 DiGraph.__init__(self, incoming_graph_data, **attr)\n         else:\n             DiGraph.__init__(self, incoming_graph_data, **attr)\n+\n+    def edit_history(self, *, limit=10):\n+        \"\"\"Return a bounded undo/redo history. See :func:`networkx.edit_history`.\"\"\"\n+        return edit_history(self, limit=limit)\n \n     @cached_property\n     def adj(self):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T04:16:41+00:00",
+  "id": "networkx-3",
+  "job": "networkx",
+  "prompt": "ba20d293f6d28f8d607fb026eb3df9af211d456eb3b1f31e2a23c423ee0bd08f",
+  "seconds": 65.234,
+  "started": "2026-12-26T04:15:36+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 109236,
+    "input_tokens": 119331,
+    "output_tokens": 2402,
+    "reasoning_output_tokens": 168
+  }
+}
