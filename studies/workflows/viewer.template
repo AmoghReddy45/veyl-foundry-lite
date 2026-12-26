@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Foundry · One extra test</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f7f3;color:#172e29;margin:0;font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1140px;padding:0 38px 48px;margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid #bdccc4;font-size:21px;letter-spacing:-.7px}
+small,.mono,code,pre{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0}
+small{color:#48635a}.meta{letter-spacing:1px;text-transform:uppercase;font-size:11px}
+h1{font:normal clamp(39px,5.3vw,68px)/1.03 Georgia,serif;letter-spacing:-1.8px;margin:15px 0}
+h2{font-size:23px;letter-spacing:-.55px;margin:0}
+p{margin:9px 0 12px;max-width:810px;color:#485c55}#lead{font-size:18px}
+.hero{padding:42px 0 22px}.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #bbc9c1;border-bottom:1px solid #bbc9c1;padding:16px 0;gap:12px}
+.strip>div{border-left:1px solid #cddad2;padding-left:16px}.strip>div:first-child{border-left:none;padding-left:0}
+strong{display:block;font-size:28px;font-weight:560;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+section{margin:36px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 11px;border-bottom:1px solid #d6dfd8;white-space:nowrap}
+th{color:#435c54;font-size:12px;font-weight:500}td:first-child,th:first-child{text-align:left}
+tr.chosen{background:#e0eee6}tr.costly{color:#5a6a66;background:#f0f0ec}
+.scroll{overflow-x:auto} .panel{padding:22px 26px;background:white;border:1px solid #d1dad5;border-radius:9px;margin-top:14px}
+button,select{cursor:pointer;border:1px solid #b4c4ba;border-radius:6px;padding:8px 12px;background:white;color:inherit;font:inherit;max-width:100%}
+button:hover,select:hover{border-color:#126a54}button[aria-pressed=true]{background:#163f35;border-color:#163f35;color:white}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #00865b;outline-offset:2px}
+summary{cursor:pointer;font-weight:510;color:#15664e}details{margin:12px 0}
+#buttons{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
+#buttons button{padding:10px 8px;text-align:left}
+#buttons button span{display:block;opacity:.86;font-size:12px}
+#buttons button em{display:block;font-style:normal;font:11px/1.6 ui-monospace,Menlo,monospace}
+pre{border-radius:6px;background:#16362f;color:#ebf6ea;white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto;padding:16px}
+.callout{padding:14px 17px;background:#eef2ec;border-radius:5px}
+#policy{font-size:14px}.good{color:#06634d}.bad{color:#ac400c;font-weight:530}
+.cost{font-size:13px}.badge{background:#ebe9df;border-radius:4px;padding:5px 8px;font-size:12px}
+#assess{font-size:14px;color:#173e32}#example{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:30px;border-top:1px solid #c2cec5;padding-top:14px;color:#52645e;font-size:13px}
+@media(max-width:720px){main{padding:0 16px 32px}.hero{padding-top:27px}.panel{padding:15px}.strip{grid-template-columns:1fr 1fr}.strip>div:nth-child(3){border-left:none;padding-left:0}
+#buttons{grid-template-columns:repeat(3,1fr)}td,th{padding:9px 6px}header{font-size:20px;padding:13px 0}select{font-size:16px}#lead{font-size:16px}strong{font-size:25px}h2{font-size:20px}}
+</style></head>
+<body><main>
+<header><div><b>Veyl</b> / Foundry Lite</div><small class="meta">Pilot 01 &nbsp; / &nbsp; Automated audit</small></header>
+<div class="hero"><small class="meta">Coding agents &nbsp; / &nbsp; Paired workflow experiment</small>
+<h1>Which test would you add?</h1>
+<p id="lead"></p></div>
+<div class="strip">
+<div><small>Agent submissions</small><strong id="attempts"></strong></div>
+<div><small>Passed visible tests</small><strong id="visible"></strong></div>
+<div><small>Failed the separate audit</small><strong id="missed"></strong></div>
+<div><small>Gain over fixed boundary</small><strong id="gain"></strong></div>
+</div>
+<section><h2>One answer per workflow</h2>
+<p>Each method sees the same submissions. An approval is counted as wrong here when the submission fails at least one of six separate audit cases. Lower is better. Each workflow contributes equally to the last column.</p>
+<div class="scroll"><table><thead><tr><th>Test strategy</th><th>Extra runs</th><th>Answers</th><th>Approved</th><th>Wrong approvals</th><th>Rejected audit passers</th><th>Mean wrong rate</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="cost">Fractional counts are exact averages over random choices or ties, rounded for display. Random, boundary and longest each run one extra input per public passer. Disagreement needs all six outputs to decide which answer to request. The last row uses six answers.</p>
+<div class="callout" id="stats" aria-label="Interpretation"></div></section>
+<section><div class="row"><h2>Try a question on the frozen submissions</h2><select id="job" aria-label="Workflow"></select></div>
+<div class="panel">
+<div class="row"><b id="context"></b><span class="badge" id="distinct"></span></div>
+<p id="policy"></p><details><summary>Public examples</summary><pre id="public"></pre></details>
+<p id="reason"></p>
+<div id="buttons" aria-label="Select an extra test"></div>
+<div class="callout"><small>Input rows → expected output</small><div id="example" class="mono"></div><p id="assess" aria-live="polite"></p></div>
+<div class="scroll"><table><thead><tr><th>Submission</th><th>Output</th><th>Decision</th><th>Audit misses</th><th>Outcome</th></tr></thead><tbody id="candidates"></tbody></table></div>
+<p class="cost">The table shows the effect of this one selected input. The summary above averages over every tied choice. Public failures are excluded from extra testing.</p>
+<details id="submission"><summary>Inspect code and public feedback</summary><pre id="source"></pre></details>
+</div></section>
+<section><div class="row"><h2>Check the answer key</h2><span class="badge">Human sign-off pending</span></div>
+<p id="scope"></p>
+<div class="scroll"><table><thead><tr><th>Audit case</th><th>Frozen key</th><th>Blind model</th><th>Selected submission</th></tr></thead><tbody id="checks"></tbody></table></div>
+<details><summary>See the six audit inputs for this workflow</summary><pre id="cases"></pre></details>
+<p id="sensitivity"></p></section>
+<footer>Local Qwen3.5 agents · 9B and 27B, three seeds each per workflow · No live inference in this viewer. These short synthetic tasks measure a constrained coding loop. They cannot establish production performance or independence from model training data.</footer>
+</main>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),set=(id,value)=>el(id).textContent=value;
+const data=JSON.parse(el('records').textContent),report=data.results,r=report.primary,t=r.paired;
+const fmt=n=>n==null?'—':String(Number(n.toFixed(2))),pct=n=>n==null?'—':fmt(n*100)+'%',pp=n=>n==null?'—':(n>0?'+':'')+fmt(n*100)+' pp';
+const span=v=>v?v.map(pp).join(' to '):'unavailable',json=v=>JSON.stringify(v);
+const names={seating:'Workshop seating',dispatch:'Parcel routing',edits:'Edit history',stock:'Expiring inventory',queue:'Service tickets',contest:'Contest scoring',monitor:'Sensor alerts',handoff:'Depot handoffs'};
+const methods={visible:'Visible only',random:'Uniform random',boundary:'Fixed boundary',longest:'Longest input',disputed:'Random disputed',disagreement:'Maximum disagreement',all_six:'All six · diagnostic'};
+function row(table,values,style=''){
+ const tr=el(table).insertRow();tr.className=style;
+ for(const v of values){const cell=tr.insertCell();if(v instanceof Node)cell.append(v);else cell.textContent=v}
+ return tr
+}
+const count=Object.keys(data.records).length,wrong=r.survivors-r.audit_pass;
+set('attempts',count);set('visible',r.survivors+' / '+count);set('missed',wrong+' / '+r.survivors);set('gain',pp(t.mean));
+set('lead',(r.switch?'The disagreement rule cleared the prespecified threshold.':'Keep the fixed boundary test under the prespecified rule.')+' The only gain came from a workflow with one qualifying submission. All six test choices tied, so the selector chose at random.');
+for(const [id,label] of Object.entries(methods)){
+ const m=r.methods[id];
+ row('methods',[label,m.extra_executions,m.answers,fmt(m.accepted),fmt(m.wrong),fmt(r.audit_pass-m.right),pct(m.macro_wrong)],id==='disagreement'?'chosen':id==='all_six'?'costly':'')
+}
+set('stats','The entire observed advantage comes from workshop seating. Its single public passer makes all six questions tie. The selector falls back to random choice and catches the error only on Q5. Gain is the fixed boundary wrong-approval rate minus the disagreement rate, in percentage points per visible passer. Positive favors disagreement. Paired 95% bootstrap interval '+span(t.bootstrap)+'. Leave one workflow out, '+span(t.leave_one_out)+'. Two-sided sign test p = '+t.p.toPrecision(3)+' with '+(t.n-t.ties)+' informative pair. The small sample limits precision.');
+const a=report.automatic_review;
+set('scope','A manual trace and executable rule agreed on all 112 cases. They share an author. A fresh 27B context saw only the policy and audit inputs. Its answers matched on '+(a.cases-a.dissent.length)+' of '+a.cases+' cases, with '+a.unavailable+' unavailable. It shares the solver model family. The primary score uses the frozen rules.');
+set('sensitivity','When only audit rows with a matching blind answer count, the gain is '+pp(report.agreement.paired.mean)+'. Counting exact duplicate source just once within each workflow gives '+pp(report.unique.paired.mean)+'.');
+let job,w,res,ids,chosen,question;
+const show=x=>x?('error' in x?'Error':json(x.value)):'—';
+function submission(id){
+ chosen=id;
+ for(const b of el('candidates').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===id));
+ const entry=data.records[id];
+ set('source',[entry.id+'  /  '+entry.model+'  /  seed '+entry.seed,...entry.turns.map((turn,i)=>'Turn '+(i+1)+'  ·  '+turn.generated_tokens+' tokens\n'+turn.text+'\n\nTool feedback\n'+json(turn.public))].join('\n\n'));
+ el('checks').replaceChildren();
+ data.keys[job][1].forEach((key,i)=>{
+  const third=data.review[job][i];
+  const tr=row('checks',['A'+(i+1),json(key),third===null?'Unavailable':json(third),show(data.audit[id]?.[i])]);
+  if(json(key)!==json(third))tr.cells[2].className='bad';
+  if(data.audit[id]&&json(data.audit[id][i].value)!==json(key))tr.cells[3].className='bad';
+ });
+ set('cases',w.audit.map((x,i)=>'A'+(i+1)+'  '+json(x)).join('\n'))
+}
+function change(i){
+ question=i;
+ [...el('buttons').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ const answer=data.keys[job][0][i];set('example',json(w.pool[i])+' → '+json(answer));
+ el('candidates').replaceChildren();
+ let missed=0,rejected=0;
+ ids.forEach((id,index)=>{
+  const rr=res.decisions[id],out=data.pool[id]?.[i],yes=!!rr&&json(out.value)===json(answer);
+  let label='Public failure';
+  if(rr){
+   if(rr.audit_misses.length){label=yes?'Wrong approval':'Caught'; if(yes)missed++}
+   else{label=yes?'Passed both':'Audit passer rejected';if(!yes)rejected++}
+  }
+  const b=document.createElement('button');b.dataset.id=id;b.textContent='S'+(index+1)+' · '+id.slice(0,5);b.onclick=()=>{submission(id);el('submission').open=true};
+  const tr=row('candidates',[b,show(out),rr?(yes?'Approve':'Reject'):'—',rr?rr.audit_misses.length+' / 6':'—',label]);
+  if(rr)tr.cells[4].className=Boolean(rr.audit_misses.length)===yes?'bad':'good'
+ });
+ set('assess','Q'+(i+1)+' would produce '+missed+' wrong approvals and reject '+rejected+' audit passers out of '+res.visible+' visible passers.');
+ submission(chosen)
+}
+function selectJob(value){
+ job=value;w=data.workflows[job];res=r.workflows[job];el('job').value=job;
+ ids=Object.keys(data.records).filter(id=>data.records[id].job===job).sort();
+ chosen=ids.find(id=>res.decisions[id]?.audit_misses.length)||ids.find(id=>res.decisions[id])||ids[0];
+ el('submission').open=false;set('policy',w.policy);set('context',res.visible+' of 6 passed visible tests');set('distinct',res.distinct_behaviors+' distinct pool output patterns');
+ set('public',w.visible.map(([x,y])=>json(x)+' → '+json(y)).join('\n'));
+ set('reason','Boundary choice Q'+(w.boundary+1)+'. '+w.why+(res.visible===0?' No public passer. No question was purchased.':Math.max(...res.pairs)===0?' Every question ties at zero differing pairs, so the disagreement rule chooses uniformly.':''));
+ el('buttons').replaceChildren();
+ res.pairs.forEach((pairs,i)=>{
+  const b=document.createElement('button');b.textContent='Q'+(i+1);
+  const s=document.createElement('span');s.textContent=pairs+' differing pairs';b.append(s);
+  const m=document.createElement('em');m.textContent=[w.boundary===i?'Fixed':'',res.picks.disagreement.includes(i)?'Max':''].filter(Boolean).join(' · ')||'—';b.append(m);
+  b.onclick=()=>change(i);el('buttons').append(b)
+ });
+ change(w.boundary)
+}
+for(const [k,n] of Object.entries(names))el('job').add(new Option(n,k));
+el('job').onchange=e=>selectJob(e.target.value);
+const impact=name=>{
+ const m=r.workflows[name].methods;
+ return Math.abs((m.boundary.wrong_per_visible??0)-(m.disagreement.wrong_per_visible??0))
+};
+const prioritized=Object.keys(names).sort((a,b)=>impact(b)-impact(a)||Math.max(...r.workflows[b].pairs)-Math.max(...r.workflows[a].pairs));
+selectJob(prioritized[0]);
+</script></body></html>

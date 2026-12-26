@@ -1,0 +1,40 @@
+{
+  "id": "9b008ab09d7caf99",
+  "job": "contest",
+  "model": "Qwen3.5-9B-4bit",
+  "prompt_hash": "9fde39ce5abe30c1c6fafcd3a37e2f89d8fac175e413c0d219d81b34d6cdb8c8",
+  "seed": 24062,
+  "source": "def solve(rows):\n    \"\"\"\n    Process contest logs and return ranked eligible player IDs.\n    \n    Rules:\n    1. Rows are [player_id, round_num, score].\n    2. Later entries for the same (player, round) overwrite previous scores.\n    3. Negative score withdraws that round (removes it entirely).\n    4. A player must have at least 2 remaining rounds to be eligible.\n    5. If a player has 3+ rounds, drop exactly one lowest score before scoring.\n    6. Ranking criteria (descending):\n       a. Sum of retained scores.\n       b. Smallest single retained score (descending).\n       c. Player ID (ascending).\n    \n    Args:\n        rows: List of [player_id, round_num, score] integers.\n               Example: [[1, 1, 5], [1, 2, 4], [2, 1, 9]]\n    \n    Returns:\n        List of eligible player IDs in ranked order.\n    \"\"\"\n    player_rounds = {}  # player_id -> {round_num: score}\n    \n    for player_id, round_num, score in rows:\n        if round_num in player_rounds[player_id]:\n            del player_rounds[player_id][round_num]\n        player_rounds[player_id][round_num] = score\n\n    candidates = []\n    \n    for pid, rounds in player_rounds.items():\n        scores = list(rounds.values())\n        if len(scores) < 2:\n            continue\n        \n        if len(scores) >= 3:\n            # Sort by score ascending to find the lowest\n            sorted_scores = sorted(scores)\n            scores.remove(sorted_scores[0])\n        \n        current_sum = sum(scores)\n        min_score = min(scores)\n        \n        candidates.append((pid, -current_sum, -min_score))\n    \n    candidates.sort(key=lambda x: (x[1], x[2], x[0]))\n    \n    return [x[0] for x in candidates]\n",
+  "turns": [
+    {
+      "generated_tokens": 900,
+      "prompt_tokens": 253,
+      "public": [
+        {
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 60) (submission.py, line 2)"
+        },
+        {
+          "error": "SyntaxError: unterminated triple-quoted string literal (detected at line 60) (submission.py, line 2)"
+        }
+      ],
+      "seconds": 45.055,
+      "seed": 24062,
+      "text": "```python\ndef solve(rows):\n    \"\"\"\n    Process contest logs and return ranked eligible player IDs.\n    \n    Rules:\n    1. Rows are [player_id, round_num, score].\n    2. Later entries for the same (player, round) overwrite previous scores.\n    3. Negative score withdraws that round (removes it entirely).\n    4. A player must have at least 2 remaining rounds to be eligible.\n    5. If a player has 3+ rounds, drop exactly one lowest score before scoring.\n    6. Ranking criteria (descending):\n       a. Sum of retained scores.\n       b. Smallest single retained score (descending).\n       c. Player ID (ascending).\n    \n    Args:\n        rows: List of lists of ints. Each inner list represents a sequence of log entries for one player.\n               Structure: [[p1, r1, s1, p1, r2, s2, ...], [p2, r1, s1, ...]]\n               Actually, based on examples, it seems `rows` is a list of player logs.\n               Example: [[[1,1,5],[1,2,4],[2,1,9]], [ [1,1,3],[1,2,4],[2,1,8],[2,2,1] ]]\n               Wait, the example input is:\n               [[[[1,1,5],[1,2,4],[2,1,9]], [1]], [[2,1,8],[2,2,1],[1,1,3],[1,2,4]], [2,1]]\n               \n               Let's re-parse the example input format from the prompt:\n               Input: [[[[1,1,5],[1,2,4],[2,1,9]],[1]],[[[2,1,8],[2,2,1],[1,1,3],[1,2,4]],[2,1]]]\n               \n               This looks like a list of test cases.\n               Format: [ [ [log_entries], [player_id] ] ]\n               Where [log_entries] is a list of [pid, round, score].\n               And the second element of the outer tuple is the expected output (list of player IDs).\n               \n               Wait, the prompt says: \"Visible examples (input, expected output):\"\n               And gives: [[[[1,1,5],[1,2,4],[2,1,9]],[1]], [[...], [2,1]]]\n               \n               This implies the input to `solve` is NOT the test case wrapper.\n               The prompt says: \"Write solve(rows) taking a list of lists of integers\".\n               \n               Let's look at the structure again.\n               Case 1 Input: [[[1,1,5],[1,2,4],[2,1,9]],[1]] -> This is one test case?\n               No, the visible examples string is:\n               \"[[...], [expected]]\"\n               \n               But the function signature is `solve(rows)`.\n               Does `rows` refer to the log entries for a single player contest, or is it a list of test cases?\n               \n               \"A contest log has [player,round,score] rows in arrival order.\"\n               This implies `rows` in the function argument is the log for a single contest.\n               \n               However, the visible example shows a list containing two items.\n               Item 1: [ [logs], [expected_output] ]\n               Item 2: [ [logs], [expected_output] ]\n               \n               If the function is `solve(rows)`, and the input provided in the example is a list of test cases,\n               then `solve` must handle multiple test cases if `rows` is that format.\n               But usually, these prompts imply `rows` is the data for one run.\n               \n               Let's re-read carefully: \"Write solve(rows) taking a list of lists of integers, returning a list of integers.\"\n               And \"Visible examples (input, expected output): [[...],[...]], [[...], [...]]\"\n               \n               This"
+    },
+    {
+      "generated_tokens": 450,
+      "prompt_tokens": 1244,
+      "public": [
+        {
+          "error": "KeyError: 1"
+        },
+        {
+          "error": "KeyError: 2"
+        }
+      ],
+      "seconds": 23.483,
+      "seed": 34062,
+      "text": "```python\ndef solve(rows):\n    \"\"\"\n    Process contest logs and return ranked eligible player IDs.\n    \n    Rules:\n    1. Rows are [player_id, round_num, score].\n    2. Later entries for the same (player, round) overwrite previous scores.\n    3. Negative score withdraws that round (removes it entirely).\n    4. A player must have at least 2 remaining rounds to be eligible.\n    5. If a player has 3+ rounds, drop exactly one lowest score before scoring.\n    6. Ranking criteria (descending):\n       a. Sum of retained scores.\n       b. Smallest single retained score (descending).\n       c. Player ID (ascending).\n    \n    Args:\n        rows: List of [player_id, round_num, score] integers.\n               Example: [[1, 1, 5], [1, 2, 4], [2, 1, 9]]\n    \n    Returns:\n        List of eligible player IDs in ranked order.\n    \"\"\"\n    player_rounds = {}  # player_id -> {round_num: score}\n    \n    for player_id, round_num, score in rows:\n        if round_num in player_rounds[player_id]:\n            del player_rounds[player_id][round_num]\n        player_rounds[player_id][round_num] = score\n\n    candidates = []\n    \n    for pid, rounds in player_rounds.items():\n        scores = list(rounds.values())\n        if len(scores) < 2:\n            continue\n        \n        if len(scores) >= 3:\n            # Sort by score ascending to find the lowest\n            sorted_scores = sorted(scores)\n            scores.remove(sorted_scores[0])\n        \n        current_sum = sum(scores)\n        min_score = min(scores)\n        \n        candidates.append((pid, -current_sum, -min_score))\n    \n    candidates.sort(key=lambda x: (x[1], x[2], x[0]))\n    \n    return [x[0] for x in candidates]\n```"
+    }
+  ]
+}

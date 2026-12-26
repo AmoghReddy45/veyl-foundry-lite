@@ -1,0 +1,40 @@
+{
+  "id": "b681c35fb3462c10",
+  "job": "handoff",
+  "model": "Qwen3.5-27B-4bit",
+  "prompt_hash": "16fd02be4c95005ef13a43b349aefcf0eecb78521778837e25ef8ea3b20a1462",
+  "seed": 25082,
+  "source": "def solve(rows):\n    # rows is a list of test cases.\n    # Each test case is a list of transfers: [[parcel, from_team, to_team], ...]\n    result = []\n    \n    for test_case in rows:\n        # Determine unique parcel IDs in this test case\n        parcel_ids = set()\n        for row in test_case:\n            parcel_ids.add(row[0])\n        \n        # Initialize state for each parcel\n        # current_owner maps parcel_id -> current team (0 means unassigned)\n        current_owner = {pid: 0 for pid in parcel_ids}\n        # accepted_pairs maps parcel_id -> set of (from_team, to_team) tuples that have been accepted\n        accepted_pairs = {pid: set() for pid in parcel_ids}\n        \n        accepted_count = 0\n        rejected_count = 0\n        \n        for row in test_case:\n            parcel_id, from_team, to_team = row\n            \n            # Rule 1: from_team must match current owner\n            if current_owner[parcel_id] != from_team:\n                rejected_count += 1\n                continue\n            \n            # Rule 2: destination must differ from current owner (from_team)\n            if to_team == from_team:\n                rejected_count += 1\n                continue\n            \n            # Rule 3: directed pair (from_team, to_team) must not have been accepted before for this parcel\n            pair = (from_team, to_team)\n            if pair in accepted_pairs[parcel_id]:\n                rejected_count += 1\n                continue\n            \n            # Accept the transfer\n            accepted_count += 1\n            accepted_pairs[parcel_id].add(pair)\n            current_owner[parcel_id] = to_team\n        \n        # Sum of final owner IDs over all parcels\n        final_owner_sum = sum(current_owner[pid] for pid in parcel_ids)\n        \n        result.append([accepted_count, rejected_count, final_owner_sum])\n    \n    return result\n",
+  "turns": [
+    {
+      "generated_tokens": 672,
+      "prompt_tokens": 251,
+      "public": [
+        {
+          "error": "TypeError: 'int' object is not subscriptable"
+        },
+        {
+          "error": "TypeError: 'int' object is not subscriptable"
+        }
+      ],
+      "seconds": 23.071,
+      "seed": 25082,
+      "text": "```python\ndef solve(rows):\n    # rows is a list of test cases\n    # Each test case is a list of lists: [parcel, from_team, to_team]\n    result = []\n    \n    for test_case in rows:\n        n = len(test_case)\n        \n        # current_owner[parcel_id] = current team (0 means unassigned)\n        # Parcel IDs are assumed to be 0..n-1 based on typical problem structure,\n        # but the input gives explicit parcel IDs in the first element of each row.\n        # We need to determine the range of parcel IDs.\n        # Let's collect all parcel IDs to ensure we cover them all.\n        parcel_ids = set()\n        for row in test_case:\n            parcel_ids.add(row[0])\n        \n        # Initialize owners. Assuming parcels are numbered 0 to max(parcel_ids).\n        # If parcel IDs are not contiguous, we map them or use a dict.\n        # Based on \"sum of final owner IDs over all parcels\", we need to know which parcels exist.\n        # The problem says \"All inputs follow the rules\".\n        # Let's assume parcel IDs are 0, 1, ..., max_id or just the set of unique IDs.\n        # Usually in such problems, parcel IDs are 0 to n-1 where n is the number of distinct parcels.\n        # Let's use a dictionary for safety and map to indices if needed, \n        # but the sum should be over the unique parcel IDs present.\n        \n        # However, the problem description says \"Rows [parcel,from_team,to_team] ... request a handoff\".\n        # \"Return ... sum of final owner IDs over all parcels\".\n        # This implies we sum the final owner for each unique parcel.\n        \n        current_owner = {pid: 0 for pid in parcel_ids}\n        accepted_pairs = {pid: set() for pid in parcel_ids}\n        \n        accepted_count = 0\n        rejected_count = 0\n        \n        for row in test_case:\n            parcel_id, from_team, to_team = row\n            \n            # Check 1: from_team must match current owner\n            if current_owner[parcel_id] != from_team:\n                rejected_count += 1\n                continue\n            \n            # Check 2: destination must differ from current owner (from_team)\n            if to_team == from_team:\n                rejected_count += 1\n                continue\n            \n            # Check 3: directed pair (from_team, to_team) must not have been accepted before for this parcel\n            pair = (from_team, to_team)\n            if pair in accepted_pairs[parcel_id]:\n                rejected_count += 1\n                continue\n            \n            # If all checks pass, accept the transfer\n            accepted_count += 1\n            accepted_pairs[parcel_id].add(pair)\n            current_owner[parcel_id] = to_team\n        \n        # Sum of final owner IDs over all parcels\n        final_owner_sum = sum(current_owner[pid] for pid in parcel_ids)\n        \n        result.append([accepted_count, rejected_count, final_owner_sum])\n    \n    return result\n```"
+    },
+    {
+      "generated_tokens": 422,
+      "prompt_tokens": 980,
+      "public": [
+        {
+          "error": "TypeError: 'int' object is not subscriptable"
+        },
+        {
+          "error": "TypeError: 'int' object is not subscriptable"
+        }
+      ],
+      "seconds": 15.908,
+      "seed": 35082,
+      "text": "```python\ndef solve(rows):\n    # rows is a list of test cases.\n    # Each test case is a list of transfers: [[parcel, from_team, to_team], ...]\n    result = []\n    \n    for test_case in rows:\n        # Determine unique parcel IDs in this test case\n        parcel_ids = set()\n        for row in test_case:\n            parcel_ids.add(row[0])\n        \n        # Initialize state for each parcel\n        # current_owner maps parcel_id -> current team (0 means unassigned)\n        current_owner = {pid: 0 for pid in parcel_ids}\n        # accepted_pairs maps parcel_id -> set of (from_team, to_team) tuples that have been accepted\n        accepted_pairs = {pid: set() for pid in parcel_ids}\n        \n        accepted_count = 0\n        rejected_count = 0\n        \n        for row in test_case:\n            parcel_id, from_team, to_team = row\n            \n            # Rule 1: from_team must match current owner\n            if current_owner[parcel_id] != from_team:\n                rejected_count += 1\n                continue\n            \n            # Rule 2: destination must differ from current owner (from_team)\n            if to_team == from_team:\n                rejected_count += 1\n                continue\n            \n            # Rule 3: directed pair (from_team, to_team) must not have been accepted before for this parcel\n            pair = (from_team, to_team)\n            if pair in accepted_pairs[parcel_id]:\n                rejected_count += 1\n                continue\n            \n            # Accept the transfer\n            accepted_count += 1\n            accepted_pairs[parcel_id].add(pair)\n            current_owner[parcel_id] = to_team\n        \n        # Sum of final owner IDs over all parcels\n        final_owner_sum = sum(current_owner[pid] for pid in parcel_ids)\n        \n        result.append([accepted_count, rejected_count, final_owner_sum])\n    \n    return result\n```"
+    }
+  ]
+}

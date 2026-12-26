@@ -1,0 +1,29 @@
+{
+  "id": "2ff5696d5763f78f",
+  "job": "dispatch",
+  "model": "Qwen3.5-27B-4bit",
+  "prompt_hash": "4636a94afc41d437f4d6b250a5b137c8749325fec9cc92bbec45f09e59d5bc54",
+  "seed": 25020,
+  "source": "def solve(rows):\n    # Adjacency list: graph[u] = {v: fee}\n    graph = {i: {} for i in range(1, 7)}\n    \n    for u, v, fee in rows:\n        if fee < 0:\n            # Remove edge\n            if u in graph and v in graph[u]:\n                del graph[u][v]\n        else:\n            # Add or update edge\n            graph[u][v] = fee\n\n    # Find all simple paths from 1 to 6 using DFS\n    start, end = 1, 6\n    \n    paths = []  # List of (total_fee, num_edges, path_list)\n    \n    def dfs(node, path, visited, current_fee):\n        if node == end:\n            path_tuple = tuple(path)\n            paths.append((current_fee, len(path) - 1, path_tuple))\n            return\n\n        for neighbor, fee in graph[node].items():\n            if neighbor not in visited:\n                visited.add(neighbor)\n                path.append(neighbor)\n                dfs(neighbor, path, visited, current_fee + fee)\n                path.pop()\n                visited.remove(neighbor)\n\n    dfs(start, [start], {start}, 0)\n    \n    if not paths:\n        return []\n    \n    # Sort criteria:\n    # 1. Minimum total fee\n    # 2. FEWEST edges\n    # 3. Lexicographically smallest complete node sequence\n    # Since path is (start, ..., end), lexicographical comparison on tuples works directly.\n    \n    paths.sort(key=lambda x: (x[0], x[1], x[2]))\n    \n    return list(paths[0][2])\n",
+  "turns": [
+    {
+      "generated_tokens": 381,
+      "prompt_tokens": 239,
+      "public": [
+        {
+          "value": [
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "value": []
+        }
+      ],
+      "seconds": 13.357,
+      "seed": 25020,
+      "text": "```python\ndef solve(rows):\n    # Adjacency list: graph[u] = {v: fee}\n    graph = {i: {} for i in range(1, 7)}\n    \n    for u, v, fee in rows:\n        if fee < 0:\n            # Remove edge\n            if u in graph and v in graph[u]:\n                del graph[u][v]\n        else:\n            # Add or update edge\n            graph[u][v] = fee\n\n    # Find all simple paths from 1 to 6 using DFS\n    start, end = 1, 6\n    \n    paths = []  # List of (total_fee, num_edges, path_list)\n    \n    def dfs(node, path, visited, current_fee):\n        if node == end:\n            path_tuple = tuple(path)\n            paths.append((current_fee, len(path) - 1, path_tuple))\n            return\n\n        for neighbor, fee in graph[node].items():\n            if neighbor not in visited:\n                visited.add(neighbor)\n                path.append(neighbor)\n                dfs(neighbor, path, visited, current_fee + fee)\n                path.pop()\n                visited.remove(neighbor)\n\n    dfs(start, [start], {start}, 0)\n    \n    if not paths:\n        return []\n    \n    # Sort criteria:\n    # 1. Minimum total fee\n    # 2. FEWEST edges\n    # 3. Lexicographically smallest complete node sequence\n    # Since path is (start, ..., end), lexicographical comparison on tuples works directly.\n    \n    paths.sort(key=lambda x: (x[0], x[1], x[2]))\n    \n    return list(paths[0][2])\n```"
+    }
+  ]
+}

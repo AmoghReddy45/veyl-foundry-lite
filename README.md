@@ -1,5 +1,15 @@
 # Veyl Foundry Lite
 
+**Which extra test should a reviewer pay for?** Two local coding agents submitted 48 solutions to eight new workflows. Seventeen passed the visible tests. Four of those failed a separate audit.
+
+[**Read the paired study**](studies/workflows/README.md) · [Inspect all 48 submissions](studies/workflows/attempts.csv) · [Recompute the results](studies/workflows/METHODS.md)
+
+The disagreement rule appeared to beat a fixed boundary test by 2.38 percentage points. The entire gain came from a single-candidate workflow where the rule fell back to random choice. We kept the fixed test. The [blind automated review](studies/workflows/AUDIT.md) also exposed substantial disagreement about expected answers. Human review is pending.
+
+Open [the workflow explorer](studies/workflows/index.html) locally and switch **Workshop seating** from Q1 to Q5. Inspect the submission, the public feedback and the audit failure. This pilot uses model-generated code. The two controlled studies below use deliberately introduced defects.
+
+## Can the graders catch known mistakes?
+
 **Can a coding agent's patch pass CI and still break a payment reversal?** On a pinned revision of Moov ACH, omitting one transaction code from a refactor leaves all 71 upstream packages with tests green. A simulated $1 million reversal retains its full debit in the file. The validator recalculates zero and rejects it.
 
 Foundry Lite lets you reproduce that failure, inspect the patches and test the graders themselves. The second study shows how a billing grader missed five wrong implementations and rejected a correct one over JSON spacing.

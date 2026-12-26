@@ -1,0 +1,40 @@
+{
+  "id": "d209bcb6bcf325aa",
+  "job": "edits",
+  "model": "Qwen3.5-27B-4bit",
+  "prompt_hash": "d8ef8baeddba944825865d0f12025156412c199401111ace12c895904a389147",
+  "seed": 25032,
+  "source": "def solve(rows):\n    \"\"\"\n    Process a list of rows, where each row is a list of operations [op, n].\n    - op=1: assign n\n    - op=2: undo up to n changes\n    - op=3: redo up to n changes\n    - op=4: save checkpoint (discard undo history, preserve redo)\n    \n    Returns: [current_value, undo_count, redo_count] for each row.\n    \"\"\"\n    results = []\n    \n    for row in rows:\n        # Reset state for each row\n        current = 0\n        undo_stack = []\n        redo_stack = []\n        \n        for op, n in row:\n            if op == 1:\n                # Assign n\n                if current != n:\n                    # This is an actual change\n                    undo_stack.append(current)\n                    redo_stack = []  # Clear redo on actual assignment\n                    current = n\n                # else: no-op, preserve redo\n            \n            elif op == 2:\n                # Undo up to n actual changes\n                steps = min(n, len(undo_stack))\n                for _ in range(steps):\n                    redo_stack.append(current)\n                    current = undo_stack.pop()\n            \n            elif op == 3:\n                # Redo up to n changes\n                steps = min(n, len(redo_stack))\n                for _ in range(steps):\n                    undo_stack.append(current)\n                    current = redo_stack.pop()\n            \n            elif op == 4:\n                # Save checkpoint: discard undo history, preserve redo\n                undo_stack = []\n                # redo_stack remains as is\n        \n        results.append([current, len(undo_stack), len(redo_stack)])\n    \n    return results\n",
+  "turns": [
+    {
+      "generated_tokens": 407,
+      "prompt_tokens": 249,
+      "public": [
+        {
+          "error": "TypeError: cannot unpack non-iterable int object"
+        },
+        {
+          "error": "TypeError: cannot unpack non-iterable int object"
+        }
+      ],
+      "seconds": 14.519,
+      "seed": 25032,
+      "text": "```python\ndef solve(rows):\n    \"\"\"\n    Process a list of rows, where each row is a list of operations [op, n].\n    - op=1: assign n\n    - op=2: undo up to n changes\n    - op=3: redo up to n changes\n    - op=4: save checkpoint (discard undo history, preserve redo)\n    \n    Returns: [current_value, undo_count, redo_count]\n    \"\"\"\n    current = 0\n    undo_stack = []\n    redo_stack = []\n    \n    # We need to process each row as a separate scenario\n    results = []\n    \n    for row in rows:\n        # Reset state for each row\n        current = 0\n        undo_stack = []\n        redo_stack = []\n        \n        for op, n in row:\n            if op == 1:\n                # Assign n\n                if current != n:\n                    # This is an actual change\n                    undo_stack.append(current)\n                    redo_stack = []  # Clear redo on actual assignment\n                    current = n\n                # else: no-op, preserve redo\n            \n            elif op == 2:\n                # Undo up to n actual changes\n                steps = min(n, len(undo_stack))\n                for _ in range(steps):\n                    redo_stack.append(current)\n                    current = undo_stack.pop()\n            \n            elif op == 3:\n                # Redo up to n changes\n                steps = min(n, len(redo_stack))\n                for _ in range(steps):\n                    undo_stack.append(current)\n                    current = redo_stack.pop()\n            \n            elif op == 4:\n                # Save checkpoint: discard undo history, preserve redo\n                undo_stack = []\n                # redo_stack remains as is\n        \n        results.append([current, len(undo_stack), len(redo_stack)])\n    \n    return results\n```"
+    },
+    {
+      "generated_tokens": 379,
+      "prompt_tokens": 713,
+      "public": [
+        {
+          "error": "TypeError: cannot unpack non-iterable int object"
+        },
+        {
+          "error": "TypeError: cannot unpack non-iterable int object"
+        }
+      ],
+      "seconds": 14.309,
+      "seed": 35032,
+      "text": "```python\ndef solve(rows):\n    \"\"\"\n    Process a list of rows, where each row is a list of operations [op, n].\n    - op=1: assign n\n    - op=2: undo up to n changes\n    - op=3: redo up to n changes\n    - op=4: save checkpoint (discard undo history, preserve redo)\n    \n    Returns: [current_value, undo_count, redo_count] for each row.\n    \"\"\"\n    results = []\n    \n    for row in rows:\n        # Reset state for each row\n        current = 0\n        undo_stack = []\n        redo_stack = []\n        \n        for op, n in row:\n            if op == 1:\n                # Assign n\n                if current != n:\n                    # This is an actual change\n                    undo_stack.append(current)\n                    redo_stack = []  # Clear redo on actual assignment\n                    current = n\n                # else: no-op, preserve redo\n            \n            elif op == 2:\n                # Undo up to n actual changes\n                steps = min(n, len(undo_stack))\n                for _ in range(steps):\n                    redo_stack.append(current)\n                    current = undo_stack.pop()\n            \n            elif op == 3:\n                # Redo up to n changes\n                steps = min(n, len(redo_stack))\n                for _ in range(steps):\n                    undo_stack.append(current)\n                    current = redo_stack.pop()\n            \n            elif op == 4:\n                # Save checkpoint: discard undo history, preserve redo\n                undo_stack = []\n                # redo_stack remains as is\n        \n        results.append([current, len(undo_stack), len(redo_stack)])\n    \n    return results\n```"
+    }
+  ]
+}

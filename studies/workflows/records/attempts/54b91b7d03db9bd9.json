@@ -1,0 +1,48 @@
+{
+  "id": "54b91b7d03db9bd9",
+  "job": "seating",
+  "model": "Qwen3.5-9B-4bit",
+  "prompt_hash": "08311640ec8bc7e95a87ad514ad3f453122a6bb7c4174c61a2a5ba6a215264f4",
+  "seed": 24011,
+  "source": "def solve(rows):\n    CAPACITY = 5\n    seated_groups = {}  # group_id -> seats_occupied\n    waiting_groups = [] # list of (group_id, size, arrival_index)\n    \n    occupied = 0\n    seat_sum = 0\n    \n    for row_idx, row in enumerate(rows):\n        group_id = row[0]\n        size = row[1]\n        action = row[2] if len(row) > 2 else 1\n        \n        # Action 0: Cancel\n        if action == 0:\n            if group_id in seated_groups:\n                released = seated_groups.pop(group_id)\n                occupied -= released\n                seat_sum -= released * group_id\n            elif group_id in [w[0] for w in waiting_groups]:\n                waiting_groups = [w for w in waiting_groups if w[0] != group_id]\n            # Else: nothing to do\n        \n        # Action 1 (default) or positive size: Request\n        elif action is None or action == 1:\n            if group_id in seated_groups:\n                # Already active, ignore positive request\n                pass\n            elif group_id in [w[0] for w in waiting_groups]:\n                # Already waiting, ignore duplicate request\n                pass\n            else:\n                # New waiting request\n                waiting_groups.append((group_id, size, row_idx))\n        \n        # Process waiting groups (oldest first)\n        waiting_groups.sort(key=lambda x: x[2])\n        \n        final_waiting = []\n        for g_id, req_size, arr_idx in waiting_groups:\n            if occupied + req_size <= CAPACITY:\n                # Seat the group\n                occupied += req_size\n                seat_sum += req_size * g_id\n                seated_groups[g_id] = req_size\n            else:\n                # Too big, keep waiting\n                final_waiting.append((g_id, req_size, arr_idx))\n        \n        waiting_groups = final_waiting\n    \n    # Final calculation\n    final_occupied = sum(seated_groups.values())\n    final_seat_sum = sum(sid * size for sid, size in seated_groups.items())\n    first_waiting = waiting_groups[0][0] if waiting_groups else 0\n    \n    return [final_occupied, final_seat_sum, first_waiting]\n",
+  "turns": [
+    {
+      "generated_tokens": 900,
+      "prompt_tokens": 252,
+      "public": [
+        {
+          "error": "ValueError: expected a short list of integers"
+        },
+        {
+          "error": "ValueError: expected a short list of integers"
+        }
+      ],
+      "seconds": 53.868,
+      "seed": 24011,
+      "text": "```python\ndef solve(rows):\n    \"\"\"\n    Simulate a workshop seating system with capacity 5.\n    \n    Args:\n        rows (list): List of [group_id, size] or [group_id, size, action] lists.\n    \n    Returns:\n        list: [occupied_seats, sum_of_seated_group_ids, first_waiting_id_or_0]\n    \n    Rules:\n        - Workshop capacity is 5 seats.\n        - Positive size requests a place (adds seats).\n        - Zero size cancels a waiting OR seated request.\n        - Ignore a positive request if that group is already active (seated or waiting).\n        - Cancelled groups can request anew at the tail of the input.\n        - After each row scan, process waiting groups (oldest first), seating any that fit.\n        - Skip groups too big to fit; do not move them.\n        - No partial seating or evictions of currently seated groups.\n    \"\"\"\n    \n    CAPACITY = 5\n    max_rows = len(rows)\n    \n    # State tracking\n    # seated_groups: dict {group_id: seats_occupied}\n    seated_groups = {}\n    waiting_groups = []  # list of (group_id, request_size, arrival_index)\n    \n    total_occupied = 0\n    total_seat_sum = 0\n    \n    # Process each row (batch of events)\n    for row_idx, row in enumerate(rows):\n        group_id = row[0]\n        size = row[1]\n        action = row[2] if len(row) > 2 else None\n        \n        # Interpret action\n        if action == 0:\n            # Cancel request\n            # If seated, remove and free seats\n            if group_id in seated_groups:\n                released = seated_groups.pop(group_id)\n                total_occupied -= released\n                total_seat_sum -= released * group_id\n            # If waiting, remove from waiting list\n            elif group_id in [w[0] for w in waiting_groups]:\n                waiting_groups = [w for w in waiting_groups if w[0] != group_id]\n            # If not in system, just ignore\n        elif action is None or action == 1:\n            # Positive request (add seats)\n            # Ignore if already seated\n            if group_id in seated_groups:\n                continue\n            # If waiting, ignore (already requesting)\n            elif group_id in [w[0] for w in waiting_groups]:\n                continue\n            # If not in system, add new request\n            else:\n                waiting_groups.append((group_id, size, row_idx))\n        \n        # Process waiting groups (oldest first by arrival_index)\n        # Sort by arrival_index\n        waiting_groups.sort(key=lambda x: x[2])\n        \n        current_occupied = total_occupied\n        \n        new_waiting = []\n        \n        for gid, size, _ in waiting_groups:\n            if current_occupied + size <= CAPACITY:\n                # Seat this group\n                total_occupied += size\n                total_seat_sum += size * gid\n                seated_groups[gid] = size\n                current_occupied = total_occupied\n                # Remove from waiting\n                waiting_groups = [w for w in waiting_groups if w[0] != gid]\n            else:\n                # Too big, keep waiting\n                new_waiting.append((gid, size, _))\n        \n        waiting_groups = new_waiting\n        \n        # After processing all current requests, capture state for this step?\n        # The problem says: \"After each row scan all waiting groups oldest first, seating any that fit...\"\n        # And return [occupied, sum, first_waiting].\n        # So we return the state after processing the current row's input.\n        \n        # Update totals based on current state\n        total_occupied = len(seated_groups) # Wait, no. seated_groups stores seats per group.\n        # Re-calculate occupied seats from seated_groups values\n        current_total_occupied = sum(seated_groups.values())\n        \n        # But wait, the problem says \"Return [number of occupied seats, sum of seated group IDs, first waiting ID or 0]\"\n        #"
+    },
+    {
+      "generated_tokens": 497,
+      "prompt_tokens": 1207,
+      "public": [
+        {
+          "value": [
+            5,
+            7,
+            0
+          ]
+        },
+        {
+          "value": [
+            4,
+            28,
+            3
+          ]
+        }
+      ],
+      "seconds": 18.021,
+      "seed": 34011,
+      "text": "```python\ndef solve(rows):\n    CAPACITY = 5\n    seated_groups = {}  # group_id -> seats_occupied\n    waiting_groups = [] # list of (group_id, size, arrival_index)\n    \n    occupied = 0\n    seat_sum = 0\n    \n    for row_idx, row in enumerate(rows):\n        group_id = row[0]\n        size = row[1]\n        action = row[2] if len(row) > 2 else 1\n        \n        # Action 0: Cancel\n        if action == 0:\n            if group_id in seated_groups:\n                released = seated_groups.pop(group_id)\n                occupied -= released\n                seat_sum -= released * group_id\n            elif group_id in [w[0] for w in waiting_groups]:\n                waiting_groups = [w for w in waiting_groups if w[0] != group_id]\n            # Else: nothing to do\n        \n        # Action 1 (default) or positive size: Request\n        elif action is None or action == 1:\n            if group_id in seated_groups:\n                # Already active, ignore positive request\n                pass\n            elif group_id in [w[0] for w in waiting_groups]:\n                # Already waiting, ignore duplicate request\n                pass\n            else:\n                # New waiting request\n                waiting_groups.append((group_id, size, row_idx))\n        \n        # Process waiting groups (oldest first)\n        waiting_groups.sort(key=lambda x: x[2])\n        \n        final_waiting = []\n        for g_id, req_size, arr_idx in waiting_groups:\n            if occupied + req_size <= CAPACITY:\n                # Seat the group\n                occupied += req_size\n                seat_sum += req_size * g_id\n                seated_groups[g_id] = req_size\n            else:\n                # Too big, keep waiting\n                final_waiting.append((g_id, req_size, arr_idx))\n        \n        waiting_groups = final_waiting\n    \n    # Final calculation\n    final_occupied = sum(seated_groups.values())\n    final_seat_sum = sum(sid * size for sid, size in seated_groups.items())\n    first_waiting = waiting_groups[0][0] if waiting_groups else 0\n    \n    return [final_occupied, final_seat_sum, first_waiting]\n```"
+    }
+  ]
+}

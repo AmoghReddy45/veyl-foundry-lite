@@ -1,0 +1,33 @@
+{
+  "id": "3fd8716ad92fe31d",
+  "job": "stock",
+  "model": "Qwen3.5-27B-4bit",
+  "prompt_hash": "20b2fc96aeda81ae139544775875b9adfa34b15f29a7a3693df86294d939283d",
+  "seed": 25041,
+  "source": "def solve(rows):\n    # rows is a list of lists: each element is [day, quantity, expiry]\n    # We need to manage stock lots.\n    # Each lot: [expiry, quantity]\n    # Rules:\n    # - Input rows are in non-decreasing day order.\n    # - Before processing each row, discard lots expiring on or before current day.\n    # - Positive quantity: adds a lot only if expiry > day.\n    # - Negative quantity: requests |quantity| units, ignoring expiry.\n    #   - Fulfill in full using earliest expiry first (FIFO by expiry).\n    #   - If cannot fulfill fully, reject the whole request (do not consume any).\n    # - Zero: just advances time (no stock change).\n    # Return: [remaining units, fulfilled units, rejected request count]\n\n    lots = []  # list of [expiry, quantity]\n    total_remaining = 0\n    total_fulfilled = 0\n    rejected_count = 0\n\n    for day, quantity, expiry in rows:\n        # Discard lots expiring on or before this day\n        lots = [lot for lot in lots if lot[0] > day]\n        \n        if quantity > 0:\n            # Add lot only if expiry > day\n            if expiry > day:\n                # Add new lot\n                lots.append([expiry, quantity])\n        elif quantity < 0:\n            # Request: magnitude\n            needed = -quantity\n            # Try to fulfill using earliest expiry first\n            # Sort lots by expiry (they might not be sorted after filtering? \n            # But since we process in day order and add with expiry > day, \n            # and we filter out old ones, we should maintain order by expiry?\n            # However, to be safe and explicit: sort by expiry\n            lots.sort(key=lambda x: x[0])\n            \n            # Calculate total available\n            available = sum(lot[1] for lot in lots)\n            \n            if available >= needed:\n                # Can fulfill\n                total_fulfilled += needed\n                remaining_needed = needed\n                \n                new_lots = []\n                for exp, qty in lots:\n                    if remaining_needed == 0:\n                        new_lots.append([exp, qty])\n                        continue\n                    \n                    if qty <= remaining_needed:\n                        remaining_needed -= qty\n                        # This lot is fully consumed\n                    else:\n                        # Consume part of this lot\n                        new_lots.append([exp, qty - remaining_needed])\n                        remaining_needed = 0\n                \n                lots = new_lots\n            else:\n                # Cannot fulfill fully, reject\n                rejected_count += 1\n                # Do not consume any stock\n        # else: quantity == 0, just advance time (already handled by loop)\n\n    # Calculate remaining units\n    total_remaining = sum(lot[1] for lot in lots)\n\n    return [total_remaining, total_fulfilled, rejected_count]\n",
+  "turns": [
+    {
+      "generated_tokens": 646,
+      "prompt_tokens": 243,
+      "public": [
+        {
+          "value": [
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "value": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seconds": 22.227,
+      "seed": 25041,
+      "text": "```python\ndef solve(rows):\n    # rows is a list of lists: each element is [day, quantity, expiry]\n    # We need to manage stock lots.\n    # Each lot: [expiry, quantity]\n    # Rules:\n    # - Input rows are in non-decreasing day order.\n    # - Before processing each row, discard lots expiring on or before current day.\n    # - Positive quantity: adds a lot only if expiry > day.\n    # - Negative quantity: requests |quantity| units, ignoring expiry.\n    #   - Fulfill in full using earliest expiry first (FIFO by expiry).\n    #   - If cannot fulfill fully, reject the whole request (do not consume any).\n    # - Zero: just advances time (no stock change).\n    # Return: [remaining units, fulfilled units, rejected request count]\n\n    lots = []  # list of [expiry, quantity]\n    total_remaining = 0\n    total_fulfilled = 0\n    rejected_count = 0\n\n    for day, quantity, expiry in rows:\n        # Discard lots expiring on or before this day\n        lots = [lot for lot in lots if lot[0] > day]\n        \n        if quantity > 0:\n            # Add lot only if expiry > day\n            if expiry > day:\n                # Add new lot\n                lots.append([expiry, quantity])\n        elif quantity < 0:\n            # Request: magnitude\n            needed = -quantity\n            # Try to fulfill using earliest expiry first\n            # Sort lots by expiry (they might not be sorted after filtering? \n            # But since we process in day order and add with expiry > day, \n            # and we filter out old ones, we should maintain order by expiry?\n            # However, to be safe and explicit: sort by expiry\n            lots.sort(key=lambda x: x[0])\n            \n            # Calculate total available\n            available = sum(lot[1] for lot in lots)\n            \n            if available >= needed:\n                # Can fulfill\n                total_fulfilled += needed\n                remaining_needed = needed\n                \n                new_lots = []\n                for exp, qty in lots:\n                    if remaining_needed == 0:\n                        new_lots.append([exp, qty])\n                        continue\n                    \n                    if qty <= remaining_needed:\n                        remaining_needed -= qty\n                        # This lot is fully consumed\n                    else:\n                        # Consume part of this lot\n                        new_lots.append([exp, qty - remaining_needed])\n                        remaining_needed = 0\n                \n                lots = new_lots\n            else:\n                # Cannot fulfill fully, reject\n                rejected_count += 1\n                # Do not consume any stock\n        # else: quantity == 0, just advance time (already handled by loop)\n\n    # Calculate remaining units\n    total_remaining = sum(lot[1] for lot in lots)\n\n    return [total_remaining, total_fulfilled, rejected_count]\n```"
+    }
+  ]
+}
