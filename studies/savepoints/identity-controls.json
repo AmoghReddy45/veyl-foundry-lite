@@ -1,0 +1,562 @@
+{
+  "click": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "markdown_it": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "networkx": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "pygments": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "requests": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "rich": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "sqlparse": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "tinydb": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "tomlkit": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "werkzeug": {
+    "reference": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          true
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          true
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "substitute": {
+      "result": {
+        "abort": [
+          true,
+          true,
+          false
+        ],
+        "entry": [
+          true,
+          true
+        ],
+        "redo": [
+          true,
+          true,
+          false
+        ],
+        "traversal": [
+          true,
+          true
+        ],
+        "undo": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  }
+}
