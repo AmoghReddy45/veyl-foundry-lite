@@ -1,5 +1,15 @@
 # Veyl Foundry Lite
 
+**A reference solution can reward the wrong behavior.** Three Codex patches passed every original test for a new Requests feature. A later check registered a hook on a copy. One patch also changed the original request. The reference made the same mistake under the broader reading of the contract. Using it as the answer key would have rejected the two patches that isolated the hook.
+
+[**Read the 72-session experiment**](studies/prospective/README.md) · [Inspect the before and after results](studies/prospective/isolation.json) · [Compare seven testing strategies](studies/prospective/TABLES.md) · [Reproduce the run](studies/prospective/METHODS.md)
+
+We withheld 24 new requests across 12 public repositories and committed to the design before collection. All 72 submissions passed the original audit. That ceiling prevents ranking the testing strategies. A separate exploratory audit found two submission mismatches and five reference mismatches. Human adjudication remains pending.
+
+Open the [offline explorer](studies/prospective/index.html) locally and compare Sessions 1 and 2 under **Dispatch query rotations**. The final number shows how many hooks the original request acquired. The [replay guide](studies/prospective/METHODS.md) covers the frozen evidence, five reference corrections and two controlled changes to disposable copies.
+
+## How much do historical upstream tests tell us?
+
 **Can the tests tell a good repair from a bad one?** Seven agent patches passed all 114 reserved Rich tests but rejected a required keyword. In another repository, three patches failed nine tests each because of the order of arguments in two private helpers. Naming the arguments in the test calls cleared every failure without changing the patches.
 
 [**Read the six-repository study**](studies/repositories/README.md) · [Inspect the attrs discrepancy](studies/repositories/ATTRS.md) · [Open the offline explorer after cloning](studies/repositories/index.html) · [Replay the evidence](studies/repositories/METHODS.md)

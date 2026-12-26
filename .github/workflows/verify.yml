@@ -44,6 +44,20 @@ jobs:
           python studies/repositories/check.py
           python studies/repositories/stateful.py
           python studies/repositories/viewer.py --check
+      - name: Verify prospective results without executing model code
+        working-directory: studies/prospective
+        run: |
+          python -m unittest -v test_prospective.py
+          python model_check.py
+          python report.py
+          python crosscheck.py
+          python stress.py
+          python corrections.py
+          python isolation.py
+          python coverage_curve.py
+          python draw_sensitivity.py
+          python tables.py --check
+          python viewer.py --check
       - name: Regrade both outcomes and rebuild with existing output
         run: |
           foundry-lite run --task examples/pipeline-replay-public --expect-fail
@@ -51,6 +65,18 @@ jobs:
           foundry-lite run --task examples/pipeline-replay-public --use-public-solution
           foundry-lite regrade --run out/latest
           python -m pip wheel --no-deps . --wheel-dir dist
+  commitments:
+    if: github.head_ref == 'foundry-prospective-workflows'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python studies/prospective/history.py
   moov:
     runs-on: ubuntu-latest
     timeout-minutes: 45

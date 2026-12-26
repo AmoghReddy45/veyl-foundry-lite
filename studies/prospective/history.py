@@ -49,6 +49,33 @@ def verify(folder):
                 "commitment mismatch",
             )
         dates.append(datetime.fromisoformat(git("show", "-s", "--format=%cI", rev)))
+    original = "d6964a0c42f74fe9be5a56737e953d11a58d75c1"
+    followup = "af586f920e6aa4c8e77c99c774d1590aa07f368c"
+    require(
+        git("rev-parse", original + "^^") == receipt
+        and git("rev-parse", followup + "^") == original,
+        "stress audit order",
+    )
+    # Verify that the original observations have not been rewritten by later work.
+    for f in [
+        "records/manifest.json",
+        "STRESS.md",
+        "stress.py",
+        "stress_cases.py",
+        "stress-controls.json",
+    ]:
+        rev = original if f.startswith("records/") else followup
+        require(
+            subprocess.check_output(
+                ["git", "show", rev + ":studies/prospective/" + f], cwd=ROOT
+            )
+            == (ROOT / f).read_bytes(),
+            "study object changed " + f,
+        )
+    require(
+        not git("ls-tree", "--name-only", followup, "stress-results.json"),
+        "outcomes already included",
+    )
     entries, _ = verify_selection(folder)
     earliest = min(datetime.fromisoformat(t["started"]) for t in entries.values())
     latest = max(datetime.fromisoformat(t["ended"]) for t in entries.values())

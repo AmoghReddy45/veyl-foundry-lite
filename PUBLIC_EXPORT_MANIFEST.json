@@ -86,5 +86,16 @@
       ".gitattributes"
     ],
     "note": "Six historical open-source changes and two separate calibration tasks. Release includes the localized model responses and final Codex diffs, controls, recorded observations, replay tools and upstream notices. Cases are retired from future blind use. Human review is pending. No raw Codex session logs, model weights or private repository data."
+  },
+  "prospective_workflows": {
+    "base": "1f1ec8fcd3f88005b716f77075959dee8aef51ce",
+    "scope": [
+      "studies/prospective",
+      "README.md",
+      "docs/public_evidence.md",
+      ".github/workflows/verify.yml",
+      ".gitattributes"
+    ],
+    "note": "24 newly authored changes on 12 pinned public projects. Includes 72 Codex attempt records, submitted changes, answer keys, audit observations, replay scripts and notices. Does not include private logs, coordinator maps, upstream checkouts or human judgments. Released tasks are retired."
   }
 }

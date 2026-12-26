@@ -2,6 +2,7 @@
 
 | Question | Evidence | Limit |
 |---|---|---|
+| How often do tests miss failures on new feature requests? | [24 withheld workflows](../studies/prospective/README.md) · [Public protocol](../studies/prospective/PROTOCOL.md) · [Commit and replay checks](../studies/prospective/METHODS.md) | New requests on existing public code, selected regression modules, finite input grids, human review pending |
 | Do visible and upstream tests agree on real multi-file repairs? | [Six repositories](../studies/repositories/README.md) · [Private helper test sensitivity](../studies/repositories/ATTRS.md) | Historical changes, modified test modules only, human review pending |
 | Does a disagreement rule beat a fixed test? | [Eight-workflow pilot](../studies/workflows/README.md) | Synthetic tasks, repeated agent attempts |
 | Can the checker catch incorrect bills and accept equivalent JSON? | [Billing replay](../studies/billing/README.md) | Constructed regression controls |
