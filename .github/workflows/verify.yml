@@ -73,6 +73,23 @@ jobs:
           python explorer.py --check
           foundry-lite compare records/paired.csv --baseline fresh --candidate retained
           foundry-lite compare records/unreviewed.csv --baseline fresh --candidate retained --json
+      - name: Check source migrations, alternate labels and paired effects offline
+        working-directory: studies/refactors
+        run: |
+          python -m unittest -v test_refactors.py test_transfer.py
+          python check_keys.py
+          python secondary.py
+          python summarize.py
+          python recount.py
+          python tables.py --check
+          python inspector.py --check
+          python challenge.py verify
+          python transfer.py verify
+          python transfer_report.py
+          foundry-lite compare transfer/paired.csv --baseline longest --candidate disagreement
+          foundry-lite compare transfer/pending.csv --baseline longest --candidate disagreement --json
+          foundry-lite compare records/paired.csv --baseline longest --candidate disagreement
+          foundry-lite compare records/pending.csv --baseline longest --candidate disagreement --json
       - name: Regrade both outcomes and rebuild with existing output
         run: |
           foundry-lite run --task examples/pipeline-replay-public --expect-fail
@@ -81,7 +98,6 @@ jobs:
           foundry-lite regrade --run out/latest
           python -m pip wheel --no-deps . --wheel-dir dist
   commitments:
-    if: github.head_ref == 'foundry-prospective-workflows' || github.head_ref == 'foundry-savepoint-trial'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -93,6 +109,8 @@ jobs:
           python-version: "3.12"
       - run: python studies/prospective/history.py
       - run: python studies/savepoints/ledger.py
+      - run: python studies/refactors/ledger.py
+      - run: python studies/refactors/post_history.py
   moov:
     runs-on: ubuntu-latest
     timeout-minutes: 45

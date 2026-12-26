@@ -2,11 +2,19 @@
 
 Foundry tests the graders used to evaluate coding agents. You can inspect individual submissions, replay a failure and compare two testing strategies on the same cases.
 
+**Two Codex patches agreed on the same wrong edit.** Both rewrote a plain JavaScript variable as if it were an object property. A grader that looks for disagreement skipped the example. One of the patches passed that grader and failed nine reserved checks.
+
+[**Inspect the failure and the comparison**](studies/refactors/README.md) · [Open the interactive report after cloning](studies/refactors/transfer.html) · [Reproduce](studies/refactors/METHODS.md)
+
+All 30 new multi-file submissions passed the original audit and a second stress test. We then read ten implementations to design targeted tests. Of the other 20, **three failed**. The longest probe caught none, disagreement caught two, and checking all six caught all three. Each retained all 17 passing submissions. The difference came from two repositories. Human adjudication is pending.
+
+## What changes with seeded faults?
+
 **Three tests caught all 180 seeded faults across held-out repositories.** When we held out entire kinds of faults instead, the smallest-suite rule caught just 45. We made those changes on separate copies of 30 real Codex patches. All 30 originals passed, so the experiment cannot rank the strategies on naturally occurring failures.
 
 [**Inspect the controlled comparison**](studies/savepoints/TRANSFER.md) · [Read the 30-session follow-up](studies/savepoints/README.md) · [Explore offline after cloning](studies/savepoints/index.html#fault) · [Reproduce](studies/savepoints/METHODS.md)
 
-Across two separate panels, Codex ran **102 sessions on 34 newly written requests across 14 public projects**. We committed the designs before collection and the probe decisions before the reserved audits. The tasks were withheld until collection ended. Exposure to public source code is possible. Human review remains pending.
+Across the two earlier panels, Codex ran **102 sessions on 34 newly written requests across 14 public projects**. We committed the designs before collection and the probe decisions before the reserved audits. The tasks were withheld until collection ended. Exposure to public source code is possible. Human review remains pending.
 
 ## Compare two graders locally
 
@@ -14,7 +22,7 @@ Use Python 3.11–3.13. This comparison reads a CSV without running agent code o
 
 ```sh
 python3 -m pip install .
-foundry-lite compare studies/savepoints/records/paired.csv --baseline fresh --candidate retained
+foundry-lite compare studies/refactors/transfer/paired.csv --baseline longest --candidate disagreement
 ```
 
 The [comparison guide](docs/paired.md) shows how to use your own data, weight repositories equally and bound results while labels are pending.

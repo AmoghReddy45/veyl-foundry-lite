@@ -112,5 +112,16 @@
       ".gitattributes"
     ],
     "note": "New requests on ten previously studied public packages. Includes signed-in CLI attempt metadata, submitted diffs, paired observations, automated outcomes, controls and a reusable comparison command. No private histories, coordinator keys, raw agent logs or human labels. Tasks retired after release."
+  },
+  "refactor_trial": {
+    "base": "7c2babe9a765ee230edc29b4ea332268882a08af",
+    "scope": [
+      "studies/refactors",
+      "README.md",
+      "docs/public_evidence.md",
+      ".github/workflows/verify.yml",
+      ".gitattributes"
+    ],
+    "note": "Ten retired source-migration requests, 30 signed-in sessions, published patches, parent test identities, portable verification, clean replay commands and language-specific diagnostics. Excludes raw transcripts, coordinator keys, parent trees and human adjudication."
   }
 }

@@ -1,0 +1,137 @@
+{
+  "methods": {
+    "all_six": {
+      "answers": 60,
+      "kept": 17.0,
+      "runs": 120,
+      "wrong": 0.0
+    },
+    "coherence": {
+      "answers": 0,
+      "kept": 17.0,
+      "runs": 120,
+      "wrong": 3.0
+    },
+    "development": {
+      "answers": 60,
+      "kept": 17.0,
+      "runs": 80,
+      "wrong": 0.5
+    },
+    "disagreement": {
+      "answers": 10,
+      "kept": 17.0,
+      "runs": 120,
+      "wrong": 1.0
+    },
+    "longest": {
+      "answers": 10,
+      "kept": 17.0,
+      "runs": 20,
+      "wrong": 3.0
+    },
+    "random_1": {
+      "answers": 10,
+      "kept": 17.0,
+      "runs": 20,
+      "wrong": 2.1666666666666665
+    },
+    "random_2": {
+      "answers": 20,
+      "kept": 17.0,
+      "runs": 40,
+      "wrong": 1.4666666666666666
+    },
+    "random_3": {
+      "answers": 30,
+      "kept": 17.0,
+      "runs": 60,
+      "wrong": 0.9
+    },
+    "random_4": {
+      "answers": 40,
+      "kept": 17.0,
+      "runs": 80,
+      "wrong": 0.4666666666666667
+    },
+    "random_5": {
+      "answers": 50,
+      "kept": 17.0,
+      "runs": 100,
+      "wrong": 0.16666666666666666
+    },
+    "simple": {
+      "answers": 10,
+      "kept": 17.0,
+      "runs": 20,
+      "wrong": 3.0
+    },
+    "upstream": {
+      "answers": 0,
+      "kept": 17.0,
+      "runs": 0,
+      "wrong": 3.0
+    },
+    "visible": {
+      "answers": 0,
+      "kept": 17.0,
+      "runs": 0,
+      "wrong": 3.0
+    }
+  },
+  "pair": {
+    "baseline": "longest",
+    "by_repository": {
+      "dotenv": 0.0,
+      "jinja2": 0.0,
+      "jmespath": 0.0,
+      "markdown_it": 0.0,
+      "parso": 0.0,
+      "pygments": 0.5,
+      "sqlparse": 0.5,
+      "tinycss2": 0.0,
+      "tomlkit": 0.0,
+      "yaml": 0.0
+    },
+    "candidate": "disagreement",
+    "cases": 20,
+    "inference": {
+      "bootstrap95": [
+        0.0,
+        0.25
+      ],
+      "labels_to_erase_direction": 2,
+      "losses": 0,
+      "omit_one": [
+        0.05555555555555555,
+        0.1111111111111111
+      ],
+      "sign_p": 0.5,
+      "ties": 8,
+      "wins": 2
+    },
+    "labels": {
+      "fail": 3,
+      "pass": 17,
+      "pending": 0
+    },
+    "repositories": 10,
+    "retained_pass_change": 0.0,
+    "strategies": {
+      "disagreement": {
+        "kept_on_labeled": 17.0,
+        "wrong_on_labeled": 1.0
+      },
+      "longest": {
+        "kept_on_labeled": 17.0,
+        "wrong_on_labeled": 3.0
+      }
+    },
+    "workflows": 10,
+    "wrong_approval_bounds": [
+      0.1,
+      0.1
+    ],
+    "wrong_approval_reduction": 0.1
+  }
+}
