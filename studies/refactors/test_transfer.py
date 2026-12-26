@@ -1,12 +1,18 @@
 """Regression checks of the offline comparison on released data."""
 
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-import transfer
-from transfer_report import OUT, analyze, recount
-from parents import read, store
+# Loading the primary suite prepends older studies to sys.path. One of them
+# also defines challenge.py. Resolve this bank locally in either test order.
+HERE = Path(__file__).resolve().parent
+with patch.object(sys, "path", [str(HERE), *sys.path]):
+    import transfer
+    from transfer_report import OUT, analyze, recount
+    from parents import read, store
 
 
 class Comparison(unittest.TestCase):
@@ -14,6 +20,11 @@ class Comparison(unittest.TestCase):
     def setUpClass(cls):
         cls.rows, cls.log, _, cls.raw, cls.plans = recount()
         cls.by_id = {r["case"]: r for r in cls.rows}
+
+    def test_current_bank(self):
+        self.assertEqual(
+            Path(transfer.challenge.__file__).resolve(), HERE / "challenge.py"
+        )
 
     def test_no_development_leak(self):
         self.assertEqual(len(self.rows), 20)
