@@ -1,0 +1,86 @@
+{
+  "changes": {
+    "networkx/algorithms/shortest_paths/weighted.py": [
+      [
+        12,
+        12,
+        [
+          "    \"dispatch_regions\",\n"
+        ]
+      ],
+      [
+        767,
+        767,
+        [
+          "\n",
+          "\n",
+          "def dispatch_regions(G, depots, *, radius=None, closed=()):\n",
+          "    \"\"\"Return the minimum cost and all nearest depots for each node.\n",
+          "\n",
+          "    Paths start at depots and follow outgoing edges. Edge costs are\n",
+          "    nonnegative and read from the \"cost\" attribute, defaulting to one.\n",
+          "    Nodes in `closed` cannot participate in paths. Missing and closed\n",
+          "    depots are ignored.\n",
+          "\n",
+          "    The result maps nodes in graph order to (distance, list of depots).\n",
+          "    Tied depots appear once each in input order. Unreachable nodes,\n",
+          "    closed nodes and nodes beyond the inclusive `radius` get (None, []).\n",
+          "    \"\"\"\n",
+          "    closed = set(closed)\n",
+          "    sources = dict.fromkeys(d for d in depots if d in G and d not in closed)\n",
+          "    if not sources or (radius is not None and radius < 0):\n",
+          "        return {v: (None, []) for v in G}\n",
+          "\n",
+          "    cost = _weight_function(G, \"cost\")\n",
+          "\n",
+          "    def weight(u, v, data):\n",
+          "        if v not in closed:\n",
+          "            return cost(u, v, data)\n",
+          "        return None\n",
+          "\n",
+          "    pred = {d: [] for d in sources}\n",
+          "    dist = _dijkstra_multisource(G, sources, weight, pred=pred, cutoff=radius)\n",
+          "    result = {v: (dist.get(v), []) for v in G}\n",
+          "\n",
+          "    # A zero-cost edge can add a predecessor after a node is settled.\n",
+          "    # Follow the complete set of shortest paths forward in depot order.\n",
+          "    successors = {v: [] for v in dist}\n",
+          "    for v, parents in pred.items():\n",
+          "        for u in parents:\n",
+          "            successors[u].append(v)\n",
+          "    for depot in sources:\n",
+          "        seen = {depot}\n",
+          "        stack = [depot]\n",
+          "        while stack:\n",
+          "            u = stack.pop()\n",
+          "            result[u][1].append(depot)\n",
+          "            for v in successors[u]:\n",
+          "                if v not in seen:\n",
+          "                    seen.add(v)\n",
+          "                    stack.append(v)\n",
+          "    return result\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/networkx/algorithms/shortest_paths/weighted.py\n+++ b/networkx/algorithms/shortest_paths/weighted.py\n@@ -10,6 +10,7 @@\n from networkx.algorithms.shortest_paths.generic import _build_paths_from_predecessors\n \n __all__ = [\n+    \"dispatch_regions\",\n     \"dijkstra_path\",\n     \"dijkstra_path_length\",\n     \"bidirectional_dijkstra\",\n@@ -765,6 +766,53 @@\n         return (dist[target], paths[target])\n     except KeyError as err:\n         raise nx.NetworkXNoPath(f\"No path to {target}.\") from err\n+\n+\n+def dispatch_regions(G, depots, *, radius=None, closed=()):\n+    \"\"\"Return the minimum cost and all nearest depots for each node.\n+\n+    Paths start at depots and follow outgoing edges. Edge costs are\n+    nonnegative and read from the \"cost\" attribute, defaulting to one.\n+    Nodes in `closed` cannot participate in paths. Missing and closed\n+    depots are ignored.\n+\n+    The result maps nodes in graph order to (distance, list of depots).\n+    Tied depots appear once each in input order. Unreachable nodes,\n+    closed nodes and nodes beyond the inclusive `radius` get (None, []).\n+    \"\"\"\n+    closed = set(closed)\n+    sources = dict.fromkeys(d for d in depots if d in G and d not in closed)\n+    if not sources or (radius is not None and radius < 0):\n+        return {v: (None, []) for v in G}\n+\n+    cost = _weight_function(G, \"cost\")\n+\n+    def weight(u, v, data):\n+        if v not in closed:\n+            return cost(u, v, data)\n+        return None\n+\n+    pred = {d: [] for d in sources}\n+    dist = _dijkstra_multisource(G, sources, weight, pred=pred, cutoff=radius)\n+    result = {v: (dist.get(v), []) for v in G}\n+\n+    # A zero-cost edge can add a predecessor after a node is settled.\n+    # Follow the complete set of shortest paths forward in depot order.\n+    successors = {v: [] for v in dist}\n+    for v, parents in pred.items():\n+        for u in parents:\n+            successors[u].append(v)\n+    for depot in sources:\n+        seen = {depot}\n+        stack = [depot]\n+        while stack:\n+            u = stack.pop()\n+            result[u][1].append(depot)\n+            for v in successors[u]:\n+                if v not in seen:\n+                    seen.add(v)\n+                    stack.append(v)\n+    return result\n \n \n def _dijkstra(G, source, weight, pred=None, paths=None, cutoff=None, target=None):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:24:15+00:00",
+  "id": "regional_routes-1",
+  "job": "regional_routes",
+  "prompt": "a26f01cc2751917c619151da82199482d54c7b5e8f90344c142285cca904eba2",
+  "seconds": 47.326,
+  "started": "2026-12-26T03:23:27+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 91972,
+    "input_tokens": 101346,
+    "output_tokens": 1687,
+    "reasoning_output_tokens": 28
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "changes": {
+    "src/semver/__init__.py": [
+      [
+        29,
+        30,
+        [
+          "from .version import Version, VersionInfo, release_train\n"
+        ]
+      ],
+      [
+        54,
+        54,
+        [
+          "    \"release_train\",\n"
+        ]
+      ]
+    ],
+    "src/semver/version.py": [
+      [
+        9,
+        9,
+        [
+          "    List,\n"
+        ]
+      ],
+      [
+        464,
+        464,
+        [
+          "    def _stage(self, channel: str) -> \"Version\":\n",
+          "        version = self\n",
+          "        counter = 1\n",
+          "        if not self.prerelease:\n",
+          "            version = self.bump_patch()\n",
+          "        else:\n",
+          "            name, dot, suffix = self.prerelease.rpartition(\".\")\n",
+          "            if dot and name == channel and suffix.isdecimal():\n",
+          "                counter = int(suffix) + 1\n",
+          "        return version.replace(prerelease=f\"{channel}.{counter}\", build=None)\n",
+          "\n",
+          "    def release_train(\n",
+          "        self, events: Iterable[str], *, channel: str = \"rc\"\n",
+          "    ) -> List[\"Version\"]:\n",
+          "        \"\"\"Return the version after each event, keeping undo history for this train.\"\"\"\n",
+          "        history: List[Version] = [self]\n",
+          "        results = []\n",
+          "        for event in events:\n",
+          "            current = history[-1]\n",
+          "            if event == \"undo\":\n",
+          "                if len(history) > 1:\n",
+          "                    history.pop()\n",
+          "            elif event in (\"major\", \"minor\", \"patch\"):\n",
+          "                history.append(getattr(current, \"bump_\" + event)())\n",
+          "            elif event == \"stage\":\n",
+          "                history.append(current._stage(channel))\n",
+          "            elif event == \"ship\":\n",
+          "                history.append(current.finalize_version())\n",
+          "            else:\n",
+          "                raise ValueError(event)\n",
+          "            results.append(history[-1])\n",
+          "        return results\n",
+          "\n"
+        ]
+      ],
+      [
+        738,
+        738,
+        [
+          "def release_train(\n",
+          "    base: Union[str, Version], events: Iterable[str], *, channel: str = \"rc\"\n",
+          ") -> List[Version]:\n",
+          "    \"\"\"Apply release events starting from a version string or Version instance.\"\"\"\n",
+          "    if not isinstance(base, Version):\n",
+          "        base = Version.parse(base)\n",
+          "    return base.release_train(events, channel=channel)\n",
+          "\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/semver/__init__.py\n+++ b/src/semver/__init__.py\n@@ -27,7 +27,7 @@\n     process,\n     main,\n )\n-from .version import Version, VersionInfo\n+from .version import Version, VersionInfo, release_train\n from .__about__ import (\n     __version__,\n     __author__,\n@@ -52,6 +52,7 @@\n     \"min_ver\",\n     \"parse\",\n     \"parse_version_info\",\n+    \"release_train\",\n     \"replace\",\n     \"cmd_bump\",\n     \"cmd_compare\",\n--- a/src/semver/version.py\n+++ b/src/semver/version.py\n@@ -7,6 +7,7 @@\n     ClassVar,\n     Dict,\n     Iterable,\n+    List,\n     Optional,\n     Pattern,\n     SupportsInt,\n@@ -462,6 +463,39 @@\n             version = version.bump_patch()\n         return version.bump_prerelease(prerelease_token)\n \n+    def _stage(self, channel: str) -> \"Version\":\n+        version = self\n+        counter = 1\n+        if not self.prerelease:\n+            version = self.bump_patch()\n+        else:\n+            name, dot, suffix = self.prerelease.rpartition(\".\")\n+            if dot and name == channel and suffix.isdecimal():\n+                counter = int(suffix) + 1\n+        return version.replace(prerelease=f\"{channel}.{counter}\", build=None)\n+\n+    def release_train(\n+        self, events: Iterable[str], *, channel: str = \"rc\"\n+    ) -> List[\"Version\"]:\n+        \"\"\"Return the version after each event, keeping undo history for this train.\"\"\"\n+        history: List[Version] = [self]\n+        results = []\n+        for event in events:\n+            current = history[-1]\n+            if event == \"undo\":\n+                if len(history) > 1:\n+                    history.pop()\n+            elif event in (\"major\", \"minor\", \"patch\"):\n+                history.append(getattr(current, \"bump_\" + event)())\n+            elif event == \"stage\":\n+                history.append(current._stage(channel))\n+            elif event == \"ship\":\n+                history.append(current.finalize_version())\n+            else:\n+                raise ValueError(event)\n+            results.append(history[-1])\n+        return results\n+\n     @_comparator\n     def __eq__(self, other: Comparable) -> bool:  # type: ignore\n         return self.compare(other) == 0\n@@ -736,5 +770,14 @@\n         )\n \n \n+def release_train(\n+    base: Union[str, Version], events: Iterable[str], *, channel: str = \"rc\"\n+) -> List[Version]:\n+    \"\"\"Apply release events starting from a version string or Version instance.\"\"\"\n+    if not isinstance(base, Version):\n+        base = Version.parse(base)\n+    return base.release_train(events, channel=channel)\n+\n+\n #: Keep the VersionInfo name for compatibility\n VersionInfo = Version\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:40:05+00:00",
+  "id": "release_train-3",
+  "job": "release_train",
+  "prompt": "6eb7baecb3a14d878057f1e7b840c4050b66301f0b3c311a8e05c633ffd2709c",
+  "seconds": 32.91,
+  "started": "2026-12-26T03:39:32+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 59593,
+    "input_tokens": 67422,
+    "output_tokens": 1214,
+    "reasoning_output_tokens": 9
+  }
+}

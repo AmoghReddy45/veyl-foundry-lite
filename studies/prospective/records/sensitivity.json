@@ -1,0 +1,14 @@
+{
+  "assumption": "Separate uniform 24-case samples per workflow, shared by all submissions in that workflow.",
+  "delta_distribution": {
+    "0": 1.0
+  },
+  "escape_distribution": {
+    "0": 1.0
+  },
+  "expected_delta": 0.0,
+  "expected_escapes": 0.0,
+  "negative": 0.0,
+  "positive": 0.0,
+  "tie": 1.0
+}

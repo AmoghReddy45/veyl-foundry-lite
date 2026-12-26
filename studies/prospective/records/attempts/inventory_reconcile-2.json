@@ -1,0 +1,110 @@
+{
+  "changes": {
+    "tinydb/database.py": [
+      [
+        3,
+        4,
+        [
+          "from typing import Dict, Iterable, Iterator, List, Set, Tuple, Type\n"
+        ]
+      ],
+      [
+        133,
+        133,
+        [
+          "\n",
+          "    def apply_stock(\n",
+          "        self,\n",
+          "        changes: Iterable[Tuple[str, int]],\n",
+          "        *,\n",
+          "        table_name: str = default_table_name,\n",
+          "        allow_debt: bool = False\n",
+          "    ) -> List[int]:\n",
+          "        \"\"\"Apply stock deltas to the selected table in input order.\"\"\"\n",
+          "        return self.table(table_name).apply_stock(changes, allow_debt=allow_debt)\n"
+        ]
+      ]
+    ],
+    "tinydb/table.py": [
+      [
+        5,
+        5,
+        [
+          "from itertools import chain\n"
+        ]
+      ],
+      [
+        368,
+        368,
+        [
+          "\n",
+          "    def apply_stock(\n",
+          "        self,\n",
+          "        changes: Iterable[Tuple[str, int]],\n",
+          "        *,\n",
+          "        allow_debt: bool = False\n",
+          "    ) -> List[int]:\n",
+          "        \"\"\"\n",
+          "        Apply stock deltas in order and return IDs in first-touch order.\n",
+          "\n",
+          "        Missing SKUs start at zero. Unless debt is allowed, any negative\n",
+          "        intermediate quantity raises ValueError and discards the batch.\n",
+          "        \"\"\"\n",
+          "        iterator = iter(changes)\n",
+          "        try:\n",
+          "            first = next(iterator)\n",
+          "        except StopIteration:\n",
+          "            return []\n",
+          "\n",
+          "        touched = []\n",
+          "\n",
+          "        def updater(table: dict):\n",
+          "            ids = {doc['sku']: doc_id for doc_id, doc in table.items()}\n",
+          "            # Storage may share these documents. Stage balances before\n",
+          "            # changing any rows or consuming new document IDs.\n",
+          "            balances: Dict[str, int] = {}\n",
+          "            for sku, delta in chain((first,), iterator):\n",
+          "                if not isinstance(delta, int) or isinstance(delta, bool):\n",
+          "                    raise ValueError('Stock delta must be an integer')\n",
+          "                if sku not in balances:\n",
+          "                    balances[sku] = table[ids[sku]]['qty'] if sku in ids else 0\n",
+          "                balances[sku] += delta\n",
+          "                if balances[sku] < 0 and not allow_debt:\n",
+          "                    raise ValueError(f'Negative stock for SKU {sku!r}')\n",
+          "\n",
+          "            for sku, qty in balances.items():\n",
+          "                if sku in ids:\n",
+          "                    doc_id = ids[sku]\n",
+          "                    table[doc_id] = dict(table[doc_id], qty=qty)\n",
+          "                else:\n",
+          "                    doc_id = self._get_next_id()\n",
+          "                    table[doc_id] = {'sku': sku, 'qty': qty}\n",
+          "                touched.append(doc_id)\n",
+          "\n",
+          "        self._update_table(updater)\n",
+          "        return touched\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tinydb/database.py\n+++ b/tinydb/database.py\n@@ -1,7 +1,7 @@\n \"\"\"\n This module contains the main component of TinyDB: the database.\n \"\"\"\n-from typing import Dict, Iterator, Set, Type\n+from typing import Dict, Iterable, Iterator, List, Set, Tuple, Type\n \n from . import JSONStorage\n from .storages import Storage\n@@ -131,6 +131,16 @@\n         self._tables[name] = table\n \n         return table\n+\n+    def apply_stock(\n+        self,\n+        changes: Iterable[Tuple[str, int]],\n+        *,\n+        table_name: str = default_table_name,\n+        allow_debt: bool = False\n+    ) -> List[int]:\n+        \"\"\"Apply stock deltas to the selected table in input order.\"\"\"\n+        return self.table(table_name).apply_stock(changes, allow_debt=allow_debt)\n \n     def tables(self) -> Set[str]:\n         \"\"\"\n--- a/tinydb/table.py\n+++ b/tinydb/table.py\n@@ -3,6 +3,7 @@\n data in TinyDB.\n \"\"\"\n \n+from itertools import chain\n from typing import (\n     Callable,\n     Dict,\n@@ -367,6 +368,52 @@\n \n         raise RuntimeError('You have to pass either cond or doc_id')\n \n+    def apply_stock(\n+        self,\n+        changes: Iterable[Tuple[str, int]],\n+        *,\n+        allow_debt: bool = False\n+    ) -> List[int]:\n+        \"\"\"\n+        Apply stock deltas in order and return IDs in first-touch order.\n+\n+        Missing SKUs start at zero. Unless debt is allowed, any negative\n+        intermediate quantity raises ValueError and discards the batch.\n+        \"\"\"\n+        iterator = iter(changes)\n+        try:\n+            first = next(iterator)\n+        except StopIteration:\n+            return []\n+\n+        touched = []\n+\n+        def updater(table: dict):\n+            ids = {doc['sku']: doc_id for doc_id, doc in table.items()}\n+            # Storage may share these documents. Stage balances before\n+            # changing any rows or consuming new document IDs.\n+            balances: Dict[str, int] = {}\n+            for sku, delta in chain((first,), iterator):\n+                if not isinstance(delta, int) or isinstance(delta, bool):\n+                    raise ValueError('Stock delta must be an integer')\n+                if sku not in balances:\n+                    balances[sku] = table[ids[sku]]['qty'] if sku in ids else 0\n+                balances[sku] += delta\n+                if balances[sku] < 0 and not allow_debt:\n+                    raise ValueError(f'Negative stock for SKU {sku!r}')\n+\n+            for sku, qty in balances.items():\n+                if sku in ids:\n+                    doc_id = ids[sku]\n+                    table[doc_id] = dict(table[doc_id], qty=qty)\n+                else:\n+                    doc_id = self._get_next_id()\n+                    table[doc_id] = {'sku': sku, 'qty': qty}\n+                touched.append(doc_id)\n+\n+        self._update_table(updater)\n+        return touched\n+\n     def update(\n         self,\n         fields: Union[Mapping, Callable[[Mapping], None]],\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:32:36+00:00",
+  "id": "inventory_reconcile-2",
+  "job": "inventory_reconcile",
+  "prompt": "f1d98f82bf19e1f98afaa58633f9a5e703dd3251cf8dceaab434c9327d3aef9a",
+  "seconds": 36.614,
+  "started": "2026-12-26T03:32:00+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 75766,
+    "input_tokens": 89581,
+    "output_tokens": 1354,
+    "reasoning_output_tokens": 125
+  }
+}

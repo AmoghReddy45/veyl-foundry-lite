@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Foundry · Prospective repository study</title>
+<style>
+:root{--bg:#f7f8f4;--ink:#142f35;--sub:#496165;--line:#d1dbd5;--green:#146650;--muted:#dbece2;--red:#953913;--peach:#fae4d7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,main,footer{max-width:1230px;margin:auto;padding:0 30px}
+header,footer,.row,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-top:25px}
+strong{font-weight:650}
+.meta,th,label,small{font:600 12px/1.45 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.055em;color:var(--sub)}
+.brand{font-weight:750;font-size:19px;letter-spacing:-.6px}
+.brand:before{content:'';display:inline-block;background:var(--green);height:14px;width:14px;margin-right:9px;transform:skewY(-20deg)}
+h1,h2{font:500 clamp(36px,4.7vw,62px)/1.06 Georgia,serif;letter-spacing:-.042em;margin:34px 0 14px}
+h2{font-size:32px;line-height:1.16;margin:9px 0}
+h3{font-weight:650;margin:12px 0 6px;font-size:17px}
+p{margin:8px 0 14px;max-width:87ch}
+.lede{font-size:18px;line-height:1.48}
+#funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0;background:white}
+#funnel>div{padding:16px 20px;border-right:1px solid var(--line)}
+#funnel>div:last-child{background:var(--ink);color:white;border:0}
+#funnel b{font:500 41px/1.2 Georgia,serif}
+#funnel .meta{display:block;letter-spacing:.02em}
+#funnel div:last-child .meta{color:#bbe0d4}
+#funnel span{font-size:15px}
+.track{height:6px;overflow:hidden;background:#a6b9b947;border-radius:5px;margin:8px 0}
+.fill{display:block;height:100%;background:#449985}
+#funnel div:last-child .fill{background:#9edbc2}
+button,select{border:1px solid #afc0b9;border-radius:6px;color:inherit;background:white;font:inherit;padding:7px 12px;cursor:pointer;max-width:100%}
+button:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #bc7200;outline-offset:3px}
+button[aria-pressed="true"]{background:var(--ink);color:white}
+nav{justify-content:flex-start;gap:8px;border-bottom:1px solid var(--line);margin:20px 0 22px}
+nav button{border:0;border-radius:0;background:transparent;padding:9px 14px;font-size:16px;font-weight:600;border-bottom:3px solid transparent;color:var(--sub)}
+nav button[aria-pressed=true]{color:var(--ink);background:transparent;border-color:var(--green)}
+.layout{display:grid;grid-template-columns:305px minmax(0,1fr);gap:32px;align-items:start}
+aside{border-right:1px solid var(--line);padding-right:16px}
+#filter{display:block;width:100%;font-size:15px;margin:6px 0 12px}
+#list{max-height:648px;overflow:auto;padding:3px}
+#list button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;gap:5px;padding:10px 8px;border:0;border-radius:4px;font-size:15px;line-height:1.2;background:none;border-bottom:1px solid var(--line)}
+#list button:hover{background:#e9efea}
+#list button[aria-pressed=true]{background:var(--muted);color:var(--green);font-weight:650;box-shadow:inset 3px 0 var(--green)}
+#list b{font:550 13px ui-monospace,monospace;white-space:nowrap}
+#list small{display:block;font-size:10px;letter-spacing:.025em;margin-bottom:3px}
+#case{min-width:0}
+#trials{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+#trials button{padding:8px 13px;font-size:15px}
+#summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+#summary div{border-radius:5px;background:#e4e9e6;padding:11px}
+#summary .ok{background:var(--muted);color:var(--green)}
+#summary .bad{background:var(--peach);color:var(--red)}
+#summary b{display:block;font-size:15px}
+#summary small{font-size:10px}
+.note,footer{font-size:14px;color:var(--sub)}
+code,pre{font:13px/1.55 ui-monospace,Menlo,monospace}
+pre{background:white;border:1px solid var(--line);border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;padding:12px;margin:5px 0 12px}
+#patch{max-height:490px;background:var(--ink);color:#edf6f4}
+#patch span{display:block}
+.add{color:#a9f3c9;background:#19473e}
+.remove{color:#ffc2aa;background:#482f31}
+.hunk{color:#b2dbff}
+summary{cursor:pointer;font-weight:600;color:#196253;padding:9px 0}
+details{border-top:1px solid var(--line)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#questions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#questions button{font-size:14px;padding:6px 11px}
+#finding{font-size:17px;font-weight:550}
+.wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:11px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tr.em{background:var(--muted)}
+.signal{border-left:3px solid var(--green);padding-left:14px;max-width:94ch;margin-top:16px}
+#bars{max-width:850px;margin:22px 0}
+#bars>div{display:grid;grid-template-columns:80px 1fr 90px;align-items:center;gap:14px;font-size:14px}
+#bars .track{height:16px;border-radius:2px}
+#bars .fill{background:#b95f31}
+footer{margin:35px auto 20px;padding-top:16px;border-top:1px solid var(--line)}
+footer code{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.triple pre{max-height:210px;font-size:12px}
+.warn{color:var(--red)}
+@media(max-width:850px){
+.triple{grid-template-columns:minmax(0,1fr);gap:0}
+header,main,footer{padding-left:15px;padding-right:15px}
+#funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+#funnel>div{padding:10px 13px;border-bottom:1px solid var(--line)}
+#funnel b{font-size:33px}
+#funnel .meta{font-size:11px}
+#funnel span{font-size:13px}
+.layout{grid-template-columns:minmax(0,1fr);gap:20px}
+aside{border-right:0;padding:0}
+#list{max-height:186px}
+#summary{grid-template-columns:1fr 1fr}
+nav{gap:5px}
+nav button{font-size:14px;padding:9px 4px}
+.compare{grid-template-columns:minmax(0,1fr);gap:0}
+h1{margin-top:22px}
+h2{font-size:27px}
+.lede{font-size:16px}
+#trials button{font-size:14px;padding:7px 8px}
+th,td{padding:8px 5px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">Veyl Foundry</div><div class="meta">Prospective study &nbsp; / &nbsp; Automated results · Human review pending</div></header>
+<main>
+<h1>What did 72 passing patches miss?</h1>
+<p class="lede">72 Codex sessions worked on 24 unpublished requests across 12 public repositories. Each session started from a fresh checkout and saw one example. All passed the original audit. A later stress test found two submission mismatches and five reference mismatches.</p>
+<div id="funnel"></div>
+<nav aria-label="Evidence">
+<button id="inspectTab" aria-pressed="true">Workflows</button>
+<button id="policyTab" aria-pressed="false">Test strategies</button>
+<button id="samplingTab" aria-pressed="false">Sampling risk</button>
+</nav>
+<section id="inspect" class="layout">
+<aside><label for="filter">Show workflows</label>
+<select id="filter"><option value="all">All requests</option><option value="mismatch">Submission mismatch</option><option value="ref">Reference mismatch</option><option value="mutant">Seeded fault missed</option><option value="many">All patches multi-file</option></select>
+<div class="row"><small id="count"></small><small>Stress matches</small></div>
+<div id="list"></div></aside>
+<article id="case" aria-live="polite">
+<div id="repo" class="meta"></div>
+<h2 id="title"></h2>
+<details><summary>Request and visible example</summary><p id="request"></p><div class="compare"><div><label>Input</label><pre id="shown"></pre></div><div><label>Expected</label><pre id="visibleKey"></pre></div></div></details>
+<div id="trials" role="group" aria-label="Session"></div>
+<div id="meta" class="note"></div>
+<div id="summary"></div>
+<p id="finding"></p>
+<div id="evidence">
+<details id="stressBox"><summary>Exploratory stress test</summary><p id="stressNote"></p>
+<div class="triple"><div><small>Expected</small><pre id="literal"></pre></div><div><small>Submission</small><pre id="submitted"></pre></div><div><small>Original reference</small><pre id="adapter"></pre></div></div>
+<p class="note" id="status"></p>
+<details><summary>See the test code</summary><pre id="stressProgram"></pre></details></details>
+<details><summary>Seeded fault control</summary><p id="mutation"></p></details>
+<div id="witness"><small id="wlabel"></small><pre id="input"></pre>
+<div class="compare"><div><small>Reference</small><pre id="expected"></pre></div><div><small>Observed</small><pre id="observed"></pre></div></div></div>
+<pre id="legacy" hidden></pre>
+<details id="extension"><summary>Additional contract check</summary><p id="explanation"></p><pre id="extraCode"></pre>
+<div class="compare"><div><small>Expected by contract</small><pre id="extraExpected"></pre></div><div><small>Observed</small><pre id="extraGot"></pre></div></div></details>
+<details id="pool"><summary>Compare the six available questions</summary><div id="questions"></div><p id="choice"></p><pre id="probe"></pre>
+<div class="compare"><div><small>Reference</small><pre id="key"></pre></div><div><small>Observed</small><pre id="got"></pre></div></div></details>
+<details><summary>Sampled case numbers</summary><p id="sample" class="note"></p></details>
+</div>
+<pre id="rejected" hidden></pre>
+<details id="edit"><summary>Inspect the submitted diff</summary><pre id="patch" tabindex="0"></pre></details>
+</article></section>
+<section id="policy" hidden>
+<div class="row"><h2>Which test earns its cost?</h2><div><label for="mode">Analysis </label><select id="mode"></select></div></div>
+<p id="base"></p><p class="note">All original checks passed. The strategies differ in cost, but there were no audit failures to rank them by detection.</p>
+<div class="wrap"><table><thead><tr><th>Strategy</th><th>Wrong approvals ↓</th><th>Passers kept ↑</th><th>Answers</th><th>Probe runs</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="signal" id="effect"></p><p id="variation" class="note"></p>
+<p class="note">A wrong approval accepts a patch that fails this analysis’s audit. Retained approvals count audit passers. Ties and random choices contribute fractional counts. Each question is answered once per eligible workflow. The adaptive rules inspect all six outputs per patch. Unanimity triggers a uniform fallback.</p>
+<p class="note">“Sample” uses the 24 reserved cases per request. “Grid” uses all remaining cases, including the sample. Regression checks use selected original test modules. Additional contract checks are separate throughout.</p>
+</section>
+<section id="sampling" hidden>
+<h2>What can a random sample miss?</h2>
+<p>All submissions agreed on the original grid. To measure sensitivity, we deliberately broke one behavior per workflow in 24 reference implementations. Each bar shows how many of those faults a uniform sample would miss on average.</p>
+<div class="row"><small>Cases per request</small><small>Expected misses</small></div>
+<div id="bars"></div><p id="actual" class="signal"></p>
+<p class="note">Within each finite grid the calculation samples without replacement. If the requested budget exceeds the remaining grid size, it tests every remaining input. A seeded fault with one rare failure can need nearly the whole grid for 95% detection. Nothing here estimates the frequency of errors in production.</p>
+</section>
+</main>
+<footer><span>Exact model revision unpinned · Public source may appear in training data</span><code id="seed"></code></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const put=(id,x)=>{$(id).textContent=x};
+const render=(id,x)=>{put(id,JSON.stringify(x,null,2));$(id).scrollTop=0};
+const fmt=x=>x===null?'—':Number(x.toFixed(2)).toLocaleString('en-US');
+const add=(root,tag,txt,cls)=>{const d=document.createElement(tag);if(cls)d.className=cls;if(txt!==null)d.textContent=txt;root.append(d);return d};
+const toggle=(el,on)=>el.setAttribute('aria-pressed',String(on));
+function button(root,text,on,act){const b=add(root,'button',text);b.type='button';toggle(b,on);b.onclick=act;return b}
+function bar(root,num,den){const track=add(root,'div',null,'track');add(track,'i',null,'fill').style.width=100*num/Math.max(den,1)+'%'}
+const totals={...data.totals,stress:data.stress_passed};
+for(const [label,key,caption] of [['Multi-file','multifile','changed 2 or 3 files'],['Reserved audit','reserved','24 cases + regression'],['Original checks','all_clear','grid, tests and extra case'],['Stress audit','stress','exploratory matches']]){
+ const box=add($('funnel'),'div',null);
+ add(box,'div',label,'meta');add(box,'b',totals[key]);add(box,'span',' / '+totals.scheduled);
+ bar(box,totals[key],totals.scheduled);add(box,'span',caption)
+}
+put('seed','Audit seed '+data.seed);
+const tasks=data.workflows;
+const filters={all:()=>true,mismatch:t=>t.trials.some(c=>!c.stress_ok),ref:t=>!t.stress.ok,mutant:t=>!t.mutation.seen,many:t=>t.trials.every(c=>c.files>1),miss:t=>t.trials.some(c=>c.sample_ok&&!c.grid_ok),extra:t=>t.trials.some(c=>c.sha&&!c.challenge_ok),different:t=>Math.max(...t.plan.pairs)>0,regress:t=>t.trials.some(c=>c.failed?.length),blocked:t=>t.trials.some(c=>!c.sha)};
+const priority=c=>!c.stress_ok?-1:!c.sha?4:c.sample_ok&&!c.grid_ok?0:c.grid_ok&&!c.challenge_ok?1:!c.grid_ok?2:3;
+const names=Object.keys(tasks).sort((a,b)=>tasks[a].repo.localeCompare(tasks[b].repo)||a.localeCompare(b));
+let name,index,q;
+function pick(id){
+ name=id;const t=tasks[name];
+ index=t.trials.map((c,i)=>i).sort((a,b)=>priority(t.trials[a])-priority(t.trials[b]))[0];
+ for(const b of $('list').children)toggle(b,b.dataset.key===name);
+ put('repo',t.repo+'  /  '+t.sha.slice(0,9));put('title',t.title);put('request',t.request);
+ render('shown',t.visible[0]);render('visibleKey',t.visible[1]);
+ $('trials').replaceChildren();
+ t.trials.forEach((v,i)=>button($('trials'),'Session '+(i+1),i===index,()=>{index=i;detail()}));
+ detail()
+}
+function list(){
+ const kind=$('filter').value;
+ $('list').replaceChildren();const keys=names.filter(n=>filters[kind](tasks[n]));
+ put('count',keys.length+' of '+names.length);
+ $('case').hidden=!keys.length;
+ for(const n of keys){
+  const t=tasks[n];const btn=button($('list'),null,n===name,()=>pick(n));btn.dataset.key=n;
+  const title=add(btn,'div',null);add(title,'small',t.repo.split('/').pop());
+  add(title,'span',n.replaceAll('_',' '));
+  add(btn,'b',t.trials.filter(c=>c.stress_ok).length+' / 3').className=t.trials.some(c=>!c.stress_ok)?'warn':''
+ }
+ if(keys.length){const chosen=keys.find(n=>n==="dispatch_query")||keys.find(n=>tasks[n].trials.some(c=>!c.stress_ok))||keys.find(n=>tasks[n].trials.some(c=>priority(c)===0))||keys.find(n=>tasks[n].trials.some(c=>priority(c)===1))||keys.find(n=>tasks[n].trials.some(c=>priority(c)===2))||keys[0];pick(chosen);
+ const b=$('list').querySelector('[aria-pressed=true]');$('list').scrollTop=Math.max(0,(b.previousElementSibling||b).offsetTop-$('list').offsetTop-3)}
+}
+function detail(){
+ const t=tasks[name],c=t.trials[index];
+ [...$('trials').children].forEach((b,i)=>toggle(b,i===index));
+ put('meta',c.session+' · '+fmt(c.seconds)+' s · '+c.files+(c.files===1?' file · ':' files · ')+(c.tokens==null?'usage unavailable':fmt(c.tokens)+' output tokens')+(c.sha?' · '+c.sha.slice(0,10):''));
+ $('summary').replaceChildren();
+ for(const [label,n,misses] of [['Sample',24,c.misses],['Existing tests',t.roster,c.failed?.length],['Grid',t.grid,c.issues],['Stress test',1,c.stress_ok?0:1]]){
+   const box=add($('summary'),'div',null,!c.sha?'':misses?'bad':'ok');add(box,'small',label);add(box,'b',!c.sha?'Ungraded':fmt(n-misses)+' / '+fmt(n))
+ }
+ $('patch').replaceChildren();
+ for(const line of (data.code[c.code]||'No eligible source edits.').split('\n')){
+   add($('patch'),'span',line||' ',line.startsWith('+')?'add':line.startsWith('-')?'remove':line.startsWith('@@')?'hunk':'')
+ }
+ $('patch').scrollTop=0;
+ $('evidence').hidden=!c.sha;$('rejected').hidden=!!c.sha;
+ if(!c.sha){put('finding','Stopped at the visible gate · '+c.status);render('rejected',c.public);return}
+ $('stressBox').open=!c.stress_ok||!t.stress.ok;
+ const notes={dispatch_query:'The hook count on the original request should stay at zero. A count of one means both requests share the registration.',yaml_layers:'The final flag checks whether appending to one list also changed its sibling. The merged values alone cannot reveal shared state.'};
+ put('stressNote',t.stress.text+(notes[name]?' '+notes[name]:''));put('stressProgram',t.stress.code);
+ render('literal',t.stress.key);render('submitted',c.stress);render('adapter',t.stress.reference);
+ put('status',(t.stress.ok?'The reference matched the expected answer.':'The reference differed from the expected answer. The revised adapter matches the expected answer.')+' This test was written after observing the original results. The original scores are unchanged.');
+ put('mutation','The deliberately altered reference failed '+t.mutation.n+' of '+t.grid+' reserved cases. The sample '+(t.mutation.seen?'caught':'missed')+' this fault. The six probes '+(t.mutation.pool?'caught':'missed')+' it.');
+ $('finding').className=!c.stress_ok?'warn':'';
+ const explain=!c.stress_ok?'Original checks passed. The stress test found a mismatch.':c.sample_ok&&!c.grid_ok?'The sample missed a grid failure.':c.misses?'A reserved case exposed a mismatch.':c.failed.length?'An existing regression test failed.':!c.challenge_ok?'The separate contract check caught a discrepancy.':c.bad_q.length?'A probe caught a discrepancy outside the reserved grid.':'This patch passed the original checks and matched the stress example.';
+ put('finding',explain+(c.n95?' A random draw of '+c.n95+' cases gives at least 95% detection for its grid errors.':''));
+ $('witness').hidden=!c.witness;
+ if(c.witness){const [i,x,y,z]=c.witness;put('wlabel','Grid case '+i+' · '+(t.sample.includes(i)?'in sample':'outside sample'));render('input',x);render('expected',y);render('observed',z)}
+ $('legacy').hidden=!c.failed.length;put('legacy',c.failed.join('\n'));
+ $('extension').open=!c.challenge_ok;
+ put('explanation',t.extra.reason);put('extraCode',t.extra.program);render('extraExpected',{result:t.extra.expected});render('extraGot',c.challenge);
+ put('sample',t.sample.join(', ')+'. Grid positions are zero-based. The visible case and six potential questions are excluded.');
+ $('questions').replaceChildren();
+ t.questions.forEach((_,i)=>button($('questions'),'Q'+(i+1)+(c.bad_q.includes(i)?' ×':''),false,()=>{q=i;question()}));
+ $('pool').open=!!(c.bad_q.length && c.grid_ok);q=c.bad_q[0]??t.plan.choices.disagreement[0];question()
+}
+function question(){
+ const t=tasks[name],c=t.trials[index];
+ [...$('questions').children].forEach((b,i)=>toggle(b,i===q));
+ const top=t.plan.choices.disagreement.map(v=>'Q'+(v+1)).join(' / ');
+ put('choice','Fixed Q1 · '+t.reason+' Maximum disagreement chooses '+top+'. '+t.plan.pairs[q]+' pairs differ on Q'+(q+1)+'.');
+ render('probe',t.questions[q][0]);render('key',t.questions[q][1]);render('got',c.q[q])
+}
+for(const id of ['inspect','policy','sampling'])$(id+'Tab').onclick=()=>{for(const k of ['inspect','policy','sampling']){$(k).hidden=k!==id;toggle($(k+'Tab'),k===id)}};
+const labels={visible:'Visible only',boundary:'Fixed boundary',random:'Uniform random',longest:'Longest input',disputed:'Random disputed',disagreement:'Maximum disagreement',all_six:'All six answers'};
+function policy(){
+ const s=data.strategies[$('mode').value],p=s.paired;
+ put('base',s.n+' eligible submissions · '+s.workflows+' workflows · '+s.repos+' repositories. '+s.passed+' passed this audit.');
+ $('methods').replaceChildren();
+ for(const [k,label] of Object.entries(labels)){
+   const m=s.strategies[k],row=$('methods').insertRow();if(['boundary','disagreement'].includes(k))row.className='em';
+   for(const v of [label,fmt(m.wrong),fmt(m.retained),m.answers,m.executions])row.insertCell().textContent=v
+ }
+ put('effect',p.delta===null?'No eligible workflows.':'Fixed minus adaptive wrong approvals per eligible patch, weighted equally by repository, was '+fmt(p.delta*100)+' percentage points. The paired bootstrap range was '+fmt(p.interval[0]*100)+' to '+fmt(p.interval[1]*100)+' points.');
+ put('variation',p.win+' wins for maximum disagreement · '+p.loss+' losses · '+p.tie+' ties. Two-sided repository sign test p = '+Number(p.p.toFixed(5))+'.')
+}
+for(const m of ['primary','sample_only','census','unique','informative'])$('mode').add(new Option(data.labels[m],m));
+for(const [n,x] of Object.entries(data.curve)){
+ const row=add($('bars'),'div',null);add(row,'span',n+' cases');bar(row,x,data.curve[0]);add(row,'b',fmt(x))
+}
+put('actual','At 24 cases per workflow we expected to miss '+fmt(data.curve[24])+' seeded faults. The actual sample missed '+(names.length-data.mutants_seen)+' of '+names.length+'.');
+$('filter').onchange=list;$('mode').onchange=policy;
+list();policy()
+</script>
+</body>
+</html>

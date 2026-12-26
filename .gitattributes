@@ -9,3 +9,9 @@ studies/repositories/records/** linguist-generated=true
 studies/repositories/index.html linguist-generated=true
 studies/repositories/incremental/** linguist-generated=true
 studies/repositories/agents/** linguist-generated=true
+
+studies/prospective/licenses/** whitespace=-blank-at-eol,-space-before-tab
+studies/prospective/records/** linguist-generated=true
+studies/prospective/index.html linguist-generated=true
+studies/prospective/controls.json linguist-generated=true
+studies/prospective/parents.json linguist-generated=true

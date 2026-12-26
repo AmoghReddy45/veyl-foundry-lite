@@ -1,0 +1,116 @@
+{
+  "changes": {
+    "src/requests/__init__.py": [
+      [
+        163,
+        164,
+        [
+          "from .api import delete, get, head, options, patch, post, put, request, retry_ledger\n"
+        ]
+      ]
+    ],
+    "src/requests/api.py": [
+      [
+        11,
+        11,
+        [
+          "\n",
+          "\n",
+          "def retry_ledger(response, *, budget, limit=30):\n",
+          "    \"\"\"Plan offline retry waits for a response and its history.\"\"\"\n",
+          "    return response.retry_ledger(budget=budget, limit=limit)\n"
+        ]
+      ]
+    ],
+    "src/requests/models.py": [
+      [
+        14,
+        14,
+        [
+          "from itertools import chain\n"
+        ]
+      ],
+      [
+        639,
+        639,
+        [
+          "def _retry_wait(header, backoff, limit):\n",
+          "    if isinstance(header, bytes):\n",
+          "        header = header.decode(\"ascii\", errors=\"replace\")\n",
+          "    value = header.strip() if isinstance(header, str) else \"\"\n",
+          "    if not (value.isascii() and value.isdecimal()):\n",
+          "        return min(backoff, limit)\n",
+          "\n",
+          "    # Bound the conversion even for very long decimal headers.\n",
+          "    wait = 0\n",
+          "    for digit in value:\n",
+          "        wait = wait * 10 + int(digit)\n",
+          "        if wait >= limit:\n",
+          "            return limit\n",
+          "    return wait\n",
+          "\n",
+          "\n"
+        ]
+      ],
+      [
+        787,
+        787,
+        [
+          "\n",
+          "    def retry_ledger(self, *, budget, limit=30):\n",
+          "        \"\"\"Plan retry waits in seconds across history and this response.\n",
+          "\n",
+          "        Return the waits, total seconds spent, and the stopping status,\n",
+          "        \"budget\", or None if the entire sequence was processed.\n",
+          "        \"\"\"\n",
+          "        if budget < 0 or limit < 0:\n",
+          "            raise ValueError(\"budget and limit must be non-negative\")\n",
+          "\n",
+          "        limit = int(limit)\n",
+          "        waits = []\n",
+          "        spent = 0\n",
+          "        stop = None\n",
+          "        backoff = 1\n",
+          "        for response in chain(self.history, (self,)):\n",
+          "            status = response.status_code\n",
+          "            if 300 <= status < 400:\n",
+          "                backoff = 1\n",
+          "                continue\n",
+          "            if status not in (429, 502, 503, 504):\n",
+          "                stop = status\n",
+          "                break\n",
+          "\n",
+          "            wait = _retry_wait(response.headers.get(\"Retry-After\"), backoff, limit)\n",
+          "            if spent + wait > budget:\n",
+          "                stop = \"budget\"\n",
+          "                break\n",
+          "            waits.append(wait)\n",
+          "            spent += wait\n",
+          "            backoff = min(backoff * 2, limit)\n",
+          "\n",
+          "        return {\"waits\": waits, \"spent\": spent, \"stop\": stop}\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/requests/__init__.py\n+++ b/src/requests/__init__.py\n@@ -161,7 +161,7 @@\n     __url__,\n     __version__,\n )\n-from .api import delete, get, head, options, patch, post, put, request\n+from .api import delete, get, head, options, patch, post, put, request, retry_ledger\n from .exceptions import (\n     ConnectionError,\n     ConnectTimeout,\n--- a/src/requests/api.py\n+++ b/src/requests/api.py\n@@ -9,6 +9,11 @@\n \"\"\"\n \n from . import sessions\n+\n+\n+def retry_ledger(response, *, budget, limit=30):\n+    \"\"\"Plan offline retry waits for a response and its history.\"\"\"\n+    return response.retry_ledger(budget=budget, limit=limit)\n \n \n def request(method, url, **kwargs):\n--- a/src/requests/models.py\n+++ b/src/requests/models.py\n@@ -12,6 +12,7 @@\n # such as in Embedded Python. See https://github.com/psf/requests/issues/3578.\n import encodings.idna  # noqa: F401\n from io import UnsupportedOperation\n+from itertools import chain\n \n from urllib3.exceptions import (\n     DecodeError,\n@@ -637,6 +638,22 @@\n             self.register_hook(event, hooks[event])\n \n \n+def _retry_wait(header, backoff, limit):\n+    if isinstance(header, bytes):\n+        header = header.decode(\"ascii\", errors=\"replace\")\n+    value = header.strip() if isinstance(header, str) else \"\"\n+    if not (value.isascii() and value.isdecimal()):\n+        return min(backoff, limit)\n+\n+    # Bound the conversion even for very long decimal headers.\n+    wait = 0\n+    for digit in value:\n+        wait = wait * 10 + int(digit)\n+        if wait >= limit:\n+            return limit\n+    return wait\n+\n+\n class Response:\n     \"\"\"The :class:`Response <Response>` object, which contains a\n     server's response to an HTTP request.\n@@ -785,6 +802,39 @@\n     def next(self):\n         \"\"\"Returns a PreparedRequest for the next request in a redirect chain, if there is one.\"\"\"\n         return self._next\n+\n+    def retry_ledger(self, *, budget, limit=30):\n+        \"\"\"Plan retry waits in seconds across history and this response.\n+\n+        Return the waits, total seconds spent, and the stopping status,\n+        \"budget\", or None if the entire sequence was processed.\n+        \"\"\"\n+        if budget < 0 or limit < 0:\n+            raise ValueError(\"budget and limit must be non-negative\")\n+\n+        limit = int(limit)\n+        waits = []\n+        spent = 0\n+        stop = None\n+        backoff = 1\n+        for response in chain(self.history, (self,)):\n+            status = response.status_code\n+            if 300 <= status < 400:\n+                backoff = 1\n+                continue\n+            if status not in (429, 502, 503, 504):\n+                stop = status\n+                break\n+\n+            wait = _retry_wait(response.headers.get(\"Retry-After\"), backoff, limit)\n+            if spent + wait > budget:\n+                stop = \"budget\"\n+                break\n+            waits.append(wait)\n+            spent += wait\n+            backoff = min(backoff * 2, limit)\n+\n+        return {\"waits\": waits, \"spent\": spent, \"stop\": stop}\n \n     @property\n     def apparent_encoding(self):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:34:29+00:00",
+  "id": "retry_ledger-3",
+  "job": "retry_ledger",
+  "prompt": "95a76102651352143ef69bea9d3e3931cda37f28022df3e78e500480df9367a7",
+  "seconds": 56.904,
+  "started": "2026-12-26T03:33:32+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 118558,
+    "input_tokens": 127496,
+    "output_tokens": 2114,
+    "reasoning_output_tokens": 36
+  }
+}

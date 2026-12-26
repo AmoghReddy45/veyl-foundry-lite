@@ -1,0 +1,1108 @@
+{
+  "diagnostic": {
+    "additional": {
+      "missing_answers": [],
+      "reference_differences": [
+        "yaml_manifest"
+      ],
+      "would_accept": [],
+      "would_reject": [
+        "yaml_manifest-1",
+        "yaml_manifest-2",
+        "yaml_manifest-3"
+      ]
+    },
+    "stress": {
+      "missing_answers": [
+        "config_promotion-1",
+        "config_promotion-2",
+        "config_promotion-3",
+        "retry_ledger-1",
+        "retry_ledger-2",
+        "retry_ledger-3"
+      ],
+      "reference_differences": [
+        "config_promotion",
+        "dispatch_query",
+        "release_train",
+        "retry_ledger",
+        "yaml_manifest"
+      ],
+      "would_accept": [
+        "dispatch_query-2"
+      ],
+      "would_reject": [
+        "dispatch_query-1",
+        "dispatch_query-3",
+        "release_train-1",
+        "release_train-2",
+        "release_train-3",
+        "yaml_manifest-1",
+        "yaml_manifest-2",
+        "yaml_manifest-3"
+      ]
+    }
+  },
+  "observations": {
+    "balance_query": {
+      "adapter": "9165f8b111829df57ae45f9b0e78aded315c2095e77683f6d019eff4b2c89659",
+      "additional": {
+        "result": [
+          [
+            1,
+            1,
+            null,
+            3,
+            3,
+            1,
+            4
+          ],
+          [
+            0,
+            -8,
+            null,
+            -6,
+            -6,
+            0,
+            3
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            3,
+            null,
+            null,
+            5,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            null,
+            null,
+            2,
+            0,
+            0,
+            -5
+          ]
+        ]
+      }
+    },
+    "bind_rotations": {
+      "adapter": "8f24bb302d27d52007ad31e3393b8e09bbc52a7a667c1b8624cde8745934a74d",
+      "additional": {
+        "result": [
+          [
+            "select $8,$9,$8;",
+            [
+              "a",
+              "A"
+            ]
+          ],
+          [
+            "update t set c=$9,d=':z', e=$8;",
+            [
+              "A",
+              "a"
+            ]
+          ],
+          [
+            "select $10,$9;",
+            [
+              "q",
+              "A"
+            ]
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            "$3, $4, $5, :é, :9z, $3::int, ':b';",
+            [
+              "a",
+              "_k",
+              "A7"
+            ]
+          ],
+          [
+            "select $5, $6",
+            [
+              "A7",
+              "new"
+            ]
+          ]
+        ]
+      }
+    },
+    "bucket_query": {
+      "adapter": "2ab527fdd35f47375384c46b11015bc7eb072e6c872bef8931397568988eaa53",
+      "additional": {
+        "result": [
+          [
+            [
+              0
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              3,
+              5,
+              6
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        ]
+      }
+    },
+    "config_projection": {
+      "adapter": "28968af8b6fefd622b7b776777092c8059d357f2bc4604f79ab4e7c8d8793956",
+      "additional": {
+        "result": [
+          {
+            "tags": [
+              "a"
+            ]
+          },
+          [
+            "a"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          {
+            "copies": [
+              {
+                "name": "first"
+              }
+            ],
+            "env": {
+              "flag": true
+            }
+          },
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "config_promotion": {
+      "adapter": "ffad5938050b4916451847248a37c82ddf62a11da9ac04da7a2f0a8892f89aae",
+      "additional": {
+        "result": [
+          {
+            "branch": {
+              "arr": [
+                1
+              ]
+            },
+            "prod": {
+              "flag": false,
+              "owner": "A"
+            }
+          },
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "stress": {
+        "result": [
+          {
+            "dst": {
+              "x": 2,
+              "y": 3,
+              "z": 4
+            },
+            "src": {
+              "sub": {
+                "x": 1
+              },
+              "values": [
+                4
+              ]
+            }
+          },
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "dispatch_query": {
+      "adapter": "5bd535aba98f1888450c563b8cc0fec9a3c321316786da58baa288d78c0cbe3a",
+      "additional": {
+        "result": [
+          "https://desk.test/x?k=ok&side=B&t=1&new=%21#tip",
+          "https://desk.test/x?k=r%C3%A9sum%C3%A9&side=B&t=1#tip"
+        ]
+      },
+      "stress": {
+        "result": [
+          "https://hub.test/a?x=1&n=2&x=3&z=%26#p",
+          "base",
+          0
+        ]
+      }
+    },
+    "form_overlay": {
+      "adapter": "27133e17647eaa039ce0f0f08cf3f6385e81916e88a4d07fae57e20c8796e3dc",
+      "additional": {
+        "result": [
+          [
+            [
+              "x",
+              "b"
+            ],
+            [
+              "x",
+              "a"
+            ],
+            [
+              "q",
+              "R"
+            ]
+          ],
+          [
+            "b",
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            "b",
+            "x"
+          ],
+          [
+            "a",
+            "##"
+          ],
+          [
+            "a",
+            ""
+          ],
+          [
+            "c",
+            "########"
+          ]
+        ]
+      }
+    },
+    "heading_registry": {
+      "adapter": "855dcc60786180b8a2ee7d35113fb16910efff6c9e63b6b9a80e285dfa20460d",
+      "additional": {
+        "result": [
+          [
+            "v-3",
+            "v-5",
+            "v-3-2",
+            "v-6"
+          ],
+          [
+            "v-3",
+            "v-5",
+            "v-3-2",
+            "v-6"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            "a-3",
+            "a-2-2",
+            "section-2"
+          ],
+          [
+            "a-3"
+          ],
+          [
+            "a",
+            "a-2",
+            "section"
+          ],
+          [
+            "a-3"
+          ]
+        ]
+      }
+    },
+    "inventory_reconcile": {
+      "adapter": "62b13748e19bc4bb8ddf5aa04414a187d8004fe96459ff1c10d98ae445fba0b1",
+      "additional": {
+        "result": [
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            [
+              1,
+              "existing",
+              0
+            ],
+            [
+              2,
+              "c",
+              1
+            ],
+            [
+              3,
+              "b",
+              1
+            ]
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          true,
+          true,
+          true,
+          [
+            [
+              "a",
+              0
+            ],
+            [
+              "b",
+              2
+            ],
+            [
+              "x",
+              4
+            ]
+          ],
+          true
+        ]
+      }
+    },
+    "line_palette": {
+      "adapter": "964a899d658524a2cdbb87c83ef2d9694d2994658207f80689b21da1d0ef41dd",
+      "additional": {
+        "result": [
+          [
+            "Do",
+            "DO"
+          ],
+          [
+            "Do",
+            "DO"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            "X",
+            "x"
+          ],
+          [
+            "X",
+            "x"
+          ],
+          true
+        ]
+      }
+    },
+    "link_ledger": {
+      "adapter": "79ba1772f15b1dccc418db06869a09524995327f737dc022157aa748f5eaafea",
+      "additional": {
+        "result": [
+          [
+            "4",
+            "4",
+            "5"
+          ],
+          [
+            "/m",
+            "/m?new"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            [
+              "/dest#s",
+              "2"
+            ],
+            [
+              "/img#c",
+              "3"
+            ],
+            [
+              "/img",
+              "3"
+            ],
+            [
+              "#here",
+              null
+            ],
+            [
+              "",
+              null
+            ]
+          ],
+          [
+            "/dest",
+            "/img"
+          ]
+        ]
+      }
+    },
+    "queue_claim": {
+      "adapter": "f508512bd7efaaf6c0372c4699d8f0e04c8afc73eedc58afd888e826af0ab5e7",
+      "additional": {
+        "result": [
+          [
+            2,
+            4,
+            3,
+            5,
+            6
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            4,
+            3,
+            5
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            2,
+            12,
+            20,
+            10
+          ],
+          [
+            2,
+            12,
+            20
+          ],
+          [
+            10
+          ]
+        ]
+      }
+    },
+    "regional_routes": {
+      "adapter": "dc3047edabff42d690baa9f01d52db6dba2670b12fbae33665c1839c006f5593",
+      "additional": {
+        "result": [
+          [
+            1,
+            [
+              "q",
+              "p"
+            ]
+          ],
+          [
+            null,
+            []
+          ],
+          [
+            0,
+            [
+              "p"
+            ]
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            "a",
+            0,
+            [
+              "a"
+            ]
+          ],
+          [
+            "b",
+            0,
+            [
+              "b"
+            ]
+          ],
+          [
+            "x",
+            1,
+            [
+              "b",
+              "a"
+            ]
+          ],
+          [
+            "y",
+            1,
+            [
+              "b",
+              "a"
+            ]
+          ],
+          [
+            "z",
+            null,
+            []
+          ],
+          [
+            "c",
+            null,
+            []
+          ]
+        ]
+      }
+    },
+    "release_train": {
+      "adapter": "cd1c96e127b9dc598dbd9cabf56306403203ee9d0d086ee6c59a2b17d02ed956",
+      "additional": {
+        "result": [
+          "3.4.5-rc.10",
+          "3.4.5",
+          "3.4.5-rc.10",
+          "3.5.0",
+          "3.5.1-rc.1",
+          "3.5.0",
+          "3.4.5-rc.10",
+          "3.4.5-rc.9+local"
+        ]
+      },
+      "stress": {
+        "result": [
+          "1.2.3-nightly.linux.10",
+          "1.2.3-nightly.linux.9+build",
+          "1.2.3-nightly.linux.10"
+        ]
+      }
+    },
+    "retry_ledger": {
+      "adapter": "38c17a5faf9de65c5053e0b5c15ce8c23c833d021c1d4c6c8a9c8112f748fd1d",
+      "additional": {
+        "result": [
+          {
+            "spent": 6,
+            "stop": "budget",
+            "waits": [
+              2,
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "spent": 9,
+            "stop": 204,
+            "waits": [
+              2,
+              2,
+              0,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "stress": {
+        "result": [
+          {
+            "spent": 6,
+            "stop": null,
+            "waits": [
+              1,
+              2,
+              3,
+              0
+            ]
+          },
+          {
+            "spent": 3,
+            "stop": null,
+            "waits": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "sliding_receipts": {
+      "adapter": "0a0eddedbeb073a3fc64f27ade6e017d11270d129b1be2369823d77ac95fb92f",
+      "additional": {
+        "result": [
+          [
+            0,
+            "p"
+          ],
+          [
+            1,
+            "q"
+          ],
+          [
+            5,
+            "q"
+          ],
+          [
+            6,
+            "p"
+          ],
+          [
+            8,
+            "p"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            [
+              0,
+              "A"
+            ],
+            [
+              4,
+              "a"
+            ],
+            [
+              6,
+              "A"
+            ]
+          ],
+          [
+            1,
+            5,
+            7
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      }
+    },
+    "span_filter": {
+      "adapter": "d4804213bb2d963424b370e078c4a1a096620fa6b6a90951dc911797e846ab70",
+      "additional": {
+        "result": [
+          [
+            false,
+            "a"
+          ],
+          [
+            true,
+            "b"
+          ],
+          [
+            true,
+            "cd"
+          ],
+          [
+            true,
+            "e"
+          ],
+          [
+            false,
+            "f"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            [
+              "Token.Name",
+              "é"
+            ],
+            [
+              "Token.Generic.Inserted",
+              "b"
+            ],
+            [
+              "Token.Generic.Inserted",
+              "c"
+            ],
+            [
+              "Token.Text",
+              "d"
+            ]
+          ],
+          [
+            "é",
+            "d"
+          ]
+        ]
+      }
+    },
+    "sql_bundles": {
+      "adapter": "37c0552accf5b015ccc5d3528805cf24d6808cbbc2831ad34cdd2bb215742ae4",
+      "additional": {
+        "result": [
+          [
+            "select 1;",
+            "select 2;"
+          ],
+          [
+            "delete from box;",
+            ";"
+          ],
+          [
+            "select 3;",
+            "select 4;"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            ";",
+            ";",
+            "select 1;",
+            ";"
+          ],
+          [
+            "delete from t;",
+            ";",
+            ";"
+          ],
+          [
+            "select 3;",
+            ";"
+          ]
+        ]
+      }
+    },
+    "transfer_windows": {
+      "adapter": "9a70dc3db0010365957e23b0ad63314e7f4eb471acb58d890dd6b181225c2081",
+      "additional": {
+        "result": [
+          4,
+          [
+            "s",
+            "hub",
+            "t"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            8,
+            [
+              "s",
+              "w",
+              "t"
+            ]
+          ],
+          [
+            8,
+            [
+              "s",
+              "a",
+              "w",
+              "t"
+            ]
+          ]
+        ]
+      }
+    },
+    "vary_rollup": {
+      "adapter": "ab49de6e54cea509859a1f4ed369de1be5d5eb4d0a21ce27979cf990479125f8",
+      "additional": {
+        "result": [
+          [
+            "Z"
+          ],
+          [
+            "ID"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            "X-Note",
+            "first"
+          ],
+          [
+            "X-Note",
+            "last"
+          ],
+          [
+            "Vary",
+            "new, Cookie"
+          ]
+        ]
+      }
+    },
+    "version_lanes": {
+      "adapter": "98dbd6274a9911ec30c67237a9da933d2f85bf73fa5554816834a013e9a08b73",
+      "additional": {
+        "result": [
+          "4.10.1+a",
+          "4.9.2"
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            "0.5.4-rc.10+a"
+          ],
+          [
+            "1.0.1"
+          ]
+        ]
+      }
+    },
+    "weighted_batches": {
+      "adapter": "581a5bac71bad942bc9d1810a5054c750ed906308e9d296872765724a27bec89",
+      "additional": {
+        "result": [
+          [
+            [
+              2,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              0
+            ],
+            4
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            6
+          ]
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            [
+              0
+            ],
+            [
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            2,
+            2,
+            4,
+            7
+          ],
+          [
+            0,
+            4,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            1,
+            2,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "yaml_layers": {
+      "adapter": "2f41c250a6dff168776b8f4d63adbff1dcea4a113b4f4204100b7171753b24fd",
+      "additional": {
+        "result": {
+          "server": {
+            "host": "a",
+            "ports": [
+              5,
+              6
+            ]
+          }
+        }
+      },
+      "stress": {
+        "result": [
+          {
+            "a": {
+              "ports": [
+                80,
+                null,
+                81
+              ]
+            },
+            "b": {
+              "oname": "edge",
+              "ports": [
+                80
+              ]
+            },
+            "base": {
+              "oname": "edge",
+              "ports": [
+                80
+              ]
+            }
+          },
+          true
+        ]
+      }
+    },
+    "yaml_manifest": {
+      "adapter": "95cbf399b05c703f2e1529902e88850b3656439dd797fa7d4c74640ee0a4c05a",
+      "additional": {
+        "result": [
+          [
+            {
+              "items": [
+                {
+                  "ports": [
+                    7
+                  ]
+                },
+                {
+                  "ports": [
+                    7
+                  ]
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "items": [
+                {},
+                {}
+              ],
+              "offset": 2
+            }
+          ],
+          false
+        ]
+      },
+      "stress": {
+        "result": [
+          [
+            {
+              "items": [
+                {
+                  "a": 1
+                },
+                {
+                  "a": 1
+                }
+              ],
+              "offset": 0
+            }
+          ],
+          true,
+          true
+        ]
+      }
+    }
+  }
+}

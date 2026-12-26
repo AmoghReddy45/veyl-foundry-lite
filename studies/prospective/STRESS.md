@@ -1,0 +1,7 @@
+# Exploratory contract stress audit
+
+The primary cohort saturated every prospective check. This follow-up is a response to that finding. Before writing it we had seen all primary results and inspected some diffs, including one submission each for timetables, weighted batches, regional routes, YAML manifests and form overlays. It would be inappropriate to pool this diagnostic with the original endpoint or estimate out-of-sample error from it.
+
+Use one [new API exercise per request](stress_cases.py), each with a literal expected return value. Each exercise combines requirements that the original grid might not exercise together. The dated commit includes expected values, programs, [runner](stress.py) and actual parent and reference outputs. Publish them before evaluating submitted patches. Keep all 24 exercises including those that expose reference discrepancies. Count matches against the literal expectations, with errors recorded by class. Retain identical submissions in the denominator and execute each distinct patch once. Rerun the saved outcomes in a separate prepared environment.
+
+These are readings of the original requests, including some boundary interpretations. In particular we test whether a fresh request isolates hook registrations, whether the channel name can contain dots, whether a long decimal header is clamped and whether a control key supplied through defaults can appear in output. A mismatch flags a question for review. It does not determine human acceptance. No policy, answer or saved outcome in the prospective study changes.

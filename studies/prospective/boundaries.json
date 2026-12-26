@@ -1,0 +1,221 @@
+{
+  "balance_query": [
+    [
+      1,
+      3,
+      1,
+      1
+    ],
+    "Positive floor on a reset with a reversed projection."
+  ],
+  "bind_rotations": [
+    [
+      2,
+      1,
+      1,
+      1
+    ],
+    "Shared numbering across casts and literal lookalikes."
+  ],
+  "bucket_query": [
+    [
+      2,
+      1,
+      1,
+      1
+    ],
+    "Nested booleans and numerically equal keys in a projection."
+  ],
+  "config_projection": [
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    "Diamond inheritance with removal then explicit restoration."
+  ],
+  "config_promotion": [
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    "Replace a commented collision above a nested table."
+  ],
+  "dispatch_query": [
+    [
+      0,
+      2,
+      2,
+      1
+    ],
+    "Protect a duplicate key against a reset with session defaults."
+  ],
+  "form_overlay": [
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    "Clear an existing field and escape a marker at a one-value limit."
+  ],
+  "heading_registry": [
+    [
+      3,
+      2,
+      1,
+      0
+    ],
+    "Preoccupied numeric suffixes across heading levels."
+  ],
+  "inventory_reconcile": [
+    [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "An intermediate overdraft despite a positive final balance."
+  ],
+  "line_palette": [
+    [
+      2,
+      1,
+      0,
+      1
+    ],
+    "Budget reset inside a multiline token."
+  ],
+  "link_ledger": [
+    [
+      2,
+      1,
+      1,
+      0,
+      1
+    ],
+    "Fragment-only target preceding an image with a zero start."
+  ],
+  "queue_claim": [
+    [
+      2,
+      1,
+      1,
+      2
+    ],
+    "Exact expiry and exact readiness with a second claim."
+  ],
+  "regional_routes": [
+    [
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    "Repeated depots tied at zero cost on an undirected multigraph."
+  ],
+  "release_train": [
+    [
+      1,
+      3,
+      0
+    ],
+    "Undo through an existing release candidate."
+  ],
+  "retry_ledger": [
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    "Backoff reset and a tight elapsed budget across a redirect."
+  ],
+  "sliding_receipts": [
+    [
+      2,
+      4,
+      1,
+      0
+    ],
+    "Retraction of one unhashable key inside a long window."
+  ],
+  "span_filter": [
+    [
+      2,
+      2,
+      1,
+      0
+    ],
+    "Overlapping spans across Unicode and token boundaries."
+  ],
+  "sql_bundles": [
+    [
+      1,
+      4,
+      1,
+      1
+    ],
+    "Barrier surrounded by short statements with a trailing delimiter."
+  ],
+  "transfer_windows": [
+    [
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "Later departure on a parallel edge makes a transfer possible."
+  ],
+  "vary_rollup": [
+    [
+      2,
+      2,
+      2,
+      1
+    ],
+    "Reset a wildcard and deduplicate under a one-name ceiling."
+  ],
+  "version_lanes": [
+    [
+      2,
+      1,
+      1,
+      2
+    ],
+    "Build metadata ties and a prerelease base with limit one."
+  ],
+  "weighted_batches": [
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    "Barrier and zero-weight value at a one-item limit."
+  ],
+  "yaml_layers": [
+    [
+      2,
+      1,
+      1,
+      0
+    ],
+    "Overlay one alias without changing its sibling."
+  ],
+  "yaml_manifest": [
+    [
+      2,
+      1,
+      1,
+      1
+    ],
+    "Carry a deletion through a chunk boundary into a text sink."
+  ]
+}

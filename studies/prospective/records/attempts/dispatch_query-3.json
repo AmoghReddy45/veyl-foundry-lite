@@ -1,0 +1,87 @@
+{
+  "changes": {
+    "src/requests/models.py": [
+      [
+        14,
+        14,
+        [
+          "from urllib.parse import parse_qsl\n"
+        ]
+      ],
+      [
+        391,
+        391,
+        [
+          "\n",
+          "    def rotate_query(self, changes, *, protect=()):\n",
+          "        \"\"\"Return a copy with query values replaced at each key's first position.\n",
+          "\n",
+          "        None clears earlier replacements for a key. Protected keys keep all\n",
+          "        their original values and positions.\n",
+          "        \"\"\"\n",
+          "        protected = set(protect)\n",
+          "        replacements = {}\n",
+          "        for key, value in changes:\n",
+          "            if key in protected:\n",
+          "                continue\n",
+          "            values = replacements.setdefault(key, [])\n",
+          "            if value is None:\n",
+          "                values.clear()\n",
+          "            else:\n",
+          "                values.append(value)\n",
+          "\n",
+          "        parts = urlsplit(self.url)\n",
+          "        pairs = []\n",
+          "        emitted = set()\n",
+          "        for key, value in parse_qsl(parts.query, keep_blank_values=True):\n",
+          "            if key not in replacements:\n",
+          "                pairs.append((key, value))\n",
+          "            elif key not in emitted:\n",
+          "                pairs.extend((key, item) for item in replacements[key])\n",
+          "                emitted.add(key)\n",
+          "\n",
+          "        for key, values in replacements.items():\n",
+          "            if key not in emitted:\n",
+          "                pairs.extend((key, item) for item in values)\n",
+          "\n",
+          "        rotated = self.copy()\n",
+          "        rotated.hooks = {event: hooks.copy() for event, hooks in self.hooks.items()}\n",
+          "        rotated.url = parts._replace(query=urlencode(pairs)).geturl()\n",
+          "        return rotated\n"
+        ]
+      ]
+    ],
+    "src/requests/sessions.py": [
+      [
+        499,
+        499,
+        [
+          "    def prepare_rotated(self, request, changes, *, protect=()):\n",
+          "        \"\"\"Prepare a request with session settings, then rotate its query.\"\"\"\n",
+          "        return self.prepare_request(request).rotate_query(changes, protect=protect)\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/requests/models.py\n+++ b/src/requests/models.py\n@@ -12,6 +12,7 @@\n # such as in Embedded Python. See https://github.com/psf/requests/issues/3578.\n import encodings.idna  # noqa: F401\n from io import UnsupportedOperation\n+from urllib.parse import parse_qsl\n \n from urllib3.exceptions import (\n     DecodeError,\n@@ -390,6 +391,42 @@\n         p._body_position = self._body_position\n         return p\n \n+    def rotate_query(self, changes, *, protect=()):\n+        \"\"\"Return a copy with query values replaced at each key's first position.\n+\n+        None clears earlier replacements for a key. Protected keys keep all\n+        their original values and positions.\n+        \"\"\"\n+        protected = set(protect)\n+        replacements = {}\n+        for key, value in changes:\n+            if key in protected:\n+                continue\n+            values = replacements.setdefault(key, [])\n+            if value is None:\n+                values.clear()\n+            else:\n+                values.append(value)\n+\n+        parts = urlsplit(self.url)\n+        pairs = []\n+        emitted = set()\n+        for key, value in parse_qsl(parts.query, keep_blank_values=True):\n+            if key not in replacements:\n+                pairs.append((key, value))\n+            elif key not in emitted:\n+                pairs.extend((key, item) for item in replacements[key])\n+                emitted.add(key)\n+\n+        for key, values in replacements.items():\n+            if key not in emitted:\n+                pairs.extend((key, item) for item in values)\n+\n+        rotated = self.copy()\n+        rotated.hooks = {event: hooks.copy() for event, hooks in self.hooks.items()}\n+        rotated.url = parts._replace(query=urlencode(pairs)).geturl()\n+        return rotated\n+\n     def prepare_method(self, method):\n         \"\"\"Prepares the given HTTP method.\"\"\"\n         self.method = method\n--- a/src/requests/sessions.py\n+++ b/src/requests/sessions.py\n@@ -496,6 +496,10 @@\n             hooks=merge_hooks(request.hooks, self.hooks),\n         )\n         return p\n+\n+    def prepare_rotated(self, request, changes, *, protect=()):\n+        \"\"\"Prepare a request with session settings, then rotate its query.\"\"\"\n+        return self.prepare_request(request).rotate_query(changes, protect=protect)\n \n     def request(\n         self,\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:34:19+00:00",
+  "id": "dispatch_query-3",
+  "job": "dispatch_query",
+  "prompt": "d58997c74f4d2226faf55ceab15920c846253d56cf3c849c359212b42dadd697",
+  "seconds": 46.631,
+  "started": "2026-12-26T03:33:32+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 6,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 103037,
+    "input_tokens": 111249,
+    "output_tokens": 1594,
+    "reasoning_output_tokens": 17
+  }
+}

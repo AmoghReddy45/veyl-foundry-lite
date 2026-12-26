@@ -1,0 +1,498 @@
+{
+  "balance_query": {
+    "program": "from jmespath import Options,compile\nq=compile(\"running_net(@, &log.x)\")\nrows=[{\"log\":{\"x\":x}} for x in (None,-8,\"hold\",2,False,\"reset\",3)]\nresult=[q.search(rows,options=Options(net_floor=floor)) for floor in (1,None)]",
+    "expected": [
+      [
+        1,
+        1,
+        null,
+        3,
+        3,
+        1,
+        4
+      ],
+      [
+        0,
+        -8,
+        null,
+        -6,
+        -6,
+        0,
+        3
+      ]
+    ],
+    "reason": "A nonnumeric value emits null without destroying the running balance."
+  },
+  "bucket_query": {
+    "program": "import jmespath\nd=[{\"k\":x} for x in (\"M\",\"N\",\"N\",\"M\",\"N\",\"M\",\"M\")]\nx=jmespath.compile(\"group_runs(@, &k) | [*].indices\")\nresult=[x.search(d,options=jmespath.Options(run_gap=g)) for g in (1,0)]",
+    "expected": [
+      [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    ],
+    "reason": "Reopen a bucket just outside the gap and reuse its most recent run."
+  },
+  "bind_rotations": {
+    "program": "import sqlparse\nresult=sqlparse.number_binds(\"select :a,:A,:a;update t set c=:A,d=':z', e=:a;select :q,:A;\",start=8,shared=True)",
+    "expected": [
+      [
+        "select $8,$9,$8;",
+        [
+          "a",
+          "A"
+        ]
+      ],
+      [
+        "update t set c=$9,d=':z', e=$8;",
+        [
+          "A",
+          "a"
+        ]
+      ],
+      [
+        "select $10,$9;",
+        [
+          "q",
+          "A"
+        ]
+      ]
+    ],
+    "reason": "Carry a case-sensitive map across three statements without numbering quoted text."
+  },
+  "sql_bundles": {
+    "program": "import sqlparse\nscript=\"select 1;select 2;delete from box;;select 3;select 4;\"\nresult=sqlparse.batch_statements(script,budget=4,barriers=[\"dElEtE\"])",
+    "expected": [
+      [
+        "select 1;",
+        "select 2;"
+      ],
+      [
+        "delete from box;",
+        ";"
+      ],
+      [
+        "select 3;",
+        "select 4;"
+      ]
+    ],
+    "reason": "A zero-cost delimiter after a barrier stays in the preceding batch."
+  },
+  "config_projection": {
+    "program": "from tomlkit import parse\ndoc=parse('[profiles.root]\\ntags=[\"a\"]\\n[profiles.staging]\\nextends=[\"root\",\"missing\"]\\n[profiles.final]\\nextends=[\"staging\"]\\n')\na=doc.resolve_profile(\"final\",strict=False)\na[\"tags\"].append(\"private\")\nb=doc.resolve_profile(\"final\",strict=False)\nresult=[b,doc[\"profiles\"][\"root\"][\"tags\"].unwrap()]",
+    "expected": [
+      {
+        "tags": [
+          "a"
+        ]
+      },
+      [
+        "a"
+      ]
+    ],
+    "reason": "Mutating inherited list values cannot modify a later projection."
+  },
+  "config_promotion": {
+    "program": "from tomlkit import parse,dumps\ndoc=parse('# p\\n[branch]\\nflag = false # override\\narr = [1]\\n[prod]\\nflag = true # stale\\nowner = \"A\" # team\\n')\nout=doc.promote_keys(\"branch\",\"prod\",conflict=\"replace\")\ntext=dumps(out)\nresult=[parse(text).unwrap(),\"# override\" in text,\"# stale\" not in text,\"# team\" in text,doc[\"prod\"][\"flag\"]]",
+    "expected": [
+      {
+        "branch": {
+          "arr": [
+            1
+          ]
+        },
+        "prod": {
+          "flag": false,
+          "owner": "A"
+        }
+      },
+      true,
+      true,
+      true,
+      true
+    ],
+    "reason": "A moved boolean keeps its comment without changing unrelated fields."
+  },
+  "dispatch_query": {
+    "program": "import requests\ns=requests.Session()\ns.params={\"k\":\"s\"}\nr=requests.Request(\"GET\",\"https://desk.test/x?k=A&side=B&k=&t=1#tip\")\np=s.prepare_rotated(r,[(\"new\",\"!\"),(\"k\",\"0\"),(\"k\",None),(\"side\",None),(\"k\",\"ok\")],protect=(\"side\",))\nq=p.rotate_query([(\"new\",None),(\"k\",\"résumé\")])\nresult=[p.url,q.url]",
+    "expected": [
+      "https://desk.test/x?k=ok&side=B&t=1&new=%21#tip",
+      "https://desk.test/x?k=r%C3%A9sum%C3%A9&side=B&t=1#tip"
+    ],
+    "reason": "A second rotation preserves the previous request and the URL fragment."
+  },
+  "retry_ledger": {
+    "program": "import requests\nlog=[]\nfor s,h in [(503,\" 2 \"),(503,\"arbitrary\"),(301,None),(429,\"0\"),(502,None),(504,\"03\"),(204,None)]:\n    r=requests.Response()\n    r.status_code=s\n    if h is not None:r.headers[\"Retry-After\"]=h\n    log.append(r)\nr.history=log[:-1]\nresult=[r.retry_ledger(budget=b,limit=3) for b in (8,9)]",
+    "expected": [
+      {
+        "waits": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "spent": 6,
+        "stop": "budget"
+      },
+      {
+        "waits": [
+          2,
+          2,
+          0,
+          2,
+          3
+        ],
+        "spent": 9,
+        "stop": 204
+      }
+    ],
+    "reason": "A header-driven zero wait advances the exponent after a redirect."
+  },
+  "form_overlay": {
+    "program": "from werkzeug.datastructures import ImmutableMultiDict\nbase=ImmutableMultiDict([(\"x\",\"b\"),(\"x\",\"a\"),(\"z\",\"v\"),(\"x\",\"b\")])\nupdates=ImmutableMultiDict([(\"q\",\"R\"),(\"x\",\"a\"),(\"q\",\"RR\"),(\"z\",\"R\")])\nout=base.fold_fields(updates,marker=\"R\",take=3)\nresult=[list(out.items(multi=True)),base.getlist(\"x\")]",
+    "expected": [
+      [
+        [
+          "x",
+          "b"
+        ],
+        [
+          "x",
+          "a"
+        ],
+        [
+          "q",
+          "R"
+        ]
+      ],
+      [
+        "b",
+        "a",
+        "b"
+      ]
+    ],
+    "reason": "Move a duplicate to the end and escape a custom marker on a new field."
+  },
+  "vary_rollup": {
+    "program": "from werkzeug.wrappers import Response\nr=Response(\"payload\")\nr.headers.add(\"VARY\",\"lang, LANG, Q\")\nr.headers.add(\"Set-Cookie\",\"a\")\nr.headers.add(\"Set-Cookie\",\"b\")\nr.roll_vary([\"Z\",\"-q\",\"-lang\"],ceiling=1)\nfirst=r.headers.getlist(\"vary\")\nr.roll_vary([\"A\",\"B\"],ceiling=1)\nr.roll_vary([\"-A\",\"=\",\"ID\"],ceiling=1)\nresult=[first,r.headers.getlist(\"vary\"),r.headers.getlist(\"Set-Cookie\")]",
+    "expected": [
+      [
+        "Z"
+      ],
+      [
+        "ID"
+      ],
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "reason": "Only the final set is subject to the ceiling, including after a reset."
+  },
+  "heading_registry": {
+    "program": "from markdown_it import MarkdownIt\nm=MarkdownIt(\"commonmark\",{\"heading_registry\":True,\"heading_depth\":2})\nenv={\"reserved_ids\":[\"v\",\"v-2\",\"v-4\"]}\nm.render(\"## V\\n\\n# V\\n\\n### V\\n\\n# V-3\\n\\n# **V**\",env)\nfirst=env[\"heading_ids\"][:]\nm.parseInline(\"a\",env)\nresult=[first,env[\"heading_ids\"]]",
+    "expected": [
+      [
+        "v-3",
+        "v-5",
+        "v-3-2",
+        "v-6"
+      ],
+      [
+        "v-3",
+        "v-5",
+        "v-3-2",
+        "v-6"
+      ]
+    ],
+    "reason": "Reserve generated suffixes across heading levels, then parse inline without resetting the registry."
+  },
+  "link_ledger": {
+    "program": "from markdown_it import MarkdownIt\nm=MarkdownIt(\"commonmark\",{\"link_ledger\":True,\"ledger_start\":4,\"ledger_images\":True})\nenv={}\ntokens=m.parse(\"[first][t]\\n\\n![cover](/m#pic) [second](/m?new)\\n\\n[t]: /m#anchor\",env)\nrefs=[t.attrGet(\"data-ref\") for p in tokens for t in (p.children or []) if t.type in (\"image\",\"link_open\")]\nresult=[refs,env[\"link_ledger\"]]",
+    "expected": [
+      [
+        "4",
+        "4",
+        "5"
+      ],
+      [
+        "/m",
+        "/m?new"
+      ]
+    ],
+    "reason": "A reference-style link and an image share one number after fragment removal."
+  },
+  "inventory_reconcile": {
+    "program": "from tinydb import TinyDB,where\nfrom tinydb.storages import MemoryStorage\ndb=TinyDB(storage=MemoryStorage)\nt=db.table(\"A\")\nt.insert({\"sku\":\"existing\",\"qty\":4})\ntry:t.apply_stock([(\"b\",4),(\"existing\",-5),(\"existing\",3)])\nexcept ValueError:pass\nelse:raise AssertionError()\nids=db.apply_stock([(\"c\",0),(\"existing\",-4),(\"b\",1),(\"c\",1)],table_name=\"A\")\nresult=[ids,[(d.doc_id,d[\"sku\"],d[\"qty\"]) for d in sorted(t.all(),key=lambda x:x.doc_id)]]",
+    "expected": [
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        [
+          1,
+          "existing",
+          0
+        ],
+        [
+          2,
+          "c",
+          1
+        ],
+        [
+          3,
+          "b",
+          1
+        ]
+      ]
+    ],
+    "reason": "After rolling back a rejected batch, new IDs follow first touch and zero balances survive."
+  },
+  "queue_claim": {
+    "program": "from tinydb import TinyDB\nfrom tinydb.storages import MemoryStorage\ndb=TinyDB(storage=MemoryStorage)\ndb.insert_multiple([{\"lane\":x,\"priority\":w} for x,w in zip(\"YYZXYX\",[4,9,3,7,5,4])])\nresult=[db.claim_ready(\"m\",now=5,ttl=2,count=5),db.claim_ready(\"m\",now=6,ttl=2,count=2),db.claim_ready(\"n\",now=7,ttl=1,count=4)]",
+    "expected": [
+      [
+        2,
+        4,
+        3,
+        5,
+        6
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        4,
+        3,
+        5
+      ]
+    ],
+    "reason": "A second round fills each lane and a lease expires at the exact boundary."
+  },
+  "regional_routes": {
+    "program": "import networkx as nx\ng=nx.DiGraph()\ng.add_edges_from([(\"p\",\"b\"),(\"q\",\"b\"),(\"b\",\"z\"),(\"q\",\"z\")])\nr=nx.dispatch_regions(g,[\"q\",\"p\",\"q\"],radius=1,closed=[\"z\"])\nresult=[r[\"b\"],r[\"z\"],r[\"p\"]]",
+    "expected": [
+      [
+        1,
+        [
+          "q",
+          "p"
+        ]
+      ],
+      [
+        null,
+        []
+      ],
+      [
+        0,
+        [
+          "p"
+        ]
+      ]
+    ],
+    "reason": "Default edge cost, repeated depots and a closed destination in a directed simple graph."
+  },
+  "transfer_windows": {
+    "program": "import networkx as nx\ng=nx.DiGraph()\nfor u,v,t,d in [(\"s\",\"a\",0,1),(\"a\",\"hub\",1,0),(\"s\",\"hub\",2,1),(\"hub\",\"t\",3,1),(\"s\",\"t\",2,3)]:\n    g.add_edge(u,v,depart=t,duration=d)\nresult=nx.window_path(g,\"s\",\"t\",deadline=4)",
+    "expected": [
+      4,
+      [
+        "s",
+        "hub",
+        "t"
+      ]
+    ],
+    "reason": "A later but shorter prefix wins when two routes catch the same departure."
+  },
+  "weighted_batches": {
+    "program": "from more_itertools import dispatch_batches\nimport itertools\nseen=[]\ndef items():\n    for x in [2,1,0,None,2,1,9]:\n        seen.append(x)\n        yield x\nstream=dispatch_batches(items(),weight=lambda x:x,lane=lambda x:\"k\",capacity=3)\nresult=[]\nfor _ in range(3):\n    part=next(stream)\n    result.append([part,len(seen)])",
+    "expected": [
+      [
+        [
+          2,
+          1
+        ],
+        2
+      ],
+      [
+        [
+          0
+        ],
+        4
+      ],
+      [
+        [
+          2,
+          1
+        ],
+        6
+      ]
+    ],
+    "reason": "An exact capacity and explicit barrier must not consume an extra item."
+  },
+  "sliding_receipts": {
+    "program": "from more_itertools import receipt_window\nxs=[\"p\",\"q\",\"p\",\"p\",\"-q\",\"q\",\"p\",None,\"p\"]\nresult=list(receipt_window(iter(xs),horizon=2,key=lambda x:[x[-1]],retract=lambda x:x.startswith(\"-\")))",
+    "expected": [
+      [
+        0,
+        "p"
+      ],
+      [
+        1,
+        "q"
+      ],
+      [
+        5,
+        "q"
+      ],
+      [
+        6,
+        "p"
+      ],
+      [
+        8,
+        "p"
+      ]
+    ],
+    "reason": "Refreshes on suppressed deliveries and key-specific retraction interact with the clock."
+  },
+  "line_palette": {
+    "program": "from pygments.filters import get_filter_by_name\nfrom pygments.token import Name,Comment,Generic\nrows=[(Name.Function,\"Do\"),(Name,\"do\"),(Comment,\"a\\nb\"),(Name.Class,\"DO\"),(Name,\"x\")]\nf=get_filter_by_name(\"linepalette\",words=[\"do\"],perline=1,ignorecase=True)\nresult=[[v for t,v in f.filter(None,iter(rows)) if t is Generic.Emph] for i in range(2)]",
+    "expected": [
+      [
+        "Do",
+        "DO"
+      ],
+      [
+        "Do",
+        "DO"
+      ]
+    ],
+    "reason": "A newline inside a comment resets the budget and a filter instance can be reused."
+  },
+  "span_filter": {
+    "program": "from pygments.filters import get_filter_by_name\nfrom pygments.token import Name,Generic\nrows=[(Name,\"ab\"),(Name,\"cd\"),(Name,\"ef\")]\nf=get_filter_by_name(\"reviewspan\",spans=[(2,4),(1,2),(4,5)])\nresult=[(t is Generic.Inserted,v) for t,v in f.filter(None,iter(rows))]",
+    "expected": [
+      [
+        false,
+        "a"
+      ],
+      [
+        true,
+        "b"
+      ],
+      [
+        true,
+        "cd"
+      ],
+      [
+        true,
+        "e"
+      ],
+      [
+        false,
+        "f"
+      ]
+    ],
+    "reason": "Touching intervals preserve input token boundaries and introduce no empty tokens."
+  },
+  "release_train": {
+    "program": "from semver import Version\nobj=Version.parse(\"3.4.5-rc.9+local\")\nresult=[str(v) for v in obj.release_train(iter([\"stage\",\"ship\",\"undo\",\"minor\",\"stage\",\"undo\",\"undo\",\"undo\"]))]",
+    "expected": [
+      "3.4.5-rc.10",
+      "3.4.5",
+      "3.4.5-rc.10",
+      "3.5.0",
+      "3.5.1-rc.1",
+      "3.5.0",
+      "3.4.5-rc.10",
+      "3.4.5-rc.9+local"
+    ],
+    "reason": "Repeated undo restores prerelease counters and original metadata."
+  },
+  "version_lanes": {
+    "program": "from semver import Version\nv=Version.parse(\"4.0.0\")\nresult=[str(x) for x in v.rollout_lanes([\"4.10.1+z\",\"4.10.1+a\",\"4.11.1-rc.1\",\"4.9.1\",\"4.9.2+rev\",\"4.9.2\",\"4.10.0\"],preview=False)]",
+    "expected": [
+      "4.10.1+a",
+      "4.9.2"
+    ],
+    "reason": "Two distinct tie breakers apply within numerically ordered lanes."
+  },
+  "yaml_layers": {
+    "program": "import yaml\nresult=yaml.safe_layers(\"defaults: &base {ports: [5], flag: true}\\nserver: {<<: *base, host: a}\\n---\\nserver: {ports: [6], flag: null}\\n---\\ndefaults: null\",append=True)",
+    "expected": {
+      "server": {
+        "host": "a",
+        "ports": [
+          5,
+          6
+        ]
+      }
+    },
+    "reason": "YAML merge keys feed a list append before the original defaults are deleted."
+  },
+  "yaml_manifest": {
+    "program": "import yaml\nrows=[{\"ports\":[7],\"_carry\":[\"ports\"]},{},{\"ports\":None,\"_carry\":[\"ports\"]},{}]\ntext=yaml.safe_dump_manifest(iter(rows),size=2)\nresult=[list(yaml.safe_load_all(text)),any(isinstance(t,yaml.tokens.AliasToken) for t in yaml.scan(text))]",
+    "expected": [
+      [
+        {
+          "offset": 0,
+          "items": [
+            {
+              "ports": [
+                7
+              ]
+            },
+            {
+              "ports": [
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "items": [
+            {},
+            {}
+          ]
+        }
+      ],
+      false
+    ],
+    "reason": "A carried nested value must not introduce YAML alias tokens."
+  }
+}

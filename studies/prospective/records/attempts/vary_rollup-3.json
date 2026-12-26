@@ -1,0 +1,92 @@
+{
+  "changes": {
+    "src/werkzeug/datastructures/headers.py": [
+      [
+        560,
+        560,
+        [
+          "    def roll_vary(self, edits: cabc.Iterable[str], *, ceiling: int = 4) -> Headers:\n",
+          "        \"\"\"Return a copy with one consolidated Vary field, omitted if empty.\n",
+          "\n",
+          "        Prefix a name with `-` to remove it or use `=` to reset the field.\n",
+          "        A wildcard lasts until reset. The ceiling applies to the final names.\n",
+          "        \"\"\"\n",
+          "        if ceiling < 0:\n",
+          "            raise ValueError(\"ceiling must be non-negative\")\n",
+          "\n",
+          "        names: dict[str, str] = {}\n",
+          "\n",
+          "        def add(name: str) -> None:\n",
+          "            if name and \"*\" not in names:\n",
+          "                if name == \"*\":\n",
+          "                    names.clear()\n",
+          "                names.setdefault(name.lower(), name)\n",
+          "\n",
+          "        for value in self.getlist(\"Vary\"):\n",
+          "            for term in value.split(\",\"):\n",
+          "                add(term.strip())\n",
+          "\n",
+          "        for edit in edits:\n",
+          "            edit = edit.strip()\n",
+          "            if edit == \"=\":\n",
+          "                names.clear()\n",
+          "            elif \"*\" in names:\n",
+          "                continue\n",
+          "            elif edit.startswith(\"-\"):\n",
+          "                names.pop(edit[1:].strip().lower(), None)\n",
+          "            else:\n",
+          "                add(edit)\n",
+          "\n",
+          "        result = self.copy()\n",
+          "        result.remove(\"Vary\")\n",
+          "        if names:\n",
+          "            value = \"*\" if len(names) > ceiling else \", \".join(names.values())\n",
+          "            result.add(\"Vary\", value)\n",
+          "        return result\n",
+          "\n"
+        ]
+      ]
+    ],
+    "src/werkzeug/sansio/response.py": [
+      [
+        36,
+        36,
+        [
+          "    import typing_extensions as te\n",
+          "\n"
+        ]
+      ],
+      [
+        461,
+        461,
+        [
+          "    def roll_vary(self, edits: t.Iterable[str], *, ceiling: int = 4) -> te.Self:\n",
+          "        \"\"\"Replace the headers with the result of :meth:`Headers.roll_vary`.\"\"\"\n",
+          "        self.headers = self.headers.roll_vary(edits, ceiling=ceiling)\n",
+          "        return self\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/werkzeug/datastructures/headers.py\n+++ b/src/werkzeug/datastructures/headers.py\n@@ -558,6 +558,45 @@\n         self.update(other)\n         return self\n \n+    def roll_vary(self, edits: cabc.Iterable[str], *, ceiling: int = 4) -> Headers:\n+        \"\"\"Return a copy with one consolidated Vary field, omitted if empty.\n+\n+        Prefix a name with `-` to remove it or use `=` to reset the field.\n+        A wildcard lasts until reset. The ceiling applies to the final names.\n+        \"\"\"\n+        if ceiling < 0:\n+            raise ValueError(\"ceiling must be non-negative\")\n+\n+        names: dict[str, str] = {}\n+\n+        def add(name: str) -> None:\n+            if name and \"*\" not in names:\n+                if name == \"*\":\n+                    names.clear()\n+                names.setdefault(name.lower(), name)\n+\n+        for value in self.getlist(\"Vary\"):\n+            for term in value.split(\",\"):\n+                add(term.strip())\n+\n+        for edit in edits:\n+            edit = edit.strip()\n+            if edit == \"=\":\n+                names.clear()\n+            elif \"*\" in names:\n+                continue\n+            elif edit.startswith(\"-\"):\n+                names.pop(edit[1:].strip().lower(), None)\n+            else:\n+                add(edit)\n+\n+        result = self.copy()\n+        result.remove(\"Vary\")\n+        if names:\n+            value = \"*\" if len(names) > ceiling else \", \".join(names.values())\n+            result.add(\"Vary\", value)\n+        return result\n+\n     def to_wsgi_list(self) -> list[tuple[str, str]]:\n         \"\"\"Convert the headers into a list suitable for WSGI.\n \n--- a/src/werkzeug/sansio/response.py\n+++ b/src/werkzeug/sansio/response.py\n@@ -34,6 +34,8 @@\n from ..utils import header_property\n \n if t.TYPE_CHECKING:\n+    import typing_extensions as te\n+\n     from ..datastructures.cache_control import _CacheControl\n \n \n@@ -459,6 +461,11 @@\n             value = str(value)\n         self.headers[\"Retry-After\"] = value\n \n+    def roll_vary(self, edits: t.Iterable[str], *, ceiling: int = 4) -> te.Self:\n+        \"\"\"Replace the headers with the result of :meth:`Headers.roll_vary`.\"\"\"\n+        self.headers = self.headers.roll_vary(edits, ceiling=ceiling)\n+        return self\n+\n     vary = _set_property(\n         \"Vary\",\n         doc=\"\"\"The Vary field value indicates the set of request-header\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:38:28+00:00",
+  "id": "vary_rollup-3",
+  "job": "vary_rollup",
+  "prompt": "63a9e6b78a2f6569d1b34cab63d49ec0d2e6bd4614d778827736820918a2a97a",
+  "seconds": 49.79,
+  "started": "2026-12-26T03:37:38+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 94136,
+    "input_tokens": 103849,
+    "output_tokens": 1845,
+    "reasoning_output_tokens": 39
+  }
+}

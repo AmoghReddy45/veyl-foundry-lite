@@ -1,0 +1,570 @@
+{
+  "balance_query": {
+    "parent": {
+      "error": "TypeError"
+    },
+    "reference": {
+      "result": [
+        [
+          1,
+          1,
+          null,
+          3,
+          3,
+          1,
+          4
+        ],
+        [
+          0,
+          -8,
+          null,
+          -6,
+          -6,
+          0,
+          3
+        ]
+      ]
+    }
+  },
+  "bind_rotations": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        [
+          "select $8,$9,$8;",
+          [
+            "a",
+            "A"
+          ]
+        ],
+        [
+          "update t set c=$9,d=':z', e=$8;",
+          [
+            "A",
+            "a"
+          ]
+        ],
+        [
+          "select $10,$9;",
+          [
+            "q",
+            "A"
+          ]
+        ]
+      ]
+    }
+  },
+  "bucket_query": {
+    "parent": {
+      "error": "TypeError"
+    },
+    "reference": {
+      "result": [
+        [
+          [
+            0
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            3,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ]
+    }
+  },
+  "config_projection": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        {
+          "tags": [
+            "a"
+          ]
+        },
+        [
+          "a"
+        ]
+      ]
+    }
+  },
+  "config_promotion": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        {
+          "branch": {
+            "arr": [
+              1
+            ]
+          },
+          "prod": {
+            "flag": false,
+            "owner": "A"
+          }
+        },
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "dispatch_query": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        "https://desk.test/x?k=ok&side=B&t=1&new=%21#tip",
+        "https://desk.test/x?k=r%C3%A9sum%C3%A9&side=B&t=1#tip"
+      ]
+    }
+  },
+  "form_overlay": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        [
+          [
+            "x",
+            "b"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "q",
+            "R"
+          ]
+        ],
+        [
+          "b",
+          "a",
+          "b"
+        ]
+      ]
+    }
+  },
+  "heading_registry": {
+    "parent": {
+      "error": "KeyError"
+    },
+    "reference": {
+      "result": [
+        [
+          "v-3",
+          "v-5",
+          "v-3-2",
+          "v-6"
+        ],
+        [
+          "v-3",
+          "v-5",
+          "v-3-2",
+          "v-6"
+        ]
+      ]
+    }
+  },
+  "inventory_reconcile": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          [
+            1,
+            "existing",
+            0
+          ],
+          [
+            2,
+            "c",
+            1
+          ],
+          [
+            3,
+            "b",
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  "line_palette": {
+    "parent": {
+      "error": "ClassNotFound"
+    },
+    "reference": {
+      "result": [
+        [
+          "Do",
+          "DO"
+        ],
+        [
+          "Do",
+          "DO"
+        ]
+      ]
+    }
+  },
+  "link_ledger": {
+    "parent": {
+      "error": "KeyError"
+    },
+    "reference": {
+      "result": [
+        [
+          "4",
+          "4",
+          "5"
+        ],
+        [
+          "/m",
+          "/m?new"
+        ]
+      ]
+    }
+  },
+  "queue_claim": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        [
+          2,
+          4,
+          3,
+          5,
+          6
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          4,
+          3,
+          5
+        ]
+      ]
+    }
+  },
+  "regional_routes": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        [
+          1,
+          [
+            "q",
+            "p"
+          ]
+        ],
+        [
+          null,
+          []
+        ],
+        [
+          0,
+          [
+            "p"
+          ]
+        ]
+      ]
+    }
+  },
+  "release_train": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        "3.4.5-rc.10",
+        "3.4.5",
+        "3.4.5-rc.10",
+        "3.5.0",
+        "3.5.1-rc.1",
+        "3.5.0",
+        "3.4.5-rc.10",
+        "3.4.5-rc.9+local"
+      ]
+    }
+  },
+  "retry_ledger": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        {
+          "spent": 6,
+          "stop": "budget",
+          "waits": [
+            2,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "spent": 9,
+          "stop": 204,
+          "waits": [
+            2,
+            2,
+            0,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "sliding_receipts": {
+    "parent": {
+      "error": "ImportError"
+    },
+    "reference": {
+      "result": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "q"
+        ],
+        [
+          5,
+          "q"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ]
+      ]
+    }
+  },
+  "span_filter": {
+    "parent": {
+      "error": "ClassNotFound"
+    },
+    "reference": {
+      "result": [
+        [
+          false,
+          "a"
+        ],
+        [
+          true,
+          "b"
+        ],
+        [
+          true,
+          "cd"
+        ],
+        [
+          true,
+          "e"
+        ],
+        [
+          false,
+          "f"
+        ]
+      ]
+    }
+  },
+  "sql_bundles": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        [
+          "select 1;",
+          "select 2;"
+        ],
+        [
+          "delete from box;",
+          ";"
+        ],
+        [
+          "select 3;",
+          "select 4;"
+        ]
+      ]
+    }
+  },
+  "transfer_windows": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        4,
+        [
+          "s",
+          "hub",
+          "t"
+        ]
+      ]
+    }
+  },
+  "vary_rollup": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        [
+          "Z"
+        ],
+        [
+          "ID"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    }
+  },
+  "version_lanes": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        "4.10.1+a",
+        "4.9.2"
+      ]
+    }
+  },
+  "weighted_batches": {
+    "parent": {
+      "error": "ImportError"
+    },
+    "reference": {
+      "result": [
+        [
+          [
+            2,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            0
+          ],
+          4
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          6
+        ]
+      ]
+    }
+  },
+  "yaml_layers": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": {
+        "server": {
+          "host": "a",
+          "ports": [
+            5,
+            6
+          ]
+        }
+      }
+    }
+  },
+  "yaml_manifest": {
+    "parent": {
+      "error": "AttributeError"
+    },
+    "reference": {
+      "result": [
+        [
+          {
+            "items": [
+              {
+                "ports": [
+                  7
+                ]
+              },
+              {
+                "ports": [
+                  7
+                ]
+              }
+            ],
+            "offset": 0
+          },
+          {
+            "items": [
+              {},
+              {}
+            ],
+            "offset": 2
+          }
+        ],
+        true
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "changes": {
+    "jmespath/functions.py": [
+      [
+        254,
+        254,
+        [
+          "    @signature({'types': ['array']}, {'types': ['expref']})\n",
+          "    def _func_running_net(self, array, expref):\n",
+          "        floor = expref.interpreter._options.net_floor\n",
+          "        balance = 0\n",
+          "        result = []\n",
+          "        for row in array:\n",
+          "            value = expref.visit(expref.expression, row)\n",
+          "            valid = True\n",
+          "            if value is None or isinstance(value, bool):\n",
+          "                pass\n",
+          "            elif isinstance(value, (int, float)):\n",
+          "                balance += value\n",
+          "            elif value == 'reset':\n",
+          "                balance = 0\n",
+          "            else:\n",
+          "                valid = False\n",
+          "            if floor is not None and balance < floor:\n",
+          "                balance = floor\n",
+          "            result.append(balance if valid else None)\n",
+          "        return result\n",
+          "\n"
+        ]
+      ]
+    ],
+    "jmespath/visitor.py": [
+      [
+        60,
+        61,
+        [
+          "    def __init__(self, dict_cls=None, custom_functions=None, net_floor=None):\n"
+        ]
+      ],
+      [
+        71,
+        71,
+        [
+          "        if net_floor is not None and type(net_floor) is not int:\n",
+          "            raise TypeError(\"net_floor must be an integer or None\")\n",
+          "        self.net_floor = net_floor\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/jmespath/functions.py\n+++ b/jmespath/functions.py\n@@ -252,6 +252,27 @@\n             result.append(expref.visit(expref.expression, element))\n         return result\n \n+    @signature({'types': ['array']}, {'types': ['expref']})\n+    def _func_running_net(self, array, expref):\n+        floor = expref.interpreter._options.net_floor\n+        balance = 0\n+        result = []\n+        for row in array:\n+            value = expref.visit(expref.expression, row)\n+            valid = True\n+            if value is None or isinstance(value, bool):\n+                pass\n+            elif isinstance(value, (int, float)):\n+                balance += value\n+            elif value == 'reset':\n+                balance = 0\n+            else:\n+                valid = False\n+            if floor is not None and balance < floor:\n+                balance = floor\n+            result.append(balance if valid else None)\n+        return result\n+\n     @signature({\"types\": ['array-number', 'array-string']})\n     def _func_max(self, arg):\n         if arg:\n--- a/jmespath/visitor.py\n+++ b/jmespath/visitor.py\n@@ -58,7 +58,7 @@\n \n class Options(object):\n     \"\"\"Options to control how a JMESPath function is evaluated.\"\"\"\n-    def __init__(self, dict_cls=None, custom_functions=None):\n+    def __init__(self, dict_cls=None, custom_functions=None, net_floor=None):\n         #: The class to use when creating a dict.  The interpreter\n         #  may create dictionaries during the evaluation of a JMESPath\n         #  expression.  For example, a multi-select hash will\n@@ -69,6 +69,9 @@\n         #  have predictable key ordering.\n         self.dict_cls = dict_cls\n         self.custom_functions = custom_functions\n+        if net_floor is not None and type(net_floor) is not int:\n+            raise TypeError(\"net_floor must be an integer or None\")\n+        self.net_floor = net_floor\n \n \n class _Expression(object):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:33:15+00:00",
+  "id": "balance_query-3",
+  "job": "balance_query",
+  "prompt": "5930abe23a7f2f0fd23f650fe9435ee0ddde0ba6c1a4967ac6a1fa673dbcc0f3",
+  "seconds": 31.801,
+  "started": "2026-12-26T03:32:43+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 83707,
+    "input_tokens": 93769,
+    "output_tokens": 980,
+    "reasoning_output_tokens": 24
+  }
+}

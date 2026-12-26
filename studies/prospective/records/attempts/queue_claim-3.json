@@ -1,0 +1,113 @@
+{
+  "changes": {
+    "tinydb/database.py": [
+      [
+        3,
+        4,
+        [
+          "from typing import Dict, Iterator, List, Set, Type\n"
+        ]
+      ],
+      [
+        133,
+        133,
+        [
+          "\n",
+          "    def claim_ready(\n",
+          "        self, owner: str, *, now: float, ttl: float, count: int = 1,\n",
+          "        table_name: str = '_default'\n",
+          "    ) -> List[int]:\n",
+          "        \"\"\"Lease ready documents in the selected table and return their IDs.\"\"\"\n",
+          "        return self.table(table_name).claim_ready(\n",
+          "            owner, now=now, ttl=ttl, count=count\n",
+          "        )\n"
+        ]
+      ]
+    ],
+    "tinydb/table.py": [
+      [
+        5,
+        5,
+        [
+          "from collections import defaultdict, deque\n"
+        ]
+      ],
+      [
+        7,
+        7,
+        [
+          "    Deque,\n"
+        ]
+      ],
+      [
+        368,
+        368,
+        [
+          "\n",
+          "    def claim_ready(\n",
+          "        self, owner: str, *, now: float, ttl: float, count: int = 1\n",
+          "    ) -> List[int]:\n",
+          "        \"\"\"Lease ready documents in lane rotation and return IDs in claim order.\"\"\"\n",
+          "        if count < 0:\n",
+          "            raise ValueError('count must be non-negative')\n",
+          "        if ttl <= 0:\n",
+          "            raise ValueError('ttl must be positive')\n",
+          "        if count == 0:\n",
+          "            return []\n",
+          "\n",
+          "        claimed: List[int] = []\n",
+          "\n",
+          "        def updater(table: dict):\n",
+          "            eligible = [\n",
+          "                doc_id for doc_id, doc in table.items()\n",
+          "                if doc.get('ready', 0) <= now and not doc.get('done')\n",
+          "                and ('lease_until' not in doc or doc['lease_until'] <= now)\n",
+          "            ]\n",
+          "            eligible.sort(key=lambda doc_id: (\n",
+          "                -table[doc_id].get('priority', 0),\n",
+          "                table[doc_id].get('ready', 0),\n",
+          "                doc_id,\n",
+          "            ))\n",
+          "\n",
+          "            # Insertion order gives each lane its first turn by rank.\n",
+          "            lanes: Dict[str, Deque[int]] = defaultdict(deque)\n",
+          "            for doc_id in eligible:\n",
+          "                lane = table[doc_id].get('lane', '')\n",
+          "                lanes[lane].append(doc_id)\n",
+          "\n",
+          "            active = deque(lanes.values())\n",
+          "            while active and len(claimed) < count:\n",
+          "                queue = active.popleft()\n",
+          "                doc_id = queue.popleft()\n",
+          "                table[doc_id].update(owner=owner, lease_until=now + ttl)\n",
+          "                claimed.append(doc_id)\n",
+          "                if queue:\n",
+          "                    active.append(queue)\n",
+          "\n",
+          "        self._update_table(updater)\n",
+          "        return claimed\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/tinydb/database.py\n+++ b/tinydb/database.py\n@@ -1,7 +1,7 @@\n \"\"\"\n This module contains the main component of TinyDB: the database.\n \"\"\"\n-from typing import Dict, Iterator, Set, Type\n+from typing import Dict, Iterator, List, Set, Type\n \n from . import JSONStorage\n from .storages import Storage\n@@ -131,6 +131,15 @@\n         self._tables[name] = table\n \n         return table\n+\n+    def claim_ready(\n+        self, owner: str, *, now: float, ttl: float, count: int = 1,\n+        table_name: str = '_default'\n+    ) -> List[int]:\n+        \"\"\"Lease ready documents in the selected table and return their IDs.\"\"\"\n+        return self.table(table_name).claim_ready(\n+            owner, now=now, ttl=ttl, count=count\n+        )\n \n     def tables(self) -> Set[str]:\n         \"\"\"\n--- a/tinydb/table.py\n+++ b/tinydb/table.py\n@@ -3,8 +3,10 @@\n data in TinyDB.\n \"\"\"\n \n+from collections import defaultdict, deque\n from typing import (\n     Callable,\n+    Deque,\n     Dict,\n     Iterable,\n     Iterator,\n@@ -367,6 +369,49 @@\n \n         raise RuntimeError('You have to pass either cond or doc_id')\n \n+    def claim_ready(\n+        self, owner: str, *, now: float, ttl: float, count: int = 1\n+    ) -> List[int]:\n+        \"\"\"Lease ready documents in lane rotation and return IDs in claim order.\"\"\"\n+        if count < 0:\n+            raise ValueError('count must be non-negative')\n+        if ttl <= 0:\n+            raise ValueError('ttl must be positive')\n+        if count == 0:\n+            return []\n+\n+        claimed: List[int] = []\n+\n+        def updater(table: dict):\n+            eligible = [\n+                doc_id for doc_id, doc in table.items()\n+                if doc.get('ready', 0) <= now and not doc.get('done')\n+                and ('lease_until' not in doc or doc['lease_until'] <= now)\n+            ]\n+            eligible.sort(key=lambda doc_id: (\n+                -table[doc_id].get('priority', 0),\n+                table[doc_id].get('ready', 0),\n+                doc_id,\n+            ))\n+\n+            # Insertion order gives each lane its first turn by rank.\n+            lanes: Dict[str, Deque[int]] = defaultdict(deque)\n+            for doc_id in eligible:\n+                lane = table[doc_id].get('lane', '')\n+                lanes[lane].append(doc_id)\n+\n+            active = deque(lanes.values())\n+            while active and len(claimed) < count:\n+                queue = active.popleft()\n+                doc_id = queue.popleft()\n+                table[doc_id].update(owner=owner, lease_until=now + ttl)\n+                claimed.append(doc_id)\n+                if queue:\n+                    active.append(queue)\n+\n+        self._update_table(updater)\n+        return claimed\n+\n     def update(\n         self,\n         fields: Union[Mapping, Callable[[Mapping], None]],\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:35:10+00:00",
+  "id": "queue_claim-3",
+  "job": "queue_claim",
+  "prompt": "dab8fbcb923ab00719ae8b7a53e4724f3b7e78442ed9e8e7a9384358805ab87b",
+  "seconds": 40.019,
+  "started": "2026-12-26T03:34:30+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 4,
+    "file_change": 2
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 95345,
+    "input_tokens": 104878,
+    "output_tokens": 1419,
+    "reasoning_output_tokens": 25
+  }
+}

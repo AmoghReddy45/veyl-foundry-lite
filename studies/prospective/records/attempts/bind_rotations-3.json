@@ -1,0 +1,74 @@
+{
+  "changes": {
+    "sqlparse/__init__.py": [
+      [
+        30,
+        30,
+        [
+          "\n",
+          "\n",
+          "def number_binds(sql, *, start=1, shared=False):\n",
+          "    \"\"\"Return (rewritten SQL, bind names) for each parsed statement.\n",
+          "\n",
+          "    With shared=True, numbering continues across statements and repeated\n",
+          "    names keep their numbers. Each name list covers only its statement.\n",
+          "    \"\"\"\n",
+          "    if start < 1:\n",
+          "        raise ValueError('start must be at least 1')\n",
+          "    numbers = {}\n",
+          "    return [stmt._number_binds(start, numbers if shared else {})\n",
+          "            for stmt in parse(sql)]\n"
+        ]
+      ]
+    ],
+    "sqlparse/sql.py": [
+      [
+        406,
+        406,
+        [
+          "    def number_binds(self, *, start=1):\n",
+          "        \"\"\"Return SQL with :name binds numbered and names in first-use order.\"\"\"\n",
+          "        if start < 1:\n",
+          "            raise ValueError('start must be at least 1')\n",
+          "        return self._number_binds(start, {})\n",
+          "\n",
+          "    def _number_binds(self, start, numbers):\n",
+          "        parts = []\n",
+          "        names = {}\n",
+          "        for token in self.flatten():\n",
+          "            value = token.value\n",
+          "            if (token.ttype is T.Name.Placeholder\n",
+          "                    and re.fullmatch(r':[A-Za-z_][A-Za-z_0-9]*', value)):\n",
+          "                name = value[1:]\n",
+          "                names[name] = None\n",
+          "                if name not in numbers:\n",
+          "                    numbers[name] = start + len(numbers)\n",
+          "                value = f'${numbers[name]}'\n",
+          "            parts.append(value)\n",
+          "        return ''.join(parts), list(names)\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/sqlparse/__init__.py\n+++ b/sqlparse/__init__.py\n@@ -28,6 +28,19 @@\n     :returns: A tuple of :class:`~sqlparse.sql.Statement` instances.\n     \"\"\"\n     return tuple(parsestream(sql, encoding))\n+\n+\n+def number_binds(sql, *, start=1, shared=False):\n+    \"\"\"Return (rewritten SQL, bind names) for each parsed statement.\n+\n+    With shared=True, numbering continues across statements and repeated\n+    names keep their numbers. Each name list covers only its statement.\n+    \"\"\"\n+    if start < 1:\n+        raise ValueError('start must be at least 1')\n+    numbers = {}\n+    return [stmt._number_binds(start, numbers if shared else {})\n+            for stmt in parse(sql)]\n \n \n def parsestream(stream, encoding=None):\n--- a/sqlparse/sql.py\n+++ b/sqlparse/sql.py\n@@ -404,6 +404,27 @@\n class Statement(TokenList):\n     \"\"\"Represents a SQL statement.\"\"\"\n \n+    def number_binds(self, *, start=1):\n+        \"\"\"Return SQL with :name binds numbered and names in first-use order.\"\"\"\n+        if start < 1:\n+            raise ValueError('start must be at least 1')\n+        return self._number_binds(start, {})\n+\n+    def _number_binds(self, start, numbers):\n+        parts = []\n+        names = {}\n+        for token in self.flatten():\n+            value = token.value\n+            if (token.ttype is T.Name.Placeholder\n+                    and re.fullmatch(r':[A-Za-z_][A-Za-z_0-9]*', value)):\n+                name = value[1:]\n+                names[name] = None\n+                if name not in numbers:\n+                    numbers[name] = start + len(numbers)\n+                value = f'${numbers[name]}'\n+            parts.append(value)\n+        return ''.join(parts), list(names)\n+\n     def get_type(self):\n         \"\"\"Returns the type of a statement.\n \n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:37:12+00:00",
+  "id": "bind_rotations-3",
+  "job": "bind_rotations",
+  "prompt": "e9fba4cd6183721d816b470491ea63f02573ed8518921db5f6048bebd4d62380",
+  "seconds": 27.379,
+  "started": "2026-12-26T03:36:45+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 2,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 45077,
+    "input_tokens": 51806,
+    "output_tokens": 986,
+    "reasoning_output_tokens": 54
+  }
+}

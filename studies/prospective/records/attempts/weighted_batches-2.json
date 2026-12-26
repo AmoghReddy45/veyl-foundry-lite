@@ -1,0 +1,79 @@
+{
+  "changes": {
+    "more_itertools/more.py": [
+      [
+        69,
+        69,
+        [
+          "    'dispatch_batches',\n"
+        ]
+      ],
+      [
+        4746,
+        4746,
+        [
+          "def dispatch_batches(iterable, *, weight, lane, capacity, max_count=3):\n",
+          "    \"\"\"Yield lists of consecutive items sharing a lane, bounded by total\n",
+          "    weight and item count. Yield oversized items alone and discard ``None``\n",
+          "    separators after flushing any pending batch.\n",
+          "    \"\"\"\n",
+          "    if capacity <= 0 or max_count <= 0:\n",
+          "        raise ValueError('capacity and max_count must be positive')\n",
+          "\n",
+          "    batch = []\n",
+          "    for item in iterable:\n",
+          "        if item is None:\n",
+          "            if batch:\n",
+          "                yield batch\n",
+          "                batch = []\n",
+          "            continue\n",
+          "\n",
+          "        item_weight = weight(item)\n",
+          "        item_lane = lane(item)\n",
+          "        if item_weight < 0:\n",
+          "            raise ValueError('item weight must be nonnegative')\n",
+          "\n",
+          "        if batch and (\n",
+          "            item_lane != batch_lane or total + item_weight > capacity\n",
+          "        ):\n",
+          "            yield batch\n",
+          "            batch = []\n",
+          "\n",
+          "        if not batch:\n",
+          "            batch_lane = item_lane\n",
+          "            total = 0\n",
+          "        batch.append(item)\n",
+          "        total += item_weight\n",
+          "        if len(batch) >= max_count or total >= capacity:\n",
+          "            yield batch\n",
+          "            batch = []\n",
+          "\n",
+          "    if batch:\n",
+          "        yield batch\n",
+          "\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -67,6 +67,7 @@\n     'countable',\n     'dft',\n     'difference',\n+    'dispatch_batches',\n     'distinct_combinations',\n     'distinct_permutations',\n     'distribute',\n@@ -4744,6 +4745,46 @@\n         yield tuple(batch)\n \n \n+def dispatch_batches(iterable, *, weight, lane, capacity, max_count=3):\n+    \"\"\"Yield lists of consecutive items sharing a lane, bounded by total\n+    weight and item count. Yield oversized items alone and discard ``None``\n+    separators after flushing any pending batch.\n+    \"\"\"\n+    if capacity <= 0 or max_count <= 0:\n+        raise ValueError('capacity and max_count must be positive')\n+\n+    batch = []\n+    for item in iterable:\n+        if item is None:\n+            if batch:\n+                yield batch\n+                batch = []\n+            continue\n+\n+        item_weight = weight(item)\n+        item_lane = lane(item)\n+        if item_weight < 0:\n+            raise ValueError('item weight must be nonnegative')\n+\n+        if batch and (\n+            item_lane != batch_lane or total + item_weight > capacity\n+        ):\n+            yield batch\n+            batch = []\n+\n+        if not batch:\n+            batch_lane = item_lane\n+            total = 0\n+        batch.append(item)\n+        total += item_weight\n+        if len(batch) >= max_count or total >= capacity:\n+            yield batch\n+            batch = []\n+\n+    if batch:\n+        yield batch\n+\n+\n def gray_product(*iterables):\n     \"\"\"Like :func:`itertools.product`, but return tuples in an order such\n     that only one element in the generated tuple changes from one iteration\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:32:37+00:00",
+  "id": "weighted_batches-2",
+  "job": "weighted_batches",
+  "prompt": "76b6cc98e9e7be93c6b8da2d1c36616a801c76abec1f9a4d624c32465b4234d7",
+  "seconds": 37.318,
+  "started": "2026-12-26T03:32:00+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 73364,
+    "input_tokens": 81027,
+    "output_tokens": 1280,
+    "reasoning_output_tokens": 13
+  }
+}

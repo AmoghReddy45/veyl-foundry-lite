@@ -1,0 +1,113 @@
+{
+  "changes": {
+    "src/semver/__init__.py": [
+      [
+        29,
+        30,
+        [
+          "from .version import Version, VersionInfo, rollout_lanes\n"
+        ]
+      ],
+      [
+        64,
+        64,
+        [
+          "    \"rollout_lanes\",\n"
+        ]
+      ]
+    ],
+    "src/semver/version.py": [
+      [
+        9,
+        9,
+        [
+          "    List,\n"
+        ]
+      ],
+      [
+        422,
+        422,
+        [
+          "    def rollout_lanes(\n",
+          "        self,\n",
+          "        versions: Iterable[Union[str, \"Version\"]],\n",
+          "        *,\n",
+          "        preview: bool = False,\n",
+          "        limit: int = 2,\n",
+          "    ) -> List[\"Version\"]:\n",
+          "        \"\"\"Return the best upgrade per eligible minor, newest minor first.\"\"\"\n",
+          "        if limit < 0:\n",
+          "            raise ValueError(\"limit must be non-negative\")\n",
+          "        if limit == 0:\n",
+          "            return []\n",
+          "\n",
+          "        def tie_key(version: \"Version\") -> Tuple[bool, str]:\n",
+          "            return bool(version.build), str(version)\n",
+          "\n",
+          "        best: Dict[int, Version] = {}\n",
+          "        for candidate in versions:\n",
+          "            if isinstance(candidate, str):\n",
+          "                try:\n",
+          "                    candidate = Version.parse(candidate)\n",
+          "                except ValueError:\n",
+          "                    continue\n",
+          "\n",
+          "            if candidate.major != self.major:\n",
+          "                continue\n",
+          "            if self.major == 0 and candidate.minor != self.minor:\n",
+          "                continue\n",
+          "            if (candidate.prerelease and not preview) or candidate <= self:\n",
+          "                continue\n",
+          "\n",
+          "            current = best.get(candidate.minor)\n",
+          "            if current is None or candidate > current or (\n",
+          "                candidate == current and tie_key(candidate) < tie_key(current)\n",
+          "            ):\n",
+          "                best[candidate.minor] = candidate\n",
+          "\n",
+          "        return [best[minor] for minor in sorted(best, reverse=True)[:limit]]\n",
+          "\n"
+        ]
+      ],
+      [
+        740,
+        740,
+        [
+          "\n",
+          "\n",
+          "def rollout_lanes(\n",
+          "    base: Union[str, Version],\n",
+          "    versions: Iterable[Union[str, Version]],\n",
+          "    *,\n",
+          "    preview: bool = False,\n",
+          "    limit: int = 2,\n",
+          ") -> List[Version]:\n",
+          "    \"\"\"Return rollout lanes for a version string or Version instance.\"\"\"\n",
+          "    if isinstance(base, str):\n",
+          "        base = Version.parse(base)\n",
+          "    return base.rollout_lanes(versions, preview=preview, limit=limit)\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/src/semver/__init__.py\n+++ b/src/semver/__init__.py\n@@ -27,7 +27,7 @@\n     process,\n     main,\n )\n-from .version import Version, VersionInfo\n+from .version import Version, VersionInfo, rollout_lanes\n from .__about__ import (\n     __version__,\n     __author__,\n@@ -62,6 +62,7 @@\n     \"main\",\n     \"Version\",\n     \"VersionInfo\",\n+    \"rollout_lanes\",\n     \"__version__\",\n     \"__author__\",\n     \"__maintainer__\",\n--- a/src/semver/version.py\n+++ b/src/semver/version.py\n@@ -7,6 +7,7 @@\n     ClassVar,\n     Dict,\n     Iterable,\n+    List,\n     Optional,\n     Pattern,\n     SupportsInt,\n@@ -420,6 +421,45 @@\n \n         return rccmp\n \n+    def rollout_lanes(\n+        self,\n+        versions: Iterable[Union[str, \"Version\"]],\n+        *,\n+        preview: bool = False,\n+        limit: int = 2,\n+    ) -> List[\"Version\"]:\n+        \"\"\"Return the best upgrade per eligible minor, newest minor first.\"\"\"\n+        if limit < 0:\n+            raise ValueError(\"limit must be non-negative\")\n+        if limit == 0:\n+            return []\n+\n+        def tie_key(version: \"Version\") -> Tuple[bool, str]:\n+            return bool(version.build), str(version)\n+\n+        best: Dict[int, Version] = {}\n+        for candidate in versions:\n+            if isinstance(candidate, str):\n+                try:\n+                    candidate = Version.parse(candidate)\n+                except ValueError:\n+                    continue\n+\n+            if candidate.major != self.major:\n+                continue\n+            if self.major == 0 and candidate.minor != self.minor:\n+                continue\n+            if (candidate.prerelease and not preview) or candidate <= self:\n+                continue\n+\n+            current = best.get(candidate.minor)\n+            if current is None or candidate > current or (\n+                candidate == current and tie_key(candidate) < tie_key(current)\n+            ):\n+                best[candidate.minor] = candidate\n+\n+        return [best[minor] for minor in sorted(best, reverse=True)[:limit]]\n+\n     def next_version(self, part: str, prerelease_token: str = \"rc\") -> \"Version\":\n         \"\"\"\n         Determines next version, preserving natural order.\n@@ -738,3 +778,16 @@\n \n #: Keep the VersionInfo name for compatibility\n VersionInfo = Version\n+\n+\n+def rollout_lanes(\n+    base: Union[str, Version],\n+    versions: Iterable[Union[str, Version]],\n+    *,\n+    preview: bool = False,\n+    limit: int = 2,\n+) -> List[Version]:\n+    \"\"\"Return rollout lanes for a version string or Version instance.\"\"\"\n+    if isinstance(base, str):\n+        base = Version.parse(base)\n+    return base.rollout_lanes(versions, preview=preview, limit=limit)\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:36:23+00:00",
+  "id": "version_lanes-3",
+  "job": "version_lanes",
+  "prompt": "b68dad5e16c4de9e222ab61dd6b965f6787ce2d2ecf971756e0a4e91b8d8b7e2",
+  "seconds": 33.407,
+  "started": "2026-12-26T03:35:50+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 59862,
+    "input_tokens": 67755,
+    "output_tokens": 1194,
+    "reasoning_output_tokens": 8
+  }
+}

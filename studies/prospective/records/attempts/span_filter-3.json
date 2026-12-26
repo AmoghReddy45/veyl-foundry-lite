@@ -1,0 +1,108 @@
+{
+  "changes": {
+    "pygments/__init__.py": [
+      [
+        31,
+        32,
+        [
+          "__all__ = ['lex', 'span_lex', 'format', 'highlight']\n"
+        ]
+      ],
+      [
+        49,
+        49,
+        [
+          "\n",
+          "\n",
+          "def span_lex(code, lexer, *, spans, invert=False):\n",
+          "    \"\"\"Apply review spans to the token stream after the lexer's filters.\"\"\"\n",
+          "    from pygments.filters import get_filter_by_name\n",
+          "    review = get_filter_by_name('reviewspan', spans=spans, invert=invert)\n",
+          "    return review.filter(lexer, lex(code, lexer))\n"
+        ]
+      ]
+    ],
+    "pygments/filters/__init__.py": [
+      [
+        14,
+        15,
+        [
+          "    Generic, string_to_tokentype\n"
+        ]
+      ],
+      [
+        906,
+        906,
+        [
+          "class ReviewSpanFilter(Filter):\n",
+          "    \"\"\"Mark half-open character spans in the emitted text as Generic.Inserted.\n",
+          "\n",
+          "    With `invert`, mark the gaps between spans instead.\n",
+          "    \"\"\"\n",
+          "\n",
+          "    def __init__(self, **options):\n",
+          "        super().__init__(**options)\n",
+          "        self.invert = get_bool_opt(options, 'invert', False)\n",
+          "        # Store alternating starts and stops of the union of all spans.\n",
+          "        self.boundaries = []\n",
+          "        for start, stop in sorted((max(0, a), max(0, b))\n",
+          "                                  for a, b in options.get('spans', ())):\n",
+          "            if start >= stop:\n",
+          "                continue\n",
+          "            if self.boundaries and start <= self.boundaries[-1]:\n",
+          "                self.boundaries[-1] = max(self.boundaries[-1], stop)\n",
+          "            else:\n",
+          "                self.boundaries.extend((start, stop))\n",
+          "\n",
+          "    def filter(self, lexer, stream):\n",
+          "        boundaries = iter(self.boundaries)\n",
+          "        boundary = next(boundaries, None)\n",
+          "        mark = self.invert\n",
+          "        offset = 0\n",
+          "        for ttype, value in stream:\n",
+          "            end = offset + len(value)\n",
+          "            pos = 0\n",
+          "            while boundary is not None and boundary < end:\n",
+          "                cut = boundary - offset\n",
+          "                if pos < cut:\n",
+          "                    yield (Generic.Inserted if mark else ttype), value[pos:cut]\n",
+          "                mark = not mark\n",
+          "                pos = cut\n",
+          "                boundary = next(boundaries, None)\n",
+          "            if value:\n",
+          "                yield (Generic.Inserted if mark else ttype), value[pos:]\n",
+          "            offset = end\n",
+          "\n",
+          "\n"
+        ]
+      ],
+      [
+        937,
+        937,
+        [
+          "    'reviewspan':     ReviewSpanFilter,\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/pygments/__init__.py\n+++ b/pygments/__init__.py\n@@ -29,7 +29,7 @@\n __version__ = '2.19.2'\n __docformat__ = 'restructuredtext'\n \n-__all__ = ['lex', 'format', 'highlight']\n+__all__ = ['lex', 'span_lex', 'format', 'highlight']\n \n \n def lex(code, lexer):\n@@ -47,6 +47,13 @@\n             raise TypeError('lex() argument must be a lexer instance, '\n                             'not a class')\n         raise\n+\n+\n+def span_lex(code, lexer, *, spans, invert=False):\n+    \"\"\"Apply review spans to the token stream after the lexer's filters.\"\"\"\n+    from pygments.filters import get_filter_by_name\n+    review = get_filter_by_name('reviewspan', spans=spans, invert=invert)\n+    return review.filter(lexer, lex(code, lexer))\n \n \n def format(tokens, formatter, outfile=None):  # pylint: disable=redefined-builtin\n--- a/pygments/filters/__init__.py\n+++ b/pygments/filters/__init__.py\n@@ -12,7 +12,7 @@\n import re\n \n from pygments.token import String, Comment, Keyword, Name, Error, Whitespace, \\\n-    string_to_tokentype\n+    Generic, string_to_tokentype\n from pygments.filter import Filter\n from pygments.util import get_list_opt, get_int_opt, get_bool_opt, \\\n     get_choice_opt, ClassNotFound, OptionError\n@@ -904,6 +904,46 @@\n                 yield ttype, value\n \n \n+class ReviewSpanFilter(Filter):\n+    \"\"\"Mark half-open character spans in the emitted text as Generic.Inserted.\n+\n+    With `invert`, mark the gaps between spans instead.\n+    \"\"\"\n+\n+    def __init__(self, **options):\n+        super().__init__(**options)\n+        self.invert = get_bool_opt(options, 'invert', False)\n+        # Store alternating starts and stops of the union of all spans.\n+        self.boundaries = []\n+        for start, stop in sorted((max(0, a), max(0, b))\n+                                  for a, b in options.get('spans', ())):\n+            if start >= stop:\n+                continue\n+            if self.boundaries and start <= self.boundaries[-1]:\n+                self.boundaries[-1] = max(self.boundaries[-1], stop)\n+            else:\n+                self.boundaries.extend((start, stop))\n+\n+    def filter(self, lexer, stream):\n+        boundaries = iter(self.boundaries)\n+        boundary = next(boundaries, None)\n+        mark = self.invert\n+        offset = 0\n+        for ttype, value in stream:\n+            end = offset + len(value)\n+            pos = 0\n+            while boundary is not None and boundary < end:\n+                cut = boundary - offset\n+                if pos < cut:\n+                    yield (Generic.Inserted if mark else ttype), value[pos:cut]\n+                mark = not mark\n+                pos = cut\n+                boundary = next(boundaries, None)\n+            if value:\n+                yield (Generic.Inserted if mark else ttype), value[pos:]\n+            offset = end\n+\n+\n class TokenMergeFilter(Filter):\n     \"\"\"Merges consecutive tokens with the same token type in the output\n     stream of a lexer.\n@@ -935,6 +975,7 @@\n     'raiseonerror':   RaiseOnErrorTokenFilter,\n     'whitespace':     VisibleWhitespaceFilter,\n     'gobble':         GobbleFilter,\n+    'reviewspan':     ReviewSpanFilter,\n     'tokenmerge':     TokenMergeFilter,\n     'symbols':        SymbolFilter,\n }\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:33:30+00:00",
+  "id": "span_filter-3",
+  "job": "span_filter",
+  "prompt": "ab3141464ef7c94c049e69f5882017c1d4f3e0736731a393e70fcaf0fc36dce7",
+  "seconds": 46.255,
+  "started": "2026-12-26T03:32:43+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 2,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 48158,
+    "input_tokens": 56526,
+    "output_tokens": 1268,
+    "reasoning_output_tokens": 25
+  }
+}

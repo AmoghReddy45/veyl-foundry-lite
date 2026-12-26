@@ -1,0 +1,88 @@
+{
+  "changes": {
+    "lib/yaml/__init__.py": [
+      [
+        135,
+        135,
+        [
+          "\n",
+          "def safe_layers(stream, *, append=False):\n",
+          "    \"\"\"Safely merge mapping documents, optionally appending lists.\"\"\"\n",
+          "    loader = SafeLoader(stream)\n",
+          "    try:\n",
+          "        return loader.read_layers(append=append)\n",
+          "    finally:\n",
+          "        loader.dispose()\n"
+        ]
+      ]
+    ],
+    "lib/yaml/loader.py": [
+      [
+        40,
+        40,
+        [
+          "    def read_layers(self, *, append=False):\n",
+          "        \"\"\"Merge the remaining mapping documents, ignoring null documents.\"\"\"\n",
+          "        result = {}\n",
+          "        while self.check_data():\n",
+          "            layer = self.get_data()\n",
+          "            if layer is None:\n",
+          "                continue\n",
+          "            if not isinstance(layer, dict):\n",
+          "                while self.check_data():\n",
+          "                    self.get_data()\n",
+          "                raise ValueError(\"expected a mapping or null document\")\n",
+          "            result = _merge_layer(result, layer, append, {})\n",
+          "        return result\n",
+          "\n",
+          "def _merge_layer(old, value, append, memo):\n",
+          "    if not isinstance(value, (dict, list)):\n",
+          "        return value\n",
+          "\n",
+          "    # Reuse aliases within a document, but copy each branch being updated.\n",
+          "    # Register containers before descending to support recursive aliases.\n",
+          "    if not isinstance(old, type(value)) or (isinstance(value, list) and not append):\n",
+          "        old = None\n",
+          "    pair = (id(old), id(value))\n",
+          "    if pair in memo:\n",
+          "        return memo[pair]\n",
+          "\n",
+          "    if isinstance(value, list):\n",
+          "        result = [] if old is None else old.copy()\n",
+          "        memo[pair] = result\n",
+          "        result.extend(_merge_layer(None, item, append, memo) for item in value)\n",
+          "    else:\n",
+          "        result = {} if old is None else old.copy()\n",
+          "        memo[pair] = result\n",
+          "        for key, item in value.items():\n",
+          "            if item is None:\n",
+          "                result.pop(key, None)\n",
+          "            else:\n",
+          "                result[key] = _merge_layer(result.get(key), item, append, memo)\n",
+          "    return result\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/lib/yaml/__init__.py\n+++ b/lib/yaml/__init__.py\n@@ -133,6 +133,14 @@\n     to be safe for untrusted input.\n     \"\"\"\n     return load_all(stream, SafeLoader)\n+\n+def safe_layers(stream, *, append=False):\n+    \"\"\"Safely merge mapping documents, optionally appending lists.\"\"\"\n+    loader = SafeLoader(stream)\n+    try:\n+        return loader.read_layers(append=append)\n+    finally:\n+        loader.dispose()\n \n def unsafe_load(stream):\n     \"\"\"\n--- a/lib/yaml/loader.py\n+++ b/lib/yaml/loader.py\n@@ -38,6 +38,46 @@\n         SafeConstructor.__init__(self)\n         Resolver.__init__(self)\n \n+    def read_layers(self, *, append=False):\n+        \"\"\"Merge the remaining mapping documents, ignoring null documents.\"\"\"\n+        result = {}\n+        while self.check_data():\n+            layer = self.get_data()\n+            if layer is None:\n+                continue\n+            if not isinstance(layer, dict):\n+                while self.check_data():\n+                    self.get_data()\n+                raise ValueError(\"expected a mapping or null document\")\n+            result = _merge_layer(result, layer, append, {})\n+        return result\n+\n+def _merge_layer(old, value, append, memo):\n+    if not isinstance(value, (dict, list)):\n+        return value\n+\n+    # Reuse aliases within a document, but copy each branch being updated.\n+    # Register containers before descending to support recursive aliases.\n+    if not isinstance(old, type(value)) or (isinstance(value, list) and not append):\n+        old = None\n+    pair = (id(old), id(value))\n+    if pair in memo:\n+        return memo[pair]\n+\n+    if isinstance(value, list):\n+        result = [] if old is None else old.copy()\n+        memo[pair] = result\n+        result.extend(_merge_layer(None, item, append, memo) for item in value)\n+    else:\n+        result = {} if old is None else old.copy()\n+        memo[pair] = result\n+        for key, item in value.items():\n+            if item is None:\n+                result.pop(key, None)\n+            else:\n+                result[key] = _merge_layer(result.get(key), item, append, memo)\n+    return result\n+\n class Loader(Reader, Scanner, Parser, Composer, Constructor, Resolver):\n \n     def __init__(self, stream):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:38:16+00:00",
+  "id": "yaml_layers-3",
+  "job": "yaml_layers",
+  "prompt": "0e30ab6922f11eb6762322809a83f970a56dc6ee2b695b05bd3dc76d12e4a3db",
+  "seconds": 38.093,
+  "started": "2026-12-26T03:37:38+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 3,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 64490,
+    "input_tokens": 73659,
+    "output_tokens": 1342,
+    "reasoning_output_tokens": 203
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "changes": {
+    "jmespath/functions.py": [
+      [
+        309,
+        309,
+        [
+          "    def _func_group_runs(self, array, expref):\n",
+          "        gap = expref.interpreter._options.run_gap\n",
+          "        buckets = []\n",
+          "        latest = {}\n",
+          "        for index, row in enumerate(array):\n",
+          "            key = expref.visit(expref.expression, row)\n",
+          "            # Python equates booleans with 0 and 1.\n",
+          "            lookup = (isinstance(key, bool), key)\n",
+          "            indices = latest.get(lookup)\n",
+          "            if indices is None or index - indices[-1] - 1 > gap:\n",
+          "                indices = []\n",
+          "                latest[lookup] = indices\n",
+          "                buckets.append({'key': key, 'indices': indices})\n",
+          "            indices.append(index)\n",
+          "        return buckets\n",
+          "\n",
+          "    @signature({'types': ['array']}, {'types': ['expref']})\n"
+        ]
+      ]
+    ],
+    "jmespath/visitor.py": [
+      [
+        60,
+        61,
+        [
+          "    def __init__(self, dict_cls=None, custom_functions=None, run_gap=0):\n"
+        ]
+      ],
+      [
+        71,
+        71,
+        [
+          "        self.run_gap = run_gap\n",
+          "\n",
+          "    @property\n",
+          "    def run_gap(self):\n",
+          "        return self._run_gap\n",
+          "\n",
+          "    @run_gap.setter\n",
+          "    def run_gap(self, value):\n",
+          "        if isinstance(value, bool) or not isinstance(value, int) or value < 0:\n",
+          "            raise ValueError(\"run_gap must be a non-negative integer\")\n",
+          "        self._run_gap = value\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/jmespath/functions.py\n+++ b/jmespath/functions.py\n@@ -307,6 +307,23 @@\n             return \"null\"\n \n     @signature({'types': ['array']}, {'types': ['expref']})\n+    def _func_group_runs(self, array, expref):\n+        gap = expref.interpreter._options.run_gap\n+        buckets = []\n+        latest = {}\n+        for index, row in enumerate(array):\n+            key = expref.visit(expref.expression, row)\n+            # Python equates booleans with 0 and 1.\n+            lookup = (isinstance(key, bool), key)\n+            indices = latest.get(lookup)\n+            if indices is None or index - indices[-1] - 1 > gap:\n+                indices = []\n+                latest[lookup] = indices\n+                buckets.append({'key': key, 'indices': indices})\n+            indices.append(index)\n+        return buckets\n+\n+    @signature({'types': ['array']}, {'types': ['expref']})\n     def _func_sort_by(self, array, expref):\n         if not array:\n             return array\n--- a/jmespath/visitor.py\n+++ b/jmespath/visitor.py\n@@ -58,7 +58,7 @@\n \n class Options(object):\n     \"\"\"Options to control how a JMESPath function is evaluated.\"\"\"\n-    def __init__(self, dict_cls=None, custom_functions=None):\n+    def __init__(self, dict_cls=None, custom_functions=None, run_gap=0):\n         #: The class to use when creating a dict.  The interpreter\n         #  may create dictionaries during the evaluation of a JMESPath\n         #  expression.  For example, a multi-select hash will\n@@ -69,6 +69,17 @@\n         #  have predictable key ordering.\n         self.dict_cls = dict_cls\n         self.custom_functions = custom_functions\n+        self.run_gap = run_gap\n+\n+    @property\n+    def run_gap(self):\n+        return self._run_gap\n+\n+    @run_gap.setter\n+    def run_gap(self, value):\n+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:\n+            raise ValueError(\"run_gap must be a non-negative integer\")\n+        self._run_gap = value\n \n \n class _Expression(object):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:29:53+00:00",
+  "id": "bucket_query-2",
+  "job": "bucket_query",
+  "prompt": "b0c647af039eb5acbd75ec9d673b923d1e96798fd61d5af7aca9255cd240fc47",
+  "seconds": 36.233,
+  "started": "2026-12-26T03:29:17+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 5,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 92762,
+    "input_tokens": 101671,
+    "output_tokens": 1138,
+    "reasoning_output_tokens": 26
+  }
+}

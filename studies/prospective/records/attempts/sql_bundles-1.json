@@ -1,0 +1,76 @@
+{
+  "changes": {
+    "sqlparse/__init__.py": [
+      [
+        44,
+        44,
+        [
+          "def batch_statements(sql, *, budget, barriers=()):\n",
+          "    \"\"\"Group statement strings greedily, isolating barriers and oversize SQL.\"\"\"\n",
+          "    if budget <= 0:\n",
+          "        raise ValueError('budget must be positive')\n",
+          "\n",
+          "    barriers = {name.upper() for name in barriers}\n",
+          "    batches = []\n",
+          "    batch = []\n",
+          "    used = 0\n",
+          "    closed = False\n",
+          "    for statement in parsestream(sql):\n",
+          "        cost = statement.batch_cost()\n",
+          "        if cost:\n",
+          "            barrier = statement.get_type() in barriers\n",
+          "            if used and (closed or barrier or used + cost > budget):\n",
+          "                batches.append(batch)\n",
+          "                batch = []\n",
+          "                used = 0\n",
+          "            used += cost\n",
+          "            closed = barrier\n",
+          "        # Zero-cost statements stay with the current batch, even if closed.\n",
+          "        batch.append(str(statement))\n",
+          "\n",
+          "    if batch:\n",
+          "        batches.append(batch)\n",
+          "    return batches\n",
+          "\n",
+          "\n"
+        ]
+      ]
+    ],
+    "sqlparse/sql.py": [
+      [
+        406,
+        406,
+        [
+          "    def batch_cost(self):\n",
+          "        \"\"\"Count leaf tokens except whitespace, comments and semicolons.\"\"\"\n",
+          "        return sum(\n",
+          "            1 for token in self.flatten()\n",
+          "            if not token.is_whitespace and token.ttype not in T.Comment\n",
+          "            and not token.match(T.Punctuation, ';')\n",
+          "        )\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/sqlparse/__init__.py\n+++ b/sqlparse/__init__.py\n@@ -42,6 +42,34 @@\n     return stack.run(stream, encoding)\n \n \n+def batch_statements(sql, *, budget, barriers=()):\n+    \"\"\"Group statement strings greedily, isolating barriers and oversize SQL.\"\"\"\n+    if budget <= 0:\n+        raise ValueError('budget must be positive')\n+\n+    barriers = {name.upper() for name in barriers}\n+    batches = []\n+    batch = []\n+    used = 0\n+    closed = False\n+    for statement in parsestream(sql):\n+        cost = statement.batch_cost()\n+        if cost:\n+            barrier = statement.get_type() in barriers\n+            if used and (closed or barrier or used + cost > budget):\n+                batches.append(batch)\n+                batch = []\n+                used = 0\n+            used += cost\n+            closed = barrier\n+        # Zero-cost statements stay with the current batch, even if closed.\n+        batch.append(str(statement))\n+\n+    if batch:\n+        batches.append(batch)\n+    return batches\n+\n+\n def format(sql, encoding=None, **options):\n     \"\"\"Format *sql* according to *options*.\n \n--- a/sqlparse/sql.py\n+++ b/sqlparse/sql.py\n@@ -404,6 +404,14 @@\n class Statement(TokenList):\n     \"\"\"Represents a SQL statement.\"\"\"\n \n+    def batch_cost(self):\n+        \"\"\"Count leaf tokens except whitespace, comments and semicolons.\"\"\"\n+        return sum(\n+            1 for token in self.flatten()\n+            if not token.is_whitespace and token.ttype not in T.Comment\n+            and not token.match(T.Punctuation, ';')\n+        )\n+\n     def get_type(self):\n         \"\"\"Returns the type of a statement.\n \n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:23:52+00:00",
+  "id": "sql_bundles-1",
+  "job": "sql_bundles",
+  "prompt": "6e0abcff08013b195e4c24af11b8b50ef362355b28c508e5bd6403af1dce5689",
+  "seconds": 25.1,
+  "started": "2026-12-26T03:23:27+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 2,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 46319,
+    "input_tokens": 53598,
+    "output_tokens": 876,
+    "reasoning_output_tokens": 45
+  }
+}

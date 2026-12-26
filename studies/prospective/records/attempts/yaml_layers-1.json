@@ -1,0 +1,87 @@
+{
+  "changes": {
+    "lib/yaml/__init__.py": [
+      [
+        135,
+        135,
+        [
+          "\n",
+          "def safe_layers(stream, *, append=False):\n",
+          "    \"\"\"Safely merge mapping documents, optionally appending lists.\"\"\"\n",
+          "    loader = SafeLoader(stream)\n",
+          "    try:\n",
+          "        return loader.read_layers(append=append)\n",
+          "    finally:\n",
+          "        loader.dispose()\n"
+        ]
+      ]
+    ],
+    "lib/yaml/loader.py": [
+      [
+        40,
+        40,
+        [
+          "    def read_layers(self, *, append=False):\n",
+          "        \"\"\"Merge the remaining mapping documents, treating null values as deletions.\"\"\"\n",
+          "        result = {}\n",
+          "        invalid = False\n",
+          "        while self.check_data():\n",
+          "            layer = self.get_data()\n",
+          "            if layer is None:\n",
+          "                continue\n",
+          "            if not isinstance(layer, dict):\n",
+          "                invalid = True\n",
+          "            elif not invalid:\n",
+          "                _merge_layer(result, layer, append, {})\n",
+          "        if invalid:\n",
+          "            raise ValueError(\"expected a mapping or null document\")\n",
+          "        return result\n",
+          "\n",
+          "def _merge_layer(previous, value, append, active):\n",
+          "    # Track only ancestors so recursive aliases terminate and sibling\n",
+          "    # aliases get independent containers.\n",
+          "    if id(value) in active:\n",
+          "        return active[id(value)]\n",
+          "    if isinstance(value, dict):\n",
+          "        result = previous if isinstance(previous, dict) else {}\n",
+          "        active[id(value)] = result\n",
+          "        for key, item in value.items():\n",
+          "            if item is None:\n",
+          "                result.pop(key, None)\n",
+          "            else:\n",
+          "                result[key] = _merge_layer(result.get(key), item, append, active)\n",
+          "    elif isinstance(value, list):\n",
+          "        result = previous if append and isinstance(previous, list) else []\n",
+          "        active[id(value)] = result\n",
+          "        for item in value:\n",
+          "            result.append(_merge_layer(None, item, append, active))\n",
+          "    else:\n",
+          "        return value\n",
+          "    del active[id(value)]\n",
+          "    return result\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "diff": "--- a/lib/yaml/__init__.py\n+++ b/lib/yaml/__init__.py\n@@ -133,6 +133,14 @@\n     to be safe for untrusted input.\n     \"\"\"\n     return load_all(stream, SafeLoader)\n+\n+def safe_layers(stream, *, append=False):\n+    \"\"\"Safely merge mapping documents, optionally appending lists.\"\"\"\n+    loader = SafeLoader(stream)\n+    try:\n+        return loader.read_layers(append=append)\n+    finally:\n+        loader.dispose()\n \n def unsafe_load(stream):\n     \"\"\"\n--- a/lib/yaml/loader.py\n+++ b/lib/yaml/loader.py\n@@ -38,6 +38,45 @@\n         SafeConstructor.__init__(self)\n         Resolver.__init__(self)\n \n+    def read_layers(self, *, append=False):\n+        \"\"\"Merge the remaining mapping documents, treating null values as deletions.\"\"\"\n+        result = {}\n+        invalid = False\n+        while self.check_data():\n+            layer = self.get_data()\n+            if layer is None:\n+                continue\n+            if not isinstance(layer, dict):\n+                invalid = True\n+            elif not invalid:\n+                _merge_layer(result, layer, append, {})\n+        if invalid:\n+            raise ValueError(\"expected a mapping or null document\")\n+        return result\n+\n+def _merge_layer(previous, value, append, active):\n+    # Track only ancestors so recursive aliases terminate and sibling\n+    # aliases get independent containers.\n+    if id(value) in active:\n+        return active[id(value)]\n+    if isinstance(value, dict):\n+        result = previous if isinstance(previous, dict) else {}\n+        active[id(value)] = result\n+        for key, item in value.items():\n+            if item is None:\n+                result.pop(key, None)\n+            else:\n+                result[key] = _merge_layer(result.get(key), item, append, active)\n+    elif isinstance(value, list):\n+        result = previous if append and isinstance(previous, list) else []\n+        active[id(value)] = result\n+        for item in value:\n+            result.append(_merge_layer(None, item, append, active))\n+    else:\n+        return value\n+    del active[id(value)]\n+    return result\n+\n class Loader(Reader, Scanner, Parser, Composer, Constructor, Resolver):\n \n     def __init__(self, stream):\n",
+  "disallowed_changes": 0,
+  "ended": "2026-12-26T03:24:49+00:00",
+  "id": "yaml_layers-1",
+  "job": "yaml_layers",
+  "prompt": "0e30ab6922f11eb6762322809a83f970a56dc6ee2b695b05bd3dc76d12e4a3db",
+  "seconds": 32.952,
+  "started": "2026-12-26T03:24:16+00:00",
+  "status": "complete",
+  "tools": {
+    "command_execution": 2,
+    "file_change": 1
+  },
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 48635,
+    "input_tokens": 57769,
+    "output_tokens": 1263,
+    "reasoning_output_tokens": 74
+  }
+}
